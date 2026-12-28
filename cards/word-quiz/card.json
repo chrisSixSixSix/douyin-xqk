@@ -1,0 +1,28 @@
+{
+  "slug": "word-quiz",
+  "name": "单词四选一",
+  "category": "study",
+  "subcategory": "language",
+  "tags": [
+    "英语",
+    "单词",
+    "四选一",
+    "语言学习",
+    "每日打卡"
+  ],
+  "description": "看英文单词选中文释义，A/B/C/D 四选一即时判定，10 词一组结算；落地页可看完整词表、音标、例句和记忆提示。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "内容仅供学习参考。",
+  "license": "MIT"
+}

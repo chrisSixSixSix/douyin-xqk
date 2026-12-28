@@ -4,7 +4,7 @@
 
 - 许可证：MIT
 - 运行环境：Node.js ≥ 22（脚本无第三方依赖）
-- 当前收录：1 张卡片；8 个一级分类、39 个二级分类
+- 当前收录：2 张卡片；8 个一级分类、39 个二级分类
 
 ## 目录
 
@@ -39,8 +39,11 @@
 | 卡片 | 分类 | 状态 | 说明 |
 | --- | --- | --- | --- |
 | [今日运势签](cards/today-fortune-stick/) | 娱乐 `fun` / 抽签 `draw` | `prototype` | 12 支签、三档签等。卡面点击签筒摇签，落地页展示签诗、宜忌、幸运色和幸运数字，纯娱乐向 |
+| [单词四选一](cards/word-quiz/) | 学习 `study` / 语言学习 `language` | `prototype` | 10 个高频词，看英文选中文释义（A/B/C/D），即时反馈对错与例句，10 题一组结算；落地页可看完整词表、音标、例句和记忆提示 |
 
 ![今日运势签预览](cards/today-fortune-stick/preview/01-初始态.png)
+
+![单词四选一预览](cards/word-quiz/preview/01-初始态.png)
 
 全部卡片可在画廊中查看：用浏览器打开 `site/index.html`，支持按一级分类筛选。
 
@@ -84,13 +87,14 @@ douyin-xqk/
 ├─ categories.json              两级分类定义（id、中文名、说明、受限类目）
 ├─ cards/                       卡片库，一张卡一个目录
 │  ├─ catalog.json              自动生成：分类统计、状态统计、卡片列表
-│  └─ today-fortune-stick/      今日运势签
-│     ├─ card.json              元数据
-│     ├─ README.md              玩法、设计要点、待办
-│     ├─ prototype/             原型（index.html + assets/）
-│     ├─ preview/               效果截图
-│     ├─ assets-src/            素材原图
-│     └─ official/              官方工程（待建）
+│  ├─ today-fortune-stick/      今日运势签
+│  │  ├─ card.json              元数据
+│  │  ├─ README.md              玩法、设计要点、待办
+│  │  ├─ prototype/             原型（index.html + assets/）
+│  │  ├─ preview/               效果截图
+│  │  ├─ assets-src/            素材原图
+│  │  └─ official/              官方工程（待建）
+│  ├─ word-quiz/                单词四选一（结构同上）
 ├─ templates/card-template/     新卡模板
 ├─ tools/
 │  ├─ new-card.mjs              新建卡片
@@ -192,7 +196,7 @@ node tools/publish-doctor.mjs lucky-color
 - 两屏对照：左侧卡面 343×436（包含宿主标题栏和底部按钮），右侧落地页 375×812。
 - 只使用点击交互，不使用滑动、长按、拖拽或滚动。卡面只有一个落地页入口。
 - 素材放在 `prototype/assets/`，使用相对路径引用，不请求外网资源。
-- 页面底部保留「仅供娱乐」声明。抽签、测评类内容不出现「预测」「改运」等表述。
+- 页面底部保留参考声明：娱乐类写「仅供娱乐参考」，学习类写「仅供学习参考」。抽签、测评类内容不出现「预测」「改运」等表述。
 
 ## card.json 字段
 
@@ -274,9 +278,10 @@ node tools/publish-doctor.mjs lucky-color
 - [x] 发布教程、开发规范、分类说明、常见问题
 - [x] 发布环境检查和单卡发布清单脚本
 - [x] 第一张卡片「今日运势签」原型与预览图
-- [ ] 完成实名后创建官方工程，补齐 `today-fortune-stick/official/` 源码与封面
+- [x] 第二张卡片「单词四选一」原型与预览图（学习 / 语言学习）
+- [ ] 完成实名后创建官方工程，补齐各卡片 `official/` 源码与封面
 - [ ] 首张卡片上线抖音并回填作品链接
-- [ ] 扩充卡片类型：游戏、学习、测评、工具、文化、互动
+- [ ] 扩充卡片类型：游戏、测评、工具、生活、文化、互动
 - [ ] 增强工具链：素材压缩检查、批量校验、发布前检查自动化
 - [ ] 仓库公开
 
@@ -286,13 +291,13 @@ node tools/publish-doctor.mjs lucky-color
 
 1. 新增卡片先按 [`docs/分类说明.md`](docs/分类说明.md) 选好分类，再用 `node tools/new-card.mjs` 创建。
 2. slug 使用小写英文加连字符，中文名 1–20 字，一张卡一个目录。
-3. `node tools/build-gallery.mjs` 输出无 warning；原型只用本地资源，无外链，无控制台报错，只使用点击交互；文案为纯娱乐口径并带「仅供娱乐」声明。
+3. `node tools/build-gallery.mjs` 输出无 warning；原型只用本地资源，无外链，无控制台报错，只使用点击交互；文案按卡片类型使用参考声明（娱乐类「仅供娱乐参考」，学习类「仅供学习参考」）。
 4. 不要提交 `.dycard/`、`.tmp/`、`node_modules/`、token、cookie 或本地配置文件，这些已写入 `.gitignore`。
 5. 修改分类时先改 `categories.json`，同步更新 `docs/分类说明.md` 总览表，再运行 `build-gallery`。已有 id 不要修改。
 
 ## 许可与声明
 
 - 代码、文档和卡片原型使用 [MIT License](LICENSE)。
-- 卡片图片素材为原创或 AI 生成，字体使用公开 CDN 上的马善政毛笔楷书和思源宋体，仅用于对应卡片。
-- 兴趣卡为娱乐内容，签文、测评、抽签结果等仅供参考，不构成预测、医疗、心理或任何专业建议。
+- 卡片图片素材为原创或 AI 生成，字体使用公开 CDN 上的马善政毛笔楷书、思源宋体、Playfair Display 与 JetBrains Mono，仅用于对应卡片。
+- 兴趣卡为学习与娱乐内容，签文、测评、抽签结果等仅供参考，不构成预测、医疗、心理或任何专业建议。
 - 「抖音」「兴趣卡」等名称归其权利人所有，本项目为个人开源作品集，与抖音官方无关。

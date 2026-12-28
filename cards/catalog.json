@@ -1,11 +1,12 @@
 {
-  "generatedAt": "2026-12-28T11:01:40.530Z",
-  "total": 1,
+  "generatedAt": "2026-12-28T11:17:01.637Z",
+  "total": 2,
   "byStatus": {
-    "prototype": 1
+    "prototype": 2
   },
   "byCategory": {
-    "fun": 1
+    "fun": 1,
+    "study": 1
   },
   "categories": [
     {
@@ -21,7 +22,7 @@
     {
       "id": "study",
       "name": "学习",
-      "count": 0
+      "count": 1
     },
     {
       "id": "test",
@@ -79,6 +80,38 @@
       "license": "MIT",
       "categoryName": "娱乐",
       "subcategoryName": "抽签",
+      "preview": "preview/01-初始态.png",
+      "hasOfficial": false
+    },
+    {
+      "slug": "word-quiz",
+      "name": "单词四选一",
+      "category": "study",
+      "subcategory": "language",
+      "tags": [
+        "英语",
+        "单词",
+        "四选一",
+        "语言学习",
+        "每日打卡"
+      ],
+      "description": "看英文单词选中文释义，A/B/C/D 四选一即时判定，10 词一组结算；落地页可看完整词表、音标、例句和记忆提示。",
+      "status": "prototype",
+      "version": "0.1.0",
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28",
+      "prototype": "prototype/index.html",
+      "officialProject": null,
+      "douyin": {
+        "projectId": null,
+        "workId": null,
+        "url": null,
+        "publishedAt": null
+      },
+      "disclaimer": "内容仅供学习参考。",
+      "license": "MIT",
+      "categoryName": "学习",
+      "subcategoryName": "语言学习",
       "preview": "preview/01-初始态.png",
       "hasOfficial": false
     }
