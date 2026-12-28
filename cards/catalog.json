@@ -1,14 +1,16 @@
 {
-  "generatedAt": "2026-12-28T13:42:34.245Z",
-  "total": 10,
+  "generatedAt": "2026-12-28T14:03:37.808Z",
+  "total": 14,
   "byStatus": {
-    "prototype": 10
+    "prototype": 14
   },
   "byCategory": {
     "game": 4,
+    "life": 1,
     "study": 3,
     "fun": 2,
-    "test": 1
+    "tool": 2,
+    "test": 2
   },
   "categories": [
     {
@@ -29,17 +31,17 @@
     {
       "id": "test",
       "name": "测评",
-      "count": 1
+      "count": 2
     },
     {
       "id": "tool",
       "name": "工具",
-      "count": 0
+      "count": 2
     },
     {
       "id": "life",
       "name": "生活",
-      "count": 0
+      "count": 1
     },
     {
       "id": "culture",
@@ -151,6 +153,39 @@
       "hasOfficial": false
     },
     {
+      "slug": "hotpot-sauce",
+      "name": "蘸料秘籍",
+      "category": "life",
+      "subcategory": "food",
+      "tags": [
+        "火锅",
+        "蘸料",
+        "配方",
+        "美食",
+        "川渝油碟",
+        "生活"
+      ],
+      "description": "5 大火锅蘸料派系（川渝油碟 / 北方麻酱 / 干碟 / 潮汕沙茶 / 云贵酸辣）：点一个派系，勺子和配料一勺一勺落进碗里，出一份能直接抄的配方比例、一句灵魂评价和适合涮什么；落地页大字配方表支持 2 / 4 人份换算、升级版和避坑小贴士。",
+      "status": "prototype",
+      "version": "0.1.0",
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28",
+      "prototype": "prototype/index.html",
+      "officialProject": null,
+      "douyin": {
+        "projectId": null,
+        "workId": null,
+        "url": null,
+        "publishedAt": null
+      },
+      "disclaimer": "口味因人而异，仅供娱乐参考。",
+      "license": "MIT",
+      "categoryName": "生活",
+      "subcategoryName": "美食",
+      "preview": "preview/01-初始态.png",
+      "hasOfficial": false
+    },
+    {
       "slug": "jp-daily-phrase",
       "name": "一句一会",
       "category": "study",
@@ -213,6 +248,104 @@
       "license": "MIT",
       "categoryName": "娱乐",
       "subcategoryName": "好运锦鲤",
+      "preview": "preview/01-初始态.png",
+      "hasOfficial": false
+    },
+    {
+      "slug": "milk-tea-formula",
+      "name": "本命奶茶",
+      "category": "tool",
+      "subcategory": "generator",
+      "tags": [
+        "奶茶",
+        "本命奶茶",
+        "点单卡",
+        "随机生成",
+        "自定义",
+        "趣味测试"
+      ],
+      "description": "选茶底、甜度、温度和小料，杯子随选择实时变化；点一下生成专属杯名、好喝指数和点评，落地页是一张可截图分享的本命点单卡与隐藏喝法。",
+      "status": "prototype",
+      "version": "0.1.0",
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28",
+      "prototype": "prototype/index.html",
+      "officialProject": null,
+      "douyin": {
+        "projectId": null,
+        "workId": null,
+        "url": null,
+        "publishedAt": null
+      },
+      "disclaimer": "仅为趣味点单灵感，请以门店实际为准。",
+      "license": "MIT",
+      "categoryName": "工具",
+      "subcategoryName": "随机生成",
+      "preview": "preview/01-初始态.png",
+      "hasOfficial": false
+    },
+    {
+      "slug": "mood-weather",
+      "name": "心情天气",
+      "category": "test",
+      "subcategory": "mood",
+      "tags": [
+        "心情天气",
+        "状态心情",
+        "今日心情",
+        "心情手账",
+        "轻共情"
+      ],
+      "description": "选一种最像今天的天气（晴 / 多云 / 小雨 / 雷阵雨 / 起雾 / 彩虹），卡面生成今日心情天气卡与一件今天可以做的小事；落地页是一张可截图的心情大卡、3 条可勾选小行动，还能随时换一种天气。",
+      "status": "prototype",
+      "version": "0.1.0",
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28",
+      "prototype": "prototype/index.html",
+      "officialProject": null,
+      "douyin": {
+        "projectId": null,
+        "workId": null,
+        "url": null,
+        "publishedAt": null
+      },
+      "disclaimer": "内容仅供娱乐参考，不构成心理或医疗建议。",
+      "license": "MIT",
+      "categoryName": "测评",
+      "subcategoryName": "状态心情",
+      "preview": "preview/01-初始态.png",
+      "hasOfficial": false
+    },
+    {
+      "slug": "packing-list",
+      "name": "打包小抄",
+      "category": "tool",
+      "subcategory": "checklist",
+      "tags": [
+        "打包清单",
+        "旅行清单",
+        "行李清单",
+        "出行准备",
+        "清单勾选",
+        "工具"
+      ],
+      "description": "选一趟行程（海边 / 雪山 / 露营 / 城市），立刻生成 28 件必带清单：12 件通用基础 + 16 件行程专属；落地页按证件、衣物、洗护、电子、药品、其他六组展示，点一下打勾、实时进度，切换行程各自保留并存本机。",
+      "status": "prototype",
+      "version": "0.1.0",
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28",
+      "prototype": "prototype/index.html",
+      "officialProject": null,
+      "douyin": {
+        "projectId": null,
+        "workId": null,
+        "url": null,
+        "publishedAt": null
+      },
+      "disclaimer": "清单为一般性建议，请按个人情况增减。",
+      "license": "MIT",
+      "categoryName": "工具",
+      "subcategoryName": "清单规划",
       "preview": "preview/01-初始态.png",
       "hasOfficial": false
     },

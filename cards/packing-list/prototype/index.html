@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>打包小抄 · 抖音兴趣卡交互原型</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Ma+Shan+Zheng&amp;family=Noto+Serif+SC:wght@400;600;700;900&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap"/>
+<style>
+/* =========================================================
+   打包小抄 · 抖音兴趣卡高保真交互原型
+   左侧：Feed 卡面（343×436） 右侧：落地页（375×812）
+   ========================================================= */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(900px 620px at 12% -4%, rgba(36,140,150,.34), transparent 62%),
+    radial-gradient(1000px 720px at 88% 4%, rgba(232,160,92,.14), transparent 60%),
+    radial-gradient(800px 800px at 50% 112%, rgba(215,120,72,.16), transparent 62%),
+    #08171e;
+  color:#f2e6d0;
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  overflow-x:hidden;
+  padding:52px 24px 56px;
+  -webkit-font-smoothing:antialiased;
+}
+.bg-glyph{
+  position:fixed;right:-70px;top:10px;z-index:0;pointer-events:none;user-select:none;
+  font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-size:560px;line-height:1;
+  color:rgba(242,200,121,.045);
+}
+.stage{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;margin-bottom:42px}
+.eyebrow{margin:0 0 14px;font-size:12px;letter-spacing:.42em;color:#d9b06b;font-weight:600}
+.hero h1{
+  margin:0;font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-weight:400;
+  font-size:clamp(56px,7.4vw,88px);line-height:1.05;letter-spacing:.05em;
+  background:linear-gradient(180deg,#fff5dc 0%,#f4d391 46%,#d29a48 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 8px 28px rgba(196,140,60,.26));
+}
+.hero .sub{margin:16px 0 0;font-size:13.5px;letter-spacing:.2em;color:rgba(242,230,208,.6)}
+
+/* ---------- Phones row ---------- */
+.phones{display:flex;justify-content:center;align-items:flex-start;gap:64px;flex-wrap:wrap}
+.phone-col{display:flex;flex-direction:column;align-items:center}
+.phone-label{
+  display:flex;align-items:center;gap:8px;margin-bottom:16px;
+  font-size:12.5px;letter-spacing:.18em;color:#d9c49a;
+}
+.phone-label .dot{width:6px;height:6px;border-radius:50%;background:#f0c070;box-shadow:0 0 12px #f0c070}
+.device{
+  position:relative;padding:10px;border-radius:50px;
+  background:linear-gradient(145deg,#33302c,#181512 55%,#080706);
+  box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,236,200,.13),inset 0 0 0 4px rgba(0,0,0,.55);
+}
+.device.flash{animation:devFlash 1.05s ease-out}
+@keyframes devFlash{
+  0%{box-shadow:0 0 0 0 rgba(242,200,121,.75),0 40px 90px rgba(0,0,0,.62)}
+  36%{box-shadow:0 0 0 10px rgba(242,200,121,.26),0 0 64px 20px rgba(242,200,121,.34),0 40px 90px rgba(0,0,0,.62)}
+  100%{box-shadow:0 0 0 0 rgba(242,200,121,0),0 40px 90px rgba(0,0,0,.62)}
+}
+.screen{position:relative;width:375px;height:812px;border-radius:40px;overflow:hidden;background:#0b1920}
+.notch{
+  position:absolute;top:22px;left:50%;transform:translateX(-50%);
+  width:96px;height:24px;border-radius:14px;background:#050404;z-index:30;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);
+}
+.phone-cap{margin:16px 0 0;font-size:12px;letter-spacing:.06em;color:rgba(242,230,208,.42)}
+
+/* ---------- Status bar ---------- */
+.statusbar{
+  position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;
+  padding:16px 26px 0;font-size:12px;font-weight:600;letter-spacing:.02em;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color:rgba(255,246,228,.88);
+}
+.statusbar .sb-right{display:flex;align-items:center;gap:5px;letter-spacing:0}
+.statusbar .bar{display:inline-block;width:16px;height:9px;border-radius:2.5px;border:1px solid currentColor;position:relative;opacity:.85}
+.statusbar .bar::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:9px;background:currentColor;border-radius:1px}
+.statusbar.dark{color:#3a2c1f}
+
+/* =========================================================
+   Phone 1 · Feed 卡面
+   ========================================================= */
+.feed-screen{background:#0b1920 url("assets/bg-night.jpg") center/cover no-repeat}
+.feed-screen::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(4,13,18,.62) 0%,rgba(4,13,18,.16) 30%,rgba(4,13,18,.40) 66%,rgba(4,13,18,.92) 100%);
+}
+.host-head{
+  position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;
+  padding:18px 22px 0;
+}
+.host-title{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;letter-spacing:.10em;color:#f7ecd6}
+.host-title .avatar{
+  width:24px;height:24px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#ffd394,#c25c2c 72%);
+  box-shadow:0 0 0 1px rgba(255,235,190,.35),0 0 14px rgba(244,170,110,.35);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:"Ma Shan Zheng",serif;font-size:13px;color:#3a1c08;
+}
+.host-more{
+  font-size:10.5px;letter-spacing:.08em;color:rgba(255,246,228,.52);
+  border:1px solid rgba(255,246,228,.16);padding:4px 10px;border-radius:20px;background:rgba(0,0,0,.22);
+}
+
+/* --- 卡面 Widget 本体 --- */
+.card-widget{
+  position:absolute;z-index:8;left:50%;top:116px;transform:translateX(-50%);
+  width:343px;height:436px;border-radius:12px;overflow:hidden;cursor:default;
+  border:1px solid rgba(242,200,121,.40);
+  background:
+    radial-gradient(120% 85% at 50% 0%, rgba(56,170,162,.26) 0%, rgba(40,130,130,.08) 44%, transparent 68%),
+    radial-gradient(90% 70% at 100% 100%, rgba(240,138,93,.20), transparent 64%),
+    radial-gradient(85% 64% at 0% 100%, rgba(52,130,170,.16), transparent 62%),
+    linear-gradient(180deg,#12313b 0%,#0d232c 54%,#071820 100%);
+  box-shadow:0 26px 60px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,238,200,.07),inset 0 0 60px rgba(0,0,0,.42);
+  user-select:none;
+}
+.card-widget::before{
+  content:"";position:absolute;left:18px;right:18px;top:0;height:1px;z-index:2;
+  background:linear-gradient(90deg,transparent,rgba(242,200,121,.72),transparent);
+}
+.card-widget[data-state="idle"]{cursor:pointer}
+.card-widget[data-state="packing"]{cursor:default}
+.card-widget[data-state="result"]{cursor:default}
+
+.w-top{
+  position:absolute;top:14px;left:16px;right:16px;z-index:6;
+  display:flex;justify-content:space-between;align-items:center;pointer-events:none;
+}
+.w-brand{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.24em;color:rgba(244,222,178,.88);font-weight:600}
+.w-brand i{
+  display:block;width:7px;height:7px;border-radius:2px;transform:rotate(45deg);
+  background:linear-gradient(135deg,#ffe0a0,#e58d50);
+  box-shadow:0 0 8px rgba(242,200,121,.7);
+}
+.w-tag{
+  font-size:10px;letter-spacing:.14em;color:rgba(244,228,196,.64);
+  border:1px solid rgba(242,200,121,.32);border-radius:20px;padding:3px 9px;background:rgba(0,0,0,.2);
+}
+
+/* ---------- idle ---------- */
+.idle-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:44px 20px 18px}
+.w-title{
+  margin:0;font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-weight:400;
+  font-size:41px;line-height:1.08;letter-spacing:.06em;
+  background:linear-gradient(180deg,#fff6de 8%,#f4d391 55%,#d6a24c 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 14px rgba(190,130,50,.35));
+}
+.w-sub{margin:6px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:9px;letter-spacing:.30em;padding-left:.30em;color:rgba(226,222,204,.52)}
+.idle-mid{flex:1;width:100%;display:flex;align-items:center;justify-content:center}
+.ia-badge{
+  position:relative;width:66px;height:66px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  border:1.5px dashed rgba(242,200,121,.40);
+  background:radial-gradient(circle at 50% 36%,rgba(255,226,163,.16),rgba(255,246,230,.03) 72%);
+  animation:iaFloat 4.2s ease-in-out infinite;
+}
+.ia-emoji{font-size:30px;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.38))}
+@keyframes iaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.trip-grid{
+  width:100%;margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+.trip-btn{
+  position:relative;height:92px;border-radius:14px;padding:0 14px;cursor:pointer;
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;
+  border:1px solid rgba(242,200,121,.24);
+  background:linear-gradient(158deg,rgba(255,246,230,.11),rgba(255,246,230,.035));
+  color:#fbf1dd;text-align:left;font-family:"Noto Serif SC",serif;
+  transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .16s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.trip-btn::after{
+  content:"";position:absolute;left:14px;top:0;width:22px;height:2px;border-radius:0 0 2px 2px;
+  background:var(--tc,#f2c879);opacity:.9;
+}
+.trip-btn:hover{border-color:rgba(242,200,121,.56);background:linear-gradient(158deg,rgba(255,246,230,.16),rgba(255,246,230,.06));box-shadow:0 8px 18px rgba(0,0,0,.28)}
+.trip-btn:active{transform:scale(.965)}
+.tb-top{display:flex;align-items:center;gap:7px}
+.tb-icon{font-size:22px;line-height:1;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.tb-name{font-size:20px;font-weight:700;letter-spacing:.08em;line-height:1.1}
+.tb-sub{font-family:"Noto Sans SC",sans-serif;font-size:9px;letter-spacing:.06em;color:rgba(250,238,214,.55)}
+.tap-hint{
+  margin:11px 0 0;display:flex;align-items:center;gap:6px;
+  font-family:"Noto Sans SC",sans-serif;font-size:10px;letter-spacing:.10em;color:rgba(250,238,214,.58);
+}
+.tap-hint::before{content:"";width:5px;height:5px;border-radius:50%;background:#f2c879;box-shadow:0 0 8px #f2c879;animation:ping 1.6s ease-in-out infinite}
+@keyframes ping{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.5);opacity:.4}}
+
+/* ---------- packing（过渡态） ---------- */
+.pack-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 20px 26px}
+.pack-title{
+  margin:0;font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-weight:400;
+  font-size:34px;line-height:1.1;letter-spacing:.08em;
+  background:linear-gradient(180deg,#fff6de 8%,#f4d391 55%,#d6a24c 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.pack-sub{margin:8px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.14em;color:rgba(250,238,214,.68)}
+.pack-chips{width:100%;margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fly-chip{
+  height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;
+  border:1px dashed rgba(242,200,121,.42);background:rgba(255,246,230,.07);
+  font-family:"Noto Serif SC",serif;font-size:12.5px;font-weight:600;letter-spacing:.06em;color:#fbf1dd;
+  opacity:0;animation:flyIn .42s cubic-bezier(.2,1.25,.4,1) both;
+}
+.fly-chip .fc-ic{font-size:16px;line-height:1}
+@keyframes flyIn{
+  0%{opacity:0;transform:translate(-26px,10px) rotate(-6deg) scale(.86)}
+  62%{opacity:1;transform:translate(2px,-2px) rotate(1deg) scale(1.03)}
+  100%{opacity:1;transform:none}
+}
+.pack-line{position:relative;width:176px;height:3px;border-radius:3px;overflow:hidden;background:rgba(255,246,230,.13);margin-top:20px}
+.pack-line::after{
+  content:"";position:absolute;inset:0;border-radius:3px;
+  background:linear-gradient(90deg,transparent,#f2c879,#f08a5d,transparent);
+  animation:packSlide .52s linear infinite;
+}
+@keyframes packSlide{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.pack-count{margin:10px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:9.5px;letter-spacing:.10em;color:rgba(250,238,214,.46)}
+
+/* ---------- result ---------- */
+.w-result{position:absolute;inset:0;display:flex;flex-direction:column;padding:48px 20px 18px}
+.res-ticket{
+  position:relative;border-radius:16px;padding:12px 14px 12px 18px;overflow:hidden;
+  background:linear-gradient(140deg,rgba(255,255,255,.55),rgba(255,255,255,0) 42%),#fbf1de;
+  box-shadow:0 14px 30px rgba(0,0,0,.36),inset 0 0 0 1px rgba(120,86,44,.12);
+  color:#2b313b;animation:ticketIn .44s cubic-bezier(.2,1.05,.35,1) both;
+}
+@keyframes ticketIn{0%{opacity:0;transform:translateY(10px) scale(.96)}100%{opacity:1;transform:none}}
+.rt-strip{position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--tc,#1f8a9a)}
+.rt-top{display:flex;align-items:center;justify-content:space-between}
+.rt-emoji{
+  width:32px;height:32px;border-radius:10px;background:var(--tint,#ddf0f2);
+  display:inline-flex;align-items:center;justify-content:center;font-size:19px;line-height:1;
+  box-shadow:inset 0 0 0 1px rgba(60,60,60,.08);
+}
+.rt-no{font-family:"Noto Sans SC",sans-serif;font-size:9px;letter-spacing:.12em;color:#8d7a63}
+.rt-name{margin:5px 0 0;font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-weight:400;font-size:37px;line-height:1.06;letter-spacing:.04em;color:#26313c}
+.rt-tag{margin:3px 0 0;font-size:10.5px;letter-spacing:.08em;color:#7c6a55}
+.rt-perf{margin:8px 0 8px;height:0;border-top:1.5px dashed rgba(124,106,85,.34)}
+.rt-foot{display:flex;align-items:center;justify-content:space-between;font-family:"Noto Sans SC",sans-serif;font-size:9.5px;letter-spacing:.04em;color:#7c6a55}
+.rt-badge{
+  padding:3px 9px;border-radius:20px;background:var(--tc,#1f8a9a);color:#fff;
+  font-size:9px;font-weight:700;letter-spacing:.08em;white-space:nowrap;
+}
+.res-label{
+  margin-top:11px;display:flex;justify-content:space-between;align-items:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:9.5px;letter-spacing:.12em;color:rgba(250,238,214,.56);
+}
+.res-label b{color:rgba(250,238,214,.82);font-weight:500;letter-spacing:.06em}
+.res-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}
+.chip{
+  height:60px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  border:1px solid rgba(242,200,121,.22);background:rgba(255,246,230,.07);
+  color:#fbf1dd;font-family:"Noto Serif SC",serif;font-size:10px;font-weight:600;letter-spacing:.04em;
+  opacity:0;animation:chipPop .38s cubic-bezier(.2,1.3,.4,1) both;
+}
+.chip .chip-ic{font-size:19px;line-height:1}
+@keyframes chipPop{0%{opacity:0;transform:translateY(10px) scale(.82)}100%{opacity:1;transform:none}}
+.res-note{
+  margin-top:10px;display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:10px;
+  border:1px dashed rgba(242,200,121,.30);background:rgba(242,200,121,.06);
+  font-family:"Noto Sans SC",sans-serif;font-size:9.5px;letter-spacing:.03em;color:rgba(250,238,214,.72);
+}
+.res-note .rn-ic{
+  flex:0 0 auto;width:15px;height:15px;border-radius:50%;background:rgba(242,200,121,.9);color:#193038;
+  display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;
+}
+.btn-land{
+  margin-top:auto;width:100%;height:44px;border:none;border-radius:22px;cursor:pointer;
+  font-family:"Noto Serif SC",serif;font-size:14.5px;font-weight:700;letter-spacing:.10em;color:#33200c;
+  background:linear-gradient(180deg,#ffe2a3 0%,#f2c879 48%,#dfa453 100%);
+  box-shadow:0 10px 22px rgba(200,140,60,.34),inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .14s ease,filter .14s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn-land:hover{filter:brightness(1.05)}
+.btn-land:active{transform:scale(.975)}
+
+/* ---------- host foot ---------- */
+.host-foot{position:absolute;left:0;right:0;bottom:34px;z-index:8;display:flex;justify-content:center}
+.host-btn{
+  min-width:163px;height:45px;padding:0 28px;border:none;border-radius:23px;cursor:pointer;
+  font-family:"Noto Serif SC",serif;font-size:13.5px;font-weight:700;letter-spacing:.10em;color:#33200c;
+  background:linear-gradient(180deg,#ffe4a8 0%,#f2c879 50%,#dda150 100%);
+  box-shadow:0 8px 18px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.5);
+  -webkit-tap-highlight-color:transparent;
+}
+.host-btn:active{transform:scale(.97)}
+
+/* =========================================================
+   Phone 2 · 落地页
+   ========================================================= */
+.landing-screen{
+  display:flex;flex-direction:column;
+  background:#f6ecd9 url("assets/bg-paper.jpg") center/cover no-repeat;
+}
+.landing-screen::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(120% 55% at 50% 0%, rgba(252,246,234,.55), transparent 62%),
+    linear-gradient(180deg,rgba(250,243,229,.38),rgba(250,243,229,.20) 45%,rgba(250,243,229,.46) 100%);
+}
+.landing-head{
+  position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;
+  padding:9px 20px 3px;
+}
+.lh-brand{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:#2c3a40}
+.lh-brand i{display:block;width:7px;height:7px;border-radius:2px;transform:rotate(45deg);background:linear-gradient(135deg,#2fa399,#f08a5d)}
+.lh-note{font-family:"Noto Sans SC",sans-serif;font-size:9.5px;letter-spacing:.10em;color:#8d7a63}
+
+.land-content{
+  position:relative;z-index:2;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
+  padding:0 16px 2px;overflow-y:auto;--tc:#1f8a9a;--tint:#ddf0f2;
+}
+.land-content::-webkit-scrollbar{display:none}
+.land-content.swap{animation:paperSwap .36s ease}
+@keyframes paperSwap{0%{opacity:.3;transform:translateY(6px)}100%{opacity:1;transform:none}}
+
+.trip-hero{margin-top:2px;display:flex;justify-content:space-between;align-items:center;min-height:58px}
+.th-label{display:block;font-family:"Noto Sans SC",sans-serif;font-size:8.5px;letter-spacing:.18em;color:#a08b72}
+.th-name{margin:2px 0 0;font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-weight:400;font-size:34px;line-height:1.02;letter-spacing:.04em;color:#22333b}
+.th-tag{margin:3px 0 0;font-size:10px;letter-spacing:.06em;color:#7d6a55}
+.th-stamp{
+  flex:0 0 auto;width:56px;height:54px;border-radius:16px;transform:rotate(-4deg);
+  background:var(--tint);border:1.5px dashed var(--tc);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  box-shadow:0 4px 10px rgba(100,80,50,.10);
+}
+.ts-emoji{font-size:21px;line-height:1}
+.ts-count{font-family:"Noto Sans SC",sans-serif;font-size:8.5px;font-weight:700;letter-spacing:.06em;color:var(--tc)}
+
+.progress-box{
+  margin-top:6px;padding:7px 12px 8px;border-radius:12px;
+  background:rgba(255,252,244,.74);border:1px solid rgba(140,112,78,.18);
+  box-shadow:0 2px 6px rgba(120,90,50,.06);
+}
+.progress-box.full{border-color:var(--tc);background:rgba(255,252,244,.9)}
+.progress-box.reset{animation:boxShake .32s ease}
+@keyframes boxShake{0%,100%{transform:none}30%{transform:translateX(-3px)}65%{transform:translateX(3px)}}
+.pb-top{display:flex;justify-content:space-between;align-items:baseline}
+.pb-left{display:flex;align-items:baseline;gap:5px;font-family:"Noto Sans SC",sans-serif}
+.pb-label{font-size:10px;letter-spacing:.08em;color:#8a7660}
+#lDone{font-family:"Noto Serif SC",serif;font-size:22px;font-weight:900;line-height:1;color:var(--tc);letter-spacing:.01em}
+.pb-total{font-family:"Noto Serif SC",serif;font-size:11px;font-weight:600;color:#8a7660}
+.pb-status{font-family:"Noto Sans SC",sans-serif;font-size:10px;letter-spacing:.03em;color:#8a7660;text-align:right;white-space:nowrap}
+.progress-box.full .pb-status{color:var(--tc);font-weight:700}
+.pb-bar{margin-top:6px;height:8px;border-radius:5px;background:rgba(90,70,45,.13);overflow:hidden}
+.pb-bar i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,var(--tc),#f2b45e);transition:width .28s ease}
+
+.trip-tabs{margin-top:6px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.trip-tab{
+  height:44px;border-radius:12px;border:1px solid rgba(140,112,78,.22);cursor:pointer;
+  background:rgba(255,252,245,.62);color:#4a4034;
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  font-family:"Noto Serif SC",serif;font-size:12px;font-weight:700;letter-spacing:.06em;
+  transition:background .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.trip-tab .tt-ic{font-size:13px;line-height:1}
+.trip-tab:active{transform:scale(.97)}
+.trip-tab.on{background:var(--tc);border-color:var(--tc);color:#fff;box-shadow:0 4px 10px rgba(60,90,90,.24)}
+
+.note-bar{margin-top:5px;height:16px;display:flex;align-items:center;gap:6px;overflow:hidden}
+.nb-tag{
+  flex:0 0 auto;padding:1px 6px;border-radius:6px;background:rgba(31,138,154,.12);
+  font-family:"Noto Sans SC",sans-serif;font-size:8px;font-weight:700;letter-spacing:.08em;color:var(--tc);
+}
+.nb-text{
+  font-family:"Noto Sans SC",sans-serif;font-size:9.5px;letter-spacing:.02em;color:#6f5d49;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.note-bar.flash .nb-text{animation:noteFlash .42s ease}
+@keyframes noteFlash{0%{opacity:.2;transform:translateY(3px)}100%{opacity:1;transform:none}}
+
+.group-list{margin-top:4px;display:flex;flex-direction:column;gap:4px}
+.group-head{display:flex;align-items:center;gap:5px;height:14px;margin-bottom:2px}
+.group-head i{flex:0 0 auto;width:5px;height:5px;border-radius:50%}
+.g-name{font-family:"Noto Serif SC",serif;font-size:10.5px;font-weight:700;letter-spacing:.10em;color:#4a3a2a}
+.g-line{flex:1;height:1px;border-top:1px dashed rgba(120,96,64,.24);margin:0 2px}
+.g-count{font-family:"Noto Sans SC",sans-serif;font-size:9px;letter-spacing:.02em;color:#96836d;font-variant-numeric:tabular-nums}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.item{
+  height:30px;display:flex;align-items:center;gap:5px;padding:0 7px;cursor:pointer;overflow:hidden;
+  border:1px solid rgba(120,96,64,.18);border-radius:8px;background:rgba(255,252,245,.68);
+  font-family:"Noto Sans SC",sans-serif;font-size:10.5px;font-weight:500;letter-spacing:0;color:#3a2f24;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,opacity .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.item .box{
+  flex:0 0 auto;width:12px;height:12px;border-radius:3.5px;border:1.5px solid rgba(120,96,64,.45);
+  display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.35);
+  transition:background .18s ease,border-color .18s ease;
+}
+.item .iname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item.on{background:var(--tint);border-color:var(--tc);color:#22383a}
+.item.on .box{background:var(--tc);border-color:var(--tc)}
+.item.on .box::after{content:"✓";font-size:8px;font-weight:700;line-height:1;color:#fff}
+.item.on .iname{opacity:.74;text-decoration:line-through;text-decoration-thickness:1px}
+.item.pop{animation:itemPop .24s ease}
+@keyframes itemPop{0%{transform:scale(.94)}55%{transform:scale(1.035)}100%{transform:none}}
+.item:active{transform:scale(.97)}
+
+.disclaimer{
+  margin-top:auto;padding:5px 0 2px;text-align:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:9.5px;letter-spacing:.04em;color:#96836d;
+}
+.landing-bar{position:relative;z-index:2;flex:0 0 auto;display:flex;justify-content:center;padding:8px 22px 22px}
+.reset-btn{
+  min-width:176px;height:46px;padding:0 26px;border:none;border-radius:23px;cursor:pointer;
+  font-family:"Noto Serif SC",serif;font-size:14px;font-weight:700;letter-spacing:.14em;color:#fdf3de;
+  background:linear-gradient(180deg,#21818c 0%,#195f6a 100%);
+  box-shadow:0 8px 18px rgba(21,85,96,.32),inset 0 1px 0 rgba(255,255,255,.16);
+  transition:transform .14s ease,filter .14s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.reset-btn:hover{filter:brightness(1.06)}
+.reset-btn:active{transform:scale(.97)}
+
+/* =========================================================
+   How it works / footnote
+   ========================================================= */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.how-item{
+  padding:20px 22px 22px;border-radius:16px;
+  border:1px solid rgba(242,200,121,.16);
+  background:linear-gradient(165deg,rgba(255,246,230,.055),rgba(255,246,230,.015));
+}
+.how-item .no{font-family:"Ma Shan Zheng",serif;font-size:22px;color:#f0c070;letter-spacing:.04em}
+.how-item h4{margin:8px 0 8px;font-size:15px;font-weight:700;letter-spacing:.08em;color:#f7ecd6}
+.how-item p{margin:0;font-size:12.5px;line-height:1.85;color:rgba(242,230,208,.62);letter-spacing:.02em}
+.footnote{margin:34px 0 0;text-align:center;font-size:11.5px;letter-spacing:.08em;color:rgba(242,230,208,.38)}
+
+@media (max-width:1040px){
+  .phones{gap:40px}
+  .how{grid-template-columns:1fr;max-width:640px}
+}
+@media (max-width:860px){
+  .phones{flex-direction:column;align-items:center;gap:46px}
+  .bg-glyph{display:none}
+}
+@media (max-width:430px){
+  body{padding:34px 8px 40px}
+  .hero h1{font-size:52px}
+  .device{zoom:.86}
+  .phone-cap{margin-top:8px}
+}
+</style>
+</head>
+<body>
+<div class="bg-glyph" aria-hidden="true">包</div>
+
+<main class="stage">
+  <header class="hero">
+    <p class="eyebrow">抖音兴趣卡 · 高保真交互原型</p>
+    <h1>打包小抄</h1>
+    <p class="sub">选一趟行程，领一张必带清单 · 边收边勾，出门不落东西</p>
+  </header>
+
+  <section class="phones">
+    <!-- ================= Phone 1 · 卡面 ================= -->
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>卡面 · Feed 信息流</div>
+      <div class="device" id="cardDevice">
+        <div class="screen feed-screen">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span class="sb-right"><span>5G</span><span class="bar"></span></span>
+          </div>
+
+          <div class="host-head">
+            <div class="host-title"><span class="avatar">包</span>打包小抄</div>
+            <div class="host-more">不感兴趣</div>
+          </div>
+
+          <div class="card-widget" id="cardWidget" data-state="idle" role="group" aria-label="选一趟行程，生成必带清单"></div>
+
+          <div class="host-foot">
+            <button class="host-btn" id="hostBtn" type="button">查看清单</button>
+          </div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <p class="phone-cap">Widget 343 × 436 · 小档 343 × 300 自动收敛</p>
+    </div>
+
+    <!-- ================= Phone 2 · 落地页 ================= -->
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>落地页 · 行程清单</div>
+      <div class="device" id="landingDevice">
+        <div class="screen landing-screen" id="landingScreen">
+          <div class="statusbar dark">
+            <span>9:41</span>
+            <span class="sb-right"><span>5G</span><span class="bar"></span></span>
+          </div>
+          <div class="landing-head">
+            <span class="lh-brand"><i></i>打包小抄</span>
+            <span class="lh-note">行程清单 · 可勾选</span>
+          </div>
+
+          <div class="land-content" id="landContent">
+            <section class="trip-hero" id="tripHero">
+              <div class="th-left">
+                <span class="th-label">CURRENT TRIP · 当前行程</span>
+                <h2 class="th-name" id="lName">海边度假</h2>
+                <p class="th-tag" id="lTag">阳光、海浪和防晒霜</p>
+              </div>
+              <div class="th-stamp">
+                <span class="ts-emoji" id="lEmoji">🏖️</span>
+                <span class="ts-count" id="lStamp">28 件</span>
+              </div>
+            </section>
+
+            <section class="progress-box" id="progressBox">
+              <div class="pb-top">
+                <span class="pb-left"><span class="pb-label">已打包</span><b id="lDone">0</b><span class="pb-total"> / <span id="lTotal">28</span></span></span>
+                <span class="pb-status" id="lStatus">还没开始收拾</span>
+              </div>
+              <div class="pb-bar"><i id="lFill"></i></div>
+            </section>
+
+            <div class="trip-tabs" id="tripTabs" role="group" aria-label="切换行程类型"></div>
+            <div class="note-bar" id="noteBar"><span class="nb-tag">备注</span><span class="nb-text" id="noteText"></span></div>
+            <section class="group-list" id="groupList" aria-label="必带清单"></section>
+
+            <p class="disclaimer" id="lDisclaimer">清单为一般性建议，请按个人情况增减。</p>
+          </div>
+
+          <div class="landing-bar">
+            <button class="reset-btn" id="resetBtn" type="button">全部重置</button>
+          </div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <p class="phone-cap">落地页 375 × 812 · 进度 / 分组清单 / 切换行程</p>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="how-item">
+      <span class="no">01</span>
+      <h4>选一趟行程</h4>
+      <p>卡面只做点击互动：海边、雪山、露营、城市四张行程卡贴在拇指区，点一下就是一次选择，不用滑动和长按。</p>
+    </div>
+    <div class="how-item">
+      <span class="no">02</span>
+      <h4>收下必带清单</h4>
+      <p>四套清单各 28 件：12 件通用基础 + 16 件行程专属，分成证件、衣物、洗护、电子、药品、其他六组，生成卡片预览与「查看完整清单 →」入口。</p>
+    </div>
+    <div class="how-item">
+      <span class="no">03</span>
+      <h4>边收边勾</h4>
+      <p>落地页顶部实时显示「已打包 N / 28」，点条目打勾或取消，每个行程各自保留勾选进度并存在本地；可随时切换行程，或一键「全部重置」。</p>
+    </div>
+  </section>
+
+  <p class="footnote">原型演示 · 清单为一般性建议，请按个人情况增减 · 正式上线需接入抖音兴趣卡工程并通过平台审核</p>
+</main>
+
+<script>
+/* =========================================================
+   数据：6 个分组 + 12 件通用基础 + 4 趟行程 × 16 件专属 = 每趟 28 件
+   每条：{ id, name, group, note（一句备注） }
+   ========================================================= */
+const GROUPS = [
+  { id: "doc",   name: "证件", color: "#D9982F" },
+  { id: "cloth", name: "衣物", color: "#2E9C90" },
+  { id: "wash",  name: "洗护", color: "#5C8ECB" },
+  { id: "tech",  name: "电子", color: "#8768C4" },
+  { id: "med",   name: "药品", color: "#D4685A" },
+  { id: "misc",  name: "其他", color: "#96866F" }
+];
+
+const BASE_ITEMS = [
+  { id: "bid",       name: "身份证",   group: "doc",   note: "实名购票、入住都要用" },
+  { id: "cash",      name: "少量现金", group: "doc",   note: "备一点零钱以防没信号" },
+  { id: "clothes",   name: "换洗衣物", group: "cloth", note: "按天数多带一套备用" },
+  { id: "pajamas",   name: "睡衣",     group: "cloth", note: "住店睡得踏实一点" },
+  { id: "toilet",    name: "洗漱包",   group: "wash",  note: "牙刷牙膏和一小块香皂" },
+  { id: "lip",       name: "润唇膏",   group: "wash",  note: "风大干燥时随时补涂" },
+  { id: "charger",   name: "充电器",   group: "tech",  note: "手机和充电头一起收" },
+  { id: "powerbank", name: "充电宝",   group: "tech",  note: "出门前记得先充满" },
+  { id: "medicine",  name: "常用药",   group: "med",   note: "感冒药、肠胃药各备一点" },
+  { id: "bandaid",   name: "创可贴",   group: "med",   note: "小刮小蹭能应急" },
+  { id: "tissue",    name: "纸巾湿巾", group: "misc",  note: "干湿各带一小包" },
+  { id: "cup",       name: "折叠水杯", group: "misc",  note: "轻便好收纳不占地方" }
+];
+
+const TRIPS = [
+  {
+    id: "beach", short: "海边", full: "海边度假", emoji: "🏖️", no: "No.01",
+    accent: "#1F8A9A", tint: "#DDF0F2", tagline: "阳光、海浪和防晒霜",
+    tip: "海边紫外线强，防晒霜记得勤补涂。",
+    chips: [
+      { emoji: "🕶️", name: "墨镜" },
+      { emoji: "🧴", name: "防晒霜" },
+      { emoji: "👙", name: "泳衣" },
+      { emoji: "📱", name: "防水袋" }
+    ],
+    extra: [
+      { id: "beach-order",    name: "预订单",   group: "doc",   note: "订单截图提前存好" },
+      { id: "beach-swim",     name: "泳衣",     group: "cloth", note: "下水前先试穿一遍" },
+      { id: "beach-suncoat",  name: "防晒衣",   group: "cloth", note: "轻薄透气又挡太阳" },
+      { id: "beach-hat",      name: "宽檐帽",   group: "cloth", note: "帽檐大一点更遮阳" },
+      { id: "beach-slipper",  name: "人字拖",   group: "cloth", note: "踩沙滩穿脱都方便" },
+      { id: "beach-sun",      name: "防晒霜",   group: "wash",  note: "出门前 20 分钟涂" },
+      { id: "beach-after",    name: "晒后修护", group: "wash",  note: "晚上薄敷一层降温" },
+      { id: "beach-towel",    name: "速干巾",   group: "wash",  note: "沾水后很快能晾干" },
+      { id: "beach-mosq",     name: "驱蚊液",   group: "wash",  note: "傍晚海边蚊虫多一点" },
+      { id: "beach-drybag",   name: "防水袋",   group: "tech",  note: "手机下水前先套好" },
+      { id: "beach-cam",      name: "运动相机", group: "tech",  note: "记录浪花和落日" },
+      { id: "beach-patch",    name: "晕船贴",   group: "med",   note: "坐船出海前提前贴" },
+      { id: "beach-shades",   name: "墨镜",     group: "misc",  note: "正午阳光刺眼护住眼睛" },
+      { id: "beach-mat",      name: "沙滩巾",   group: "misc",  note: "铺在沙滩上就能躺" },
+      { id: "beach-wetbag",   name: "防水包",   group: "misc",  note: "湿泳衣单独装一袋" },
+      { id: "beach-umbrella", name: "遮阳伞",   group: "misc",  note: "找片树荫歇一会儿" }
+    ]
+  },
+  {
+    id: "snow", short: "雪山", full: "雪山滑雪", emoji: "🏔️", no: "No.02",
+    accent: "#3E7CB1", tint: "#E0EEF8", tagline: "雪地反光，防风又保暖",
+    tip: "雪地反光也晒人，防晒霜别省。",
+    chips: [
+      { emoji: "🧥", name: "冲锋衣" },
+      { emoji: "🧢", name: "保暖帽" },
+      { emoji: "☕", name: "保温杯" },
+      { emoji: "🔥", name: "暖宝宝" }
+    ],
+    extra: [
+      { id: "snow-order",   name: "预订单",     group: "doc",   note: "订单截图提前存好" },
+      { id: "snow-jacket",  name: "冲锋衣",     group: "cloth", note: "防风挡雪最外层穿" },
+      { id: "snow-fleece",  name: "抓绒裤",     group: "cloth", note: "雪场里保暖很顶用" },
+      { id: "snow-hat",     name: "保暖帽",     group: "cloth", note: "盖住耳朵才不冻头" },
+      { id: "snow-sock",    name: "滑雪袜",     group: "cloth", note: "厚实吸汗不磨脚" },
+      { id: "snow-sun",     name: "防晒霜",     group: "wash",  note: "雪地反光更要注意" },
+      { id: "snow-cream",   name: "高保湿面霜", group: "wash",  note: "干冷天气厚涂一层" },
+      { id: "snow-hand",    name: "护手霜",     group: "wash",  note: "洗完手马上补涂" },
+      { id: "snow-eye",     name: "蒸汽眼罩",   group: "wash",  note: "睡前热敷放松眼睛" },
+      { id: "snow-battery", name: "备用电池",   group: "tech",  note: "低温掉电快多备一块" },
+      { id: "snow-bag",     name: "防潮袋",     group: "tech",  note: "装相机和充电宝" },
+      { id: "snow-sick",    name: "晕车药",     group: "med",   note: "盘山路提前半小时吃" },
+      { id: "snow-warm",    name: "暖宝宝",     group: "misc",  note: "贴腰上能暖一整天" },
+      { id: "snow-foot",    name: "暖足贴",     group: "misc",  note: "雪地站久了脚不僵" },
+      { id: "snow-cup",     name: "保温杯",     group: "misc",  note: "灌一壶热水随身带" },
+      { id: "snow-pole",    name: "登山杖",     group: "misc",  note: "雪坡上多一个支点" }
+    ]
+  },
+  {
+    id: "camp", short: "露营", full: "山林露营", emoji: "⛺", no: "No.03",
+    accent: "#3D8C5E", tint: "#E2F0E4", tagline: "帐篷、星空和篝火",
+    tip: "山里天黑得早，头灯放在顺手处。",
+    chips: [
+      { emoji: "🔦", name: "头灯" },
+      { emoji: "🪑", name: "折叠椅" },
+      { emoji: "🛏️", name: "防潮垫" },
+      { emoji: "🧴", name: "驱蚊液" }
+    ],
+    extra: [
+      { id: "camp-order",  name: "预订单",     group: "doc",   note: "营地预约码提前截好" },
+      { id: "camp-jacket", name: "冲锋衣",     group: "cloth", note: "山里早晚温差大" },
+      { id: "camp-pants",  name: "速干裤",     group: "cloth", note: "沾湿沾泥也好打理" },
+      { id: "camp-sock",   name: "徒步袜",     group: "cloth", note: "走久了也不容易磨" },
+      { id: "camp-hat",    name: "遮阳帽",     group: "cloth", note: "白天太阳底下护头" },
+      { id: "camp-mosq",   name: "驱蚊液",     group: "wash",  note: "傍晚营地蚊虫多" },
+      { id: "camp-sun",    name: "防晒霜",     group: "wash",  note: "户外久待要勤补涂" },
+      { id: "camp-hand",   name: "免洗洗手液", group: "wash",  note: "没水的地方搓一搓" },
+      { id: "camp-soap",   name: "便携皂片",   group: "wash",  note: "一小片就能洗干净" },
+      { id: "camp-head",   name: "头灯",       group: "tech",  note: "夜里去洗手间很省事" },
+      { id: "camp-lamp",   name: "营地灯",     group: "tech",  note: "挂在帐篷里当小夜灯" },
+      { id: "camp-iodine", name: "碘伏棉签",   group: "med",   note: "小擦伤先消个毒" },
+      { id: "camp-peg",    name: "帐篷钉",     group: "misc",  note: "多带几根固定帐篷" },
+      { id: "camp-chair",  name: "折叠椅",     group: "misc",  note: "坐着看星星很舒服" },
+      { id: "camp-pad",    name: "防潮垫",     group: "misc",  note: "隔潮隔凉睡得更香" },
+      { id: "camp-trash",  name: "垃圾袋",     group: "misc",  note: "垃圾记得全部带走" }
+    ]
+  },
+  {
+    id: "city", short: "城市", full: "城市漫游", emoji: "🏙️", no: "No.04",
+    accent: "#C96A3E", tint: "#F8E9DD", tagline: "街角、咖啡店和小巷",
+    tip: "城市漫游靠一双舒服的鞋撑着。",
+    chips: [
+      { emoji: "☂️", name: "折叠伞" },
+      { emoji: "👟", name: "舒适鞋" },
+      { emoji: "🔋", name: "充电宝" },
+      { emoji: "👜", name: "随身小包" }
+    ],
+    extra: [
+      { id: "city-order",    name: "预订单",     group: "doc",   note: "酒店和车票提前截图" },
+      { id: "city-shoe",     name: "舒适鞋",     group: "cloth", note: "一天两万步也不磨脚" },
+      { id: "city-coat",     name: "薄外套",     group: "cloth", note: "早晚温差随时添衣" },
+      { id: "city-sock",     name: "换洗袜",     group: "cloth", note: "走得多换得也勤" },
+      { id: "city-cap",      name: "棒球帽",     group: "cloth", note: "晴天走路遮遮太阳" },
+      { id: "city-hand",     name: "护手霜",     group: "wash",  note: "洗完手顺手涂一点" },
+      { id: "city-gel",      name: "免洗洗手液", group: "wash",  note: "逛街吃饭前用得上" },
+      { id: "city-comb",     name: "折叠梳",     group: "wash",  note: "小包里随手好找" },
+      { id: "city-sun",      name: "防晒霜",     group: "wash",  note: "城市暴走也要防晒" },
+      { id: "city-cam",      name: "相机",       group: "tech",  note: "拍街角和晚霞" },
+      { id: "city-cable",    name: "数据线",     group: "tech",  note: "多备一根长一点的" },
+      { id: "city-patch",    name: "晕车贴",     group: "med",   note: "地铁公交多备一片" },
+      { id: "city-umbrella", name: "折叠伞",     group: "misc",  note: "晴天遮阳雨天挡雨" },
+      { id: "city-bag",      name: "随身小包",   group: "misc",  note: "贵重东西贴身放好" },
+      { id: "city-tote",     name: "帆布袋",     group: "misc",  note: "买东西时多一个袋" },
+      { id: "city-mint",     name: "薄荷糖",     group: "misc",  note: "走累了来一颗提提神" }
+    ]
+  }
+];
+
+const STORE_KEY = "packing-list-v1";
+const PACK_MS = 540;
+
+/* ---------------- DOM ---------------- */
+const cardWidget = document.getElementById("cardWidget");
+const landingDevice = document.getElementById("landingDevice");
+const landContent = document.getElementById("landContent");
+const hostBtn = document.getElementById("hostBtn");
+const tripTabs = document.getElementById("tripTabs");
+const groupList = document.getElementById("groupList");
+const progressBox = document.getElementById("progressBox");
+const resetBtn = document.getElementById("resetBtn");
+const lName = document.getElementById("lName");
+const lTag = document.getElementById("lTag");
+const lEmoji = document.getElementById("lEmoji");
+const lStamp = document.getElementById("lStamp");
+const lDone = document.getElementById("lDone");
+const lTotal = document.getElementById("lTotal");
+const lStatus = document.getElementById("lStatus");
+const lFill = document.getElementById("lFill");
+const noteBar = document.getElementById("noteBar");
+const noteText = document.getElementById("noteText");
+
+/* ---------------- State ---------------- */
+let cardState = "idle";          // idle | packing | result
+let selectedTrip = null;         // 卡面已选行程
+let viewTripId = TRIPS[0].id;    // 落地页当前展示行程
+let packTimer = null;
+let demoMode = false;
+const checks = {};
+TRIPS.forEach(t => { checks[t.id] = new Set(); });
+
+/* ---------------- Helpers ---------------- */
+function tripById(id) { return TRIPS.find(t => t.id === id) || TRIPS[0]; }
+function itemsFor(trip) { return BASE_ITEMS.concat(trip.extra); }
+function itemIds(trip) { return new Set(itemsFor(trip).map(i => i.id)); }
+function totalFor(trip) { return BASE_ITEMS.length + trip.extra.length; }
+function statusText(done, total) {
+  if (done === 0) return "还没开始收拾";
+  if (done === total) return "全部打包完成 · 出发！";
+  if (done >= total - 3) return "就差最后几件";
+  if (done >= Math.ceil(total / 2)) return "快齐了，再收几件";
+  if (done >= Math.ceil(total / 4)) return "收了一小半，继续";
+  return "刚开了个头";
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (!data || typeof data !== "object") return;
+    TRIPS.forEach(t => {
+      const arr = data.checks && Array.isArray(data.checks[t.id]) ? data.checks[t.id] : [];
+      const valid = itemIds(t);
+      checks[t.id] = new Set(arr.filter(id => valid.has(id)));
+    });
+    if (data.view && TRIPS.some(t => t.id === data.view)) viewTripId = data.view;
+    if (data.trip && TRIPS.some(t => t.id === data.trip)) {
+      selectedTrip = data.trip;
+      viewTripId = data.trip;
+      cardState = "result";
+    }
+  } catch (e) { /* 本地存储不可用时静默降级 */ }
+}
+
+function saveState() {
+  if (demoMode) return;
+  try {
+    const payload = { trip: selectedTrip, view: viewTripId, checks: {} };
+    TRIPS.forEach(t => { payload.checks[t.id] = [...checks[t.id]]; });
+    localStorage.setItem(STORE_KEY, JSON.stringify(payload));
+  } catch (e) { /* ignore */ }
+}
+
+/* ---------------- Card ---------------- */
+function renderCard() {
+  cardWidget.dataset.state = cardState;
+  cardWidget.setAttribute("role", "group");
+  if (cardState === "idle") {
+    cardWidget.style.removeProperty("--tc");
+    cardWidget.style.removeProperty("--tint");
+    cardWidget.setAttribute("aria-label", "选一趟行程，生成必带清单");
+    cardWidget.innerHTML = `
+      <div class="w-top"><span class="w-brand"><i></i>打包小抄</span><span class="w-tag">随身清单</span></div>
+      <div class="idle-stage">
+        <h2 class="w-title">要去哪儿？</h2>
+        <p class="w-sub">PACKING NOTE · 选一趟行程</p>
+        <div class="idle-mid" aria-hidden="true">
+          <div class="ia-badge"><span class="ia-emoji">🧳</span></div>
+        </div>
+        <div class="trip-grid">
+          ${TRIPS.map(t => `
+            <button class="trip-btn" type="button" data-trip="${t.id}" style="--tc:${t.accent}">
+              <span class="tb-top"><span class="tb-icon">${t.emoji}</span><span class="tb-name">${t.short}</span></span>
+              <span class="tb-sub">${t.full} · 28 件</span>
+            </button>`).join("")}
+        </div>
+        <p class="tap-hint">点一下行程，立刻生成必带清单</p>
+      </div>`;
+    return;
+  }
+  const t = tripById(selectedTrip);
+  cardWidget.style.setProperty("--tc", t.accent);
+  cardWidget.style.setProperty("--tint", t.tint);
+  if (cardState === "packing") {
+    cardWidget.setAttribute("aria-label", "正在打包 " + t.full);
+    cardWidget.innerHTML = `
+      <div class="w-top"><span class="w-brand"><i></i>打包小抄</span><span class="w-tag">打包中</span></div>
+      <div class="pack-stage">
+        <h2 class="pack-title">正在打包…</h2>
+        <p class="pack-sub">${t.emoji} ${t.full} · 28 件必带</p>
+        <div class="pack-chips">
+          ${t.chips.map((ch, i) => `<span class="fly-chip" style="animation-delay:${(i * 0.07).toFixed(2)}s"><span class="fc-ic">${ch.emoji}</span>${ch.name}</span>`).join("")}
+        </div>
+        <div class="pack-line"></div>
+        <p class="pack-count">再配齐另外 24 件…</p>
+      </div>`;
+    return;
+  }
+  cardWidget.setAttribute("aria-label", t.full + " 必带清单已生成，查看完整清单");
+  cardWidget.innerHTML = `
+    <div class="w-top"><span class="w-brand"><i></i>打包小抄</span><span class="w-tag">28 件清单</span></div>
+    <div class="w-result">
+      <section class="res-ticket" id="resTicket">
+        <span class="rt-strip"></span>
+        <div class="rt-top">
+          <span class="rt-emoji" id="cTripEmoji">${t.emoji}</span>
+          <span class="rt-no" id="cTripNo">打包小抄 · ${t.no}</span>
+        </div>
+        <h2 class="rt-name" id="cTripName">${t.full}</h2>
+        <p class="rt-tag" id="cTripTag">${t.tagline}</p>
+        <div class="rt-perf"></div>
+        <div class="rt-foot">
+          <span id="cTripBreak">基础 12 件 + 专属 16 件</span>
+          <span class="rt-badge" id="cTripBadge">28 件必带</span>
+        </div>
+      </section>
+      <div class="res-label"><span>打包预览</span><b>共 28 件</b></div>
+      <div class="res-chips" id="resChips">
+        ${t.chips.map((ch, i) => `<span class="chip" style="animation-delay:${(0.10 + i * 0.06).toFixed(2)}s"><span class="chip-ic">${ch.emoji}</span><span class="chip-name">${ch.name}</span></span>`).join("")}
+      </div>
+      <div class="res-note"><span class="rn-ic">✓</span><span>已为你打包好 28 件，到落地页边收边勾</span></div>
+      <button class="btn-land" id="cLink" type="button" data-act="land">查看完整清单 →</button>
+    </div>`;
+}
+
+function startPack(tripId) {
+  if (cardState !== "idle") return;
+  if (!TRIPS.some(t => t.id === tripId)) return;
+  selectedTrip = tripId;
+  cardState = "packing";
+  renderCard();
+  clearTimeout(packTimer);
+  packTimer = setTimeout(() => {
+    cardState = "result";
+    viewTripId = selectedTrip;
+    saveState();
+    renderCard();
+    renderLanding(true);
+    if (landContent.scrollTop > 0) landContent.scrollTop = 0;
+  }, PACK_MS);
+}
+
+/* ---------------- Landing ---------------- */
+function buildTabs() {
+  tripTabs.innerHTML = TRIPS.map(t => `
+    <button class="trip-tab" type="button" data-trip="${t.id}" aria-pressed="false">
+      <span class="tt-ic">${t.emoji}</span><span>${t.short}</span>
+    </button>`).join("");
+}
+
+function paintTrip() {
+  const t = tripById(viewTripId);
+  const items = itemsFor(t);
+  const total = totalFor(t);
+  landContent.style.setProperty("--tc", t.accent);
+  landContent.style.setProperty("--tint", t.tint);
+  lName.textContent = t.full;
+  lTag.textContent = t.tagline;
+  lEmoji.textContent = t.emoji;
+  lStamp.textContent = total + " 件";
+  lTotal.textContent = String(total);
+  tripTabs.querySelectorAll(".trip-tab").forEach(b => {
+    const on = b.dataset.trip === t.id;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  groupList.innerHTML = GROUPS.map(g => {
+    const list = items.filter(i => i.group === g.id);
+    return `<div class="group" data-group="${g.id}">
+      <div class="group-head"><i style="background:${g.color}"></i><span class="g-name">${g.name}</span><span class="g-line"></span><span class="g-count" data-gcount="${g.id}">0/${list.length}</span></div>
+      <div class="items">${list.map(it => `<button class="item" type="button" data-id="${it.id}" aria-pressed="false"><span class="box"></span><span class="iname">${it.name}</span></button>`).join("")}</div>
+    </div>`;
+  }).join("");
+  setNote(t.tip);
+  paintProgress();
+  paintItems();
+}
+
+function paintProgress() {
+  const t = tripById(viewTripId);
+  const total = totalFor(t);
+  const done = checks[viewTripId].size;
+  lDone.textContent = String(done);
+  lTotal.textContent = String(total);
+  lFill.style.width = Math.round(done / total * 100) + "%";
+  lStatus.textContent = statusText(done, total);
+  progressBox.classList.toggle("full", done === total);
+  const items = itemsFor(t);
+  GROUPS.forEach(g => {
+    const list = items.filter(i => i.group === g.id);
+    const el = groupList.querySelector(`[data-gcount="${g.id}"]`);
+    if (el) el.textContent = list.filter(i => checks[viewTripId].has(i.id)).length + "/" + list.length;
+  });
+}
+
+function paintItems() {
+  const set = checks[viewTripId];
+  groupList.querySelectorAll(".item").forEach(btn => {
+    const on = set.has(btn.dataset.id);
+    btn.classList.toggle("on", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+
+function setNote(txt) {
+  noteText.textContent = txt;
+  noteBar.classList.remove("flash");
+  void noteBar.offsetWidth;
+  noteBar.classList.add("flash");
+}
+
+function renderLanding(animate) {
+  paintTrip();
+  if (animate) {
+    landContent.classList.remove("swap");
+    void landContent.offsetWidth;
+    landContent.classList.add("swap");
+  }
+}
+
+function toggleItem(id) {
+  const t = tripById(viewTripId);
+  const items = itemsFor(t);
+  const it = items.find(i => i.id === id);
+  if (!it) return false;
+  const set = checks[viewTripId];
+  const nowOn = !set.has(id);
+  if (nowOn) set.add(id); else set.delete(id);
+  saveState();
+  const btn = groupList.querySelector(`.item[data-id="${id}"]`);
+  if (btn) {
+    btn.classList.toggle("on", nowOn);
+    btn.setAttribute("aria-pressed", nowOn ? "true" : "false");
+    btn.classList.remove("pop");
+    void btn.offsetWidth;
+    btn.classList.add("pop");
+  }
+  paintProgress();
+  setNote((nowOn ? "✓ " : "○ ") + it.name + "：" + it.note);
+  return nowOn;
+}
+
+function switchTrip(id) {
+  if (!TRIPS.some(t => t.id === id)) return;
+  viewTripId = id;
+  if (cardState === "result") {
+    selectedTrip = id;
+    renderCard();
+  }
+  saveState();
+  renderLanding(true);
+  if (landContent.scrollTop > 0) landContent.scrollTop = 0;
+}
+
+function resetTrip() {
+  checks[viewTripId].clear();
+  saveState();
+  paintItems();
+  paintProgress();
+  setNote(tripById(viewTripId).tip);
+  progressBox.classList.remove("reset");
+  void progressBox.offsetWidth;
+  progressBox.classList.add("reset");
+}
+
+function goLanding() {
+  landingDevice.classList.remove("flash");
+  void landingDevice.offsetWidth;
+  landingDevice.classList.add("flash");
+  const col = landingDevice.closest(".phone-col");
+  if (col && window.innerWidth < 860) col.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+/* ---------------- Events ---------------- */
+cardWidget.addEventListener("click", e => {
+  if (cardState === "idle") {
+    const b = e.target.closest(".trip-btn");
+    if (b) startPack(b.dataset.trip);
+    return;
+  }
+  if (cardState === "packing") return;
+  const act = e.target.closest("[data-act]");
+  if (act && act.dataset.act === "land") goLanding();
+});
+hostBtn.addEventListener("click", goLanding);
+tripTabs.addEventListener("click", e => {
+  const b = e.target.closest(".trip-tab");
+  if (b) switchTrip(b.dataset.trip);
+});
+groupList.addEventListener("click", e => {
+  const b = e.target.closest(".item");
+  if (b) toggleItem(b.dataset.id);
+});
+resetBtn.addEventListener("click", resetTrip);
+
+/* ---------------- Init ---------------- */
+function init() {
+  const p = new URLSearchParams(location.search);
+  const demo = p.get("demo");
+  demoMode = Boolean(demo);
+  buildTabs();
+
+  if (!demoMode) {
+    loadState();
+  } else {
+    if (demo === "beach" || demo === "snow" || demo === "camp" || demo === "city") {
+      selectedTrip = demo;
+      viewTripId = demo;
+      cardState = "result";
+    } else if (demo === "packed") {
+      // 海边度假：12 件通用基础已勾选 → 已打包 12 / 28
+      selectedTrip = "beach";
+      viewTripId = "beach";
+      cardState = "result";
+      checks.beach = new Set(BASE_ITEMS.map(i => i.id));
+    } else if (demo === "done") {
+      // 雪山滑雪：28 件全部勾选 → 全部打包完成
+      selectedTrip = "snow";
+      viewTripId = "snow";
+      cardState = "result";
+      checks.snow = new Set(itemsFor(tripById("snow")).map(i => i.id));
+    } else if (demo === "half") {
+      // 山林露营：勾选 15 件 → 快齐了
+      selectedTrip = "camp";
+      viewTripId = "camp";
+      cardState = "result";
+      checks.camp = new Set(itemsFor(tripById("camp")).slice(0, 15).map(i => i.id));
+    }
+  }
+
+  renderCard();
+  renderLanding(false);
+}
+init();
+
+/* ---------------- Test hook ---------------- */
+window.packingList = {
+  groups: GROUPS,
+  baseItems: BASE_ITEMS,
+  trips: TRIPS,
+  PACK_MS,
+  state: () => ({
+    cardState,
+    trip: selectedTrip,
+    view: viewTripId,
+    checks: Object.fromEntries(TRIPS.map(t => [t.id, [...checks[t.id]]])),
+    count: checks[viewTripId].size,
+    total: totalFor(tripById(viewTripId)),
+    demoMode
+  }),
+  startPack,
+  switchTrip,
+  toggleItem,
+  reset: resetTrip
+};
+</script>
+</body>
+</html>

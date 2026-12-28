@@ -1,0 +1,29 @@
+{
+  "slug": "packing-list",
+  "name": "打包小抄",
+  "category": "tool",
+  "subcategory": "checklist",
+  "tags": [
+    "打包清单",
+    "旅行清单",
+    "行李清单",
+    "出行准备",
+    "清单勾选",
+    "工具"
+  ],
+  "description": "选一趟行程（海边 / 雪山 / 露营 / 城市），立刻生成 28 件必带清单：12 件通用基础 + 16 件行程专属；落地页按证件、衣物、洗护、电子、药品、其他六组展示，点一下打勾、实时进度，切换行程各自保留并存本机。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "清单为一般性建议，请按个人情况增减。",
+  "license": "MIT"
+}
