@@ -73,14 +73,14 @@
       <h1>抖音兴趣卡 · 作品集</h1>
       <p>一个仓库干两件事：<strong style="color:#e8c479">收录各类抖音兴趣卡</strong>（两级分类 · 可交互原型 · 素材 · 制作说明），以及<strong style="color:#e8c479">让你把看中的卡发到自己的抖音</strong>（完整发布教程 + 逐条命令清单 + 体检脚本）。内容仅供学习与娱乐参考。</p>
     </div>
-    <div class="stats"><div class="stat"><b>2</b><span>总卡片</span></div><div class="stat"><b>8</b><span>一级分类</span></div><div class="stat"><b>0</b><span>已上线</span></div><div class="stat"><b>2</b><span>原型阶段</span></div></div>
+    <div class="stats"><div class="stat"><b>4</b><span>总卡片</span></div><div class="stat"><b>8</b><span>一级分类</span></div><div class="stat"><b>0</b><span>已上线</span></div><div class="stat"><b>4</b><span>原型阶段</span></div></div>
   </header>
 
   <nav class="filters" id="filters" aria-label="按一级分类筛选">
-    <button class="filter active" data-filter="all" type="button">全部 <i>2</i></button>
+    <button class="filter active" data-filter="all" type="button">全部 <i>4</i></button>
     <button class="filter" data-filter="fun" type="button">娱乐 <i>1</i></button>
-    <button class="filter" data-filter="game" type="button">游戏 <i>0</i></button>
-    <button class="filter" data-filter="study" type="button">学习 <i>1</i></button>
+    <button class="filter" data-filter="game" type="button">游戏 <i>1</i></button>
+    <button class="filter" data-filter="study" type="button">学习 <i>2</i></button>
     <button class="filter" data-filter="test" type="button">测评 <i>0</i></button>
     <button class="filter" data-filter="tool" type="button">工具 <i>0</i></button>
     <button class="filter" data-filter="life" type="button">生活 <i>0</i></button>
@@ -89,6 +89,42 @@
   </nav>
 
   <main class="grid" id="grid">
+
+    <article class="card" data-primary="game" data-sub="casual">
+      <a class="cover" href="../cards/gummy-garden/prototype/index.html" target="_blank" rel="noopener">
+        <img src="../cards/gummy-garden/preview/01-%E5%88%9D%E5%A7%8B%E6%80%81.png" alt="软糖花园 预览" loading="lazy" />
+        <span class="status" style="--sc:#c9a45e">原型</span>
+      </a>
+      <div class="body">
+        <div class="meta"><span class="cat">游戏 · 休闲</span><span class="dot">·</span><span>v0.1.0</span></div>
+        <h3><a href="../cards/gummy-garden/prototype/index.html" target="_blank" rel="noopener">软糖花园</a></h3>
+        <p class="desc">点两颗相邻软糖交换，三颗同款消除得分；12 步内挑战 600 分，落地页是 7×7 不限步数的悠闲花园和五位软糖伙伴。</p>
+        <div class="tags"><span class="tag">#三消</span><span class="tag">#休闲</span><span class="tag">#可爱</span><span class="tag">#软糖</span><span class="tag">#小游戏</span></div>
+        <div class="actions">
+          <a class="btn" href="../cards/gummy-garden/prototype/index.html" target="_blank" rel="noopener">打开原型 →</a>
+          <a class="btn ghost" href="../cards/gummy-garden/README.md" target="_blank" rel="noopener">制作说明</a>
+          
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-primary="study" data-sub="language">
+      <a class="cover" href="../cards/jp-daily-phrase/prototype/index.html" target="_blank" rel="noopener">
+        <img src="../cards/jp-daily-phrase/preview/01-%E5%88%9D%E5%A7%8B%E6%80%81.png" alt="每日一句日语 预览" loading="lazy" />
+        <span class="status" style="--sc:#c9a45e">原型</span>
+      </a>
+      <div class="body">
+        <div class="meta"><span class="cat">学习 · 语言学习</span><span class="dot">·</span><span>v0.1.0</span></div>
+        <h3><a href="../cards/jp-daily-phrase/prototype/index.html" target="_blank" rel="noopener">每日一句日语</a></h3>
+        <p class="desc">听日语日常用语选中文意思，A/B/C/D 四选一即时判定，10 句一组结算；落地页可看完整句表、假名、罗马音、用法提示并回听发音。</p>
+        <div class="tags"><span class="tag">#日语</span><span class="tag">#日常口语</span><span class="tag">#听音选义</span><span class="tag">#四选一</span><span class="tag">#语言学习</span></div>
+        <div class="actions">
+          <a class="btn" href="../cards/jp-daily-phrase/prototype/index.html" target="_blank" rel="noopener">打开原型 →</a>
+          <a class="btn ghost" href="../cards/jp-daily-phrase/README.md" target="_blank" rel="noopener">制作说明</a>
+          
+        </div>
+      </div>
+    </article>
 
     <article class="card" data-primary="fun" data-sub="draw">
       <a class="cover" href="../cards/today-fortune-stick/prototype/index.html" target="_blank" rel="noopener">
@@ -144,7 +180,7 @@
     </ul>
   </section>
 
-  <footer>自动生成于 2026-12-28T11:29:32.494Z · 运行 node tools/build-gallery.mjs 重新生成</footer>
+  <footer>自动生成于 2026-12-28T11:45:17.300Z · 运行 node tools/build-gallery.mjs 重新生成</footer>
 </div>
 <script>
 (function () {

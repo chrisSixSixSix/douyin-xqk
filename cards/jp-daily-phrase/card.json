@@ -1,0 +1,28 @@
+{
+  "slug": "jp-daily-phrase",
+  "name": "每日一句日语",
+  "category": "study",
+  "subcategory": "language",
+  "tags": [
+    "日语",
+    "日常口语",
+    "听音选义",
+    "四选一",
+    "语言学习"
+  ],
+  "description": "听日语日常用语选中文意思，A/B/C/D 四选一即时判定，10 句一组结算；落地页可看完整句表、假名、罗马音、用法提示并回听发音。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "内容仅供学习参考。",
+  "license": "MIT"
+}

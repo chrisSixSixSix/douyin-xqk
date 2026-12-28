@@ -1,12 +1,13 @@
 {
-  "generatedAt": "2026-12-28T11:29:32.494Z",
-  "total": 2,
+  "generatedAt": "2026-12-28T11:45:17.300Z",
+  "total": 4,
   "byStatus": {
-    "prototype": 2
+    "prototype": 4
   },
   "byCategory": {
-    "fun": 1,
-    "study": 1
+    "game": 1,
+    "study": 2,
+    "fun": 1
   },
   "categories": [
     {
@@ -17,12 +18,12 @@
     {
       "id": "game",
       "name": "游戏",
-      "count": 0
+      "count": 1
     },
     {
       "id": "study",
       "name": "学习",
-      "count": 1
+      "count": 2
     },
     {
       "id": "test",
@@ -51,6 +52,70 @@
     }
   ],
   "cards": [
+    {
+      "slug": "gummy-garden",
+      "name": "软糖花园",
+      "category": "game",
+      "subcategory": "casual",
+      "tags": [
+        "三消",
+        "休闲",
+        "可爱",
+        "软糖",
+        "小游戏"
+      ],
+      "description": "点两颗相邻软糖交换，三颗同款消除得分；12 步内挑战 600 分，落地页是 7×7 不限步数的悠闲花园和五位软糖伙伴。",
+      "status": "prototype",
+      "version": "0.1.0",
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28",
+      "prototype": "prototype/index.html",
+      "officialProject": null,
+      "douyin": {
+        "projectId": null,
+        "workId": null,
+        "url": null,
+        "publishedAt": null
+      },
+      "disclaimer": "内容仅供娱乐参考。",
+      "license": "MIT",
+      "categoryName": "游戏",
+      "subcategoryName": "休闲",
+      "preview": "preview/01-初始态.png",
+      "hasOfficial": false
+    },
+    {
+      "slug": "jp-daily-phrase",
+      "name": "每日一句日语",
+      "category": "study",
+      "subcategory": "language",
+      "tags": [
+        "日语",
+        "日常口语",
+        "听音选义",
+        "四选一",
+        "语言学习"
+      ],
+      "description": "听日语日常用语选中文意思，A/B/C/D 四选一即时判定，10 句一组结算；落地页可看完整句表、假名、罗马音、用法提示并回听发音。",
+      "status": "prototype",
+      "version": "0.1.0",
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28",
+      "prototype": "prototype/index.html",
+      "officialProject": null,
+      "douyin": {
+        "projectId": null,
+        "workId": null,
+        "url": null,
+        "publishedAt": null
+      },
+      "disclaimer": "内容仅供学习参考。",
+      "license": "MIT",
+      "categoryName": "学习",
+      "subcategoryName": "语言学习",
+      "preview": "preview/01-初始态.png",
+      "hasOfficial": false
+    },
     {
       "slug": "today-fortune-stick",
       "name": "今日运势签",

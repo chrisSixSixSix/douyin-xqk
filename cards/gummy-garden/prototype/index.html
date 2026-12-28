@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>软糖花园 · 抖音兴趣卡交互原型</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+KuaiLe&amp;family=Baloo+2:wght@600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap"/>
+<style>
+/* =========================================================
+   软糖花园 · 抖音兴趣卡高保真交互原型
+   左侧：Feed 卡面（343×436） 右侧：落地页（375×812）
+   玩法：点两颗相邻软糖交换，三连消除；12 步挑战 600 分
+   ========================================================= */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(900px 620px at 12% -4%, rgba(255,160,195,.22), transparent 62%),
+    radial-gradient(1000px 720px at 88% 4%, rgba(150,220,200,.15), transparent 60%),
+    radial-gradient(800px 800px at 50% 110%, rgba(170,150,240,.14), transparent 62%),
+    #1c1322;
+  color:#fff2ec;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  overflow-x:hidden;
+  padding:52px 24px 56px;
+  -webkit-font-smoothing:antialiased;
+}
+.bg-glyph{
+  position:fixed;right:-40px;top:26px;z-index:0;pointer-events:none;user-select:none;
+  font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:460px;line-height:1;
+  color:rgba(255,190,215,.045);
+}
+.stage{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;margin-bottom:42px}
+.eyebrow{margin:0 0 14px;font-size:12px;letter-spacing:.42em;color:#f4a8c2;font-weight:700}
+.hero h1{
+  margin:0;font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-weight:400;
+  font-size:clamp(52px,6.6vw,80px);line-height:1.08;letter-spacing:.10em;padding-left:.10em;
+  background:linear-gradient(180deg,#FFF8EE 0%,#FFD1DF 46%,#FFA6C2 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 28px rgba(255,140,180,.22));
+}
+.hero .sub{margin:16px 0 0;font-size:13.5px;letter-spacing:.10em;color:rgba(255,240,235,.62)}
+
+/* ---------- Phones row ---------- */
+.phones{display:flex;justify-content:center;align-items:flex-start;gap:64px;flex-wrap:wrap}
+.phone-col{display:flex;flex-direction:column;align-items:center}
+.phone-label{display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:12.5px;letter-spacing:.18em;color:#efb9cb}
+.phone-label .dot{width:6px;height:6px;border-radius:50%;background:#ff9dbb;box-shadow:0 0 12px #ff9dbb}
+.device{
+  position:relative;padding:10px;border-radius:50px;
+  background:linear-gradient(145deg,#40323f,#231823 55%,#100b12);
+  box-shadow:0 40px 90px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,220,235,.14),inset 0 0 0 4px rgba(0,0,0,.5);
+}
+.screen{position:relative;width:375px;height:812px;border-radius:40px;overflow:hidden;background:#FFE8EC}
+.notch{
+  position:absolute;top:22px;left:50%;transform:translateX(-50%);
+  width:96px;height:24px;border-radius:14px;background:#140c13;z-index:30;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);
+}
+.phone-cap{margin:16px 0 0;font-size:12px;letter-spacing:.06em;color:rgba(255,240,235,.44)}
+
+/* ---------- Status bar ---------- */
+.statusbar{
+  position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;
+  padding:16px 26px 0;font-size:12px;font-weight:600;letter-spacing:.02em;
+  color:rgba(255,246,240,.92);
+}
+.statusbar .sb-right{display:flex;align-items:center;gap:5px;letter-spacing:0}
+.statusbar .bar{display:inline-block;width:16px;height:9px;border-radius:2.5px;border:1px solid currentColor;position:relative;opacity:.85}
+.statusbar .bar::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:9px;background:currentColor;border-radius:1px}
+.statusbar.dark{color:#7B4A60}
+
+/* =========================================================
+   Phone 1 · Feed 卡面
+   ========================================================= */
+.feed-screen{background:#FFE8EC url("assets/bg-garden.jpg") center/cover no-repeat}
+.feed-screen::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(82,42,68,.66) 0%,rgba(82,42,68,.12) 28%,rgba(82,42,68,.16) 58%,rgba(66,32,58,.82) 100%);
+}
+.host-head{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 22px 0}
+.host-title{display:flex;align-items:center;gap:9px;font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:17px;letter-spacing:.10em;color:#fff7f2;text-shadow:0 2px 10px rgba(60,20,45,.45)}
+.host-title .avatar{
+  width:26px;height:26px;border-radius:50%;background:#FFF4F6;
+  box-shadow:0 0 0 1px rgba(255,255,255,.65),0 2px 10px rgba(90,30,60,.28);
+  display:inline-flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.host-title .avatar img{width:22px;height:22px;object-fit:contain;display:block}
+.host-more{
+  font-size:10.5px;letter-spacing:.08em;color:rgba(255,240,235,.6);
+  border:1px solid rgba(255,240,235,.2);padding:4px 10px;border-radius:20px;background:rgba(60,25,48,.28);
+}
+
+/* --- 卡面 Widget 本体 --- */
+.card-widget{
+  position:absolute;z-index:8;left:50%;top:190px;transform:translateX(-50%);
+  width:343px;height:436px;border-radius:16px;overflow:hidden;
+  display:flex;flex-direction:column;padding:11px 14px 9px;
+  border:1px solid rgba(255,255,255,.9);
+  background:
+    radial-gradient(120% 80% at 90% 0%, rgba(255,214,226,.85) 0%, rgba(255,214,226,0) 55%),
+    radial-gradient(90% 60% at 0% 100%, rgba(208,241,229,.85) 0%, rgba(208,241,229,0) 58%),
+    linear-gradient(180deg,#FFFBF4 0%,#FFF3E8 100%);
+  box-shadow:0 26px 60px rgba(64,25,48,.42),inset 0 0 0 1px rgba(255,255,255,.55),inset 0 -18px 40px rgba(255,196,210,.14);
+  user-select:none;
+}
+.card-widget::before{
+  content:"";position:absolute;left:22px;right:22px;top:0;height:2px;border-radius:0 0 4px 4px;
+  background:linear-gradient(90deg,transparent,rgba(255,170,195,.9),transparent);
+}
+.card-widget.pop{animation:cardPop .45s ease}
+
+.w-top{position:relative;z-index:2;flex:0 0 auto;display:flex;justify-content:space-between;align-items:center}
+.w-brand{display:flex;align-items:center;gap:6px;font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:15px;letter-spacing:.08em;color:#6A3B52}
+.w-brand .leaf{display:block;width:8px;height:8px;background:#8FD6B4;border-radius:0 8px 0 8px;transform:rotate(-12deg);box-shadow:0 0 0 2px rgba(143,214,180,.25)}
+.w-pill{
+  font-size:10px;font-weight:700;letter-spacing:.04em;color:#C4537B;
+  border:1px solid rgba(255,160,190,.55);border-radius:20px;padding:3px 10px;background:#FFE3EC;
+}
+.w-pill b{font-family:"Baloo 2","Noto Sans SC",sans-serif;font-size:12.5px;font-weight:800;color:#B8436D;margin:0 1px}
+
+/* HUD：得分 + 目标 + 星星 */
+.g-hud{flex:0 0 auto;display:flex;justify-content:space-between;align-items:flex-end;height:27px;margin-top:4px}
+.g-score{display:flex;align-items:baseline;gap:5px}
+.g-score span{font-size:10px;font-weight:700;letter-spacing:.12em;color:#B18D9B}
+.g-score b{font-family:"Baloo 2","Noto Sans SC",sans-serif;font-size:25px;font-weight:800;line-height:1;color:#5C3048;min-width:32px}
+.g-score b.bump{animation:scoreBump .28s ease}
+.g-goal{display:flex;align-items:center;gap:6px;padding-bottom:2px}
+.g-goal>span{font-size:10px;font-weight:700;letter-spacing:.03em;color:#B18D9B}
+.g-goal>span b{color:#E08A4E;font-family:"Baloo 2","Noto Sans SC",sans-serif;font-size:12px;font-weight:800}
+.g-stars{display:inline-flex;align-items:center;gap:1px}
+.star{display:inline-block;width:13px;height:13px}
+.star svg{display:block;width:100%;height:100%}
+.star .fill{fill:#F3E3E8;stroke:#E5CBD5;stroke-width:1.4;stroke-linejoin:round}
+.star.on .fill{fill:#FFCE5C;stroke:#F0A93C}
+.star.pop svg{animation:starPop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d,0s)}
+
+/* 棋盘托盘 */
+.board-wrap{
+  position:relative;flex:0 0 auto;margin:6px auto 0;padding:4px;border-radius:16px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.95);
+  background:linear-gradient(145deg,#FFE2EA 0%,#FFEEDC 48%,#DFF3E8 100%);
+  box-shadow:inset 0 2px 6px rgba(190,130,150,.14),0 4px 10px rgba(160,100,120,.10);
+}
+.landing-board-wrap{margin:8px auto 0}
+.board{position:relative}
+.slots{position:absolute;inset:0;display:grid}
+.slots i{display:block;border-radius:11px;background:rgba(255,255,255,.58);box-shadow:inset 0 1px 2px rgba(180,130,145,.12)}
+.slots i.alt{background:rgba(255,255,255,.38)}
+
+.tile{
+  position:absolute;left:0;top:0;padding:0;border:0;background:none;cursor:pointer;z-index:2;
+  transition:transform .24s cubic-bezier(.22,.8,.3,1.06);
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.tile-inner{position:relative;display:block;width:100%;height:100%;border-radius:11px;transition:transform .16s ease,filter .16s ease}
+.tile-inner img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 2px 2px rgba(120,60,85,.18))}
+.tile:hover .tile-inner{transform:scale(1.06)}
+.tile:active .tile-inner{transform:scale(.94)}
+.tile.sel{z-index:6}
+.tile.sel .tile-inner{transform:scale(1.14) rotate(-4deg);filter:drop-shadow(0 0 7px rgba(255,130,170,.75))}
+.tile.sel::after{content:"";position:absolute;inset:-4px;border-radius:14px;border:2px solid #FF6F9C;box-shadow:0 0 0 4px rgba(255,111,156,.2),0 0 14px rgba(255,111,156,.35);pointer-events:none}
+.tile.hint{z-index:4}
+.tile.hint::after{content:"";position:absolute;inset:-2px;border-radius:12px;border:2px dashed rgba(255,140,170,.85);pointer-events:none}
+.tile.hint .tile-inner{animation:hintPulse 1s ease-in-out infinite}
+.tile.pop{z-index:8;pointer-events:none}
+.tile.pop .tile-inner{animation:popOut .24s cubic-bezier(.3,.1,.7,1) forwards}
+.tile.pop::after{content:"";position:absolute;inset:1px;border-radius:12px;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);animation:popFlash .24s ease forwards;pointer-events:none}
+.tile.wobble .tile-inner{animation:wobble .34s ease}
+
+.float-score{
+  position:absolute;z-index:14;pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap;
+  font-family:"Baloo 2","Noto Sans SC",sans-serif;font-weight:800;font-size:19px;color:#E23E73;
+  text-shadow:0 2px 0 #fff,0 -1px 0 #fff,1px 0 0 #fff,-1px 0 0 #fff,0 0 10px rgba(255,255,255,.95);
+  animation:floatUp .82s ease-out forwards;
+}
+.float-score.big{font-size:22px;color:#E98A2B}
+.combo{
+  position:absolute;left:0;right:0;top:40%;z-index:20;pointer-events:none;text-align:center;
+  font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:21px;letter-spacing:.03em;color:#E2557F;
+  text-shadow:0 2px 0 #fff,0 0 14px rgba(255,255,255,.95);opacity:0;transform:scale(.8);
+}
+.combo.show{animation:comboIn .76s ease both}
+
+/* Footer */
+.w-foot{flex:0 0 auto;margin-top:auto;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.w-prog{font-size:10.5px;letter-spacing:.02em;color:#A98493;white-space:nowrap}
+.w-link{
+  background:none;border:none;cursor:pointer;font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.03em;
+  color:#E0628A;padding:6px 2px;white-space:nowrap;
+  text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(224,98,138,.35);
+  transition:color .15s;
+}
+.w-link:hover{color:#C94B76}
+.w-next{
+  border:none;cursor:pointer;font-family:"Noto Sans SC",sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.06em;
+  color:#fff;background:linear-gradient(135deg,#FF9DB9,#F26E97);
+  padding:9px 20px;border-radius:22px;white-space:nowrap;
+  box-shadow:0 8px 18px rgba(226,98,145,.34),inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .12s,filter .15s;
+}
+.w-next:hover{filter:brightness(1.04)}
+.w-next:active{transform:translateY(1px)}
+.w-next.lg{padding:12px 40px;font-size:14px;letter-spacing:.12em}
+
+/* 结算态 */
+.g-result{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:2px;animation:riseIn .35s ease both}
+.gr-mascot{width:100px;height:100px;object-fit:contain;display:block;filter:drop-shadow(0 8px 12px rgba(190,120,145,.25));margin-top:-2px}
+.gr-eyebrow{margin:4px 0 0;font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:16px;letter-spacing:.05em;color:#6A3B52}
+.gr-stars{display:flex;align-items:center;gap:6px;margin-top:6px}
+.gr-stars .star{width:28px;height:28px}
+.gr-stars .star .fill{fill:#F3E3E8;stroke:#E5CBD5;stroke-width:1.1}
+.gr-stars .star.on .fill{fill:#FFCE5C;stroke:#F0A93C}
+.gr-score{display:flex;align-items:baseline;gap:4px;margin-top:0}
+.gr-score b{font-family:"Baloo 2","Noto Sans SC",sans-serif;font-size:54px;line-height:1.05;font-weight:800;color:#E2557F}
+.gr-score span{font-size:13px;font-weight:700;color:#B18D9B}
+.gr-note{margin:2px 0 0;font-size:10.5px;letter-spacing:.02em;color:#A98493;white-space:nowrap}
+.gr-btns{margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.gr-btns .w-link{padding:5px 2px}
+
+/* host footer button */
+.host-foot{position:absolute;left:0;right:0;bottom:44px;z-index:6;display:flex;justify-content:center}
+.host-btn{
+  border:none;cursor:pointer;font-family:"Noto Sans SC",sans-serif;font-weight:800;
+  font-size:14.5px;letter-spacing:.16em;
+  color:#7A3352;padding:12px 46px;border-radius:26px;
+  background:linear-gradient(135deg,#FFF3E2,#FFD3DE);
+  box-shadow:0 10px 26px rgba(50,18,40,.42),inset 0 1px 0 rgba(255,255,255,.7);
+}
+.host-btn:active{transform:translateY(1px)}
+
+/* =========================================================
+   Phone 2 · 落地页
+   ========================================================= */
+.landing-screen{
+  display:flex;flex-direction:column;color:#6A3B52;
+  background:#FFE9EC url("assets/bg-gingham.jpg") center/cover no-repeat;
+}
+.landing-screen::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,247,242,.5) 0%,rgba(255,247,242,.22) 36%,rgba(255,247,242,.55) 100%);
+}
+.landing-screen > *{position:relative;z-index:2}
+
+.landing-head{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:10px 20px 8px}
+.lh-brand{display:flex;align-items:center;gap:6px;font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:20px;letter-spacing:.08em;color:#6A3B52}
+.lh-brand img{width:26px;height:26px;object-fit:contain;display:block}
+.lh-note{font-size:10px;font-weight:700;letter-spacing:.02em;color:#C4537B;background:rgba(255,255,255,.72);border:1px solid rgba(255,160,190,.55);padding:4px 9px;border-radius:20px;white-space:nowrap}
+
+.landing-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:2px 16px 4px}
+
+.stat-strip{
+  flex:0 0 auto;display:flex;align-items:center;border-radius:14px;padding:8px 6px 9px;
+  background:rgba(255,252,246,.86);border:1px solid rgba(255,170,195,.55);
+  box-shadow:0 6px 14px rgba(180,110,135,.10);
+}
+.stat-strip div{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;border-right:1px dashed rgba(220,150,175,.35)}
+.stat-strip div:last-child{border-right:none}
+.stat-strip i{font-style:normal;font-size:9.5px;letter-spacing:.08em;color:#B18D9B;font-weight:600}
+.stat-strip strong{font-family:"Baloo 2","Noto Sans SC",sans-serif;font-size:20px;font-weight:800;line-height:1.15;color:#6A3B52}
+.stat-strip strong.bump{animation:scoreBump .28s ease}
+
+.land-hint{flex:0 0 auto;margin:6px 0 0;text-align:center;font-size:10.5px;letter-spacing:.02em;color:#A27788}
+
+.buddy-head{flex:0 0 auto;display:flex;justify-content:space-between;align-items:baseline;margin:8px 2px 5px}
+.buddy-head span:first-child{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:14px;letter-spacing:.08em;color:#6A3B52}
+.buddy-head span:last-child{font-size:10px;color:#AA8594}
+.buddies{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.buddy{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:56px;padding:0;
+  border-radius:13px;border:1.5px solid rgba(255,255,255,.9);background:rgba(255,251,246,.74);
+  cursor:pointer;font-family:inherit;box-shadow:0 3px 8px rgba(180,110,135,.08);
+  transition:border-color .15s,background .15s,transform .12s;
+  -webkit-tap-highlight-color:transparent;
+}
+.buddy img{width:30px;height:30px;object-fit:contain;display:block;pointer-events:none}
+.buddy span{font-size:9.5px;font-weight:700;letter-spacing:.02em;color:#7B4E63;line-height:1.2;white-space:nowrap}
+.buddy.sel{border-color:#FF9DB9;background:#FFF4F7;box-shadow:0 0 0 2px rgba(255,157,185,.22)}
+.buddy:active{transform:scale(.96)}
+.buddy-quote{
+  flex:0 0 auto;margin-top:7px;min-height:50px;border-radius:13px;padding:9px 12px;
+  background:rgba(255,252,247,.9);border:1px solid rgba(255,170,195,.45);
+  font-size:11px;line-height:1.6;color:#7B5868;display:flex;gap:6px;align-items:flex-start;
+}
+.buddy-quote b{flex:0 0 auto;font-weight:800;color:#E0628A;white-space:nowrap}
+.buddy-quote.swap{animation:quoteSwap .3s ease both}
+
+.landing-note{
+  flex:0 0 auto;display:flex;gap:7px;align-items:flex-start;margin:auto 0 4px;padding:8px 10px;border-radius:10px;
+  background:rgba(255,252,246,.68);border:1px dashed rgba(230,150,175,.5);
+  font-size:10.5px;line-height:1.6;color:#8E6A7A;
+}
+.landing-note span{flex:0 0 auto;margin-top:1px;padding:1px 5px;border-radius:4px;font-size:9.5px;font-weight:700;color:#fff;background:#FF9DB9}
+
+.landing-bar{
+  flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 22px 15px;
+  background:linear-gradient(180deg,rgba(255,246,240,0) 0%,rgba(255,246,240,.82) 40%);
+}
+.again-btn{
+  border:none;cursor:pointer;font-family:"Noto Sans SC",sans-serif;font-weight:800;
+  font-size:14px;letter-spacing:.14em;padding:13px 42px;border-radius:28px;color:#fff;
+  background:linear-gradient(135deg,#FF9DB9,#EE6C95);
+  box-shadow:0 10px 22px rgba(226,98,145,.30),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.again-btn:active{transform:translateY(1px)}
+.disclaimer{margin:0;font-size:9.5px;letter-spacing:.04em;color:#A68493}
+
+/* flash when navigating to landing */
+.device.flash{animation:flashRing 1.1s ease}
+@keyframes flashRing{
+  0%{box-shadow:0 0 0 0 rgba(255,157,185,.75),0 40px 90px rgba(0,0,0,.6)}
+  100%{box-shadow:0 0 0 24px rgba(255,157,185,0),0 40px 90px rgba(0,0,0,.6)}
+}
+
+/* ---------- How-to strip ---------- */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1080px;margin:50px auto 0}
+.how-item{border:1px solid rgba(255,183,207,.18);border-radius:14px;padding:18px 20px;background:linear-gradient(180deg,rgba(255,225,236,.055),rgba(255,225,236,.015))}
+.how-item .no{font-family:"Baloo 2","Noto Sans SC",sans-serif;font-size:25px;line-height:1;color:#FFA9C4}
+.how-item h4{margin:7px 0 6px;font-size:15px;letter-spacing:.1em;color:#fff2ec;font-weight:800}
+.how-item p{margin:0;font-size:12.5px;line-height:1.85;color:rgba(255,240,235,.56)}
+.footnote{margin:30px auto 0;text-align:center;font-size:11.5px;letter-spacing:.08em;color:rgba(255,240,235,.34)}
+
+/* ---------- Motion ---------- */
+@keyframes scoreBump{0%{transform:scale(1)}45%{transform:scale(1.16)}100%{transform:scale(1)}}
+@keyframes starPop{0%{transform:scale(.4) rotate(-24deg);opacity:.2}70%{transform:scale(1.18) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes popOut{0%{transform:scale(1) rotate(0);opacity:1}55%{transform:scale(1.22) rotate(6deg);opacity:1}100%{transform:scale(.35) rotate(-14deg);opacity:0}}
+@keyframes popFlash{0%{opacity:.95;transform:scale(.7)}100%{opacity:0;transform:scale(1.35)}}
+@keyframes wobble{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-7deg) scale(.97)}50%{transform:rotate(6deg) scale(1.02)}75%{transform:rotate(-3deg) scale(.99)}}
+@keyframes hintPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@keyframes floatUp{0%{opacity:0;transform:translate(-50%,-30%) scale(.8)}18%{opacity:1;transform:translate(-50%,-70%) scale(1.08)}100%{opacity:0;transform:translate(-50%,-190%) scale(1)}}
+@keyframes comboIn{0%{opacity:0;transform:scale(.7) translateY(6px)}22%{opacity:1;transform:scale(1.08) translateY(0)}72%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.04) translateY(-6px)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes quoteSwap{0%{opacity:.3;transform:translateY(4px)}100%{opacity:1;transform:none}}
+@keyframes cardPop{0%{transform:translateX(-50%) scale(.985)}60%{transform:translateX(-50%) scale(1.012)}100%{transform:translateX(-50%) scale(1)}}
+@keyframes shuffling{0%,100%{transform:scale(1)}40%{transform:scale(.97) rotate(-1.2deg)}70%{transform:scale(1.015) rotate(.8deg)}}
+.board.shuffling{animation:shuffling .42s ease}
+
+@media (max-width:1040px){
+  .phones{gap:40px}
+  .how{grid-template-columns:1fr;max-width:640px}
+}
+@media (max-width:860px){
+  .phones{flex-direction:column;align-items:center;gap:46px}
+  .bg-glyph{display:none}
+}
+@media (max-width:430px){
+  body{padding:34px 8px 40px}
+  .hero h1{font-size:44px}
+  .device{zoom:.86}
+  .phone-cap{margin-top:8px}
+}
+</style>
+</head>
+<body>
+<div class="bg-glyph" aria-hidden="true">糖</div>
+
+<main class="stage">
+  <header class="hero">
+    <p class="eyebrow">抖音兴趣卡 · 高保真交互原型</p>
+    <h1>软糖花园</h1>
+    <p class="sub">点两颗相邻软糖交换，三个同款就消掉 · 12 步挑战 600 分</p>
+  </header>
+
+  <section class="phones">
+    <!-- ================= Phone 1 · 卡面 ================= -->
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>卡面 · Feed 信息流</div>
+      <div class="device" id="cardDevice">
+        <div class="screen feed-screen">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span class="sb-right"><span>5G</span><span class="bar"></span></span>
+          </div>
+
+          <div class="host-head">
+            <div class="host-title"><span class="avatar"><img src="assets/gummy-strawberry.png" alt=""/></span>软糖花园</div>
+            <div class="host-more">不感兴趣</div>
+          </div>
+
+          <div class="card-widget" id="cardWidget" data-state="play" role="group" aria-label="软糖花园三消小游戏"></div>
+
+          <div class="host-foot">
+            <button class="host-btn" id="hostBtn" type="button">去花园玩</button>
+          </div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <p class="phone-cap">Widget 343 × 436 · 6×6 棋盘 · 12 步挑战</p>
+    </div>
+
+    <!-- ================= Phone 2 · 落地页 ================= -->
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>落地页 · 悠闲花园</div>
+      <div class="device" id="landingDevice">
+        <div class="screen landing-screen" id="landingScreen">
+          <div class="statusbar dark">
+            <span>9:41</span>
+            <span class="sb-right"><span>5G</span><span class="bar"></span></span>
+          </div>
+          <div class="landing-head">
+            <span class="lh-brand"><img src="assets/mascot-bunny.png" alt=""/>软糖花园</span>
+            <span class="lh-note">悠闲花园 · 7×7 不限步数</span>
+          </div>
+
+          <div class="landing-body">
+            <div class="stat-strip">
+              <div><i>本局得分</i><strong id="lScore">0</strong></div>
+              <div><i>最高连消</i><strong id="lBest">×0</strong></div>
+              <div><i>已消软糖</i><strong id="lCleared">0</strong></div>
+            </div>
+
+            <div class="board-wrap landing-board-wrap">
+              <div class="combo" id="lCombo"></div>
+              <div class="board" id="landBoard" style="--n:7;--cell:45px;--gap:3px;--step:48px"></div>
+            </div>
+            <p class="land-hint">点两颗相邻软糖交换 · 没有步数限制，慢慢玩</p>
+
+            <div class="buddy-head"><span>花园伙伴</span><span>点一只认识一下</span></div>
+            <div class="buddies" id="buddies"></div>
+            <div class="buddy-quote" id="buddyQuote"></div>
+
+            <p class="landing-note"><span>小贴士</span>优先找能凑成四连、五连的位置，分数更高；连锁消除还会翻倍加分。</p>
+          </div>
+
+          <div class="landing-bar">
+            <button class="again-btn" id="againBtn" type="button">重新开始</button>
+            <p class="disclaimer">内容仅供娱乐参考。</p>
+          </div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <p class="phone-cap">落地页 375 × 812 · 7×7 悠闲模式 · 花园伙伴图鉴</p>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="how-item">
+      <span class="no">01</span>
+      <h4>点选交换</h4>
+      <p>点一颗软糖，再点相邻的一颗交换。横向或纵向凑成三个同款才会消除；换不成不扣步数，软糖会晃一晃弹回去。</p>
+    </div>
+    <div class="how-item">
+      <span class="no">02</span>
+      <h4>连消高分</h4>
+      <p>三颗 60 分、四颗 120 分、五颗及以上 220 分；软糖掉落后继续消除有连消倍数。12 步内拿到 600 分过关，1000、1400 分点亮更多星星。</p>
+    </div>
+    <div class="how-item">
+      <span class="no">03</span>
+      <h4>悠闲花园</h4>
+      <p>落地页是 7×7 不限步数的悠闲模式，随时来两下；还能点开草莓、柠檬、薄荷、蓝莓、蜜桃五位花园伙伴，看看它们的悄悄话。</p>
+    </div>
+  </section>
+
+  <p class="footnote">原型演示 · 内容仅供娱乐参考 · 正式上线需接入抖音兴趣卡工程并通过平台审核</p>
+</main>
+
+<script>
+/* =========================================================
+   软糖花园 · 三消引擎
+   卡面：6×6 / 12 步 / 目标 600 分（600 / 1000 / 1400 三颗星）
+   落地页：7×7 / 不限步数 / 悠闲模式
+   ========================================================= */
+const TILE_IMAGES = [
+  "assets/gummy-strawberry.png",
+  "assets/gummy-lemon.png",
+  "assets/gummy-mint.png",
+  "assets/gummy-blueberry.png",
+  "assets/gummy-peach.png"
+];
+const TILE_NAMES = ["草莓糖糖", "柠檬噗噗", "薄荷凉凉", "蓝莓啵啵", "蜜桃软软"];
+const TILE_TYPES = TILE_IMAGES.length;
+
+const BUDDIES = [
+  { name: "草莓糖糖", line: "酸酸甜甜就是我，今天也要元气满满！" },
+  { name: "柠檬噗噗", line: "有一点点酸，但超提神～要不要再来一步？" },
+  { name: "薄荷凉凉", line: "呼——给你吹一口薄荷味的小清风。" },
+  { name: "蓝莓啵啵", line: "圆滚滚的蓝色小甜心，最爱三连消！" },
+  { name: "蜜桃软软", line: "软乎乎的水蜜桃，祝你今天甜度刚好。" }
+];
+
+const CARD_CFG = { size: 6, moves: 12, goal: 600, thresholds: [600, 1000, 1400] };
+const DELAYS = { swap: 225, pop: 225, fall: 285 };
+const STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 2.8c.36 0 .69.2.85.52l2.42 4.9 5.4.79c.72.1 1.01 1 .49 1.5l-3.91 3.82.92 5.38c.12.72-.63 1.27-1.28.93L12 17.99l-4.89 2.65c-.65.34-1.4-.21-1.28-.93l.92-5.38-3.91-3.82c-.52-.5-.23-1.4.49-1.5l5.4-.79 2.42-4.9c.16-.32.49-.52.85-.52z"/></svg>';
+
+const wait = ms => new Promise(res => setTimeout(res, ms));
+const seedParam = new URLSearchParams(location.search).get("seed");
+const seedBase = seedParam != null && /^\d+$/.test(seedParam) ? Number(seedParam) : null;
+
+/* ---------------- 三消引擎 ---------------- */
+function createGame(opts) {
+  const {
+    boardEl, comboEl, size, moves: moveLimit = null, goal = null,
+    thresholds = null, seed = null, onUpdate = null, onEnd = null
+  } = opts;
+  const limited = Number.isFinite(moveLimit);
+
+  const cs = getComputedStyle(boardEl);
+  const cell = parseFloat(cs.getPropertyValue("--cell")) || 47;
+  const gap = parseFloat(cs.getPropertyValue("--gap")) || 4;
+  const step = parseFloat(cs.getPropertyValue("--step")) || (cell + gap);
+  const boardPx = size * cell + (size - 1) * gap;
+  boardEl.style.width = boardPx + "px";
+  boardEl.style.height = boardPx + "px";
+  boardEl.innerHTML = "";
+
+  const slots = document.createElement("div");
+  slots.className = "slots";
+  slots.style.gridTemplateColumns = `repeat(${size}, ${cell}px)`;
+  slots.style.gridTemplateRows = `repeat(${size}, ${cell}px)`;
+  slots.style.gap = gap + "px";
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      const s = document.createElement("i");
+      if ((r + c) % 2) s.className = "alt";
+      slots.appendChild(s);
+    }
+  }
+  boardEl.appendChild(slots);
+
+  /* 可复现随机数（截图演示用 ?seed=...），默认走 Math.random */
+  let rngState = seed != null ? (seed >>> 0) : null;
+  function rand() {
+    if (rngState == null) return Math.random();
+    rngState = (rngState + 0x6D2B79F5) >>> 0;
+    let t = rngState;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  let grid = [];
+  let tiles = new Set();
+  let nextId = 1;
+  let score = 0;
+  let movesLeft = limited ? moveLimit : 0;
+  let cleared = 0;
+  let bestCombo = 0;
+  let busy = false;
+  let over = false;
+  let alive = true;
+  let selected = null;
+  let hintPair = null;
+  let hintTimer = null;
+  let comboTimer = null;
+  let goalReached = false;
+
+  function pos(r, c) { return `translate(${c * step}px, ${r * step}px)`; }
+
+  function shuffleArr(a) {
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  /* 生成不立即三连的类型（按行优先，左/上已填） */
+  function safeType(r, c) {
+    const banned = new Set();
+    const l1 = c >= 1 && grid[r][c - 1] ? grid[r][c - 1].type : -1;
+    const l2 = c >= 2 && grid[r][c - 2] ? grid[r][c - 2].type : -1;
+    if (l1 >= 0 && l1 === l2) banned.add(l1);
+    const u1 = r >= 1 && grid[r - 1][c] ? grid[r - 1][c].type : -1;
+    const u2 = r >= 2 && grid[r - 2][c] ? grid[r - 2][c].type : -1;
+    if (u1 >= 0 && u1 === u2) banned.add(u1);
+    const pool = [];
+    for (let t = 0; t < TILE_TYPES; t++) if (!banned.has(t)) pool.push(t);
+    return pool[Math.floor(rand() * pool.length)];
+  }
+
+  function makeTile(type, row, col, visualRow = row) {
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = "tile";
+    el.dataset.type = String(type);
+    el.setAttribute("aria-label", TILE_NAMES[type]);
+    el.style.width = cell + "px";
+    el.style.height = cell + "px";
+    el.style.transform = pos(visualRow, col);
+    const inner = document.createElement("span");
+    inner.className = "tile-inner ty-" + type;
+    inner.innerHTML = `<img src="${TILE_IMAGES[type]}" alt="" draggable="false">`;
+    el.appendChild(inner);
+    boardEl.appendChild(el);
+    const tile = { id: nextId++, type, row, col, el };
+    el.addEventListener("click", () => onTileClick(tile));
+    tiles.add(tile);
+    return tile;
+  }
+
+  function buildFresh() {
+    let guard = 0;
+    do {
+      if (guard > 0) {
+        boardEl.querySelectorAll(".tile").forEach(el => el.remove());
+        tiles.clear();
+      }
+      grid = Array.from({ length: size }, () => Array(size).fill(null));
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          grid[r][c] = makeTile(safeType(r, c), r, c);
+        }
+      }
+      guard++;
+    } while (!findMove() && guard < 40);
+  }
+
+  /* 找所有横向/纵向 >=3 的消除线 */
+  function findLines() {
+    const lines = [];
+    for (let r = 0; r < size; r++) {
+      let c = 0;
+      while (c < size) {
+        const t = grid[r][c];
+        if (!t) { c++; continue; }
+        let end = c + 1;
+        while (end < size && grid[r][end] && grid[r][end].type === t.type) end++;
+        const len = end - c;
+        if (len >= 3) {
+          const cells = [];
+          for (let k = c; k < end; k++) cells.push([r, k]);
+          lines.push({ cells, len });
+        }
+        c = end;
+      }
+    }
+    for (let c = 0; c < size; c++) {
+      let r = 0;
+      while (r < size) {
+        const t = grid[r][c];
+        if (!t) { r++; continue; }
+        let end = r + 1;
+        while (end < size && grid[end][c] && grid[end][c].type === t.type) end++;
+        const len = end - r;
+        if (len >= 3) {
+          const cells = [];
+          for (let k = r; k < end; k++) cells.push([k, c]);
+          lines.push({ cells, len });
+        }
+        r = end;
+      }
+    }
+    return lines;
+  }
+
+  function lineScore(len) {
+    if (len >= 5) return 220;
+    if (len === 4) return 120;
+    return 60;
+  }
+
+  /* 纯数据找可交换的一对（用于提示与洗牌校验） */
+  function typeGrid() {
+    return grid.map(row => row.map(t => (t ? t.type : -1)));
+  }
+  function wouldMatchTg(tg, r, c) {
+    const v = tg[r][c];
+    if (v < 0) return false;
+    let n = 1;
+    for (let x = c - 1; x >= 0 && tg[r][x] === v; x--) n++;
+    for (let x = c + 1; x < size && tg[r][x] === v; x++) n++;
+    if (n >= 3) return true;
+    n = 1;
+    for (let y = r - 1; y >= 0 && tg[y][c] === v; y--) n++;
+    for (let y = r + 1; y < size && tg[y][c] === v; y++) n++;
+    return n >= 3;
+  }
+  function swapTg(tg, r1, c1, r2, c2) {
+    const tmp = tg[r1][c1];
+    tg[r1][c1] = tg[r2][c2];
+    tg[r2][c2] = tmp;
+  }
+  function findMoveOnTypes(tg) {
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        if (c + 1 < size) {
+          swapTg(tg, r, c, r, c + 1);
+          const ok = wouldMatchTg(tg, r, c) || wouldMatchTg(tg, r, c + 1);
+          swapTg(tg, r, c, r, c + 1);
+          if (ok) return [[r, c], [r, c + 1]];
+        }
+        if (r + 1 < size) {
+          swapTg(tg, r, c, r + 1, c);
+          const ok = wouldMatchTg(tg, r, c) || wouldMatchTg(tg, r + 1, c);
+          swapTg(tg, r, c, r + 1, c);
+          if (ok) return [[r, c], [r + 1, c]];
+        }
+      }
+    }
+    return null;
+  }
+  function findMove() { return findMoveOnTypes(typeGrid()); }
+
+  function swapTiles(a, b) {
+    const ta = grid[a[0]][a[1]];
+    const tb = grid[b[0]][b[1]];
+    if (!ta || !tb) return;
+    grid[a[0]][a[1]] = tb;
+    grid[b[0]][b[1]] = ta;
+    ta.row = b[0]; ta.col = b[1];
+    tb.row = a[0]; tb.col = a[1];
+    ta.el.style.transform = pos(ta.row, ta.col);
+    tb.el.style.transform = pos(tb.row, tb.col);
+  }
+
+  function showCombo(text, ms = 720) {
+    if (!comboEl) return;
+    comboEl.textContent = text;
+    comboEl.classList.remove("show");
+    void comboEl.offsetWidth;
+    comboEl.classList.add("show");
+    clearTimeout(comboTimer);
+    comboTimer = setTimeout(() => comboEl.classList.remove("show"), ms);
+  }
+
+  function spawnFloat(text, x, y, big) {
+    const el = document.createElement("span");
+    el.className = "float-score" + (big ? " big" : "");
+    el.textContent = text;
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+    boardEl.appendChild(el);
+    setTimeout(() => el.remove(), 880);
+  }
+
+  function stopHintTimer() {
+    if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; }
+  }
+  function clearHint() {
+    stopHintTimer();
+    if (hintPair) {
+      hintPair.forEach(([r, c]) => {
+        const t = grid[r] && grid[r][c];
+        if (t) t.el.classList.remove("hint");
+      });
+      hintPair = null;
+    }
+    boardEl.querySelectorAll(".tile.hint").forEach(el => el.classList.remove("hint"));
+  }
+  function startHintTimer() {
+    stopHintTimer();
+    if (!alive || over) return;
+    hintTimer = setTimeout(() => {
+      if (!alive || over || busy) return;
+      const mv = findMove();
+      if (!mv) return;
+      hintPair = mv;
+      mv.forEach(([r, c]) => {
+        const t = grid[r] && grid[r][c];
+        if (t) t.el.classList.add("hint");
+      });
+    }, 5200);
+  }
+
+  function clearSelection() {
+    if (selected) selected.el.classList.remove("sel");
+    selected = null;
+  }
+  function selectTile(tile) {
+    clearSelection();
+    selected = tile;
+    tile.el.classList.add("sel");
+  }
+
+  function onTileClick(tile) {
+    if (busy || over || !alive) return;
+    clearHint();
+    if (!selected) { selectTile(tile); return; }
+    if (selected === tile) { clearSelection(); return; }
+    const dist = Math.abs(selected.row - tile.row) + Math.abs(selected.col - tile.col);
+    if (dist !== 1) { selectTile(tile); return; }
+    const first = selected;
+    clearSelection();
+    trySwap(first, tile);
+  }
+
+  async function trySwap(ta, tb) {
+    busy = true;
+    stopHintTimer();
+    const pa = [ta.row, ta.col];
+    const pb = [tb.row, tb.col];
+    swapTiles(pa, pb);
+    await wait(DELAYS.swap);
+    if (!alive) return;
+
+    if (findLines().length === 0) {
+      swapTiles(pa, pb);
+      await wait(DELAYS.swap);
+      if (!alive) return;
+      [ta, tb].forEach(t => {
+        t.el.classList.remove("wobble");
+        void t.el.offsetWidth;
+        t.el.classList.add("wobble");
+        setTimeout(() => t.el.classList.remove("wobble"), 380);
+      });
+      busy = false;
+      startHintTimer();
+      return;
+    }
+
+    if (limited) {
+      movesLeft--;
+      notify();
+    }
+
+    await resolveCascades();
+    if (!alive) return;
+
+    if (limited && movesLeft <= 0) { finish(); return; }
+    if (!findMove()) {
+      await reshuffle();
+      if (!alive) return;
+    }
+    busy = false;
+    startHintTimer();
+  }
+
+  async function resolveCascades() {
+    let combo = 0;
+    while (alive) {
+      const lines = findLines();
+      if (!lines.length) break;
+      combo++;
+      bestCombo = Math.max(bestCombo, combo);
+
+      const base = lines.reduce((sum, l) => sum + lineScore(l.len), 0);
+      const gain = Math.round(base * combo);
+      score += gain;
+
+      const matchedMap = new Map();
+      lines.forEach(l => l.cells.forEach(([r, c]) => matchedMap.set(r + "," + c, [r, c])));
+      const matched = [...matchedMap.values()];
+      cleared += matched.length;
+
+      let sr = 0, sc = 0;
+      matched.forEach(([r, c]) => { sr += r + 0.5; sc += c + 0.5; });
+      spawnFloat("+" + gain, (sc / matched.length) * step, (sr / matched.length) * step, combo > 1 || gain >= 120);
+
+      if (combo > 1) showCombo(combo >= 4 ? `连消 ×${combo}！太厉害了～` : `连消 ×${combo}！好棒～`, 760);
+      if (goal != null && !goalReached && score >= goal) {
+        goalReached = true;
+        setTimeout(() => { if (alive) showCombo("目标达成！好棒～", 900); }, combo > 1 ? 520 : 260);
+      }
+
+      matched.forEach(([r, c]) => {
+        const t = grid[r][c];
+        if (!t) return;
+        grid[r][c] = null;
+        tiles.delete(t);
+        t.el.classList.add("pop");
+        const el = t.el;
+        setTimeout(() => el.remove(), 270);
+      });
+      notify();
+      await wait(DELAYS.pop);
+      if (!alive) return;
+
+      applyGravity();
+      await wait(DELAYS.fall);
+    }
+    return combo;
+  }
+
+  function applyGravity() {
+    const pending = [];
+    for (let c = 0; c < size; c++) {
+      let write = size - 1;
+      for (let r = size - 1; r >= 0; r--) {
+        const t = grid[r][c];
+        if (!t) continue;
+        if (r !== write) {
+          grid[write][c] = t;
+          grid[r][c] = null;
+          t.row = write;
+          t.col = c;
+          t.el.style.transform = pos(write, c);
+        }
+        write--;
+      }
+      const emptyCount = write + 1;
+      for (let r = write; r >= 0; r--) {
+        const t = makeTile(Math.floor(rand() * TILE_TYPES), r, c, r - emptyCount);
+        grid[r][c] = t;
+        pending.push(t);
+      }
+    }
+    if (pending.length) {
+      void boardEl.offsetWidth;
+      pending.forEach(t => { t.el.style.transform = pos(t.row, t.col); });
+    }
+  }
+
+  async function reshuffle() {
+    showCombo("没有能消的啦，洗牌～", 820);
+    await wait(320);
+    if (!alive) return;
+
+    const list = [];
+    for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) list.push(grid[r][c].type);
+    let ok = false;
+    for (let attempt = 0; attempt < 80; attempt++) {
+      shuffleArr(list);
+      let k = 0;
+      for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) grid[r][c].type = list[k++];
+      if (findLines().length === 0 && findMove()) { ok = true; break; }
+    }
+    if (!ok) {
+      for (let attempt = 0; attempt < 20; attempt++) {
+        for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) grid[r][c].type = safeType(r, c);
+        if (findMove()) break;
+      }
+    }
+
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        const t = grid[r][c];
+        t.el.dataset.type = String(t.type);
+        const inner = t.el.querySelector(".tile-inner");
+        inner.className = "tile-inner ty-" + t.type;
+        inner.innerHTML = `<img src="${TILE_IMAGES[t.type]}" alt="" draggable="false">`;
+      }
+    }
+    boardEl.classList.remove("shuffling");
+    void boardEl.offsetWidth;
+    boardEl.classList.add("shuffling");
+    await wait(430);
+    boardEl.classList.remove("shuffling");
+  }
+
+  function getState() {
+    return {
+      score,
+      movesLeft: limited ? movesLeft : null,
+      bestCombo,
+      cleared,
+      over,
+      busy,
+      selected: selected ? [selected.row, selected.col] : null,
+      stars: thresholds ? thresholds.filter(t => score >= t).length : 0
+    };
+  }
+  function notify() { if (onUpdate) onUpdate(getState()); }
+
+  function finish() {
+    over = true;
+    busy = false;
+    stopHintTimer();
+    clearSelection();
+    notify();
+    if (onEnd) onEnd(getState());
+    alive = false;
+  }
+
+  function destroy() {
+    alive = false;
+    over = true;
+    stopHintTimer();
+    clearTimeout(comboTimer);
+  }
+
+  buildFresh();
+  notify();
+  startHintTimer();
+
+  return {
+    getState,
+    findMove,
+    getTypes: typeGrid,
+    tileEl: (r, c) => (grid[r] && grid[r][c] ? grid[r][c].el : null),
+    destroy
+  };
+}
+
+/* =========================================================
+   DOM 引用与卡面 / 落地页渲染
+   ========================================================= */
+const cardWidget = document.getElementById("cardWidget");
+const landingDevice = document.getElementById("landingDevice");
+const hostBtn = document.getElementById("hostBtn");
+const againBtn = document.getElementById("againBtn");
+const buddiesEl = document.getElementById("buddies");
+const buddyQuote = document.getElementById("buddyQuote");
+
+let cardGame = null;
+let landGame = null;
+
+function starIconsHTML() {
+  return CARD_CFG.thresholds.map(t => `<span class="star" data-th="${t}">${STAR_SVG}</span>`).join("");
+}
+
+function renderCardPlay() {
+  if (cardGame) { cardGame.destroy(); cardGame = null; }
+  cardWidget.dataset.state = "play";
+  cardWidget.setAttribute("aria-label", "软糖花园三消小游戏：点两颗相邻软糖交换，12 步内拿到 600 分");
+  cardWidget.innerHTML = `
+    <div class="w-top">
+      <span class="w-brand"><i class="leaf"></i>软糖花园</span>
+      <span class="w-pill">剩余 <b id="cMoves">${CARD_CFG.moves}</b> 步</span>
+    </div>
+    <div class="g-hud">
+      <div class="g-score"><span>得分</span><b id="cScore">0</b></div>
+      <div class="g-goal">
+        <span>目标 <b>${CARD_CFG.goal}</b></span>
+        <span class="g-stars" id="cStars">${starIconsHTML()}</span>
+      </div>
+    </div>
+    <div class="board-wrap">
+      <div class="combo" id="cCombo"></div>
+      <div class="board" id="cardBoard" style="--n:6;--cell:47px;--gap:4px;--step:51px"></div>
+    </div>
+    <div class="w-foot">
+      <span class="w-prog">点两颗相邻软糖交换</span>
+      <button class="w-link" type="button" data-act="land">查看花园 →</button>
+    </div>
+  `;
+  cardGame = createGame({
+    boardEl: cardWidget.querySelector("#cardBoard"),
+    comboEl: cardWidget.querySelector("#cCombo"),
+    size: CARD_CFG.size,
+    moves: CARD_CFG.moves,
+    goal: CARD_CFG.goal,
+    thresholds: CARD_CFG.thresholds,
+    seed: seedBase,
+    onUpdate: updateCardHud,
+    onEnd: showCardResult
+  });
+  window.cardGame = cardGame;
+  updateCardHud(cardGame.getState());
+}
+
+function updateCardHud(st) {
+  const scoreEl = document.getElementById("cScore");
+  if (!scoreEl) return;
+  if (scoreEl.textContent !== String(st.score)) {
+    scoreEl.textContent = st.score;
+    scoreEl.classList.remove("bump");
+    void scoreEl.offsetWidth;
+    scoreEl.classList.add("bump");
+  }
+  const movesEl = document.getElementById("cMoves");
+  if (movesEl) movesEl.textContent = st.movesLeft == null ? 0 : st.movesLeft;
+  document.querySelectorAll("#cStars .star").forEach((el, i) => {
+    const on = st.score >= CARD_CFG.thresholds[i];
+    if (on && !el.classList.contains("on")) {
+      el.classList.add("on", "pop");
+      setTimeout(() => el.classList.remove("pop"), 520);
+    } else if (!on) {
+      el.classList.remove("on");
+    }
+  });
+}
+
+function showCardResult(st) {
+  const win = st.score >= CARD_CFG.goal;
+  const stars = CARD_CFG.thresholds.filter(t => st.score >= t).length;
+  cardWidget.dataset.state = "result";
+  cardWidget.setAttribute("aria-label", win ? `过关，得分 ${st.score}` : `挑战结束，得分 ${st.score}`);
+  const starHtml = CARD_CFG.thresholds.map((_, i) =>
+    `<span class="star ${i < stars ? "on pop" : ""}" style="--d:${(0.15 + i * 0.14).toFixed(2)}s">${STAR_SVG}</span>`
+  ).join("");
+  cardWidget.innerHTML = `
+    <div class="w-top">
+      <span class="w-brand"><i class="leaf"></i>软糖花园</span>
+      <span class="w-pill">${win ? "过关啦" : "再试一次"}</span>
+    </div>
+    <div class="g-result">
+      <img class="gr-mascot" src="assets/mascot-bunny.png" alt="园丁小兔" draggable="false">
+      <p class="gr-eyebrow">${win ? "目标达成！花园亮起来啦" : "步数用完啦，差一点点"}</p>
+      <div class="gr-stars">${starHtml}</div>
+      <div class="gr-score"><b>${st.score}</b><span>分</span></div>
+      <p class="gr-note">${win
+        ? `最高连消 ×${st.bestCombo} · 消掉 ${st.cleared} 颗软糖`
+        : `目标 ${CARD_CFG.goal} 分 · 还差 ${CARD_CFG.goal - st.score} 分`}</p>
+      <div class="gr-btns">
+        <button class="w-next lg" type="button" data-act="restart">再玩一局</button>
+        <button class="w-link" type="button" data-act="land">去花园逛逛 →</button>
+      </div>
+    </div>
+  `;
+}
+
+/* ---------------- 落地页 · 悠闲花园 ---------------- */
+function initLanding() {
+  if (landGame) { landGame.destroy(); landGame = null; }
+  landGame = createGame({
+    boardEl: document.getElementById("landBoard"),
+    comboEl: document.getElementById("lCombo"),
+    size: 7,
+    moves: null,
+    goal: null,
+    thresholds: null,
+    seed: seedBase != null ? seedBase + 977 : null,
+    onUpdate: updateLandingHud
+  });
+  window.landGame = landGame;
+  updateLandingHud(landGame.getState());
+}
+
+function updateLandingHud(st) {
+  const scoreEl = document.getElementById("lScore");
+  if (!scoreEl) return;
+  if (scoreEl.textContent !== String(st.score)) {
+    scoreEl.textContent = st.score;
+    scoreEl.classList.remove("bump");
+    void scoreEl.offsetWidth;
+    scoreEl.classList.add("bump");
+  }
+  const bestEl = document.getElementById("lBest");
+  if (bestEl) bestEl.textContent = "×" + st.bestCombo;
+  const clearedEl = document.getElementById("lCleared");
+  if (clearedEl) clearedEl.textContent = st.cleared;
+}
+
+function renderBuddies() {
+  buddiesEl.innerHTML = BUDDIES.map((b, i) =>
+    `<button class="buddy" type="button" data-buddy="${i}" aria-label="${b.name}">
+      <img src="${TILE_IMAGES[i]}" alt="" draggable="false"><span>${b.name}</span>
+    </button>`
+  ).join("");
+  showBuddy(0, false);
+}
+
+function showBuddy(i, animate = true) {
+  buddiesEl.querySelectorAll(".buddy").forEach((el, k) => el.classList.toggle("sel", k === i));
+  const b = BUDDIES[i];
+  buddyQuote.innerHTML = `<b>${b.name}</b><span>${b.line}</span>`;
+  if (animate) {
+    buddyQuote.classList.remove("swap");
+    void buddyQuote.offsetWidth;
+    buddyQuote.classList.add("swap");
+  }
+}
+
+/* ---------------- 交互 ---------------- */
+function goLanding() {
+  landingDevice.classList.remove("flash");
+  void landingDevice.offsetWidth;
+  landingDevice.classList.add("flash");
+  const col = landingDevice.closest(".phone-col");
+  if (col && window.innerWidth < 860) col.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+cardWidget.addEventListener("click", e => {
+  const actEl = e.target.closest("[data-act]");
+  if (!actEl) return;
+  const act = actEl.dataset.act;
+  if (act === "land") goLanding();
+  else if (act === "restart") renderCardPlay();
+});
+
+hostBtn.addEventListener("click", goLanding);
+againBtn.addEventListener("click", initLanding);
+
+buddiesEl.addEventListener("click", e => {
+  const btn = e.target.closest("[data-buddy]");
+  if (!btn) return;
+  showBuddy(Number(btn.dataset.buddy));
+});
+
+/* ---------------- 启动 ---------------- */
+renderBuddies();
+initLanding();
+renderCardPlay();
+</script>
+</body>
+</html>

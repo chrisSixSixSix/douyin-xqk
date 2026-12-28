@@ -1,0 +1,28 @@
+{
+  "slug": "gummy-garden",
+  "name": "软糖花园",
+  "category": "game",
+  "subcategory": "casual",
+  "tags": [
+    "三消",
+    "休闲",
+    "可爱",
+    "软糖",
+    "小游戏"
+  ],
+  "description": "点两颗相邻软糖交换，三颗同款消除得分；12 步内挑战 600 分，落地页是 7×7 不限步数的悠闲花园和五位软糖伙伴。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "内容仅供娱乐参考。",
+  "license": "MIT"
+}
