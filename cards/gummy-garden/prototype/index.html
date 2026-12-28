@@ -208,18 +208,64 @@ body{
 .w-next.lg{padding:12px 40px;font-size:14px;letter-spacing:.12em}
 
 /* 结算态 */
-.g-result{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:2px;animation:riseIn .35s ease both}
-.gr-mascot{width:100px;height:100px;object-fit:contain;display:block;filter:drop-shadow(0 8px 12px rgba(190,120,145,.25));margin-top:-2px}
-.gr-eyebrow{margin:4px 0 0;font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:16px;letter-spacing:.05em;color:#6A3B52}
-.gr-stars{display:flex;align-items:center;gap:6px;margin-top:6px}
-.gr-stars .star{width:28px;height:28px}
+.g-result{flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:2px;animation:riseIn .35s ease both}
+.gr-card{
+  width:100%;box-sizing:border-box;position:relative;padding:9px 11px 9px;border-radius:18px;
+  background:linear-gradient(155deg,#FFFDF9 0%,var(--rsoft,#FFF3E8) 100%);
+  border:1.5px solid rgba(255,255,255,.96);
+  box-shadow:0 6px 16px rgba(160,110,130,.14);
+}
+.rk-bronze{--r1:#CF976F;--r2:#9E6442;--rglow:rgba(158,100,66,.30)}
+.rk-silver{--r1:#B7C5D3;--r2:#7F92A5;--rglow:rgba(127,146,165,.30)}
+.rk-gold{--r1:#F8C14A;--r2:#D98E1E;--rglow:rgba(217,142,30,.32)}
+.rk-platinum{--r1:#7ADBCF;--r2:#35A99C;--rglow:rgba(53,169,156,.30)}
+.rk-diamond{--r1:#90B8FF;--r2:#4E7EE9;--rglow:rgba(78,126,233,.32)}
+.rk-king{--r1:#FF9FBC;--r2:#D94F7A;--rglow:rgba(217,79,122,.34)}
+.gr-head{display:flex;align-items:center;gap:8px}
+.gr-mascot{flex:0 0 auto;width:58px;height:58px;object-fit:contain;display:block;filter:drop-shadow(0 4px 6px rgba(190,120,145,.22));margin:-2px -2px -2px -4px}
+.gr-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.gr-eyebrow{margin:0;font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:10.5px;line-height:1.3;letter-spacing:.01em;color:#6A3B52;white-space:nowrap}
+.gr-score{display:flex;align-items:baseline;gap:3px;margin-top:0}
+.gr-score b{font-family:"Baloo 2","Noto Sans SC",sans-serif;font-size:40px;line-height:1.02;font-weight:800;color:#E2557F}
+.gr-score span{font-size:11px;font-weight:700;color:#B18D9B}
+.gr-stars{display:flex;align-items:center;gap:3px;margin-top:0}
+.gr-stars .star{width:18px;height:18px}
 .gr-stars .star .fill{fill:#F3E3E8;stroke:#E5CBD5;stroke-width:1.1}
 .gr-stars .star.on .fill{fill:#FFCE5C;stroke:#F0A93C}
-.gr-score{display:flex;align-items:baseline;gap:4px;margin-top:0}
-.gr-score b{font-family:"Baloo 2","Noto Sans SC",sans-serif;font-size:54px;line-height:1.05;font-weight:800;color:#E2557F}
-.gr-score span{font-size:13px;font-weight:700;color:#B18D9B}
-.gr-note{margin:2px 0 0;font-size:10.5px;letter-spacing:.02em;color:#A98493;white-space:nowrap}
-.gr-btns{margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.rank-emblem{
+  flex:0 0 auto;width:84px;height:90px;border-radius:16px 16px 22px 22px;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;
+  background:linear-gradient(155deg,var(--r1),var(--r2));
+  box-shadow:0 8px 16px var(--rglow),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(70,25,45,.12);
+  animation:rankPop .5s cubic-bezier(.25,1.4,.45,1) both .12s;
+}
+.rank-emblem::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 44%);pointer-events:none}
+.re-crown{display:block;width:21px;height:21px;color:rgba(255,255,255,.96);filter:drop-shadow(0 1px 2px rgba(80,35,55,.25))}
+.re-crown svg{display:block;width:100%;height:100%;fill:currentColor}
+.re-name{display:block;font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:21px;line-height:1.15;letter-spacing:.08em;text-shadow:0 2px 4px rgba(80,35,55,.24);margin-top:1px}
+.re-label{display:block;font-size:8px;line-height:1.2;font-weight:700;letter-spacing:.14em;opacity:.9;margin-top:1px}
+.rk-king .rank-emblem{box-shadow:0 0 0 2.5px #FFE08A,0 8px 18px var(--rglow),inset 0 1px 0 rgba(255,255,255,.7)}
+.rk-king .re-crown{color:#FFE08A}
+.rank-ladder{display:grid;grid-template-columns:repeat(6,1fr);margin-top:9px;padding:0 1px}
+.rl-node{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:8.5px;line-height:1.3;font-weight:700;letter-spacing:.02em;color:#C4A5B2;white-space:nowrap}
+.rl-node::before{content:"";position:absolute;top:4px;left:-50%;width:100%;height:2px;background:#F0DEE5;z-index:-1}
+.rl-node:first-child::before{display:none}
+.rl-node i{display:block;width:9px;height:9px;border-radius:50%;background:#F0DEE5;border:1.5px solid #fff;box-shadow:0 0 0 1px #EBD5DE;box-sizing:border-box}
+.rl-node.done{color:var(--rink)}
+.rl-node.done i{background:var(--r2);box-shadow:0 0 0 1px var(--r1)}
+.rl-node.done::before,.rl-node.cur::before{background:var(--r1)}
+.rl-node.cur{color:var(--rink);font-weight:800}
+.rl-node.cur i{width:11px;height:11px;margin-top:-1px;background:var(--r2);box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--r1),0 0 8px var(--rglow)}
+.gr-bar{height:5px;border-radius:5px;background:#F5E4EA;margin-top:7px;overflow:hidden}
+.gr-bar i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,var(--r1),var(--r2));animation:rankFill .7s ease .25s forwards}
+.gr-progress{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px}
+.gr-next{font-size:10px;font-weight:700;letter-spacing:.01em;color:#7B4E63;white-space:nowrap}
+.gr-next b{font-family:"Baloo 2","Noto Sans SC",sans-serif;font-size:11px;font-weight:800;color:var(--rink)}
+.gr-pill{flex:0 0 auto;font-size:9px;line-height:1.2;font-weight:800;letter-spacing:.03em;padding:2px 7px;border-radius:10px;color:#fff;background:linear-gradient(135deg,#FFB3C8,#EE6C95);white-space:nowrap}
+.gr-pill.up{background:linear-gradient(135deg,#FFD36A,#F09A33);color:#7A4B12}
+.gr-pill.plain{background:#F6E8EE;color:#9C7385}
+.gr-note{margin:6px 0 0;font-size:10px;letter-spacing:.02em;color:#A98493;white-space:nowrap}
+.gr-btns{margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .gr-btns .w-link{padding:5px 2px}
 
 /* host footer button */
@@ -326,6 +372,8 @@ body{
 
 /* ---------- Motion ---------- */
 @keyframes scoreBump{0%{transform:scale(1)}45%{transform:scale(1.16)}100%{transform:scale(1)}}
+@keyframes rankPop{0%{transform:scale(.76) rotate(-6deg);opacity:0}65%{transform:scale(1.06) rotate(2deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes rankFill{from{width:0}to{width:var(--pct,0%)}}
 @keyframes starPop{0%{transform:scale(.4) rotate(-24deg);opacity:.2}70%{transform:scale(1.18) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
 @keyframes popOut{0%{transform:scale(1) rotate(0);opacity:1}55%{transform:scale(1.22) rotate(6deg);opacity:1}100%{transform:scale(.35) rotate(-14deg);opacity:0}}
 @keyframes popFlash{0%{opacity:.95;transform:scale(.7)}100%{opacity:0;transform:scale(1.35)}}
@@ -362,7 +410,7 @@ body{
   <header class="hero">
     <p class="eyebrow">抖音兴趣卡 · 高保真交互原型</p>
     <h1>软糖花园</h1>
-    <p class="sub">点两颗相邻软糖交换，三个同款就消掉 · 12 步挑战 600 分</p>
+    <p class="sub">点两颗相邻软糖交换，三个同款就消掉 · 12 步挑战 600 分 · 6 档软糖段位</p>
   </header>
 
   <section class="phones">
@@ -389,7 +437,7 @@ body{
         </div>
         <div class="notch"></div>
       </div>
-      <p class="phone-cap">Widget 343 × 436 · 6×6 棋盘 · 12 步挑战</p>
+      <p class="phone-cap">Widget 343 × 436 · 6×6 棋盘 · 12 步挑战 · 6 档段位</p>
     </div>
 
     <!-- ================= Phone 2 · 落地页 ================= -->
@@ -446,7 +494,7 @@ body{
     <div class="how-item">
       <span class="no">02</span>
       <h4>连消高分</h4>
-      <p>三颗 60 分、四颗 120 分、五颗及以上 220 分；软糖掉落后继续消除有连消倍数。12 步内拿到 600 分过关，1000、1400 分点亮更多星星。</p>
+      <p>三颗 60 分、四颗 120 分、五颗及以上 220 分；软糖掉落后继续消除有连消倍数。12 步内拿到 600 分过关，1000、1400 分点亮更多星星；结算按最终得分评定青铜到王者六档软糖段位，并记录最佳成绩。</p>
     </div>
     <div class="how-item">
       <span class="no">03</span>
@@ -484,7 +532,44 @@ const BUDDIES = [
 
 const CARD_CFG = { size: 6, moves: 12, goal: 600, thresholds: [600, 1000, 1400] };
 const DELAYS = { swap: 225, pop: 225, fall: 285 };
+const BEST_KEY = "gummy-garden-best-v1";
+/* 结算段位：按 12 步最终得分评定，每 300 分一档 */
+const RANKS = [
+  { key: "bronze",   name: "青铜", min: 0,    ink: "#8A5634", soft: "#FBF1E8" },
+  { key: "silver",   name: "白银", min: 300,  ink: "#5E7285", soft: "#F2F6FA" },
+  { key: "gold",     name: "黄金", min: 600,  ink: "#9B6612", soft: "#FFF6DF" },
+  { key: "platinum", name: "铂金", min: 900,  ink: "#1E7D74", soft: "#E9F8F5" },
+  { key: "diamond",  name: "钻石", min: 1200, ink: "#365FB8", soft: "#EDF3FF" },
+  { key: "king",     name: "王者", min: 1500, ink: "#B43A62", soft: "#FFEDF3" }
+];
+const CROWN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.1 8.5c.4-.2.9-.1 1.2.2l3.1 2.6 3.6-5.2c.5-.7 1.5-.7 2 0l3.6 5.2 3.1-2.6c.3-.3.8-.4 1.2-.2.4.2.6.6.5 1.1l-1.5 8.2c-.1.7-.7 1.2-1.5 1.2H5.6c-.8 0-1.4-.5-1.5-1.2L2.6 9.6c-.1-.5.1-.9.5-1.1z"/><circle cx="12" cy="3.6" r="1.5"/><circle cx="2.9" cy="7.7" r="1.2"/><circle cx="21.1" cy="7.7" r="1.2"/></svg>';
 const STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 2.8c.36 0 .69.2.85.52l2.42 4.9 5.4.79c.72.1 1.01 1 .49 1.5l-3.91 3.82.92 5.38c.12.72-.63 1.27-1.28.93L12 17.99l-4.89 2.65c-.65.34-1.4-.21-1.28-.93l.92-5.38-3.91-3.82c-.52-.5-.23-1.4.49-1.5l5.4-.79 2.42-4.9c.16-.32.49-.52.85-.52z"/></svg>';
+
+function rankIndexFor(score) {
+  let idx = 0;
+  for (let i = 0; i < RANKS.length; i++) if (score >= RANKS[i].min) idx = i;
+  return idx;
+}
+function rankFor(score) {
+  return RANKS[rankIndexFor(score)];
+}
+function readBest() {
+  try {
+    const raw = localStorage.getItem(BEST_KEY);
+    if (!raw) return null;
+    const data = JSON.parse(raw);
+    const score = typeof data === "number" ? data : data && data.score;
+    if (!Number.isFinite(score) || score < 0) return null;
+    return { score: Math.floor(score) };
+  } catch (e) {
+    return null;
+  }
+}
+function writeBest(score) {
+  try {
+    localStorage.setItem(BEST_KEY, JSON.stringify({ score, rank: rankFor(score).key }));
+  } catch (e) {}
+}
 
 const wait = ms => new Promise(res => setTimeout(res, ms));
 const seedParam = new URLSearchParams(location.search).get("seed");
@@ -1031,6 +1116,8 @@ function renderCardPlay() {
   window.cardGame = cardGame;
   updateCardHud(cardGame.getState());
 }
+window.gummyRanks = RANKS;
+window.gummyRankFor = rankFor;
 
 function updateCardHud(st) {
   const scoreEl = document.getElementById("cScore");
@@ -1057,24 +1144,61 @@ function updateCardHud(st) {
 function showCardResult(st) {
   const win = st.score >= CARD_CFG.goal;
   const stars = CARD_CFG.thresholds.filter(t => st.score >= t).length;
+  const rankIdx = rankIndexFor(st.score);
+  const rank = RANKS[rankIdx];
+  const next = RANKS[rankIdx + 1] || null;
+  const prevBest = readBest();
+  const newBest = !prevBest || st.score > prevBest.score;
+  const promoted = newBest && prevBest != null && rankIdx > rankIndexFor(prevBest.score);
+  if (newBest) writeBest(st.score);
+
   cardWidget.dataset.state = "result";
-  cardWidget.setAttribute("aria-label", win ? `过关，得分 ${st.score}` : `挑战结束，得分 ${st.score}`);
+  cardWidget.dataset.rank = rank.key;
+  cardWidget.setAttribute("aria-label", `${win ? "过关" : "挑战结束"}，${rank.name}段位，得分 ${st.score}`);
   const starHtml = CARD_CFG.thresholds.map((_, i) =>
     `<span class="star ${i < stars ? "on pop" : ""}" style="--d:${(0.15 + i * 0.14).toFixed(2)}s">${STAR_SVG}</span>`
   ).join("");
+  const ladderHtml = RANKS.map((rk, i) => {
+    const cls = i === rankIdx ? "cur" : i < rankIdx ? "done" : "";
+    return `<span class="rl-node ${cls}"><i></i>${rk.name}</span>`;
+  }).join("");
+  const gap = next ? next.min - st.score : 0;
+  const nextHtml = next
+    ? `距 <b>${next.name}</b> 还差 <b>${gap}</b> 分`
+    : `已达最高段位 · <b>${rank.name}</b>`;
+  const pct = next ? Math.max(6, Math.min(100, Math.round(((st.score - rank.min) / (next.min - rank.min)) * 100))) : 100;
+  const recordText = promoted ? "升段啦！" : newBest ? "新纪录！" : `最佳 ${prevBest.score}`;
+  const recordCls = promoted ? " up" : newBest ? "" : " plain";
+  const eyebrow = win ? "目标达成！花园亮起来啦" : "步数用完啦，差一点点";
+
   cardWidget.innerHTML = `
     <div class="w-top">
       <span class="w-brand"><i class="leaf"></i>软糖花园</span>
       <span class="w-pill">${win ? "过关啦" : "再试一次"}</span>
     </div>
     <div class="g-result">
-      <img class="gr-mascot" src="assets/mascot-bunny.png" alt="园丁小兔" draggable="false">
-      <p class="gr-eyebrow">${win ? "目标达成！花园亮起来啦" : "步数用完啦，差一点点"}</p>
-      <div class="gr-stars">${starHtml}</div>
-      <div class="gr-score"><b>${st.score}</b><span>分</span></div>
-      <p class="gr-note">${win
-        ? `最高连消 ×${st.bestCombo} · 消掉 ${st.cleared} 颗软糖`
-        : `目标 ${CARD_CFG.goal} 分 · 还差 ${CARD_CFG.goal - st.score} 分`}</p>
+      <div class="gr-card rk-${rank.key}" style="--rink:${rank.ink};--rsoft:${rank.soft}">
+        <div class="gr-head">
+          <img class="gr-mascot" src="assets/mascot-bunny.png" alt="园丁小兔" draggable="false">
+          <div class="gr-main">
+            <p class="gr-eyebrow">${eyebrow}</p>
+            <div class="gr-score"><b>${st.score}</b><span>分</span></div>
+            <div class="gr-stars">${starHtml}</div>
+          </div>
+          <div class="rank-emblem" aria-label="软糖段位 ${rank.name}">
+            <span class="re-crown">${CROWN_SVG}</span>
+            <b class="re-name">${rank.name}</b>
+            <span class="re-label">软糖段位</span>
+          </div>
+        </div>
+        <div class="rank-ladder">${ladderHtml}</div>
+        <div class="gr-bar"><i style="--pct:${pct}%"></i></div>
+        <div class="gr-progress">
+          <span class="gr-next">${nextHtml}</span>
+          <span class="gr-pill${recordCls}">${recordText}</span>
+        </div>
+      </div>
+      <p class="gr-note">最高连消 ×${st.bestCombo} · 消掉 ${st.cleared} 颗软糖</p>
       <div class="gr-btns">
         <button class="w-next lg" type="button" data-act="restart">再玩一局</button>
         <button class="w-link" type="button" data-act="land">去花园逛逛 →</button>

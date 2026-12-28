@@ -49,8 +49,8 @@
 <td width="50%" align="center">
 <b>04-</b> <strong>软糖花园</strong><br>
 <sub>游戏 · 休闲 · 可爱三消</sub><br><br>
-<a href="#gummy-garden"><img src="assets/readme/gummy-garden.gif" alt="软糖花园：点两颗相邻软糖交换，三颗同款消除得分，12 步挑战 600 分" width="100%"></a><br>
-<b>点选交换 · 连消得分 · 7×7 悠闲花园</b>
+<a href="#gummy-garden"><img src="assets/readme/gummy-garden.gif" alt="软糖花园：点两颗相邻软糖交换，三颗同款消除得分，12 步挑战 600 分并评定六档软糖段位" width="100%"></a><br>
+<b>点选交换 · 连消得分 · 六档软糖段位</b>
 </td>
 </tr>
 </table>
@@ -162,7 +162,7 @@ node tools/publish-doctor.mjs today-fortune-stick
 | [今日运势签](#today-fortune-stick) | 娱乐 `fun` / 抽签 `draw` | `prototype` | 点签筒摇出今日签，落地页看签诗、宜忌、幸运色和幸运数字 |
 | [一词一会](#word-quiz) | 学习 `study` / 语言学习 `language` | `prototype` | 看英文选中文释义，即时判定对错，10 题一组结算 |
 | [每日一句日语](#jp-daily-phrase) | 学习 `study` / 语言学习 `language` | `prototype` | 听日语日常用语发音选中文意思，四选一即时判定，10 句一组结算 |
-| [软糖花园](#gummy-garden) | 游戏 `game` / 休闲 `casual` | `prototype` | 点两颗相邻软糖交换三连消除，12 步挑战 600 分，落地页 7×7 不限步数 |
+| [软糖花园](#gummy-garden) | 游戏 `game` / 休闲 `casual` | `prototype` | 点两颗相邻软糖交换三连消除，12 步挑战 600 分，结算评定青铜到王者六档段位 |
 
 每张卡的目录结构一致：
 
@@ -258,11 +258,12 @@ node tools/publish-doctor.mjs today-fortune-stick
 
 ### 04 · 软糖花园
 
-> 点两颗相邻软糖交换，三个同款就消掉 · 12 步挑战 600 分
+> 点两颗相邻软糖交换，三个同款就消掉 · 12 步挑战 600 分 · 六档软糖段位
 
-可爱风三消小游戏。卡面是 6×6 软糖棋盘，点两颗相邻软糖交换，凑成三连消除；12 步内挑战 600 分，落地页是 7×7 不限步数的悠闲花园和五位软糖伙伴。
+可爱风三消小游戏。卡面是 6×6 软糖棋盘，点两颗相邻软糖交换，凑成三连消除；12 步内挑战 600 分，结算按得分评定青铜到王者的六档软糖段位并记录最佳成绩；落地页是 7×7 不限步数的悠闲花园和五位软糖伙伴。
 
 - **玩法**：卡面点一颗软糖、再点相邻一颗交换，横向或纵向凑成 3 个同款才消除；换不成不扣步数，软糖会晃一晃弹回去。每次有效交换扣 1 步，共 12 步，三连 60 分、四连 120 分、五连及以上 220 分，连锁消除按第 n 次 ×n 累加，600 / 1000 / 1400 分点亮 1 / 2 / 3 颗星；步数用完后结算，可「再玩一局」。
+- **段位与纪录**：青铜 0 / 白银 300 / 黄金 600 / 铂金 900 / 钻石 1200 / 王者 1500 分，每 300 分一档；结算展示段位徽章、六档段位阶梯、当前段进度条与距下一段差值，本地保存最佳成绩，刷新纪录提示「新纪录！」，跨段刷新提示「升段啦！」。
 - **落地页**：7×7 不限步数的悠闲花园，显示得分、最高连消、已消软糖；点五位花园伙伴（草莓糖糖、柠檬噗噗、薄荷凉凉、蓝莓啵啵、蜜桃软软）查看悄悄话，底部「重新开始」重置棋盘。
 - **设计**：奶油白 `#FFFBF4` × 糖霜粉 `#FF9DB9` / `#E2557F` × 薄荷绿 `#DFF3E8` × 莓果紫 `#6A3B52` × 星星黄 `#FFCE5C`；标题与品牌用站酷快乐体，数字用 Baloo 2，正文用 Noto Sans SC；5 颗软糖与园丁小兔为透明底 3D 黏土软糖风贴纸；卡面棋子 47×47、落地页棋子 45×45，棋盘位于 Widget 中下部。
 - **合规**：纯休闲计分玩法，没有押注、筹码、交易、兑换；落地页带「内容仅供娱乐参考」声明。
@@ -275,8 +276,8 @@ node tools/publish-doctor.mjs today-fortune-stick
 
 | 消除得分 | 过关结算 |
 |:---:|:---:|
-| <a href="cards/gummy-garden/preview/03-消除得分.png"><img src="cards/gummy-garden/preview/03-消除得分.png" alt="软糖花园消除得分：三颗草莓软糖消除，飘出 +60，剩余 11 步，得分 60" width="360"></a> | <a href="cards/gummy-garden/preview/04-过关结算.png"><img src="cards/gummy-garden/preview/04-过关结算.png" alt="软糖花园过关结算：园丁小兔、三颗星、1620 分、最高连消 ×3，可再玩一局或去花园逛逛" width="360"></a> |
-| 三连消除 · 飘分 +60 · 剩 11 步 | 过关结算 · 三星 · 1620 分 |
+| <a href="cards/gummy-garden/preview/03-消除得分.png"><img src="cards/gummy-garden/preview/03-消除得分.png" alt="软糖花园消除得分：三颗草莓软糖消除，飘出 +60，剩余 11 步，得分 60" width="360"></a> | <a href="cards/gummy-garden/preview/04-过关结算.png"><img src="cards/gummy-garden/preview/04-过关结算.png" alt="软糖花园过关结算：王者段位徽章、六档段位阶梯、三颗星、1620 分、最高连消 ×3 与新纪录提示，可再玩一局或去花园逛逛" width="360"></a> |
+| 三连消除 · 飘分 +60 · 剩 11 步 | 过关结算 · 王者段位 · 三星 · 1620 分 |
 
 **文件**：[可交互原型](cards/gummy-garden/prototype/index.html) · [卡片说明](cards/gummy-garden/README.md) · [元数据](cards/gummy-garden/card.json) · [预览截图](cards/gummy-garden/preview/)
 
