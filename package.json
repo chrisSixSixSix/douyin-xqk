@@ -1,0 +1,16 @@
+{
+  "name": "douyin-xqk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "抖音兴趣卡开源作品集：多卡管理 + 高保真原型 + 发布教程与工具",
+  "license": "MIT",
+  "scripts": {
+    "new": "node tools/new-card.mjs",
+    "gallery": "node tools/build-gallery.mjs",
+    "doctor": "node tools/publish-doctor.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

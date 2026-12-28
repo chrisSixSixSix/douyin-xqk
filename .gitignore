@@ -1,0 +1,19 @@
+# 依赖 / 系统文件
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+
+# 临时产物
+.tmp/
+
+# 官方兴趣卡工程的本地沙盒绑定（含账号 / 项目信息，不随仓库开源）
+**/.dycard/
+dycard.json
+
+# 密钥与本地配置
+.env
+.env.*
+!.env.example
+*.key
+config-creator.json

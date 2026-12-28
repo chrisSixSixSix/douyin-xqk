@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>今日运势签 · 抖音兴趣卡交互原型</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Ma+Shan+Zheng&amp;family=Noto+Serif+SC:wght@400;600;700;900&amp;display=swap"/>
+<style>
+/* =========================================================
+   今日运势签 · 抖音兴趣卡高保真交互原型
+   左侧：Feed 卡面（343×436） 右侧：落地页（375×812）
+   ========================================================= */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(900px 620px at 12% -4%, rgba(126,42,28,.42), transparent 62%),
+    radial-gradient(1000px 720px at 88% 4%, rgba(197,152,74,.16), transparent 60%),
+    radial-gradient(800px 800px at 50% 110%, rgba(84,32,22,.35), transparent 62%),
+    #0f0b09;
+  color:#f2e6d0;
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  overflow-x:hidden;
+  padding:52px 24px 56px;
+  -webkit-font-smoothing:antialiased;
+}
+.bg-glyph{
+  position:fixed;right:-70px;top:10px;z-index:0;pointer-events:none;user-select:none;
+  font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-size:560px;line-height:1;
+  color:rgba(216,177,90,.045);
+}
+.stage{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;margin-bottom:42px}
+.eyebrow{margin:0 0 14px;font-size:12px;letter-spacing:.42em;color:#c9a45e;font-weight:600}
+.hero h1{
+  margin:0;font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-weight:400;
+  font-size:clamp(56px,7.4vw,88px);line-height:1.05;letter-spacing:.05em;
+  background:linear-gradient(180deg,#fff3d4 0%,#f1cf8a 46%,#c7923e 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 8px 28px rgba(196,132,52,.28));
+}
+.hero .sub{margin:16px 0 0;font-size:13.5px;letter-spacing:.2em;color:rgba(242,230,208,.6)}
+
+/* ---------- Phones row ---------- */
+.phones{
+  display:flex;justify-content:center;align-items:flex-start;gap:64px;flex-wrap:wrap;
+}
+.phone-col{display:flex;flex-direction:column;align-items:center}
+.phone-label{
+  display:flex;align-items:center;gap:8px;margin-bottom:16px;
+  font-size:12.5px;letter-spacing:.18em;color:#d9c49a;
+}
+.phone-label .dot{width:6px;height:6px;border-radius:50%;background:#d8b15a;box-shadow:0 0 12px #d8b15a}
+.device{
+  position:relative;padding:10px;border-radius:50px;
+  background:linear-gradient(145deg,#3a322c,#1a1411 55%,#0a0706);
+  box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,236,200,.13),inset 0 0 0 4px rgba(0,0,0,.55);
+}
+.screen{
+  position:relative;width:375px;height:812px;border-radius:40px;overflow:hidden;background:#14100e;
+}
+.notch{
+  position:absolute;top:22px;left:50%;transform:translateX(-50%);
+  width:96px;height:24px;border-radius:14px;background:#060404;z-index:30;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);
+}
+.phone-cap{margin:16px 0 0;font-size:12px;letter-spacing:.06em;color:rgba(242,230,208,.42)}
+
+/* ---------- Status bar ---------- */
+.statusbar{
+  position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;
+  padding:16px 26px 0;font-size:12px;font-weight:600;letter-spacing:.02em;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color:rgba(255,246,228,.88);
+}
+.statusbar .sb-right{display:flex;align-items:center;gap:5px;letter-spacing:0}
+.statusbar .bar{display:inline-block;width:16px;height:9px;border-radius:2.5px;border:1px solid currentColor;position:relative;opacity:.85}
+.statusbar .bar::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:9px;background:currentColor;border-radius:1px}
+.statusbar.dark{color:#3d2c1e}
+
+/* =========================================================
+   Phone 1 · Feed 卡面
+   ========================================================= */
+.feed-screen{background:#1a1310 url("assets/bg-night.jpg") center/cover no-repeat}
+.feed-screen::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(8,6,5,.6) 0%,rgba(8,6,5,.22) 30%,rgba(8,6,5,.42) 66%,rgba(8,6,5,.92) 100%);
+}
+.host-head{
+  position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;
+  padding:18px 22px 0;
+}
+.host-title{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;letter-spacing:.10em;color:#f7ecd6}
+.host-title .avatar{
+  width:24px;height:24px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#f4d491,#8a5820 72%);
+  box-shadow:0 0 0 1px rgba(255,235,190,.35),0 0 14px rgba(244,208,136,.35);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:"Ma Shan Zheng",serif;font-size:13px;color:#3b2109;
+}
+.host-more{
+  font-size:10.5px;letter-spacing:.08em;color:rgba(255,246,228,.52);
+  border:1px solid rgba(255,246,228,.16);padding:4px 10px;border-radius:20px;background:rgba(0,0,0,.22);
+}
+
+/* --- 卡面 Widget 本体 --- */
+.card-widget{
+  position:absolute;z-index:8;left:50%;top:116px;transform:translateX(-50%);
+  width:343px;height:436px;border-radius:12px;overflow:hidden;cursor:pointer;
+  border:1px solid rgba(216,177,90,.42);
+  background:
+    radial-gradient(120% 78% at 50% 16%,rgba(186,82,44,.34) 0%,rgba(120,46,26,.14) 40%,rgba(20,12,10,0) 70%),
+    radial-gradient(90% 60% at 50% 105%,rgba(122,84,30,.22),transparent 70%),
+    linear-gradient(180deg,#261613 0%,#1a100d 52%,#120b09 100%);
+  box-shadow:0 26px 60px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,238,200,.06),inset 0 0 60px rgba(0,0,0,.5);
+  user-select:none;
+}
+.card-widget::before{ /* 顶部细金线 */
+  content:"";position:absolute;left:18px;right:18px;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(240,205,130,.7),transparent);
+}
+.card-widget[data-state="idle"]{cursor:pointer}
+.card-widget[data-state="result"]{cursor:default}
+
+.w-top{
+  position:absolute;top:14px;left:16px;right:16px;z-index:6;
+  display:flex;justify-content:space-between;align-items:center;pointer-events:none;
+}
+.w-brand{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.24em;color:rgba(244,222,178,.86);font-weight:600}
+.w-brand i{display:block;width:5px;height:5px;background:#d8b15a;transform:rotate(45deg);box-shadow:0 0 8px rgba(216,177,90,.8)}
+.w-tag{
+  font-size:10px;letter-spacing:.14em;color:rgba(244,228,196,.62);
+  border:1px solid rgba(216,177,90,.32);border-radius:20px;padding:3px 9px;background:rgba(0,0,0,.2);
+}
+
+/* idle / shaking stage */
+.tube-stage{position:absolute;left:0;right:0;top:34px;bottom:46px;display:flex;align-items:center;justify-content:center}
+.halo{
+  position:absolute;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(246,208,120,.36) 0%,rgba(246,208,120,.13) 38%,rgba(246,208,120,0) 68%);
+  animation:haloPulse 3.2s ease-in-out infinite;
+}
+.halo.strong{animation:haloPulse .55s ease-in-out infinite}
+.tube{
+  position:relative;height:266px;width:auto;display:block;
+  filter:drop-shadow(0 18px 22px rgba(0,0,0,.58));
+  animation:floaty 3.8s ease-in-out infinite;pointer-events:none;
+}
+.tube-stage.is-shaking .tube{animation:tubeShake .95s cubic-bezier(.36,.07,.19,.97) both}
+.tap-hint{
+  position:absolute;left:0;right:0;bottom:16px;margin:0;z-index:6;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:12.5px;letter-spacing:.16em;color:rgba(248,228,186,.9);
+}
+.tap-hint::before{
+  content:"";width:12px;height:12px;border-radius:50%;border:1px solid rgba(248,228,186,.65);
+  box-shadow:0 0 0 0 rgba(248,228,186,.35);animation:ping 1.8s ease-out infinite;
+}
+.sp{position:absolute;width:4px;height:4px;border-radius:50%;background:#f4d489;opacity:.6;box-shadow:0 0 8px #f4d489;animation:drift 4s ease-in-out infinite}
+.sp1{left:20%;top:34%}
+.sp2{right:18%;top:26%;animation-delay:.9s;width:3px;height:3px}
+.sp3{left:28%;top:64%;animation-delay:1.7s;width:3px;height:3px}
+.sp4{right:25%;top:60%;animation-delay:2.4s}
+
+/* result state */
+.w-result{position:absolute;inset:0;display:flex;flex-direction:column;padding:38px 20px 16px;animation:riseIn .45s ease both}
+.res-main{display:flex;flex-direction:column;align-items:center}
+.res-head{display:flex;align-items:center;gap:10px}
+.seal{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:"Ma Shan Zheng","Noto Serif SC",serif;color:#c23a2f;letter-spacing:.08em;line-height:1;
+  border:2px solid #c23a2f;border-radius:6px;padding:4px 8px;font-size:19px;
+  transform:rotate(-5deg);background:rgba(194,58,47,.06);
+  box-shadow:inset 0 0 0 1px rgba(194,58,47,.22);
+}
+.seal.sm{font-size:15px;padding:2px 6px;border-width:1.5px;border-radius:4px}
+.res-no{font-size:10.5px;letter-spacing:.18em;color:rgba(245,228,194,.55)}
+.res-title{
+  margin:10px 0 6px;font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-weight:400;
+  font-size:50px;line-height:1.12;letter-spacing:.05em;
+  background:linear-gradient(180deg,#fff0cc 8%,#ecc57a 60%,#c8933d 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 14px rgba(190,120,40,.35));
+}
+.res-poem p{margin:0;text-align:center;font-size:12.5px;line-height:1.95;letter-spacing:.10em;color:rgba(246,230,200,.82)}
+.res-tags{display:flex;gap:8px;margin-top:12px}
+.chip{
+  font-size:10.5px;letter-spacing:.08em;padding:4px 10px;border-radius:20px;
+  border:1px solid rgba(216,177,90,.28);color:rgba(246,232,206,.86);background:rgba(0,0,0,.2);
+}
+.chip.good{color:#f6d79c;border-color:rgba(216,177,90,.5)}
+.chip.bad{color:#c9bdb0;border-color:rgba(200,190,175,.22)}
+.res-actions{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:6px}
+.btn-land{
+  border:none;cursor:pointer;font-family:inherit;font-size:14px;letter-spacing:.16em;font-weight:700;
+  color:#2a1608;padding:11px 36px;border-radius:26px;
+  background:linear-gradient(135deg,#f8dc99,#d3a44f);
+  box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.btn-land:active{transform:translateY(1px)}
+.btn-again{
+  background:none;border:none;cursor:pointer;font-family:inherit;
+  font-size:11.5px;letter-spacing:.14em;color:rgba(244,226,194,.66);
+  padding:4px 8px;text-decoration:underline;text-underline-offset:4px;
+  text-decoration-color:rgba(244,226,194,.3);
+}
+
+/* host footer button */
+.host-foot{position:absolute;left:0;right:0;bottom:44px;z-index:6;display:flex;justify-content:center}
+.host-btn{
+  border:none;cursor:pointer;font-family:inherit;font-weight:700;
+  font-size:14.5px;letter-spacing:.16em;color:#20130a;
+  padding:12px 46px;border-radius:26px;
+  background:linear-gradient(135deg,#f6d996,#d2a24c);
+  box-shadow:0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.host-btn:active{transform:translateY(1px)}
+
+/* =========================================================
+   Phone 2 · 落地页
+   ========================================================= */
+.landing-screen{
+  display:flex;flex-direction:column;
+  background:#efe5d1 url("assets/bg-paper.jpg") center/cover no-repeat;
+}
+.landing-head{
+  position:relative;z-index:4;display:flex;justify-content:space-between;align-items:baseline;
+  padding:14px 22px 10px;flex:0 0 auto;
+}
+.lh-brand{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:700;letter-spacing:.16em;color:#3a2a1f}
+.lh-brand::before{content:"";width:7px;height:7px;background:#b5322a;transform:rotate(45deg);box-shadow:0 0 0 3px rgba(181,50,42,.12)}
+.lh-note{font-size:10.5px;letter-spacing:.08em;color:#8d7458}
+.scroll{
+  flex:1 1 auto;min-height:0;overflow-y:auto;padding:2px 16px 12px;
+  scrollbar-width:none;
+}
+.scroll::-webkit-scrollbar{display:none}
+
+.sign-paper{
+  position:relative;border-radius:6px;padding:20px 18px 16px;
+  background:linear-gradient(180deg,rgba(255,252,244,.92),rgba(252,245,232,.86));
+  border:1px solid rgba(160,120,62,.45);
+  box-shadow:0 18px 40px rgba(60,38,20,.2),inset 0 0 0 1px rgba(255,255,255,.55);
+}
+.sign-paper::before{
+  content:"";position:absolute;inset:6px;border:1px solid rgba(180,136,68,.32);border-radius:3px;
+  pointer-events:none;
+}
+.sign-paper.swap{animation:paperSwap .55s ease both}
+.paper-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start}
+.paper-top .seal{font-size:27px;padding:5px 10px;border-radius:6px;transform:rotate(-6deg)}
+.paper-meta{
+  display:flex;flex-direction:column;align-items:flex-end;gap:2px;
+  font-size:11px;letter-spacing:.16em;color:#8a6f52;line-height:1.6;
+}
+.paper-meta em{font-style:normal}
+.sign-title{
+  position:relative;z-index:1;margin:14px 0 2px;text-align:center;
+  font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-weight:400;
+  font-size:50px;line-height:1.15;letter-spacing:.05em;color:#241812;
+}
+.title-rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0 8px;color:#a97c3e}
+.title-rule span{display:block;width:58px;height:1px;background:linear-gradient(90deg,transparent,#b98f52)}
+.title-rule span:last-child{transform:scaleX(-1)}
+.title-rule i{font-style:normal;font-size:10.5px;letter-spacing:.32em;padding-left:.32em}
+
+.poem{
+  display:flex;flex-direction:row-reverse;justify-content:center;gap:22px;
+  padding:8px 0 10px;min-height:206px;
+}
+.poem p{
+  margin:0;writing-mode:vertical-rl;text-orientation:upright;
+  font-size:19px;line-height:1.2;letter-spacing:.34em;font-weight:600;color:#2c1e15;
+}
+
+.read{margin-top:4px;padding-top:12px;border-top:1px dashed rgba(150,110,60,.38)}
+.read h3{
+  margin:0 0 7px;display:flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:700;letter-spacing:.3em;color:#9a6a34;
+}
+.read h3::before{content:"";width:5px;height:5px;background:#b5322a;transform:rotate(45deg)}
+.read p{margin:0;font-size:14px;line-height:1.95;letter-spacing:.02em;color:#3a2a1e;text-align:justify}
+
+.dos{margin-top:13px;display:flex;flex-direction:column;gap:8px}
+.do-row{display:flex;align-items:center;gap:10px}
+.tag{
+  flex:0 0 auto;width:25px;height:25px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:#fff8ef;
+}
+.tag.good{background:#b0452f;box-shadow:0 4px 10px rgba(176,69,47,.25)}
+.tag.bad{background:#4c5c54;box-shadow:0 4px 10px rgba(76,92,84,.22)}
+.tagvals{display:flex;gap:8px;flex-wrap:wrap}
+.tagvals span{
+  font-size:12.5px;padding:4px 11px;border-radius:20px;letter-spacing:.06em;color:#4a3624;
+  border:1px solid rgba(150,110,60,.32);background:rgba(255,255,255,.45);
+}
+
+.luck-row{
+  margin-top:15px;padding-top:13px;border-top:1px dashed rgba(150,110,60,.38);
+  display:flex;align-items:center;
+}
+.luck-cell{flex:1;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#4a3624;min-width:0}
+.lk-label{font-size:10.5px;letter-spacing:.18em;color:#9a6a34;white-space:nowrap}
+.swatch{
+  flex:0 0 auto;width:16px;height:16px;border-radius:50%;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 0 0 2px #fff;
+}
+.lk-num{font-size:23px;font-weight:800;line-height:1;color:#b0452f}
+.luck-divider{width:1px;height:22px;background:rgba(150,110,60,.3);margin:0 14px}
+.disclaimer{margin:13px 0 0;text-align:center;font-size:10.5px;letter-spacing:.05em;color:#9d876d}
+
+.landing-bar{
+  flex:0 0 auto;display:flex;justify-content:center;padding:8px 22px 26px;
+  background:linear-gradient(180deg,rgba(247,238,222,0) 0%,rgba(247,238,222,.94) 38%);
+}
+.again-btn{
+  border:none;cursor:pointer;font-family:inherit;font-weight:700;
+  font-size:15px;letter-spacing:.22em;padding-left:.22em;color:#fdf3df;
+  padding:13px 46px;border-radius:30px;
+  background:linear-gradient(135deg,#b23829,#7e1e19);
+  box-shadow:0 12px 26px rgba(120,30,24,.36),inset 0 1px 0 rgba(255,255,255,.22);
+}
+.again-btn:active{transform:translateY(1px)}
+
+/* flash when navigating to landing */
+.device.flash{animation:flashRing 1.1s ease}
+@keyframes flashRing{
+  0%{box-shadow:0 0 0 0 rgba(240,205,130,.7),0 40px 90px rgba(0,0,0,.62)}
+  100%{box-shadow:0 0 0 24px rgba(240,205,130,0),0 40px 90px rgba(0,0,0,.62)}
+}
+
+/* ---------- How-to strip ---------- */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1080px;margin:50px auto 0}
+.how-item{
+  border:1px solid rgba(216,177,90,.18);border-radius:14px;padding:18px 20px;
+  background:linear-gradient(180deg,rgba(255,240,210,.05),rgba(255,240,210,.015));
+}
+.how-item .no{
+  font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-size:26px;line-height:1;color:#d8b15a;
+}
+.how-item h4{margin:6px 0 6px;font-size:15px;letter-spacing:.1em;color:#f3e6cf;font-weight:700}
+.how-item p{margin:0;font-size:12.5px;line-height:1.85;color:rgba(242,230,208,.56)}
+.footnote{margin:30px auto 0;text-align:center;font-size:11.5px;letter-spacing:.08em;color:rgba(242,230,208,.34)}
+
+/* ---------- Motion ---------- */
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-7px) rotate(1.2deg)}}
+@keyframes tubeShake{
+  0%{transform:translateX(0) rotate(0)}
+  10%{transform:translateX(-5px) rotate(-8deg) scale(.985)}
+  22%{transform:translateX(5px) rotate(7deg) scale(.985)}
+  36%{transform:translateX(-4px) rotate(-6deg)}
+  50%{transform:translateX(4px) rotate(5deg)}
+  64%{transform:translateX(-3px) rotate(-3.5deg)}
+  78%{transform:translateX(2px) rotate(2deg)}
+  90%{transform:translateX(-1px) rotate(-.8deg)}
+  100%{transform:translateX(0) rotate(0)}
+}
+@keyframes haloPulse{0%,100%{opacity:.78;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(248,228,186,.4)}100%{box-shadow:0 0 0 9px rgba(248,228,186,0)}}
+@keyframes drift{0%,100%{transform:translateY(0);opacity:.22}50%{transform:translateY(-14px);opacity:.85}}
+@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes paperSwap{0%{opacity:.2;transform:translateY(8px) scale(.995)}100%{opacity:1;transform:none}}
+
+@media (max-width:1040px){
+  .phones{gap:40px}
+  .how{grid-template-columns:1fr;max-width:640px}
+}
+@media (max-width:860px){
+  .phones{flex-direction:column;align-items:center;gap:46px}
+  .bg-glyph{display:none}
+}
+@media (max-width:430px){
+  body{padding:34px 8px 40px}
+  .hero h1{font-size:52px}
+  .device{zoom:.86}
+  .phone-cap{margin-top:8px}
+}
+</style>
+</head>
+<body>
+<div class="bg-glyph" aria-hidden="true">签</div>
+
+<main class="stage">
+  <header class="hero">
+    <p class="eyebrow">抖音兴趣卡 · 高保真交互原型</p>
+    <h1>今日运势签</h1>
+    <p class="sub">轻点签筒，摇出今天的小确幸 · 纯娱乐，图个好心情</p>
+  </header>
+
+  <section class="phones">
+    <!-- ================= Phone 1 · 卡面 ================= -->
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>卡面 · Feed 信息流</div>
+      <div class="device" id="cardDevice">
+        <div class="screen feed-screen">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span class="sb-right"><span>5G</span><span class="bar"></span></span>
+          </div>
+
+          <div class="host-head">
+            <div class="host-title"><span class="avatar">签</span>今日运势签</div>
+            <div class="host-more">不感兴趣</div>
+          </div>
+
+          <div class="card-widget" id="cardWidget" data-state="idle" role="button" aria-label="点一下签筒，摇出今日签"></div>
+
+          <div class="host-foot">
+            <button class="host-btn" id="hostBtn">查看今日签</button>
+          </div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <p class="phone-cap">Widget 343 × 436 · 小档 343 × 300 自动收敛</p>
+    </div>
+
+    <!-- ================= Phone 2 · 落地页 ================= -->
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>落地页 · 完整解签</div>
+      <div class="device" id="landingDevice">
+        <div class="screen landing-screen" id="landingScreen">
+          <div class="statusbar dark">
+            <span>9:41</span>
+            <span class="sb-right"><span>5G</span><span class="bar"></span></span>
+          </div>
+          <div class="landing-head">
+            <span class="lh-brand">今日运势签</span>
+            <span class="lh-note">纯娱乐 · 图个好心情</span>
+          </div>
+
+          <div class="scroll" id="landingScroll">
+            <article class="sign-paper" id="signPaper">
+              <div class="paper-top">
+                <div class="seal" id="lSeal">上上签</div>
+                <div class="paper-meta">
+                  <span id="lNo">第 01 签</span>
+                  <span id="lDate">12月28日</span>
+                </div>
+              </div>
+
+              <h2 class="sign-title" id="lTitle">喜从天降</h2>
+              <div class="title-rule"><span></span><i>签</i><span></span></div>
+
+              <div class="poem" id="lPoem"></div>
+
+              <section class="read">
+                <h3>解签</h3>
+                <p id="lRead"></p>
+              </section>
+
+              <section class="dos">
+                <div class="do-row"><span class="tag good">宜</span><div class="tagvals" id="lGood"></div></div>
+                <div class="do-row"><span class="tag bad">忌</span><div class="tagvals" id="lBad"></div></div>
+              </section>
+
+              <div class="luck-row">
+                <div class="luck-cell">
+                  <span class="lk-label">幸运色</span>
+                  <span class="swatch" id="lSwatch"></span>
+                  <span id="lColor">朱砂红</span>
+                </div>
+                <div class="luck-divider"></div>
+                <div class="luck-cell">
+                  <span class="lk-label">幸运数字</span>
+                  <span class="lk-num" id="lNum">7</span>
+                </div>
+              </div>
+
+              <p class="disclaimer">本签文仅供娱乐参考，不构成任何预测或建议。</p>
+            </article>
+          </div>
+
+          <div class="landing-bar">
+            <button class="again-btn" id="againBtn">再抽一支</button>
+          </div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <p class="phone-cap">落地页 375 × 812 · 签诗 / 解签 / 宜忌 / 幸运色</p>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="how-item">
+      <span class="no">01</span>
+      <h4>轻点签筒</h4>
+      <p>卡面只做点击互动：点一下签筒，签筒晃动、签条跳动。不用滑动和长按，符合个人页作品的交互限制。</p>
+    </div>
+    <div class="how-item">
+      <span class="no">02</span>
+      <h4>摇出今日签</h4>
+      <p>12 支签、三档签等（上上签 / 上签 / 中上签）。抽中即翻牌，给出签题、两句签诗和宜忌速览。</p>
+    </div>
+    <div class="how-item">
+      <span class="no">03</span>
+      <h4>展开解签</h4>
+      <p>落地页承接完整四句签诗、解签、今日宜忌、幸运色与幸运数字，还可以「再抽一支」。</p>
+    </div>
+  </section>
+
+  <p class="footnote">原型演示 · 签文仅供娱乐，愿你今天有个好心情 · 正式上线需接入抖音兴趣卡工程并通过平台审核</p>
+</main>
+
+<script>
+/* =========================================================
+   签库：12 支签（4 上上签 / 4 上签 / 4 中上签）
+   ========================================================= */
+const SIGNS = [
+  {
+    id: 1, level: "上上签", title: "喜从天降",
+    poem: ["云开月出照庭前", "喜鹊登枝报好音", "莫急莫催随它去", "春风自会叩门来"],
+    read: "今天的好运藏在一个“顺其自然”里。别催、别急，把心安顿好，惊喜自己会来敲门。",
+    good: ["尝鲜", "道谢"], bad: ["内耗"],
+    color: { name: "朱砂红", hex: "#C8482F" }, num: 7
+  },
+  {
+    id: 2, level: "上上签", title: "万事胜意",
+    poem: ["好事成双入梦来", "眉间喜色为君开", "心之所向皆有路", "一步一景一花开"],
+    read: "你惦记的那件事，正往好的方向长。今天适合把想做的事往前推一步，进度会比预想更顺。",
+    good: ["推进", "表达"], bad: ["拖延"],
+    color: { name: "鎏金", hex: "#D8B15A" }, num: 8
+  },
+  {
+    id: 3, level: "上上签", title: "贵人相助",
+    poem: ["山重水复疑无路", "忽有故人指远村", "一语点醒梦中客", "轻舟已过万重云"],
+    read: "今天遇到的人，可能会给你一句点醒的话。多聊两句、多问一嘴，机会就藏在闲话里。",
+    good: ["请教", "聊天"], bad: ["闷头硬扛"],
+    color: { name: "青黛", hex: "#2C4A4E" }, num: 3
+  },
+  {
+    id: 4, level: "上上签", title: "锦鲤附体",
+    poem: ["细雨初收见彩虹", "一池锦鲤跃晴空", "随手一抛皆是喜", "好运偏爱热心人"],
+    read: "小确幸浓度超标的一天。随手帮的小忙、随口说的好话，都会绕回来变成你的好事。",
+    good: ["分享", "许愿"], bad: ["小气"],
+    color: { name: "藕荷粉", hex: "#D9A7B0" }, num: 6
+  },
+  {
+    id: 5, level: "上签", title: "顺风顺水",
+    poem: ["风顺帆轻水自平", "一程山水一程晴", "不慌不忙朝前去", "自有好景在前村"],
+    read: "事情会按部就班地顺下去。别自己吓自己，照着节奏走，今天没什么坎。",
+    good: ["出行", "整理"], bad: ["瞎操心"],
+    color: { name: "竹青", hex: "#789262" }, num: 5
+  },
+  {
+    id: 6, level: "上签", title: "渐入佳境",
+    poem: ["春来江水绿如蓝", "小立桥头看远山", "风景不催行客早", "慢慢走时也好看"],
+    read: "今天适合“慢慢来”。学着学着就通了，做着做着就顺了，状态在往上走呢。",
+    good: ["学习", "复盘"], bad: ["比较"],
+    color: { name: "天青", hex: "#A0C4CC" }, num: 2
+  },
+  {
+    id: 7, level: "上签", title: "如愿以偿",
+    poem: ["种得芭蕉听雨声", "一朝抽叶已成荫", "心头所愿无他事", "只待清风送喜音"],
+    read: "你等的消息、快递或回复，大概率不会落空。把它放在心里，但别一直盯着手机。",
+    good: ["等待", "下单"], bad: ["反复刷消息"],
+    color: { name: "暖杏", hex: "#E7B26A" }, num: 9
+  },
+  {
+    id: 8, level: "上签", title: "柳暗花明",
+    poem: ["转角忽逢蔷薇开", "风送清香扑面来", "莫道前头无去路", "原来好事拐个弯"],
+    read: "看着卡壳的事，今天会换个方式有进展。换个问法、换个顺序，路就出来了。",
+    good: ["换思路", "散步"], bad: ["钻牛角尖"],
+    color: { name: "嫣红", hex: "#D06B7E" }, num: 4
+  },
+  {
+    id: 9, level: "中上签", title: "厚积薄发",
+    poem: ["竹生四年只三寸", "第五年来千尺长", "今日埋头修根节", "明朝破土看锋芒"],
+    read: "今天的努力可能还没声儿，但都在攒着。别急着看结果，你正在往土里扎根。",
+    good: ["专注", "练功"], bad: ["急于求成"],
+    color: { name: "墨绿", hex: "#2F4F3E" }, num: 1
+  },
+  {
+    id: 10, level: "中上签", title: "稳中有喜",
+    poem: ["半盏清茶一卷书", "闲看云卷又云舒", "平平稳稳无波浪", "也是人间好时节"],
+    read: "没有大起大落，但平平淡淡里藏着小开心。今天适合把日子过慢一点。",
+    good: ["喝茶", "早睡"], bad: ["熬夜"],
+    color: { name: "月白", hex: "#D6E0E2" }, num: 0
+  },
+  {
+    id: 11, level: "中上签", title: "静待花开",
+    poem: ["含苞不语立枝头", "只待春深雨意稠", "好事从来不怕晚", "慢熬自有好时候"],
+    read: "今天适合“等”。时机没到就别硬催，先把自己照顾好，花开得慢也有它的时刻。",
+    good: ["休息", "浇花"], bad: ["催促"],
+    color: { name: "鹅黄", hex: "#EFD680" }, num: 6
+  },
+  {
+    id: 12, level: "中上签", title: "小步快跑",
+    poem: ["涓涓细流汇成河", "日日寸进不为多", "今天先走一小步", "明日回头看山河"],
+    read: "别等完美计划，先做一个最小版本。动起来，好运才追得上你。",
+    good: ["开工", "列清单"], bad: ["空想"],
+    color: { name: "亮橙", hex: "#E8873A" }, num: 5
+  }
+];
+
+/* ---------------- DOM refs ---------------- */
+const cardWidget = document.getElementById("cardWidget");
+const cardDevice = document.getElementById("cardDevice");
+const landingDevice = document.getElementById("landingDevice");
+const signPaper = document.getElementById("signPaper");
+const lSeal = document.getElementById("lSeal");
+const lNo = document.getElementById("lNo");
+const lDate = document.getElementById("lDate");
+const lTitle = document.getElementById("lTitle");
+const lPoem = document.getElementById("lPoem");
+const lRead = document.getElementById("lRead");
+const lGood = document.getElementById("lGood");
+const lBad = document.getElementById("lBad");
+const lSwatch = document.getElementById("lSwatch");
+const lColor = document.getElementById("lColor");
+const lNum = document.getElementById("lNum");
+const hostBtn = document.getElementById("hostBtn");
+const againBtn = document.getElementById("againBtn");
+
+/* ---------------- State ---------------- */
+let cardState = "idle";      // idle | shaking | result
+let currentIndex = 0;        // 默认展示第 1 支（上上签 · 喜从天降）
+let hasDrawn = false;
+let shakeTimer = null;
+
+const pad2 = n => String(n).padStart(2, "0");
+const todayText = () => { const d = new Date(); return (d.getMonth() + 1) + "月" + d.getDate() + "日"; };
+
+/* ---------------- Card render ---------------- */
+function renderCard() {
+  const s = SIGNS[currentIndex];
+  if (cardState === "idle" || cardState === "shaking") {
+    const shaking = cardState === "shaking";
+    cardWidget.dataset.state = cardState;
+    cardWidget.setAttribute("aria-label", shaking ? "签筒摇动中" : "点一下签筒，摇出今日签");
+    cardWidget.innerHTML = `
+      <div class="w-top"><span class="w-brand"><i></i>每日一签</span><span class="w-tag">纯娱乐</span></div>
+      <div class="tube-stage${shaking ? " is-shaking" : ""}">
+        <div class="halo${shaking ? " strong" : ""}"></div>
+        <img class="tube" src="assets/tube-cut.png" alt="签筒" draggable="false"/>
+        <span class="sp sp1"></span><span class="sp sp2"></span><span class="sp sp3"></span><span class="sp sp4"></span>
+      </div>
+      <p class="tap-hint">${shaking ? "摇一摇 · 好运正在赶来…" : "点一下签筒 · 摇出今日签"}</p>
+    `;
+    return;
+  }
+
+  cardWidget.dataset.state = "result";
+  cardWidget.setAttribute("aria-label", s.level + " " + s.title);
+  cardWidget.innerHTML = `
+    <div class="w-top"><span class="w-brand"><i></i>每日一签</span><span class="w-tag">第 ${pad2(s.id)} 签</span></div>
+    <div class="w-result">
+      <div class="res-main">
+        <div class="res-head">
+          <span class="seal sm">${s.level}</span>
+          <span class="res-no">今日签题</span>
+        </div>
+        <h3 class="res-title">${s.title}</h3>
+        <div class="res-poem">
+          <p>${s.poem[0]}，${s.poem[1]}</p>
+          <p>${s.poem[2]}，${s.poem[3]}</p>
+        </div>
+        <div class="res-tags">
+          <span class="chip good">宜 ${s.good.join(" · ")}</span>
+          <span class="chip bad">忌 ${s.bad.join(" · ")}</span>
+        </div>
+      </div>
+      <div class="res-actions">
+        <button class="btn-land" data-act="land" type="button">展开解签 →</button>
+        <button class="btn-again" data-act="again" type="button">再摇一签</button>
+      </div>
+    </div>
+  `;
+}
+
+/* ---------------- Landing render ---------------- */
+function renderLanding(animate) {
+  const s = SIGNS[currentIndex];
+  lSeal.textContent = s.level;
+  lNo.textContent = "第 " + pad2(s.id) + " 签";
+  lDate.textContent = todayText();
+  lTitle.textContent = s.title;
+  lPoem.innerHTML = s.poem.map(line => `<p>${line}</p>`).join("");
+  lRead.textContent = s.read;
+  lGood.innerHTML = s.good.map(x => `<span>${x}</span>`).join("");
+  lBad.innerHTML = s.bad.map(x => `<span>${x}</span>`).join("");
+  lSwatch.style.background = s.color.hex;
+  lColor.textContent = s.color.name;
+  lNum.textContent = String(s.num);
+  if (animate) {
+    signPaper.classList.remove("swap");
+    void signPaper.offsetWidth;
+    signPaper.classList.add("swap");
+  }
+}
+
+/* ---------------- Actions ---------------- */
+function startShake() {
+  if (cardState === "shaking") return;
+  cardState = "shaking";
+  renderCard();
+  clearTimeout(shakeTimer);
+  shakeTimer = setTimeout(() => {
+    const pool = SIGNS.map((_, i) => i).filter(i => i !== currentIndex);
+    currentIndex = pool[Math.floor(Math.random() * pool.length)];
+    hasDrawn = true;
+    cardState = "result";
+    renderCard();
+    renderLanding(true);
+  }, 1050);
+}
+
+function goLanding() {
+  landingDevice.classList.remove("flash");
+  void landingDevice.offsetWidth;
+  landingDevice.classList.add("flash");
+  const col = landingDevice.closest(".phone-col");
+  if (col && window.innerWidth < 860) col.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+cardWidget.addEventListener("click", e => {
+  if (cardState === "idle") { startShake(); return; }
+  if (cardState === "shaking") return;
+  const act = e.target.closest("[data-act]");
+  if (!act) return;
+  if (act.dataset.act === "land") goLanding();
+  if (act.dataset.act === "again") startShake();
+});
+
+hostBtn.addEventListener("click", goLanding);
+
+againBtn.addEventListener("click", () => {
+  const pool = SIGNS.map((_, i) => i).filter(i => i !== currentIndex);
+  currentIndex = pool[Math.floor(Math.random() * pool.length)];
+  hasDrawn = true;
+  cardState = "result";
+  renderLanding(true);
+  renderCard();
+  if (window.innerWidth < 860) document.getElementById("landingScroll").scrollTo({ top: 0, behavior: "smooth" });
+});
+
+/* ---------------- Init ---------------- */
+renderCard();
+renderLanding(false);
+</script>
+</body>
+</html>

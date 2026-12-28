@@ -1,0 +1,38 @@
+{
+  "generatedAt": "2026-12-28T10:51:17.088Z",
+  "total": 1,
+  "byStatus": {
+    "prototype": 1
+  },
+  "cards": [
+    {
+      "slug": "today-fortune-stick",
+      "name": "今日运势签",
+      "category": "抽签 / 娱乐",
+      "tags": [
+        "抽签",
+        "运势",
+        "每日一签",
+        "国风",
+        "娱乐"
+      ],
+      "description": "轻点签筒摇出今日签：12 支签、三档签等，卡面快抽 + 落地页完整解签（签诗 / 宜忌 / 幸运色）。",
+      "status": "prototype",
+      "version": "0.1.0",
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28",
+      "prototype": "prototype/index.html",
+      "officialProject": null,
+      "douyin": {
+        "projectId": null,
+        "workId": null,
+        "url": null,
+        "publishedAt": null
+      },
+      "disclaimer": "签文仅供娱乐参考，不构成任何预测或建议。",
+      "license": "MIT",
+      "preview": "preview/01-初始态.png",
+      "hasOfficial": false
+    }
+  ]
+}
