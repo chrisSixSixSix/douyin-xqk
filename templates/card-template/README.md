@@ -1,7 +1,7 @@
 # {{name}}
 
 - **slug**：`{{slug}}`
-- **分类**：{{category}}
+- **分类**：{{categoryName}}（`{{categoryId}}`） · {{subcategoryName}}（`{{subcategoryId}}`）
 - **状态**：prototype（只有本地高保真原型）
 
 ## 玩法

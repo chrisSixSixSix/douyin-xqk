@@ -1,7 +1,8 @@
 {
   "slug": "{{slug}}",
   "name": "{{name}}",
-  "category": "{{category}}",
+  "category": "{{categoryId}}",
+  "subcategory": "{{subcategoryId}}",
   "tags": [],
   "description": "一句话说清这张卡怎么玩。",
   "status": "prototype",

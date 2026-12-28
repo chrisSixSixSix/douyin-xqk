@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-28",
+  "description": "抖音兴趣卡两级分类体系：一级大类 + 二级小类。卡片在 card.json 里用 category（一级 id）与 subcategory（二级 id）归类。改分类前先读 docs/分类说明.md。",
+  "rules": {
+    "idFormat": "小写英文 + 连字符，全仓库唯一且不复用",
+    "assign": "每张卡必须且只能选 1 个一级 + 1 个二级（card.json 的 category / subcategory）",
+    "rename": "只改 name（中文名），不改 id；废弃分类保留 id 并标注 deprecated，不删除"
+  },
+  "categories": [
+    {
+      "id": "fun",
+      "name": "娱乐",
+      "description": "图个乐、随手玩一下的轻松内容",
+      "children": [
+        { "id": "draw", "name": "抽签", "description": "运势签、每日一签等抽签玩法（纯娱乐口径，不宣称预测、占卜、改运）" },
+        { "id": "tarot", "name": "塔罗星座", "description": "塔罗牌、星座、星盘等娱乐向解读" },
+        { "id": "answer", "name": "答案之书", "description": "翻一页给一句灵感或答案，仅作娱乐参考" },
+        { "id": "fun-quiz", "name": "趣味测试", "description": "秒测、测测你是什么类型等娱乐向测试" },
+        { "id": "lucky", "name": "好运锦鲤", "description": "幸运色、幸运数字、好运签等轻好运玩法" }
+      ]
+    },
+    {
+      "id": "game",
+      "name": "游戏",
+      "description": "在卡面点一点就能玩起来的小游戏（纯策略/休闲，无押注与兑换）",
+      "children": [
+        { "id": "casual", "name": "休闲", "description": "点一下就能玩、随时放下的轻松小游戏" },
+        { "id": "puzzle", "name": "解谜", "description": "找不同、拼图、机关、逻辑解谜" },
+        { "id": "reaction", "name": "反应挑战", "description": "手速、眼力、节奏类挑战" },
+        { "id": "strategy", "name": "策略经营", "description": "排兵布阵、资源分配、经营模拟" },
+        { "id": "card-battle", "name": "卡牌对战", "description": "抽卡、出牌、回合对抗（仅计分排名，不可交易兑换）" },
+        { "id": "simulation", "name": "模拟养成", "description": "养成、收集、放置成长" }
+      ]
+    },
+    {
+      "id": "study",
+      "name": "学习",
+      "description": "轻量知识、兴趣学习小卡片（不做 K12 学科培训 / 提分服务）",
+      "children": [
+        { "id": "language", "name": "语言学习", "description": "单词、口语、成语、外语小练习" },
+        { "id": "knowledge", "name": "百科知识", "description": "科普、冷知识、自然人文百科" },
+        { "id": "memory", "name": "记忆训练", "description": "记忆翻牌、背诵、专注力训练" },
+        { "id": "logic", "name": "思维逻辑", "description": "智力题、逻辑推理、数感小练" },
+        { "id": "skill", "name": "技能入门", "description": "摄影、编程、表达等兴趣技能小知识" }
+      ]
+    },
+    {
+      "id": "test",
+      "name": "测评",
+      "description": "轻量自测、审美、眼力类（娱乐向，不做心理/医疗诊断）",
+      "children": [
+        { "id": "personality", "name": "性格测评", "description": "性格倾向、处事风格小测试" },
+        { "id": "aesthetic", "name": "审美眼力", "description": "审美、配色、眼力、细节观察" },
+        { "id": "ability", "name": "能力自测", "description": "反应、记忆、专注等能力小测试" },
+        { "id": "mood", "name": "状态心情", "description": "今日状态、心情指数小记录（不做医疗建议）" }
+      ]
+    },
+    {
+      "id": "tool",
+      "name": "工具",
+      "description": "好玩又实用的小工具",
+      "children": [
+        { "id": "decision", "name": "决策小工具", "description": "转盘、骰子、二选一，帮自己下决定" },
+        { "id": "generator", "name": "随机生成", "description": "取名、文案、配色、碎片灵感生成" },
+        { "id": "convert", "name": "计算换算", "description": "日期、单位、比例等轻计算" },
+        { "id": "checklist", "name": "清单规划", "description": "待办、旅行打包、目标拆解清单" }
+      ]
+    },
+    {
+      "id": "life",
+      "name": "生活",
+      "description": "吃穿住行的小灵感与轻习惯",
+      "children": [
+        { "id": "food", "name": "美食", "description": "吃什么、菜谱灵感、口味偏好" },
+        { "id": "outfit", "name": "穿搭", "description": "今日穿搭、配色、风格灵感" },
+        { "id": "home", "name": "家居", "description": "收纳、布置、绿植等居家灵感" },
+        { "id": "travel", "name": "旅行", "description": "目的地灵感、行程清单、打卡清单" },
+        { "id": "habit", "name": "习惯打卡", "description": "作息、运动、喝水等轻习惯提醒" }
+      ]
+    },
+    {
+      "id": "culture",
+      "name": "文化",
+      "description": "传统文化、艺术、文史内容",
+      "children": [
+        { "id": "poetry", "name": "诗词", "description": "诗词接龙、飞花令、名句赏析" },
+        { "id": "history", "name": "历史", "description": "历史小故事、年代常识、人物趣闻" },
+        { "id": "folk", "name": "民俗节气", "description": "二十四节气、传统节日、民俗小知识" },
+        { "id": "art", "name": "书画艺术", "description": "书画、色彩、设计、建筑艺术" },
+        { "id": "music-film", "name": "音乐影视", "description": "音乐、影视、台词等文艺内容" },
+        { "id": "craft", "name": "非遗手艺", "description": "非遗、传统手工艺、匠人故事" }
+      ]
+    },
+    {
+      "id": "interactive",
+      "name": "互动",
+      "description": "带剧情、角色、脑洞的互动体验",
+      "children": [
+        { "id": "story", "name": "剧情选择", "description": "你来选，故事往哪走" },
+        { "id": "roleplay", "name": "角色互动", "description": "与设定角色互动做任务（非真人社交）" },
+        { "id": "scene", "name": "场景模拟", "description": "模拟经营、职场、校园等场景体验" },
+        { "id": "riddle", "name": "脑洞问答", "description": "脑洞题、猜谜、整活问答" }
+      ]
+    }
+  ],
+  "blockedCategories": {
+    "note": "以下类目属于抖音兴趣卡受限服务，不得设为分类或立项（详见 SKILL 受限类目）；同义、变体、改头换面同样拦截。",
+    "items": ["金融", "公益", "医疗", "号卡", "教育K12", "社交", "东方玄学（算命/占卜/看相/风水/改运）", "军事", "新闻时政", "法律", "棋牌赌博", "负面内容", "广告营销", "三方引流"]
+  }
+}

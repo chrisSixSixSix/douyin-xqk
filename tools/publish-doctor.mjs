@@ -13,7 +13,18 @@ import { spawnSync } from 'node:child_process';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const CARDS_DIR = path.join(ROOT, 'cards');
+const CATEGORIES_PATH = path.join(ROOT, 'categories.json');
 const IS_WIN = process.platform === 'win32';
+
+function categoryLabel(c) {
+  try {
+    const cats = JSON.parse(fs.readFileSync(CATEGORIES_PATH, 'utf8')).categories || [];
+    const p = cats.find((x) => x.id === c.category);
+    const s = p && (p.children || []).find((x) => x.id === c.subcategory);
+    if (p && s) return `${p.name} / ${s.name}（${p.id}/${s.id}）`;
+  } catch { /* ignore */ }
+  return '未分类（请检查 card.json 的 category / subcategory）';
+}
 
 const INSTALL_CMD = 'npx -y --registry https://registry.npmjs.org/ --@open-dy:registry=https://registry.npmjs.org/ @open-dy/interest-card-cli@beta install --json';
 const LOGIN_CMD = 'interest-card-cli login --platform creator --json';
@@ -121,7 +132,7 @@ function cardReport(slug) {
   const projectId = c.douyin && c.douyin.projectId;
 
   console.log(`卡片: ${c.name}  (${c.slug})`);
-  console.log(`分类: ${c.category || '未分类'}    状态: ${c.status || 'prototype'}`);
+  console.log(`分类: ${categoryLabel(c)}    状态: ${c.status || 'prototype'}`);
   console.log(`简介: ${c.description || '-'}`);
   if (c.disclaimer) console.log(`声明: ${c.disclaimer}`);
   console.log('');

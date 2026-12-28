@@ -1,14 +1,60 @@
 {
-  "generatedAt": "2026-12-28T10:53:16.625Z",
+  "generatedAt": "2026-12-28T10:58:57.360Z",
   "total": 1,
   "byStatus": {
     "prototype": 1
   },
+  "byCategory": {
+    "fun": 1
+  },
+  "categories": [
+    {
+      "id": "fun",
+      "name": "娱乐",
+      "count": 1
+    },
+    {
+      "id": "game",
+      "name": "游戏",
+      "count": 0
+    },
+    {
+      "id": "study",
+      "name": "学习",
+      "count": 0
+    },
+    {
+      "id": "test",
+      "name": "测评",
+      "count": 0
+    },
+    {
+      "id": "tool",
+      "name": "工具",
+      "count": 0
+    },
+    {
+      "id": "life",
+      "name": "生活",
+      "count": 0
+    },
+    {
+      "id": "culture",
+      "name": "文化",
+      "count": 0
+    },
+    {
+      "id": "interactive",
+      "name": "互动",
+      "count": 0
+    }
+  ],
   "cards": [
     {
       "slug": "today-fortune-stick",
       "name": "今日运势签",
-      "category": "抽签 / 娱乐",
+      "category": "fun",
+      "subcategory": "draw",
       "tags": [
         "抽签",
         "运势",
@@ -31,6 +77,8 @@
       },
       "disclaimer": "签文仅供娱乐参考，不构成任何预测或建议。",
       "license": "MIT",
+      "categoryName": "娱乐",
+      "subcategoryName": "抽签",
       "preview": "preview/01-初始态.png",
       "hasOfficial": false
     }
