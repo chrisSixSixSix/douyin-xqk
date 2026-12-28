@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>今日幸运色 · 抖音兴趣卡交互原型</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Ma+Shan+Zheng&amp;family=Noto+Serif+SC:wght@400;600;700;900&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap"/>
+<style>
+/* =========================================================
+   今日幸运色 · 抖音兴趣卡高保真交互原型
+   左侧：Feed 卡面（343×436） 右侧：落地页（375×812）
+   ========================================================= */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(900px 620px at 12% -4%, rgba(98,72,192,.42), transparent 62%),
+    radial-gradient(1000px 720px at 88% 4%, rgba(214,152,84,.15), transparent 60%),
+    radial-gradient(800px 800px at 50% 112%, rgba(54,134,146,.30), transparent 62%),
+    #0c0a12;
+  color:#f2e6d0;
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  overflow-x:hidden;
+  padding:52px 24px 56px;
+  -webkit-font-smoothing:antialiased;
+}
+.bg-glyph{
+  position:fixed;right:-70px;top:10px;z-index:0;pointer-events:none;user-select:none;
+  font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-size:560px;line-height:1;
+  color:rgba(216,177,90,.045);
+}
+.stage{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;margin-bottom:42px}
+.eyebrow{margin:0 0 14px;font-size:12px;letter-spacing:.42em;color:#c9a45e;font-weight:600}
+.hero h1{
+  margin:0;font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-weight:400;
+  font-size:clamp(56px,7.4vw,88px);line-height:1.05;letter-spacing:.05em;
+  background:linear-gradient(180deg,#fff3d4 0%,#f1cf8a 46%,#c7923e 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 8px 28px rgba(196,132,52,.28));
+}
+.hero .sub{margin:16px 0 0;font-size:13.5px;letter-spacing:.2em;color:rgba(242,230,208,.6)}
+
+/* ---------- Phones row ---------- */
+.phones{display:flex;justify-content:center;align-items:flex-start;gap:64px;flex-wrap:wrap}
+.phone-col{display:flex;flex-direction:column;align-items:center}
+.phone-label{
+  display:flex;align-items:center;gap:8px;margin-bottom:16px;
+  font-size:12.5px;letter-spacing:.18em;color:#d9c49a;
+}
+.phone-label .dot{width:6px;height:6px;border-radius:50%;background:#d8b15a;box-shadow:0 0 12px #d8b15a}
+.device{
+  position:relative;padding:10px;border-radius:50px;
+  background:linear-gradient(145deg,#38302c,#1a1411 55%,#0a0706);
+  box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,236,200,.13),inset 0 0 0 4px rgba(0,0,0,.55);
+}
+.screen{position:relative;width:375px;height:812px;border-radius:40px;overflow:hidden;background:#100c18}
+.notch{
+  position:absolute;top:22px;left:50%;transform:translateX(-50%);
+  width:96px;height:24px;border-radius:14px;background:#060404;z-index:30;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);
+}
+.phone-cap{margin:16px 0 0;font-size:12px;letter-spacing:.06em;color:rgba(242,230,208,.42)}
+
+/* ---------- Status bar ---------- */
+.statusbar{
+  position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;
+  padding:16px 26px 0;font-size:12px;font-weight:600;letter-spacing:.02em;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color:rgba(255,246,228,.88);
+}
+.statusbar .sb-right{display:flex;align-items:center;gap:5px;letter-spacing:0}
+.statusbar .bar{display:inline-block;width:16px;height:9px;border-radius:2.5px;border:1px solid currentColor;position:relative;opacity:.85}
+.statusbar .bar::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:9px;background:currentColor;border-radius:1px}
+.statusbar.dark{color:#3d2c1e}
+
+/* =========================================================
+   Phone 1 · Feed 卡面
+   ========================================================= */
+.feed-screen{background:#120d20 url("assets/bg-night.jpg") center/cover no-repeat}
+.feed-screen::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(8,6,14,.58) 0%,rgba(8,6,14,.20) 30%,rgba(8,6,14,.44) 66%,rgba(8,6,14,.92) 100%);
+}
+.host-head{
+  position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;
+  padding:18px 22px 0;
+}
+.host-title{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;letter-spacing:.10em;color:#f7ecd6}
+.host-title .avatar{
+  width:24px;height:24px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#f4d491,#8a5820 72%);
+  box-shadow:0 0 0 1px rgba(255,235,190,.35),0 0 14px rgba(244,208,136,.35);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:"Ma Shan Zheng",serif;font-size:13px;color:#3b2109;
+}
+.host-more{
+  font-size:10.5px;letter-spacing:.08em;color:rgba(255,246,228,.52);
+  border:1px solid rgba(255,246,228,.16);padding:4px 10px;border-radius:20px;background:rgba(0,0,0,.22);
+}
+
+/* --- 卡面 Widget 本体 --- */
+.card-widget{
+  position:absolute;z-index:8;left:50%;top:116px;transform:translateX(-50%);
+  width:343px;height:436px;border-radius:12px;overflow:hidden;cursor:pointer;
+  border:1px solid rgba(216,177,90,.42);
+  background:
+    radial-gradient(120% 80% at 50% 6%, rgba(126,92,222,.30) 0%, rgba(96,70,190,.10) 42%, rgba(20,12,36,0) 70%),
+    radial-gradient(95% 70% at 8% 104%, rgba(64,196,190,.22), transparent 68%),
+    radial-gradient(85% 64% at 96% 102%, rgba(238,150,96,.20), transparent 64%),
+    linear-gradient(180deg,#20163a 0%,#151024 52%,#0c0816 100%);
+  box-shadow:0 26px 60px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,238,200,.07),inset 0 0 60px rgba(0,0,0,.45);
+  user-select:none;
+}
+.card-widget::before{
+  content:"";position:absolute;left:18px;right:18px;top:0;height:1px;z-index:2;
+  background:linear-gradient(90deg,transparent,rgba(240,205,130,.7),transparent);
+}
+.card-widget[data-state="idle"]{cursor:pointer}
+.card-widget[data-state="drawing"]{cursor:default}
+.card-widget[data-state="result"]{cursor:default}
+
+.w-top{
+  position:absolute;top:14px;left:16px;right:16px;z-index:6;
+  display:flex;justify-content:space-between;align-items:center;pointer-events:none;
+}
+.w-brand{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.24em;color:rgba(244,222,178,.88);font-weight:600}
+.w-brand i{
+  display:block;width:6px;height:6px;transform:rotate(45deg);border-radius:1.5px;
+  background:conic-gradient(#ffd88a,#ff8f70,#e06fb4,#8b6be0,#4f8fd6,#45c8c0,#b8d96b,#ffd88a);
+  box-shadow:0 0 8px rgba(216,177,90,.7);
+}
+.w-tag{
+  font-size:10px;letter-spacing:.14em;color:rgba(244,228,196,.64);
+  border:1px solid rgba(216,177,90,.32);border-radius:20px;padding:3px 9px;background:rgba(0,0,0,.2);
+}
+
+/* ---------- idle / drawing ---------- */
+.idle-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:46px}
+.w-title{
+  margin:0;font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-weight:400;
+  font-size:40px;line-height:1.1;letter-spacing:.07em;
+  background:linear-gradient(180deg,#fff6de 8%,#f4d391 55%,#d6a24c 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 14px rgba(190,130,50,.35));
+}
+.w-sub{margin:6px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:9px;letter-spacing:.34em;padding-left:.34em;color:rgba(230,212,240,.5)}
+.orb-stage{position:relative;width:238px;height:238px;margin-top:6px;display:flex;align-items:center;justify-content:center}
+.orb-halo{
+  position:absolute;width:248px;height:248px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,228,176,.32) 0%,rgba(178,132,242,.18) 34%,rgba(112,214,222,.11) 52%,transparent 70%);
+  animation:haloPulse 3.6s ease-in-out infinite;
+}
+.orb{
+  position:relative;z-index:2;width:174px;height:174px;border-radius:50%;overflow:hidden;
+  background:
+    radial-gradient(circle at 32% 26%,#fff 0%,rgba(255,255,255,0) 30%),
+    conic-gradient(from 30deg,#ffd88a,#ff8f70,#e06fb4,#8b6be0,#4f8fd6,#45c8c0,#b8d96b,#ffd88a);
+  box-shadow:0 0 0 1px rgba(255,240,210,.4),0 0 48px rgba(246,205,140,.4),0 22px 40px rgba(0,0,0,.55),
+    inset -16px -20px 34px rgba(24,12,52,.58),inset 12px 14px 26px rgba(255,255,255,.28);
+  animation:floaty 4.2s ease-in-out infinite;
+}
+.orb::before{
+  content:"";position:absolute;inset:0;border-radius:50%;z-index:3;
+  background:
+    radial-gradient(circle at 70% 76%,rgba(20,10,50,.56),transparent 46%),
+    radial-gradient(circle at 68% 20%,rgba(255,255,255,.55),rgba(255,255,255,0) 28%);
+  mix-blend-mode:soft-light;
+}
+.orb::after{
+  content:"";position:absolute;inset:0;border-radius:50%;z-index:4;
+  box-shadow:inset 0 0 0 2px rgba(255,250,235,.3),inset 4px 6px 10px rgba(255,255,255,.36),inset -6px -8px 16px rgba(10,6,30,.5);
+}
+.orb-swirl{
+  position:absolute;inset:-30%;border-radius:50%;z-index:1;
+  background:conic-gradient(from 0deg,rgba(255,255,255,0),rgba(255,255,255,.36) 12%,rgba(255,255,255,0) 28%,rgba(255,255,255,.22) 46%,rgba(255,255,255,0) 64%,rgba(255,255,255,.3) 82%,rgba(255,255,255,0));
+  filter:blur(7px);animation:swirl 16s linear infinite;
+}
+.orb-gloss{
+  position:absolute;left:20%;top:12%;width:42%;height:26%;border-radius:50%;z-index:2;
+  transform:rotate(-24deg);filter:blur(1px);
+  background:radial-gradient(ellipse at center,rgba(255,255,255,.88),rgba(255,255,255,0) 70%);
+}
+.orbit-dot{position:absolute;z-index:3;border-radius:50%;box-shadow:0 0 10px currentColor;animation:dotPulse 2.8s ease-in-out infinite}
+.od1{width:10px;height:10px;left:34px;top:36px;background:#ffd88a;color:#ffd88a}
+.od2{width:7px;height:7px;right:24px;top:88px;background:#7ed9c4;color:#7ed9c4;animation-delay:.8s}
+.od3{width:9px;height:9px;left:58px;bottom:22px;background:#f4b6c2;color:#f4b6c2;animation-delay:1.5s}
+.od4{width:6px;height:6px;left:20px;top:118px;background:#b9c46a;color:#b9c46a;animation-delay:2.1s}
+.tap-hint{
+  margin:4px 0 0;display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:12.5px;letter-spacing:.14em;color:rgba(248,228,186,.9);
+}
+.tap-hint::before{
+  content:"";width:12px;height:12px;border-radius:50%;border:1px solid rgba(248,228,186,.65);
+  box-shadow:0 0 0 0 rgba(248,228,186,.35);animation:ping 1.8s ease-out infinite;
+}
+.card-widget[data-state="drawing"] .orb{animation:orbRush .56s cubic-bezier(.3,.05,.25,1) both}
+.card-widget[data-state="drawing"] .orb-halo{animation:haloBurst .56s ease-out both}
+.card-widget[data-state="drawing"] .tap-hint{opacity:.62}
+
+/* ---------- result ---------- */
+.w-result{
+  position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;padding:38px 18px 16px;
+  animation:riseIn .42s ease both;
+}
+.res-swatch{
+  position:relative;flex:0 0 auto;height:150px;border-radius:16px;padding:12px 14px;overflow:hidden;
+  display:flex;flex-direction:column;
+  background:linear-gradient(135deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 40%,rgba(0,0,0,.14) 100%),var(--c);
+  box-shadow:0 14px 30px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.16);
+}
+.res-swatch[data-tone="ink"]{color:#241811}
+.res-swatch[data-tone="snow"]{color:#fffaf0}
+.wm{
+  position:absolute;right:-10px;bottom:-30px;pointer-events:none;user-select:none;
+  font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-size:122px;line-height:1;opacity:.12;
+}
+.sw-top,.sw-foot{
+  position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:10px;letter-spacing:.14em;opacity:.84;
+}
+.sw-no{border:1px solid currentColor;border-radius:20px;padding:1px 8px;font-size:9.5px;letter-spacing:.08em;opacity:.86}
+.sw-name{
+  position:relative;z-index:1;margin:auto 0;
+  font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-weight:400;font-size:56px;line-height:1;letter-spacing:.08em;
+  text-shadow:0 2px 10px rgba(0,0,0,.16);white-space:nowrap;
+}
+.sw-foot{font-size:10.5px;letter-spacing:.08em;opacity:.86}
+.sw-foot .sw-phrase{font-family:"Noto Serif SC",serif;font-size:11.5px;letter-spacing:.12em}
+
+.res-strip{
+  flex:0 0 auto;display:flex;height:8px;margin-top:10px;border-radius:6px;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.res-strip span{display:block;height:100%}
+
+.res-meta{flex:0 0 auto;display:flex;align-items:center;margin-top:11px}
+.rm-cell{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+.rm-label{font-size:10px;letter-spacing:.16em;color:rgba(244,226,194,.58);white-space:nowrap}
+.rm-num{
+  display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;
+  font-family:"Noto Sans SC",sans-serif;font-weight:700;font-size:17px;line-height:1;color:#241608;
+  background:linear-gradient(135deg,#f8dc99,#d3a44f);
+  box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.rm-item{font-size:13px;font-weight:600;color:rgba(248,234,208,.93);letter-spacing:.06em;white-space:nowrap}
+.rm-div{width:1px;height:22px;background:rgba(216,177,90,.22);margin:0 10px}
+
+.res-todo{
+  flex:0 0 auto;margin-top:11px;padding:9px 12px 10px;border-radius:10px;
+  border:1px solid rgba(216,177,90,.20);background:rgba(255,240,214,.055);
+}
+.todo-label{
+  display:flex;align-items:center;gap:6px;
+  font-size:10px;letter-spacing:.18em;color:rgba(244,214,156,.84);font-weight:600;
+}
+.todo-label::before{content:"";width:5px;height:5px;background:#d8b15a;transform:rotate(45deg)}
+.res-todo p{margin:5px 0 0;font-size:13px;line-height:1.62;color:rgba(247,235,214,.93);letter-spacing:.02em}
+
+.res-collect{
+  flex:0 0 auto;margin-top:9px;display:flex;align-items:center;gap:6px;
+  font-size:10px;letter-spacing:.12em;color:rgba(244,226,194,.58);
+}
+.res-collect::before{content:"";width:4px;height:4px;background:#d8b15a;transform:rotate(45deg);opacity:.85}
+
+.res-actions{flex:0 0 auto;margin-top:auto;display:flex;justify-content:center;padding-top:10px}
+.btn-land{
+  height:44px;padding:0 36px;border:none;border-radius:24px;cursor:pointer;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-weight:700;
+  font-size:13.5px;letter-spacing:.14em;color:#2a1608;
+  background:linear-gradient(135deg,#f8dc99,#d3a44f);
+  box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.btn-land:active{transform:translateY(1px)}
+
+/* host footer button */
+.host-foot{position:absolute;left:0;right:0;bottom:44px;z-index:6;display:flex;justify-content:center}
+.host-btn{
+  height:45px;border:none;cursor:pointer;font-family:inherit;font-weight:700;
+  font-size:14.5px;letter-spacing:.16em;color:#20130a;padding:0 46px;border-radius:26px;
+  background:linear-gradient(135deg,#f6d996,#d2a24c);
+  box-shadow:0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.host-btn:active{transform:translateY(1px)}
+
+/* =========================================================
+   Phone 2 · 落地页
+   ========================================================= */
+.landing-screen{
+  display:flex;flex-direction:column;
+  background:#f1e6d4 url("assets/bg-paper.jpg") center/cover no-repeat;
+}
+.landing-head{
+  position:relative;z-index:4;display:flex;justify-content:space-between;align-items:baseline;
+  padding:12px 22px 8px;flex:0 0 auto;
+}
+.lh-brand{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;letter-spacing:.16em;color:#3a2a1f}
+.lh-brand::before{
+  content:"";width:9px;height:9px;border-radius:50%;
+  background:conic-gradient(#ffd88a,#ff8f70,#e06fb4,#8b6be0,#4f8fd6,#45c8c0,#b8d96b,#ffd88a);
+  box-shadow:0 0 0 2px rgba(255,255,255,.75),0 0 0 3px rgba(160,120,62,.3);
+}
+.lh-note{font-size:10.5px;letter-spacing:.08em;color:#8d7458}
+
+.land-content{
+  flex:1 1 auto;min-height:0;overflow-y:auto;padding:2px 16px 8px;
+  scrollbar-width:none;
+}
+.land-content::-webkit-scrollbar{display:none}
+
+.color-paper{
+  position:relative;border-radius:8px;padding:12px 13px 12px;
+  background:linear-gradient(180deg,rgba(255,252,244,.93),rgba(252,245,232,.88));
+  border:1px solid rgba(160,120,62,.42);
+  box-shadow:0 16px 34px rgba(60,38,20,.18),inset 0 0 0 1px rgba(255,255,255,.55);
+}
+.color-paper.swap{animation:paperSwap .5s ease both}
+
+.big-card{
+  position:relative;height:116px;border-radius:12px;padding:11px 14px 10px;overflow:hidden;
+  display:flex;flex-direction:column;
+  background:linear-gradient(135deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 42%,rgba(0,0,0,.12) 100%),var(--c,#789262);
+  box-shadow:0 10px 22px rgba(50,32,16,.24),inset 0 0 0 1px rgba(255,255,255,.16);
+}
+.big-card[data-tone="ink"]{color:#241811}
+.big-card[data-tone="snow"]{color:#fffaf0}
+.big-wm{
+  position:absolute;right:-4px;bottom:-30px;pointer-events:none;user-select:none;
+  font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-size:112px;line-height:1;opacity:.12;
+}
+.big-top{
+  position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:10px;letter-spacing:.12em;opacity:.85;
+}
+.big-no{border:1px solid currentColor;border-radius:20px;padding:1px 8px;font-size:9.5px;letter-spacing:.08em;opacity:.86}
+.big-name{
+  position:relative;z-index:1;margin:auto 0;white-space:nowrap;
+  font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-weight:400;font-size:44px;line-height:1;letter-spacing:.08em;
+  text-shadow:0 2px 8px rgba(0,0,0,.14);
+}
+.big-foot{
+  position:relative;z-index:1;display:flex;justify-content:space-between;align-items:baseline;
+  font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.06em;opacity:.86;
+}
+.big-foot .big-phrase{font-family:"Noto Serif SC",serif;font-size:11.5px;letter-spacing:.12em}
+
+.palette{
+  display:flex;height:14px;margin-top:10px;border-radius:7px;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(60,40,20,.12);
+}
+.palette span{display:block;height:100%}
+.pal-legend{display:flex;gap:6px;margin-top:7px}
+.pal-item{flex:1;min-width:0;display:flex;align-items:center;gap:5px}
+.pal-item i{flex:0 0 auto;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.pal-item div{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.pal-item b{font-family:"Noto Sans SC",sans-serif;font-size:10px;font-weight:500;color:#5b4530;white-space:nowrap}
+.pal-item small{font-family:"Noto Sans SC",sans-serif;font-size:9px;color:#9a8468;letter-spacing:.02em;white-space:nowrap}
+
+.meta-row{
+  display:flex;align-items:center;margin-top:9px;padding-top:9px;
+  border-top:1px dashed rgba(150,110,60,.34);
+}
+.meta-cell{flex:1;display:flex;align-items:center;gap:8px;min-width:0}
+.meta-label{font-size:10px;letter-spacing:.16em;color:#9a6a34;white-space:nowrap}
+.meta-num{font-family:"Noto Sans SC",sans-serif;font-size:26px;font-weight:700;line-height:1;color:#b0452f}
+.meta-item{font-size:15px;font-weight:700;color:#3a2a1f;letter-spacing:.06em;white-space:nowrap}
+.meta-div{width:1px;height:26px;background:rgba(150,110,60,.3);margin:0 12px}
+
+.tips{
+  margin-top:9px;padding-top:8px;border-top:1px dashed rgba(150,110,60,.34);
+  display:flex;flex-direction:column;gap:6px;
+}
+.tip-row{display:flex;align-items:flex-start;gap:8px}
+.tip-tag{
+  flex:0 0 auto;margin-top:1px;padding:2px 5px;border-radius:4px;
+  font-size:9.5px;line-height:1.3;letter-spacing:.06em;font-weight:700;color:#fff8ef;background:#b0452f;white-space:nowrap;
+}
+.tip-tag.alt{background:#4c5c54}
+.tip-row p{margin:0;font-size:12.5px;line-height:1.6;color:#3a2a1e;letter-spacing:.01em}
+
+.atlas{
+  margin-top:10px;border-radius:8px;padding:10px 12px 12px;
+  background:linear-gradient(180deg,rgba(255,252,244,.84),rgba(252,245,232,.74));
+  border:1px solid rgba(160,120,62,.34);
+  box-shadow:0 10px 24px rgba(60,38,20,.12);
+}
+.atlas-head{display:flex;justify-content:space-between;align-items:baseline}
+.atlas-head h3{
+  margin:0;display:flex;align-items:center;gap:7px;
+  font-size:12.5px;font-weight:700;letter-spacing:.16em;color:#6f4f2c;
+}
+.atlas-head h3::before{content:"";width:5px;height:5px;background:#b5322a;transform:rotate(45deg)}
+.atlas-count{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;color:#96795a;letter-spacing:.02em}
+.atlas-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:8px}
+.cell{
+  position:relative;aspect-ratio:1/1;border-radius:8px;padding:2px;
+  display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;
+  font-family:"Noto Sans SC",sans-serif;font-size:9.5px;font-weight:500;letter-spacing:0;
+  background:rgba(170,146,112,.13);border:1px dashed rgba(150,118,78,.36);color:rgba(120,95,60,.42);
+  transition:background .3s,color .3s;
+}
+.cell.on{border:1px solid rgba(60,40,20,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 2px 5px rgba(60,40,20,.16)}
+.cell.on[data-tone="ink"]{color:#241811}
+.cell.on[data-tone="snow"]{color:#fffaf0}
+.cell.pop{animation:cellPop .55s cubic-bezier(.2,1.5,.4,1) both}
+
+.disclaimer{margin:9px 0 0;text-align:center;font-size:10px;letter-spacing:.05em;color:#9d876d}
+
+.landing-bar{
+  flex:0 0 auto;display:flex;justify-content:center;padding:8px 22px 22px;
+  background:linear-gradient(180deg,rgba(247,238,222,0) 0%,rgba(247,238,222,.94) 40%);
+}
+.again-btn{
+  height:46px;min-width:176px;border:none;cursor:pointer;font-family:inherit;font-weight:700;
+  font-size:15px;letter-spacing:.22em;color:#fdf3df;padding:0 46px;border-radius:30px;
+  background:linear-gradient(135deg,#b23829,#7e1e19);
+  box-shadow:0 12px 26px rgba(120,30,24,.36),inset 0 1px 0 rgba(255,255,255,.22);
+}
+.again-btn:active{transform:translateY(1px)}
+
+/* flash when navigating to landing */
+.device.flash{animation:flashRing 1.1s ease}
+@keyframes flashRing{
+  0%{box-shadow:0 0 0 0 rgba(240,205,130,.7),0 40px 90px rgba(0,0,0,.62)}
+  100%{box-shadow:0 0 0 24px rgba(240,205,130,0),0 40px 90px rgba(0,0,0,.62)}
+}
+
+/* ---------- How-to strip ---------- */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1080px;margin:50px auto 0}
+.how-item{
+  border:1px solid rgba(216,177,90,.18);border-radius:14px;padding:18px 20px;
+  background:linear-gradient(180deg,rgba(255,240,210,.05),rgba(255,240,210,.015));
+}
+.how-item .no{font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-size:26px;line-height:1;color:#d8b15a}
+.how-item h4{margin:6px 0 6px;font-size:15px;letter-spacing:.1em;color:#f3e6cf;font-weight:700}
+.how-item p{margin:0;font-size:12.5px;line-height:1.85;color:rgba(242,230,208,.56)}
+.footnote{margin:30px auto 0;text-align:center;font-size:11.5px;letter-spacing:.08em;color:rgba(242,230,208,.34)}
+
+/* ---------- Motion ---------- */
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
+@keyframes swirl{to{transform:rotate(360deg)}}
+@keyframes haloPulse{0%,100%{opacity:.78;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes dotPulse{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(248,228,186,.4)}100%{box-shadow:0 0 0 9px rgba(248,228,186,0)}}
+@keyframes orbRush{
+  0%{transform:rotate(0) scale(1)}
+  25%{transform:rotate(80deg) scale(.9)}
+  55%{transform:rotate(210deg) scale(1.05)}
+  80%{transform:rotate(300deg) scale(.98)}
+  100%{transform:rotate(340deg) scale(1)}
+}
+@keyframes haloBurst{0%{opacity:.7;transform:scale(1)}45%{opacity:1;transform:scale(1.22)}100%{opacity:.75;transform:scale(1.06)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes paperSwap{0%{opacity:.2;transform:translateY(8px) scale(.995)}100%{opacity:1;transform:none}}
+@keyframes cellPop{0%{transform:scale(.65);opacity:.4}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+
+@media (max-width:1040px){
+  .phones{gap:40px}
+  .how{grid-template-columns:1fr;max-width:640px}
+}
+@media (max-width:860px){
+  .phones{flex-direction:column;align-items:center;gap:46px}
+  .bg-glyph{display:none}
+}
+@media (max-width:430px){
+  body{padding:34px 8px 40px}
+  .hero h1{font-size:52px}
+  .device{zoom:.86}
+  .phone-cap{margin-top:8px}
+}
+</style>
+</head>
+<body>
+<div class="bg-glyph" aria-hidden="true">色</div>
+
+<main class="stage">
+  <header class="hero">
+    <p class="eyebrow">抖音兴趣卡 · 高保真交互原型</p>
+    <h1>今日幸运色</h1>
+    <p class="sub">轻点色球，抽一抹今日色 · 每日一抽，图个好心情</p>
+  </header>
+
+  <section class="phones">
+    <!-- ================= Phone 1 · 卡面 ================= -->
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>卡面 · Feed 信息流</div>
+      <div class="device" id="cardDevice">
+        <div class="screen feed-screen">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span class="sb-right"><span>5G</span><span class="bar"></span></span>
+          </div>
+
+          <div class="host-head">
+            <div class="host-title"><span class="avatar">色</span>今日幸运色</div>
+            <div class="host-more">不感兴趣</div>
+          </div>
+
+          <div class="card-widget" id="cardWidget" data-state="idle" role="button" aria-label="点一下色球，抽一抹今日色"></div>
+
+          <div class="host-foot">
+            <button class="host-btn" id="hostBtn">查看配色卡</button>
+          </div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <p class="phone-cap">Widget 343 × 436 · 小档 343 × 300 自动收敛</p>
+    </div>
+
+    <!-- ================= Phone 2 · 落地页 ================= -->
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>落地页 · 灵感配色卡</div>
+      <div class="device" id="landingDevice">
+        <div class="screen landing-screen" id="landingScreen">
+          <div class="statusbar dark">
+            <span>9:41</span>
+            <span class="sb-right"><span>5G</span><span class="bar"></span></span>
+          </div>
+          <div class="landing-head">
+            <span class="lh-brand">今日幸运色</span>
+            <span class="lh-note">每日一抽 · 灵感配色</span>
+          </div>
+
+          <div class="land-content" id="landContent">
+            <article class="color-paper" id="colorPaper">
+              <section class="big-card" id="bigCard" data-tone="ink">
+                <span class="big-wm" aria-hidden="true">色</span>
+                <div class="big-top">
+                  <span class="big-tag" id="lKind">今日灵感色 · 传统色</span>
+                  <span class="big-no" id="lNo">No.01</span>
+                </div>
+                <h2 class="big-name" id="lName">竹青</h2>
+                <div class="big-foot">
+                  <span class="big-hex" id="lHex">HEX #789262</span>
+                  <span class="big-phrase" id="lPhrase">「雨后新竹」</span>
+                </div>
+              </section>
+
+              <div class="palette" id="lPalette" aria-label="三色搭配比例"></div>
+              <div class="pal-legend" id="lLegend"></div>
+
+              <div class="meta-row">
+                <div class="meta-cell">
+                  <span class="meta-label">幸运数字</span>
+                  <span class="meta-num" id="lNum">5</span>
+                </div>
+                <span class="meta-div"></span>
+                <div class="meta-cell">
+                  <span class="meta-label">幸运物</span>
+                  <span class="meta-item" id="lItem">陶瓷杯</span>
+                </div>
+              </div>
+
+              <div class="tips">
+                <div class="tip-row">
+                  <span class="tip-tag">今日小建议</span>
+                  <p id="lTip"></p>
+                </div>
+                <div class="tip-row">
+                  <span class="tip-tag alt">适合做的小事</span>
+                  <p id="lTodo"></p>
+                </div>
+              </div>
+            </article>
+
+            <section class="atlas" aria-label="我的幸运色图鉴">
+              <div class="atlas-head">
+                <h3>我的幸运色图鉴</h3>
+                <span class="atlas-count" id="lCount">已收集 1 / 24</span>
+              </div>
+              <div class="atlas-grid" id="atlasGrid"></div>
+            </section>
+
+            <p class="disclaimer">仅供娱乐参考，不构成任何预测或建议。</p>
+          </div>
+
+          <div class="landing-bar">
+            <button class="again-btn" id="againBtn" type="button">换一抹色</button>
+          </div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <p class="phone-cap">落地页 375 × 812 · 大色卡 / 三色比例 / 24 色图鉴</p>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="how-item">
+      <span class="no">01</span>
+      <h4>轻点色球</h4>
+      <p>卡面只做点击互动：点一下悬浮的琉璃色球，色球旋转、色光翻涌，不用滑动和长按，符合个人页作品的交互限制。</p>
+    </div>
+    <div class="how-item">
+      <span class="no">02</span>
+      <h4>抽一抹今日色</h4>
+      <p>24 色池（12 传统色 + 12 现代色）。翻出大色块、色名、色值与幸运数字，再配一句今天就能做的小事。</p>
+    </div>
+    <div class="how-item">
+      <span class="no">03</span>
+      <h4>展开配色卡</h4>
+      <p>落地页给出主 / 辅 / 点缀三色比例、幸运数字与幸运物、今日小建议，还有 24 格幸运色图鉴——抽到的颜色会被点亮并保存在本地。</p>
+    </div>
+  </section>
+
+  <p class="footnote">原型演示 · 色卡仅供娱乐参考，不构成任何预测或建议 · 正式上线需接入抖音兴趣卡工程并通过平台审核</p>
+</main>
+
+<script>
+/* =========================================================
+   色库：24 色（12 传统色 + 12 现代色）
+   每色：色名 / 主色 / 辅色 / 点缀色 / 搭配比例 / 幸运数字 / 幸运物 / 意象短语 / 今日小建议 / 适合做的小事
+   ========================================================= */
+const COLORS = [
+  { id: 1,  name: "竹青",     kind: "传统色", hex: "#789262", sub: "#E6EBDF", accent: "#C8482F", ratio: [60, 30, 10], num: 5, item: "陶瓷杯",   phrase: "雨后新竹",   tip: "把桌面收拾出一块空位，思路会跟着清亮起来。",     todo: "给今天的第一条待办，贴一张竹青色便签。" },
+  { id: 2,  name: "月白",     kind: "传统色", hex: "#D6E0E2", sub: "#2F4A5A", accent: "#EFD680", ratio: [65, 25, 10], num: 2, item: "白瓷盘",   phrase: "月照窗纱",   tip: "今晚早点关灯躺平一刻钟，让脑子放个空。",         todo: "把手机壁纸换成月白色，给眼睛降降温。" },
+  { id: 3,  name: "天青",     kind: "传统色", hex: "#A3C6CE", sub: "#EEF4F4", accent: "#A65E3A", ratio: [60, 30, 10], num: 8, item: "玻璃杯",   phrase: "雨过天青",   tip: "抬头看看窗外，哪怕只看一分钟也好。",             todo: "泡一杯温热的茶，看热气慢慢升起来。" },
+  { id: 4,  name: "黛蓝",     kind: "传统色", hex: "#2D4A5E", sub: "#D8B4C0", accent: "#D8B15A", ratio: [55, 30, 15], num: 1, item: "钢笔",     phrase: "远山夜泊",   tip: "睡前写下三件今天做成的小事，给自己记一功。",     todo: "换一支深色笔，把明天的计划写下来。" },
+  { id: 5,  name: "杏黄",     kind: "传统色", hex: "#E7B26A", sub: "#FBF1DC", accent: "#789262", ratio: [55, 30, 15], num: 6, item: "帆布包",   phrase: "麦浪午后",   tip: "去晒十分钟太阳，或者出门走一小段路。",           todo: "给书桌添一点暖黄小物，比如一盏小灯。" },
+  { id: 6,  name: "藕荷",     kind: "传统色", hex: "#D8B4C0", sub: "#F3ECEF", accent: "#2C4A5E", ratio: [60, 30, 10], num: 4, item: "丝巾",     phrase: "荷风晚照",   tip: "对自己说话温柔一点，像对待好朋友那样。",         todo: "挑一张喜欢的照片，配一个藕荷色边框。" },
+  { id: 7,  name: "朱砂",     kind: "传统色", hex: "#C8482F", sub: "#F6EDDB", accent: "#D8B15A", ratio: [55, 30, 15], num: 7, item: "书签",     phrase: "朱印落纸",   tip: "想到就去做的那件事，今天先迈出第一步。",         todo: "给笔记本盖一枚红色小印章，开启新一页。" },
+  { id: 8,  name: "石绿",     kind: "传统色", hex: "#5C8D7A", sub: "#F1EEE0", accent: "#E7B26A", ratio: [60, 30, 10], num: 3, item: "绿植",     phrase: "青苔石阶",   tip: "给房间里的一盆绿植浇点水，顺便伸个懒腰。",       todo: "在窗台摆一小盆绿植，给视线留个落脚点。" },
+  { id: 9,  name: "松花",     kind: "传统色", hex: "#B9C46A", sub: "#2F4F3E", accent: "#F5F0DF", ratio: [55, 30, 15], num: 9, item: "便签本",   phrase: "松花酿酒",   tip: "换条路线去吃饭，让脚步带眼睛发现点新东西。",     todo: "用松花色便签，写下今天最想做的一件小事。" },
+  { id: 10, name: "绛紫",     kind: "传统色", hex: "#7A3B5E", sub: "#E3C3CF", accent: "#D8B15A", ratio: [60, 25, 15], num: 8, item: "香薰",     phrase: "暮色绛云",   tip: "给自己留半小时，做点不赶时间的事。",             todo: "点一支喜欢的香薰，把房间灯光调暗一点。" },
+  { id: 11, name: "鹅黄",     kind: "传统色", hex: "#EFD680", sub: "#FBF6E6", accent: "#C8482F", ratio: [60, 30, 10], num: 3, item: "小台灯",   phrase: "新芽初黄",   tip: "把一直拖着的小事，拆成两分钟就能做完的第一步。", todo: "在笔记本上画一个小太阳，给今天开个好头。" },
+  { id: 12, name: "青莲",     kind: "传统色", hex: "#8C6BAF", sub: "#EFEAF3", accent: "#E8C24A", ratio: [55, 30, 15], num: 5, item: "明信片",   phrase: "青莲出水",   tip: "听一首很久没听的歌，让思绪放个假。",             todo: "挑一张明信片，写下今天的心情。" },
+  { id: 13, name: "薄荷汽水", kind: "现代色", hex: "#7ED9C4", sub: "#EAF8F3", accent: "#FF8A5B", ratio: [55, 30, 15], num: 4, item: "水壶",     phrase: "气泡薄荷",   tip: "喝一大杯水，给身体和心情都续个杯。",             todo: "把水壶装满，给桌面添一抹薄荷色的清凉。" },
+  { id: 14, name: "落日橘",   kind: "现代色", hex: "#FF8A5B", sub: "#FFE9DF", accent: "#7C9DB5", ratio: [55, 30, 15], num: 6, item: "钥匙扣",   phrase: "海边落日",   tip: "帮别人一个小忙，快乐会绕一圈回来。",             todo: "傍晚抬头看看天色，拍一张橘色的天空。" },
+  { id: 15, name: "雾霾蓝",   kind: "现代色", hex: "#7C9DB5", sub: "#EAF0F4", accent: "#F2B79A", ratio: [60, 30, 10], num: 2, item: "耳机壳",   phrase: "雾海清晨",   tip: "深呼吸三次，把肩膀往下松一松。",                 todo: "给耳机换一个雾霾蓝的保护壳，换个心情。" },
+  { id: 16, name: "奶油白",   kind: "现代色", hex: "#F4EAD5", sub: "#A86B3C", accent: "#A8C66C", ratio: [65, 25, 10], num: 1, item: "马克杯",   phrase: "奶油拿铁",   tip: "认真吃一顿早饭，慢一点也没关系。",               todo: "给自己冲一杯热饮，配一块小点心。" },
+  { id: 17, name: "莓果紫",   kind: "现代色", hex: "#A57BD0", sub: "#F0E8F8", accent: "#F4E04D", ratio: [55, 30, 15], num: 7, item: "贴纸",     phrase: "莓果苏打",   tip: "今天夸自己一句，具体一点的那种。",               todo: "在电脑边贴一张紫色贴纸，提醒自己开心一点。" },
+  { id: 18, name: "牛油果绿", kind: "现代色", hex: "#A8C66C", sub: "#F2F6E4", accent: "#A86B3C", ratio: [60, 30, 10], num: 8, item: "抱枕",     phrase: "牛油果吐司", tip: "午饭后散步十分钟，别马上坐下。",                 todo: "做一份颜色清爽的沙拉，给午后加个餐。" },
+  { id: 19, name: "樱花粉",   kind: "现代色", hex: "#F4B6C2", sub: "#FDEFF2", accent: "#7C9DB5", ratio: [60, 30, 10], num: 2, item: "手机壳",   phrase: "樱花微风",   tip: "给很久没联系的朋友发一句问候。",                 todo: "挑一首甜一点的歌，当作今天的背景音乐。" },
+  { id: 20, name: "柠檬苏打", kind: "现代色", hex: "#F4E04D", sub: "#FFFBE0", accent: "#2B3A67", ratio: [55, 30, 15], num: 9, item: "雨伞",     phrase: "冰镇柠檬",   tip: "找一支有趣的短片，痛痛快快笑一次。",             todo: "切两片柠檬泡水，给下午提提神。" },
+  { id: 21, name: "海盐蓝",   kind: "现代色", hex: "#4A90C2", sub: "#E6F0F8", accent: "#F4E04D", ratio: [60, 25, 15], num: 5, item: "围巾",     phrase: "海盐浪花",   tip: "整理一个小角落，从抽屉或桌面开始。",             todo: "把桌面壁纸换成海盐蓝，像给屏幕开了扇窗。" },
+  { id: 22, name: "蜜桃乌龙", kind: "现代色", hex: "#F2B79A", sub: "#FCEFE6", accent: "#789262", ratio: [60, 30, 10], num: 6, item: "保温杯",   phrase: "蜜桃茶汤",   tip: "给自己泡一杯喜欢的饮料，慢慢喝完。",             todo: "泡一壶果茶，配一块点心慢慢喝。" },
+  { id: 23, name: "焦糖棕",   kind: "现代色", hex: "#A86B3C", sub: "#F1E2CF", accent: "#4A90C2", ratio: [60, 30, 10], num: 4, item: "笔记本",   phrase: "焦糖布丁",   tip: "把待办清单删掉两件不重要的，留点余力。",         todo: "换一本棕色封面的本子，写下这个月的小目标。" },
+  { id: 24, name: "星空靛",   kind: "现代色", hex: "#2B3A67", sub: "#9FB4E8", accent: "#F5C96B", ratio: [60, 25, 15], num: 3, item: "眼罩",     phrase: "星夜赶路",   tip: "今晚比平时早睡半小时，给明天存点精神。",         todo: "睡前到阳台看十分钟夜色，跟今天说再见。" }
+];
+
+const STORE_KEY = "lucky-color-v1";
+const DRAW_MS = 560;
+const COLLECT_DEMO = [1, 2, 5, 7, 13, 17, 24];
+
+/* ---------------- DOM refs ---------------- */
+const cardWidget = document.getElementById("cardWidget");
+const cardDevice = document.getElementById("cardDevice");
+const landingDevice = document.getElementById("landingDevice");
+const landContent = document.getElementById("landContent");
+const colorPaper = document.getElementById("colorPaper");
+const bigCard = document.getElementById("bigCard");
+const lKind = document.getElementById("lKind");
+const lNo = document.getElementById("lNo");
+const lName = document.getElementById("lName");
+const lHex = document.getElementById("lHex");
+const lPhrase = document.getElementById("lPhrase");
+const lPalette = document.getElementById("lPalette");
+const lLegend = document.getElementById("lLegend");
+const lNum = document.getElementById("lNum");
+const lItem = document.getElementById("lItem");
+const lTip = document.getElementById("lTip");
+const lTodo = document.getElementById("lTodo");
+const atlasGrid = document.getElementById("atlasGrid");
+const lCount = document.getElementById("lCount");
+const hostBtn = document.getElementById("hostBtn");
+const againBtn = document.getElementById("againBtn");
+
+/* ---------------- State ---------------- */
+let cardState = "idle";        // idle | drawing | result
+let current = 0;               // COLORS index
+const collected = new Set();   // color ids
+let demoMode = false;
+let seqQueue = [];
+let drawTimer = null;
+
+const pad2 = n => String(n).padStart(2, "0");
+
+/* ---------------- Color helpers ---------------- */
+function relLum(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v => {
+    v /= 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+}
+// 亮底配墨字（ink），深底配暖白字（snow）
+function textTone(hex) {
+  const L = relLum(hex);
+  const withInk = (L + 0.05) / (0.012 + 0.05);
+  const withSnow = (0.94 + 0.05) / (L + 0.05);
+  return withInk >= withSnow ? "ink" : "snow";
+}
+
+/* ---------------- Persistence ---------------- */
+function loadCollection() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return;
+    const arr = JSON.parse(raw);
+    if (Array.isArray(arr)) arr.forEach(id => { if (COLORS.some(c => c.id === id)) collected.add(id); });
+  } catch (e) { /* localStorage 不可用时静默降级 */ }
+}
+function saveCollection() {
+  if (demoMode) return;
+  try { localStorage.setItem(STORE_KEY, JSON.stringify([...collected])); } catch (e) {}
+}
+
+/* ---------------- Draw pool ---------------- */
+function poolForDraw() {
+  if (seqQueue.length) {
+    const id = seqQueue.shift();
+    const i = COLORS.findIndex(c => c.id === id);
+    if (i >= 0) return i;
+  }
+  let pool = COLORS.map((_, i) => i).filter(i => i !== current && !collected.has(COLORS[i].id));
+  if (!pool.length) pool = COLORS.map((_, i) => i).filter(i => i !== current);
+  if (!pool.length) pool = [0];
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+/* ---------------- Card render ---------------- */
+function orbMarkup() {
+  return `
+    <div class="orb-stage">
+      <div class="orb-halo"></div>
+      <span class="orbit-dot od1"></span><span class="orbit-dot od2"></span><span class="orbit-dot od3"></span><span class="orbit-dot od4"></span>
+      <div class="orb"><span class="orb-swirl"></span><span class="orb-gloss"></span></div>
+    </div>`;
+}
+
+function renderCard() {
+  if (cardState === "idle" || cardState === "drawing") {
+    const drawing = cardState === "drawing";
+    cardWidget.dataset.state = cardState;
+    cardWidget.setAttribute("role", "button");
+    cardWidget.setAttribute("aria-label", drawing ? "色球转动中" : "点一下色球，抽一抹今日色");
+    cardWidget.innerHTML = `
+      <div class="w-top"><span class="w-brand"><i></i>每日一抽</span><span class="w-tag">纯娱乐</span></div>
+      <div class="idle-stage">
+        <h3 class="w-title">今日幸运色</h3>
+        <p class="w-sub">DAILY COLOR · 每日一抹</p>
+        ${orbMarkup()}
+        <p class="tap-hint">${drawing ? "色光流转 · 正在为你取色…" : "轻点色球，抽一抹今日色"}</p>
+      </div>`;
+    return;
+  }
+
+  const c = COLORS[current];
+  const tone = textTone(c.hex);
+  const [r1, r2, r3] = c.ratio;
+  cardWidget.dataset.state = "result";
+  cardWidget.setAttribute("role", "group");
+  cardWidget.setAttribute("aria-label", "今日灵感色 " + c.name);
+  cardWidget.innerHTML = `
+    <div class="w-top"><span class="w-brand"><i></i>每日一抽</span><span class="w-tag">${c.kind}</span></div>
+    <div class="w-result">
+      <div class="res-swatch" id="cSwatch" data-tone="${tone}" style="--c:${c.hex}">
+        <span class="wm" aria-hidden="true">色</span>
+        <div class="sw-top"><span>今日灵感色</span><span class="sw-no">No.${pad2(c.id)}</span></div>
+        <div class="sw-name" id="cName">${c.name}</div>
+        <div class="sw-foot"><span id="cHex">${c.hex}</span><span class="sw-phrase">「${c.phrase}」</span></div>
+      </div>
+      <div class="res-strip" aria-hidden="true">
+        <span style="width:${r1}%;background:${c.hex}"></span>
+        <span style="width:${r2}%;background:${c.sub}"></span>
+        <span style="width:${r3}%;background:${c.accent}"></span>
+      </div>
+      <div class="res-meta">
+        <div class="rm-cell"><span class="rm-label">幸运数字</span><span class="rm-num" id="cNum">${c.num}</span></div>
+        <span class="rm-div"></span>
+        <div class="rm-cell"><span class="rm-label">幸运物</span><span class="rm-item" id="cItem">${c.item}</span></div>
+      </div>
+      <div class="res-todo">
+        <span class="todo-label">今天可以用它做件小事</span>
+        <p id="cTodo">${c.todo}</p>
+      </div>
+      <div class="res-collect" id="cCollect">已点亮图鉴 · ${collected.size} / ${COLORS.length}</div>
+      <div class="res-actions">
+        <button class="btn-land" id="cLink" data-act="land" type="button">查看配色卡 →</button>
+      </div>
+    </div>`;
+}
+
+/* ---------------- Landing render ---------------- */
+function buildAtlas() {
+  atlasGrid.innerHTML = COLORS.map(c => `<div class="cell" data-id="${c.id}" aria-label="未收集">？</div>`).join("");
+}
+
+function renderLanding(animate, popId) {
+  const c = COLORS[current];
+  bigCard.style.setProperty("--c", c.hex);
+  bigCard.dataset.tone = textTone(c.hex);
+  lKind.textContent = "今日灵感色 · " + c.kind;
+  lNo.textContent = "No." + pad2(c.id);
+  lName.textContent = c.name;
+  lHex.textContent = "HEX " + c.hex;
+  lPhrase.textContent = "「" + c.phrase + "」";
+
+  const segColors = [c.hex, c.sub, c.accent];
+  const segNames = ["主色", "辅色", "点缀"];
+  lPalette.innerHTML = c.ratio.map((r, i) => `<span style="width:${r}%;background:${segColors[i]}"></span>`).join("");
+  lLegend.innerHTML = c.ratio.map((r, i) =>
+    `<div class="pal-item"><i style="background:${segColors[i]}"></i><div><b>${segNames[i]} ${r}%</b><small>${segColors[i]}</small></div></div>`
+  ).join("");
+
+  lNum.textContent = String(c.num);
+  lItem.textContent = c.item;
+  lTip.textContent = c.tip;
+  lTodo.textContent = c.todo;
+
+  let lit = 0;
+  atlasGrid.querySelectorAll(".cell").forEach(cell => {
+    const id = Number(cell.dataset.id);
+    const col = COLORS.find(x => x.id === id);
+    const on = collected.has(id);
+    if (on) lit++;
+    cell.classList.toggle("on", on);
+    cell.dataset.tone = textTone(col.hex);
+    cell.style.background = on ? col.hex : "";
+    cell.textContent = on ? col.name : "？";
+    cell.setAttribute("aria-label", on ? col.name + "，已收集" : "未收集");
+  });
+  lCount.textContent = "已收集 " + lit + " / " + COLORS.length + (lit === COLORS.length ? " · 已集齐" : "");
+
+  if (popId) {
+    const cell = atlasGrid.querySelector(`.cell[data-id="${popId}"]`);
+    if (cell) { cell.classList.remove("pop"); void cell.offsetWidth; cell.classList.add("pop"); }
+  }
+  if (animate) {
+    colorPaper.classList.remove("swap");
+    void colorPaper.offsetWidth;
+    colorPaper.classList.add("swap");
+  }
+}
+
+/* ---------------- Actions ---------------- */
+function startDraw() {
+  if (cardState === "drawing") return;
+  cardState = "drawing";
+  renderCard();
+  clearTimeout(drawTimer);
+  drawTimer = setTimeout(() => {
+    current = poolForDraw();
+    const id = COLORS[current].id;
+    collected.add(id);
+    saveCollection();
+    cardState = "result";
+    renderCard();
+    renderLanding(true, id);
+  }, DRAW_MS);
+}
+
+// 落地页「换一抹色」：优先抽还没收集过的颜色
+function drawFromLanding() {
+  clearTimeout(drawTimer);
+  current = poolForDraw();
+  const id = COLORS[current].id;
+  collected.add(id);
+  saveCollection();
+  cardState = "result";
+  renderCard();
+  renderLanding(true, id);
+  if (landContent.scrollTop > 0) landContent.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goLanding() {
+  landingDevice.classList.remove("flash");
+  void landingDevice.offsetWidth;
+  landingDevice.classList.add("flash");
+  const col = landingDevice.closest(".phone-col");
+  if (col && window.innerWidth < 860) col.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+cardWidget.addEventListener("click", e => {
+  if (cardState === "idle") { startDraw(); return; }
+  if (cardState === "drawing") return;
+  const act = e.target.closest("[data-act]");
+  if (act && act.dataset.act === "land") goLanding();
+});
+hostBtn.addEventListener("click", goLanding);
+againBtn.addEventListener("click", drawFromLanding);
+
+/* ---------------- Init ---------------- */
+function init() {
+  const p = new URLSearchParams(location.search);
+  const demo = p.get("demo");
+  const seq = p.get("seq");
+  const coll = p.get("collected");
+  demoMode = Boolean(demo || seq || coll);
+  let startResult = null;
+
+  if (coll) {
+    coll.split(",").map(Number).filter(n => COLORS.some(c => c.id === n)).forEach(n => collected.add(n));
+    const first = COLORS.find(c => collected.has(c.id));
+    if (first) current = COLORS.indexOf(first);
+  } else if (demoMode) {
+    collected.add(COLORS[0].id);
+  } else {
+    loadCollection();
+    if (collected.size === 0) { collected.add(COLORS[0].id); saveCollection(); }
+    const lastId = [...collected][collected.size - 1];
+    const li = COLORS.findIndex(c => c.id === lastId);
+    if (li >= 0) current = li;
+  }
+
+  if (seq) seqQueue = seq.split(",").map(Number).filter(n => COLORS.some(c => c.id === n));
+
+  if (demo && /^\d+$/.test(demo)) {
+    const idx = COLORS.findIndex(c => c.id === Number(demo));
+    if (idx >= 0) startResult = idx;
+  } else if (demo === "collect") {
+    COLLECT_DEMO.forEach(n => collected.add(n));
+    startResult = COLORS.findIndex(c => c.id === 7);
+  }
+
+  if (startResult !== null) {
+    current = startResult;
+    collected.add(COLORS[current].id);
+    cardState = "result";
+  }
+
+  buildAtlas();
+  renderCard();
+  renderLanding(false);
+}
+
+init();
+
+/* ---------------- Test hook ---------------- */
+window.luckyColor = {
+  colors: COLORS,
+  DRAW_MS,
+  state: () => ({
+    cardState,
+    currentIndex: current,
+    currentId: COLORS[current].id,
+    currentName: COLORS[current].name,
+    currentHex: COLORS[current].hex,
+    collected: [...collected],
+    count: collected.size,
+    demoMode
+  }),
+  startDraw,
+  redraw: drawFromLanding,
+  resetCollection: () => { collected.clear(); saveCollection(); renderLanding(false); }
+};
+</script>
+</body>
+</html>

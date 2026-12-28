@@ -1,0 +1,28 @@
+{
+  "slug": "cat-house-count",
+  "name": "猫屋点兵",
+  "category": "game",
+  "subcategory": "puzzle",
+  "tags": [
+    "记忆",
+    "数数",
+    "小猫",
+    "反应",
+    "小游戏"
+  ],
+  "description": "记住屋里原有的小猫，盯紧小猫从左边进屋、从右边出屋，从 2×3 六个数字里选出屋里还剩几只；8 关由简到难，越往后猫越多、走得越快。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "内容仅供娱乐参考。",
+  "license": "MIT"
+}

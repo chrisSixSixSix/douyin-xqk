@@ -1,0 +1,29 @@
+{
+  "slug": "gomoku",
+  "name": "落子无悔",
+  "category": "game",
+  "subcategory": "strategy",
+  "tags": [
+    "五子棋",
+    "棋类",
+    "人机对战",
+    "双人同屏",
+    "策略",
+    "小游戏"
+  ],
+  "description": "五子棋人机对战（简单 / 较难 / 地狱三档）或线下双人同屏轮流落子：卡面 11 路快棋，落地页 15 路标准棋盘，先连成五子者胜。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "内容仅供娱乐参考。",
+  "license": "MIT"
+}

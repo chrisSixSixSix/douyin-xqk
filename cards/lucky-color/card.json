@@ -1,0 +1,29 @@
+{
+  "slug": "lucky-color",
+  "name": "今日幸运色",
+  "category": "fun",
+  "subcategory": "lucky",
+  "tags": [
+    "幸运色",
+    "配色卡",
+    "每日一抽",
+    "图鉴收集",
+    "传统色",
+    "娱乐"
+  ],
+  "description": "轻点琉璃色球抽一抹今日色：卡面翻出大色块、色名、幸运数字与一件小事，落地页展开三色搭配比例、今日小建议和 24 格幸运色图鉴，可换一抹色继续抽。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "仅供娱乐参考，不构成任何预测或建议。",
+  "license": "MIT"
+}

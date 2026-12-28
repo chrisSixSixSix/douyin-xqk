@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>一盏茶 · 抖音兴趣卡交互原型</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Ma+Shan+Zheng&amp;family=Noto+Serif+SC:wght@400;600;700;900&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap"/>
+<style>
+/* =========================================================
+   一盏茶 · 抖音兴趣卡高保真交互原型
+   左侧：Feed 卡面（343×436） 右侧：落地页（375×812）
+   ========================================================= */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(900px 620px at 12% -4%, rgba(74,120,96,.34), transparent 62%),
+    radial-gradient(1000px 720px at 88% 4%, rgba(196,146,64,.12), transparent 60%),
+    radial-gradient(800px 800px at 50% 110%, rgba(18,44,32,.6), transparent 62%),
+    #08130e;
+  color:#f2ead8;
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  overflow-x:hidden;
+  padding:52px 24px 56px;
+  -webkit-font-smoothing:antialiased;
+}
+.bg-glyph{
+  position:fixed;right:-70px;top:14px;z-index:0;pointer-events:none;user-select:none;
+  font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-weight:400;font-size:560px;line-height:1;
+  color:rgba(214,232,200,.04);
+}
+.stage{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;margin-bottom:42px}
+.eyebrow{margin:0 0 14px;font-size:12px;letter-spacing:.42em;color:#cdb67f;font-weight:600}
+.hero h1{
+  margin:0;font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-weight:400;
+  font-size:clamp(56px,7vw,88px);line-height:1.1;letter-spacing:.10em;padding-left:.10em;
+  background:linear-gradient(180deg,#fff9e8 0%,#efe0b2 46%,#c4a35a 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 8px 28px rgba(196,140,60,.22));
+}
+.hero .sub{margin:16px 0 0;font-size:13.5px;letter-spacing:.16em;color:rgba(242,234,216,.6)}
+
+/* ---------- Phones row ---------- */
+.phones{display:flex;justify-content:center;align-items:flex-start;gap:64px;flex-wrap:wrap}
+.phone-col{display:flex;flex-direction:column;align-items:center}
+.phone-label{
+  display:flex;align-items:center;gap:8px;margin-bottom:16px;
+  font-size:12.5px;letter-spacing:.18em;color:#d9c9a0;
+}
+.phone-label .dot{width:6px;height:6px;border-radius:50%;background:#e7c97e;box-shadow:0 0 12px #e7c97e}
+.device{
+  position:relative;padding:10px;border-radius:50px;
+  background:linear-gradient(145deg,#343a36,#171c19 55%,#090c0a);
+  box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(226,236,248,.13),inset 0 0 0 4px rgba(0,0,0,.55);
+}
+.screen{position:relative;width:375px;height:812px;border-radius:40px;overflow:hidden;background:#0b1420}
+.notch{
+  position:absolute;top:22px;left:50%;transform:translateX(-50%);
+  width:96px;height:24px;border-radius:14px;background:#05080c;z-index:30;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);
+}
+.phone-cap{margin:16px 0 0;font-size:12px;letter-spacing:.06em;color:rgba(242,234,216,.42)}
+
+/* ---------- Status bar ---------- */
+.statusbar{
+  position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;
+  padding:16px 26px 0;font-size:12px;font-weight:600;letter-spacing:.02em;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color:rgba(244,238,226,.88);
+}
+.statusbar .sb-right{display:flex;align-items:center;gap:5px;letter-spacing:0}
+.statusbar .bar{display:inline-block;width:16px;height:9px;border-radius:2.5px;border:1px solid currentColor;position:relative;opacity:.85}
+.statusbar .bar::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:9px;background:currentColor;border-radius:1px}
+.statusbar.dark{color:#2f3a32}
+
+/* =========================================================
+   Phone 1 · Feed 卡面
+   ========================================================= */
+.feed-screen{background:#dfe8d7 url("assets/bg-tea-room.jpg") center/cover no-repeat}
+.feed-screen::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(246,243,232,.62) 0%,rgba(246,243,232,.14) 22%,rgba(246,243,232,0) 46%,rgba(18,30,22,.26) 100%);
+}
+.host-head{
+  position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;
+  padding:18px 22px 0;
+}
+.host-title{
+  display:flex;align-items:center;gap:9px;
+  font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-size:20px;letter-spacing:.08em;color:#24352b;
+  text-shadow:0 1px 10px rgba(255,255,255,.55);
+}
+.host-title .avatar{
+  width:24px;height:24px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#7fae90,#2f5c46 74%);
+  box-shadow:0 0 0 1px rgba(255,250,235,.6),0 0 14px rgba(47,92,70,.25);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:"Noto Serif SC",serif;font-weight:900;font-size:12px;color:#f7f0dd;
+  text-shadow:none;
+}
+.host-more{
+  font-size:10.5px;letter-spacing:.08em;color:rgba(36,53,43,.62);
+  border:1px solid rgba(36,53,43,.18);padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.36);
+}
+
+/* --- 卡面 Widget 本体 --- */
+.card-widget{
+  position:absolute;z-index:8;left:50%;top:190px;transform:translateX(-50%);
+  width:343px;height:436px;border-radius:14px;overflow:hidden;
+  display:flex;flex-direction:column;padding:13px 14px 11px;
+  border:1px solid rgba(120,92,52,.36);
+  background:
+    radial-gradient(120% 70% at 88% 0%, rgba(200,164,92,.16) 0%, rgba(200,164,92,0) 56%),
+    radial-gradient(90% 60% at 0% 100%, rgba(79,138,106,.1) 0%, rgba(79,138,106,0) 60%),
+    linear-gradient(180deg, rgba(252,248,237,.95) 0%, rgba(245,237,218,.97) 100%);
+  box-shadow:0 26px 60px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 50px rgba(255,255,255,.2);
+  user-select:none;
+}
+.card-widget::before{
+  content:"";position:absolute;left:20px;right:20px;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(183,134,63,.8),transparent);
+}
+.card-widget.pop{animation:cardPop .45s ease}
+
+.w-top{position:relative;z-index:2;flex:0 0 auto;display:flex;justify-content:space-between;align-items:center}
+.w-brand{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.24em;color:#4a5c40;font-weight:700}
+.w-brand i{display:block;width:5px;height:5px;background:#b7863f;transform:rotate(45deg);box-shadow:0 0 8px rgba(183,134,63,.6)}
+.w-pill{
+  font-size:10px;letter-spacing:.1em;color:#6d5c3c;
+  border:1px solid rgba(160,130,80,.4);border-radius:20px;padding:3px 9px;background:rgba(255,255,255,.42);
+}
+
+/* question block */
+.w-q{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin-top:4px}
+.w-cup{
+  display:block;width:126px;height:126px;object-fit:contain;
+  filter:drop-shadow(0 10px 14px rgba(70,60,30,.16));
+}
+.w-ask{
+  margin:4px 0 0;font-size:11.5px;letter-spacing:.1em;color:#7a6a4e;font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
+}
+.w-kind{
+  display:inline-flex;align-items:center;height:19px;padding:0 8px;border-radius:20px;
+  font-size:10px;font-weight:700;letter-spacing:.08em;color:#2f6b55;
+  background:rgba(47,107,85,.1);border:1px solid rgba(47,107,85,.28);
+}
+.w-main{
+  margin:4px 0 2px;font-weight:900;font-size:38px;line-height:1.16;letter-spacing:.05em;
+  color:#26321f;white-space:nowrap;
+  text-shadow:0 1px 0 rgba(255,255,255,.7);
+}
+.w-sub{margin:0;font-size:12.5px;letter-spacing:.08em;color:#86724d;white-space:nowrap}
+
+/* options 2×2 */
+.w-opts{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.opt{
+  display:flex;align-items:center;gap:9px;width:100%;height:46px;padding:0 11px;
+  border-radius:12px;border:1px solid rgba(120,92,52,.24);
+  background:linear-gradient(180deg,rgba(255,253,247,.94),rgba(250,243,228,.9));
+  color:#2c2a20;font-family:inherit;font-size:15.5px;font-weight:700;letter-spacing:.08em;
+  cursor:pointer;text-align:left;
+  box-shadow:0 3px 10px rgba(80,60,25,.06);
+  transition:border-color .16s,background .16s,transform .12s,opacity .2s;
+}
+.opt:not(:disabled):hover{border-color:rgba(47,107,85,.55);background:rgba(47,107,85,.08)}
+.opt:not(:disabled):active{transform:scale(.985)}
+.opt:disabled{cursor:default}
+.opt-key{
+  flex:0 0 auto;width:23px;height:23px;border-radius:7px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;font-weight:700;
+  color:#2f6b55;background:rgba(47,107,85,.12);box-shadow:inset 0 0 0 1px rgba(47,107,85,.22);
+}
+.opt-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt.dim{opacity:.42}
+.opt.correct{
+  border-color:#2f8a6c;color:#0e3d2d;
+  background:linear-gradient(135deg,rgba(74,160,128,.25),rgba(74,160,128,.08));
+  box-shadow:0 0 0 3px rgba(47,138,108,.12);
+}
+.opt.correct .opt-key{background:#2f8a6c;color:#f4fff9;box-shadow:none}
+.opt.wrong{
+  border-color:#c9553a;color:#5a1d10;
+  background:linear-gradient(135deg,rgba(201,85,58,.18),rgba(201,85,58,.05));
+  animation:shakeX .38s ease;
+}
+.opt.wrong .opt-key{background:#c9553a;color:#fff4ef;box-shadow:none}
+
+/* feedback */
+.fb-q{flex:0 0 auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:11px;text-align:left;margin-top:2px}
+.fb-q .w-cup{width:78px;height:78px;flex:0 0 auto}
+.fb-txt{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.fb-txt .w-ask{margin:0;justify-content:flex-start}
+.fb-txt .w-main{font-size:25px;margin:1px 0 0;letter-spacing:.04em}
+.fb-txt .w-sub{font-size:11.5px;letter-spacing:.04em}
+.w-fb{flex:0 0 auto;margin-top:8px;padding:7px 10px 8px;border-radius:10px;animation:riseIn .28s ease both}
+.w-fb.is-ok{background:rgba(47,138,108,.09);border:1px solid rgba(47,138,108,.28)}
+.w-fb.is-bad{background:rgba(201,85,58,.08);border:1px solid rgba(201,85,58,.26)}
+.fb-line{margin:0;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#2c2a20}
+.fb-mark{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  width:17px;height:17px;border-radius:50%;font-size:10.5px;font-weight:700;
+  background:#2f8a6c;color:#f4fff9;
+}
+.is-bad .fb-mark{background:#c9553a;color:#fff4ef}
+.fb-line em{margin-left:auto;font-style:normal;font-size:11px;font-weight:600;color:#2f7a63;letter-spacing:.04em;white-space:nowrap}
+.fb-line b{font-family:"Noto Serif SC",serif;font-size:12.5px;color:#b5432f;font-weight:700}
+.fb-ex{
+  margin:3px 0 0;font-size:11px;line-height:1.55;color:#6b5b41;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+
+/* footer */
+.w-foot{flex:0 0 auto;margin-top:8px;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.w-fb + .w-foot{margin-top:6px}
+.w-prog{font-size:11px;letter-spacing:.04em;color:#857455;white-space:nowrap}
+.w-prog b{color:#2f6b55;font-family:"Noto Sans SC",sans-serif;font-size:11.5px;font-weight:700}
+.w-link{
+  display:inline-flex;align-items:center;min-height:44px;
+  background:none;border:none;cursor:pointer;font-family:inherit;font-size:12px;letter-spacing:.04em;
+  color:#2f6b55;padding:0 2px;white-space:nowrap;
+  text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(47,107,85,.38);
+  transition:color .15s;
+}
+.w-link:hover{color:#1e4a38}
+.w-next{
+  display:inline-flex;align-items:center;justify-content:center;height:44px;
+  border:none;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.06em;
+  color:#f8f1de;background:linear-gradient(135deg,#3d7c62,#275a45);
+  padding:0 16px;border-radius:22px;white-space:nowrap;
+  box-shadow:0 6px 14px rgba(31,68,51,.28),inset 0 1px 0 rgba(255,255,255,.22);
+  transition:transform .12s,filter .15s;
+}
+.w-next:hover{filter:brightness(1.07)}
+.w-next:active{transform:translateY(1px)}
+.w-next.lg{height:46px;padding:0 36px;font-size:13.5px;letter-spacing:.14em;padding-left:calc(36px + .14em)}
+
+/* summary state */
+.w-sum{
+  flex:1 1 auto;display:flex;flex-direction:column;align-items:center;
+  padding-top:10px;animation:riseIn .4s ease both;
+}
+.sum-eyebrow{margin:0;font-size:11px;letter-spacing:.22em;padding-left:.22em;color:#857455;font-weight:600}
+.sum-score{display:flex;align-items:baseline;gap:6px;margin-top:2px}
+.sum-score b{
+  font-family:"Noto Serif SC",serif;font-weight:900;font-size:72px;line-height:1;
+  background:linear-gradient(180deg,#3f745c 10%,#2c5a46 60%,#1f4635 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 18px rgba(31,70,53,.22));
+}
+.sum-score span{font-size:20px;color:#8a7a5c}
+.sum-ring{display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:4px}
+.sum-bar{width:176px;height:5px;border-radius:4px;background:rgba(47,107,85,.14);overflow:hidden}
+.sum-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#2f7a63,#c79442);transition:width .35s ease}
+.sum-ring span{font-size:11px;letter-spacing:.12em;color:#7c6c50}
+.sum-rank{margin:9px 0 0;font-size:13px;font-weight:700;letter-spacing:.1em;color:#2f6b55}
+.sum-stats{
+  display:flex;width:100%;margin-top:10px;padding:10px 0;
+  border-top:1px dashed rgba(120,92,52,.28);border-bottom:1px dashed rgba(120,92,52,.28);
+}
+.sum-stats div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border-right:1px solid rgba(120,92,52,.14)}
+.sum-stats div:last-child{border-right:none}
+.sum-stats i{font-style:normal;font-size:10.5px;letter-spacing:.1em;color:#8c7b5e}
+.sum-stats strong{font-family:"Noto Serif SC",serif;font-size:18px;font-weight:700;color:#2c2a20}
+.sum-btns{margin-top:auto;padding-bottom:4px;display:flex;flex-direction:column;align-items:center;gap:2px}
+
+/* host footer button */
+.host-foot{position:absolute;left:0;right:0;bottom:42px;z-index:6;display:flex;justify-content:center}
+.host-btn{
+  border:none;cursor:pointer;font-family:inherit;font-weight:700;
+  font-size:14.5px;letter-spacing:.16em;
+  color:#f8f1df;padding:13px 44px;border-radius:26px;
+  background:linear-gradient(135deg,#356a54,#1e4635);
+  box-shadow:0 10px 26px rgba(16,40,28,.36),inset 0 1px 0 rgba(255,255,255,.22);
+}
+.host-btn:active{transform:translateY(1px)}
+
+/* =========================================================
+   Phone 2 · 落地页
+   ========================================================= */
+.landing-screen{
+  display:flex;flex-direction:column;color:#2d2718;
+  background:#f3ead7 url("assets/bg-paper.jpg") center/cover no-repeat;
+}
+.landing-screen::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(250,245,233,.72) 0%,rgba(250,245,233,.38) 34%,rgba(250,245,233,.58) 100%);
+}
+.landing-screen > *{position:relative;z-index:2}
+
+.landing-head{
+  flex:0 0 auto;display:flex;justify-content:space-between;align-items:baseline;
+  padding:10px 18px 6px;
+}
+.lh-brand{display:flex;align-items:center;gap:7px;font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-size:20px;letter-spacing:.08em;color:#2e3a2a}
+.lh-brand::before{content:"";width:7px;height:7px;background:#b5432f;transform:rotate(45deg);box-shadow:0 0 0 3px rgba(181,67,47,.12)}
+.lh-note{font-size:10.5px;letter-spacing:.06em;color:#8a7658}
+
+.landing-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:2px 14px 4px}
+
+.stat-strip{
+  flex:0 0 auto;border-radius:11px;padding:8px 12px 9px;
+  background:rgba(255,252,245,.76);border:1px solid rgba(150,112,64,.28);
+  box-shadow:0 6px 16px rgba(80,55,25,.07);
+}
+.stat-top{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:#6f5a42;letter-spacing:.02em}
+.stat-top b{font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#2d2718;font-weight:700}
+.stat-bar{margin-top:5px;height:5px;border-radius:4px;background:rgba(120,90,50,.14);overflow:hidden}
+.stat-bar i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#2f7a63,#c79442);transition:width .35s ease}
+
+/* 六大茶类 tabs */
+.class-tabs{flex:0 0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:8px}
+.ctab{
+  height:44px;border-radius:10px;border:1px solid rgba(140,110,70,.25);
+  background:rgba(255,252,245,.6);color:#5d543f;
+  font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.04em;
+  cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+.ctab::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--h);box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+.ctab:hover{border-color:rgba(47,107,85,.45)}
+.ctab.sel{border-color:var(--h);background:var(--s);color:#2b2a1c;box-shadow:0 2px 8px rgba(60,50,20,.1)}
+
+.cls-card{
+  flex:0 0 auto;margin-top:8px;border-radius:12px;padding:9px 12px 9px;
+  background:linear-gradient(180deg,rgba(255,253,247,.86),rgba(253,247,234,.8));
+  border:1px solid rgba(150,112,64,.3);
+}
+.cls-top{display:flex;align-items:baseline;gap:8px}
+.cls-name{font-size:20px;font-weight:900;letter-spacing:.06em;color:var(--h);line-height:1.15}
+.cls-badge{
+  font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--h);
+  background:var(--s);border-radius:20px;padding:2px 8px;white-space:nowrap;
+}
+.cls-alias{margin-left:auto;font-size:10.5px;color:#8c7b5e;white-space:nowrap}
+.cls-trait{margin:4px 0 0;font-size:12.5px;font-weight:600;color:#3a3220;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cls-brew{margin:4px 0 0;font-size:11.5px;color:#6b5b41;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.cls-brew span{flex:0 0 auto;color:#fff9ec;background:var(--h);border-radius:4px;padding:1px 6px;font-size:10px;font-weight:700;letter-spacing:.08em}
+
+/* 代表茶 */
+.tea-chips{flex:0 0 auto;display:flex;gap:6px;margin-top:8px}
+.tchip{
+  flex:1 1 0;min-width:0;height:44px;padding:0 4px;
+  border-radius:10px;border:1px solid rgba(140,110,70,.24);background:rgba(255,252,245,.55);
+  color:#5d543f;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.02em;
+  cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:border-color .15s,background .15s,box-shadow .15s,color .15s;
+}
+.tchip:hover{border-color:rgba(47,107,85,.45)}
+.tchip.sel{border-color:#2f7a63;color:#23402f;background:rgba(255,250,238,.95);box-shadow:0 0 0 2px rgba(47,122,99,.16)}
+
+/* 茶款卡片 */
+.tea-card{
+  position:relative;flex:1 1 auto;min-height:0;margin-top:8px;border-radius:12px;padding:11px 13px 10px;
+  background:linear-gradient(180deg,rgba(255,253,247,.94),rgba(253,247,234,.9));
+  border:1px solid rgba(150,112,64,.34);
+  box-shadow:0 10px 22px rgba(70,45,20,.1),inset 0 0 0 1px rgba(255,255,255,.5);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.tea-card.swap{animation:paperSwap .45s ease both}
+.tc-head{flex:0 0 auto;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.tc-name{margin:0;font-size:26px;font-weight:900;letter-spacing:.06em;color:#26321f;line-height:1.2;white-space:nowrap}
+.tc-origin{font-size:11px;letter-spacing:.06em;color:#8a7658;white-space:nowrap}
+.tc-main{flex:1 1 auto;min-height:0;display:flex;align-items:center;gap:12px;margin-top:4px}
+.tc-cup{flex:0 0 auto;width:128px;height:128px;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(60,50,20,.16))}
+.tc-facts{flex:1;min-width:0;margin:0;display:flex;flex-direction:column;gap:5px}
+.tc-facts div{display:flex;align-items:center;gap:7px;min-width:0}
+.tc-facts dt{flex:0 0 auto;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:#a0855c;width:26px}
+.tc-facts dd{margin:0;font-size:12.5px;font-weight:600;color:#332c1c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-fact{
+  flex:0 0 auto;margin:8px 0 0;padding:7px 9px;border-radius:8px;
+  background:rgba(47,107,85,.07);border-left:3px solid #2f7a63;
+  font-size:11.5px;line-height:1.62;color:#5f563f;display:flex;gap:7px;align-items:flex-start;
+}
+.tc-fact .fact-tag{
+  flex:0 0 auto;margin-top:1px;padding:1px 5px;border-radius:4px;
+  font-size:9.5px;font-weight:700;letter-spacing:.06em;color:#f6f1df;background:#2f7a63;
+}
+.tc-fact .fact-text{flex:1;min-width:0}
+
+.landing-note{
+  flex:0 0 auto;display:flex;gap:7px;align-items:flex-start;
+  margin:8px 0 6px;padding:7px 9px;border-radius:8px;
+  background:rgba(255,252,245,.62);border:1px solid rgba(150,112,64,.2);
+  font-size:10.5px;line-height:1.55;color:#7d684f;
+}
+.landing-note span{
+  flex:0 0 auto;margin-top:1px;padding:1px 5px;border-radius:4px;
+  font-size:10px;font-weight:700;letter-spacing:.08em;color:#8f5a2c;
+  border:1px solid rgba(160,110,55,.4);background:rgba(255,250,240,.65);
+}
+
+.landing-bar{
+  flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:5px;
+  padding:6px 22px 15px;
+  background:linear-gradient(180deg,rgba(247,238,222,0) 0%,rgba(247,238,222,.9) 36%);
+}
+.again-btn{
+  display:inline-flex;align-items:center;justify-content:center;height:46px;
+  border:none;cursor:pointer;font-family:inherit;font-weight:700;
+  font-size:14.5px;letter-spacing:.18em;padding:0 46px;border-radius:30px;color:#f8efdd;
+  background:linear-gradient(135deg,#356a54,#1e4635);
+  box-shadow:0 12px 24px rgba(26,56,40,.28),inset 0 1px 0 rgba(255,255,255,.22);
+}
+.again-btn:active{transform:translateY(1px)}
+.disclaimer{margin:0;font-size:10px;letter-spacing:.03em;color:#9d876d}
+
+/* flash when navigating to landing */
+.device.flash{animation:flashRing 1.1s ease}
+@keyframes flashRing{
+  0%{box-shadow:0 0 0 0 rgba(214,184,112,.65),0 40px 90px rgba(0,0,0,.62)}
+  100%{box-shadow:0 0 0 24px rgba(214,184,112,0),0 40px 90px rgba(0,0,0,.62)}
+}
+
+/* ---------- How-to strip ---------- */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1080px;margin:50px auto 0}
+.how-item{
+  border:1px solid rgba(220,200,150,.16);border-radius:14px;padding:18px 20px;
+  background:linear-gradient(180deg,rgba(244,228,196,.05),rgba(244,228,196,.015));
+}
+.how-item .no{font-family:"Noto Serif SC",serif;font-size:25px;line-height:1;color:#d2b46f;font-weight:700}
+.how-item h4{margin:7px 0 6px;font-size:15px;letter-spacing:.1em;color:#f3e8d6;font-weight:700}
+.how-item p{margin:0;font-size:12.5px;line-height:1.85;color:rgba(242,233,216,.56)}
+.footnote{margin:30px auto 0;text-align:center;font-size:11.5px;letter-spacing:.08em;color:rgba(242,233,216,.34)}
+
+/* ---------- Motion ---------- */
+@keyframes shakeX{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-5px)}
+  40%{transform:translateX(5px)}
+  60%{transform:translateX(-3px)}
+  80%{transform:translateX(3px)}
+}
+@keyframes riseIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes paperSwap{0%{opacity:.2;transform:translateY(8px) scale(.995)}100%{opacity:1;transform:none}}
+@keyframes cardPop{
+  0%{transform:translateX(-50%) scale(.985)}
+  60%{transform:translateX(-50%) scale(1.012)}
+  100%{transform:translateX(-50%) scale(1)}
+}
+
+@media (max-width:1040px){
+  .phones{gap:40px}
+  .how{grid-template-columns:1fr;max-width:640px}
+}
+@media (max-width:860px){
+  .phones{flex-direction:column;align-items:center;gap:46px}
+  .bg-glyph{display:none}
+}
+@media (max-width:430px){
+  body{padding:34px 8px 40px}
+  .hero h1{font-size:52px}
+  .device{zoom:.86}
+  .phone-cap{margin-top:8px}
+}
+</style>
+</head>
+<body>
+<div class="bg-glyph" aria-hidden="true">茶</div>
+
+<main class="stage">
+  <header class="hero">
+    <p class="eyebrow">抖音兴趣卡 · 高保真交互原型</p>
+    <h1>一盏茶</h1>
+    <p class="sub">看汤色、叶底、香型，猜猜这是哪类茶 · 八题一组，点一点认全六大茶类</p>
+  </header>
+
+  <section class="phones">
+    <!-- ================= Phone 1 · 卡面 ================= -->
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>卡面 · Feed 信息流</div>
+      <div class="device" id="cardDevice">
+        <div class="screen feed-screen">
+          <div class="statusbar dark">
+            <span>9:41</span>
+            <span class="sb-right"><span>5G</span><span class="bar"></span></span>
+          </div>
+
+          <div class="host-head">
+            <div class="host-title"><span class="avatar">茶</span>一盏茶</div>
+            <div class="host-more">不感兴趣</div>
+          </div>
+
+          <div class="card-widget" id="cardWidget" data-state="question" role="button" aria-label="一盏茶答题卡"></div>
+
+          <div class="host-foot">
+            <button class="host-btn" id="hostBtn" type="button">翻茶类图鉴</button>
+          </div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <p class="phone-cap">Widget 343 × 436 · 小档 343 × 300 自动收敛</p>
+    </div>
+
+    <!-- ================= Phone 2 · 落地页 ================= -->
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>落地页 · 六大茶类图鉴</div>
+      <div class="device" id="landingDevice">
+        <div class="screen landing-screen" id="landingScreen">
+          <div class="statusbar dark">
+            <span>9:41</span>
+            <span class="sb-right"><span>5G</span><span class="bar"></span></span>
+          </div>
+          <div class="landing-head">
+            <span class="lh-brand">一盏茶</span>
+            <span class="lh-note">六大茶类图鉴 · 20 题</span>
+          </div>
+
+          <div class="landing-body">
+            <div class="stat-strip">
+              <div class="stat-top">
+                <span>本组进度 <b id="lDone">0</b> / 8</span>
+                <span>正确 <b id="lRight">0</b> · 连对 <b id="lStreak">0</b></span>
+              </div>
+              <div class="stat-bar"><i id="lBar"></i></div>
+            </div>
+
+            <div class="class-tabs" id="classTabs"></div>
+            <div class="cls-card" id="clsCard"></div>
+            <div class="tea-chips" id="teaChips"></div>
+            <article class="tea-card" id="teaCard"></article>
+
+            <p class="landing-note"><span>提示</span>答完一题，图鉴会自动翻到对应的茶类与代表茶；也可以点上面的茶类，自己逛六大茶类。</p>
+          </div>
+
+          <div class="landing-bar">
+            <button class="again-btn" id="againBtn" type="button">再测一组</button>
+            <p class="disclaimer">茶类知识为传统茶文化科普整理，仅供学习参考。</p>
+          </div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <p class="phone-cap">落地页 375 × 812 · 六大茶类图鉴 / 本组统计 / 再测一组</p>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="how-item">
+      <span class="no">01</span>
+      <h4>看线索猜茶类</h4>
+      <p>卡面端上一盏茶汤，给出一条线索（汤色 / 叶底 / 香型 / 工艺 / 茶名），在 A / B / C / D 四个茶类里点选答案。</p>
+    </div>
+    <div class="how-item">
+      <span class="no">02</span>
+      <h4>即时解析</h4>
+      <p>答对亮起青绿，答错标红并高亮正确项，同时给出这一类茶的特征与代表茶；点「下一题」继续，8 题一组自动结算。</p>
+    </div>
+    <div class="how-item">
+      <span class="no">03</span>
+      <h4>六大茶类图鉴</h4>
+      <p>落地页按绿茶、白茶、黄茶、青茶、红茶、黑茶分区，点茶类看代表茶、汤色叶底香型与冲泡要点，并同步本组答题统计。</p>
+    </div>
+  </section>
+
+  <p class="footnote">原型演示 · 茶类知识仅供学习参考 · 正式上线需接入抖音兴趣卡工程并通过平台审核</p>
+</main>
+
+<script>
+/* =========================================================
+   六大茶类 & 茶款数据
+   ========================================================= */
+const CLASS_ORDER = ["green", "white", "yellow", "oolong", "black", "dark"];
+
+const CLASSES = {
+  green: {
+    id: "green", name: "绿茶", ferment: "不发酵", alias: "炒青绿茶",
+    trait: "清汤绿叶 · 鲜爽清甜", brew: "80–85℃ · 玻璃杯",
+    hue: "#3f7a55", soft: "#e2efe4", cup: "cup-green.png"
+  },
+  white: {
+    id: "white", name: "白茶", ferment: "微发酵", alias: "不炒不揉",
+    trait: "汤色浅杏 · 毫香蜜韵", brew: "90℃ · 盖碗",
+    hue: "#a07f44", soft: "#f4ecda", cup: "cup-white.png"
+  },
+  yellow: {
+    id: "yellow", name: "黄茶", ferment: "轻发酵", alias: "闷黄工艺",
+    trait: "黄叶黄汤 · 甜香柔和", brew: "85℃ · 玻璃杯",
+    hue: "#b38124", soft: "#f8efd6", cup: "cup-yellow.png"
+  },
+  oolong: {
+    id: "oolong", name: "青茶", ferment: "半发酵", alias: "又叫乌龙茶",
+    trait: "绿叶红边 · 花果香", brew: "95–100℃ · 盖碗",
+    hue: "#2b7363", soft: "#e0efe9", cup: "cup-oolong.png"
+  },
+  black: {
+    id: "black", name: "红茶", ferment: "全发酵", alias: "工夫红茶",
+    trait: "红叶红汤 · 甜香浓醇", brew: "90–95℃ · 盖碗",
+    hue: "#ad4e2c", soft: "#f6e4da", cup: "cup-black.png"
+  },
+  dark: {
+    id: "dark", name: "黑茶", ferment: "后发酵", alias: "后发酵茶",
+    trait: "汤色红浓 · 陈香醇厚", brew: "100℃ · 盖碗或壶",
+    hue: "#754628", soft: "#eee1d4", cup: "cup-dark.png"
+  }
+};
+
+/* 19 款代表茶 × 9 个字段 */
+const TEAS = [
+  { name: "西湖龙井", cls: "green", origin: "浙江杭州", soup: "嫩绿明亮", leaf: "嫩绿成朵", aroma: "豆香 · 兰香", brew: "85℃ · 玻璃杯", fact: "扁平光滑的外形来自炒锅里的抓、抖、搭、捺等手法，素有「色绿、香郁、味甘、形美」四绝。" },
+  { name: "碧螺春", cls: "green", origin: "江苏苏州", soup: "碧绿清澈", leaf: "嫩绿明亮", aroma: "花果香", brew: "80℃ · 玻璃杯", fact: "卷曲如螺、满披白毫，因香气浓郁，当地人最初叫它「吓煞人香」。" },
+  { name: "黄山毛峰", cls: "green", origin: "安徽黄山", soup: "清碧微黄", leaf: "黄绿鲜活", aroma: "清鲜兰香", brew: "85℃ · 玻璃杯", fact: "形似雀舌、白毫显露，芽头旁常带一片金黄色的鱼叶。" },
+  { name: "安吉白茶", cls: "green", origin: "浙江湖州", soup: "嫩绿清澈", leaf: "嫩绿明亮", aroma: "清香鲜爽", brew: "85℃ · 玻璃杯", fact: "安吉白茶其实是绿茶：名字里的「白」指春天嫩叶偏白，是白化品种，工艺仍按绿茶做。" },
+  { name: "白毫银针", cls: "white", origin: "福建福鼎", soup: "浅杏黄", leaf: "肥嫩全芽", aroma: "毫香蜜韵", brew: "90℃ · 盖碗", fact: "只采肥壮的单芽，满披白毫、挺直如针，是白茶里的「颜值担当」。" },
+  { name: "白牡丹", cls: "white", origin: "福建福鼎", soup: "杏黄明亮", leaf: "灰绿带白毫", aroma: "清香带毫", brew: "90℃ · 盖碗", fact: "一芽一二叶，冲泡后舒展如牡丹初放，因此得名。" },
+  { name: "寿眉", cls: "white", origin: "福建福鼎", soup: "橙黄", leaf: "粗壮带梗", aroma: "枣香 · 荷叶香", brew: "95℃ · 盖碗或壶", fact: "采摘标准最粗老，常压成茶饼；陈放几年后容易出枣香。" },
+  { name: "君山银针", cls: "yellow", origin: "湖南岳阳", soup: "杏黄明亮", leaf: "嫩黄匀亮", aroma: "清香甜爽", brew: "85℃ · 玻璃杯", fact: "冲泡时芽头会竖直悬浮、三起三落，被称为「会跳舞的茶」。" },
+  { name: "蒙顶黄芽", cls: "yellow", origin: "四川雅安", soup: "黄亮透碧", leaf: "嫩黄柔软", aroma: "甜香浓郁", brew: "85℃ · 玻璃杯", fact: "产自四川蒙顶山，这里自古被称为「仙茶故乡」。" },
+  { name: "霍山黄芽", cls: "yellow", origin: "安徽六安", soup: "黄绿明亮", leaf: "嫩黄成朵", aroma: "清香持久", brew: "85℃ · 玻璃杯", fact: "黄茶的「黄」来自闷黄工序：趁热把茶叶堆闷，让叶色由绿转黄。" },
+  { name: "铁观音", cls: "oolong", origin: "福建安溪", soup: "金黄明亮", leaf: "绿叶红镶边", aroma: "兰花香 · 观音韵", brew: "95℃ · 盖碗", fact: "做青时摇出叶缘红边，泡开是「绿叶红镶边」，有「七泡有余香」之说。" },
+  { name: "大红袍", cls: "oolong", origin: "福建武夷山", soup: "橙黄透亮", leaf: "软亮带红边", aroma: "焙火香 · 岩韵", brew: "100℃ · 盖碗", fact: "武夷岩茶的代表，长在丹霞岩壁之间，以「岩骨花香」著称，不是红茶。" },
+  { name: "凤凰单丛", cls: "oolong", origin: "广东潮州", soup: "金黄清澈", leaf: "肥厚红边", aroma: "蜜兰香 · 栀子香", brew: "100℃ · 盖碗", fact: "「一树一香」：单株采制，香气天然各异，香型直接用花香命名。" },
+  { name: "正山小种", cls: "black", origin: "福建武夷山", soup: "红浓明亮", leaf: "红亮柔软", aroma: "松烟香 · 桂圆汤", brew: "95℃ · 盖碗", fact: "世界最早的红茶，传统工艺用松柴熏焙，带独特的松烟香和桂圆汤。" },
+  { name: "祁门红茶", cls: "black", origin: "安徽祁门", soup: "红艳明亮", leaf: "嫩红匀亮", aroma: "祁门香", brew: "95℃ · 盖碗", fact: "与印度大吉岭、斯里兰卡乌瓦并称世界三大高香红茶，香气似花似果似蜜。" },
+  { name: "金骏眉", cls: "black", origin: "福建武夷山", soup: "金黄油亮", leaf: "细嫩匀齐", aroma: "蜜香 · 果香", brew: "90℃ · 盖碗", fact: "约 2005 年创制，以单芽制作，干茶黑金相间，是正山小种的分支。" },
+  { name: "普洱熟茶", cls: "dark", origin: "云南", soup: "红浓明亮", leaf: "红褐柔软", aroma: "陈香", brew: "100℃ · 盖碗或紫砂壶", fact: "1973 年研制出渥堆工艺，让普洱茶加速后发酵，汤色红浓、口感醇厚。" },
+  { name: "安化千两茶", cls: "dark", origin: "湖南安化", soup: "橙红明亮", leaf: "褐红粗壮", aroma: "樟香 · 陈香", brew: "100℃ · 煮或焖壶", fact: "直接踩压成圆柱形，一支约合老秤一千两，故名千两茶。" },
+  { name: "六堡茶", cls: "dark", origin: "广西梧州", soup: "红浓明亮", leaf: "红褐", aroma: "槟榔香", brew: "100℃ · 紫砂壶或煮茶", fact: "旧时沿茶船古道远销东南亚，以独特的「槟榔香」闻名。" }
+];
+
+/* 题库 20 题：6 大茶类 + 2 道易错题（安吉白茶 / 大红袍） */
+const QUESTIONS = [
+  { id: "g-soup", kind: "看汤色", main: "嫩绿明亮", sub: "豆香 · 扁平光滑", answer: "green", tea: "西湖龙井", tip: "西湖龙井是不发酵的炒青绿茶，清汤绿叶、豆香鲜爽。" },
+  { id: "g-name", kind: "认茶名", main: "西湖龙井", sub: "浙江杭州 · 扁平光滑", answer: "green", tea: "西湖龙井", tip: "西湖龙井以「色绿、香郁、味甘、形美」四绝著称，是炒青绿茶的代表。" },
+  { id: "g-craft", kind: "看工艺", main: "不发酵", sub: "杀青 → 揉捻 → 干燥", answer: "green", tea: "西湖龙井", tip: "绿茶不经发酵，先杀青锁住鲜爽，所以清汤绿叶。" },
+  { id: "w-soup", kind: "看汤色", main: "浅杏黄", sub: "毫香蜜韵 · 满披白毫", answer: "white", tea: "白毫银针", tip: "白毫银针只采肥壮单芽，不炒不揉，微发酵，汤色浅杏黄。" },
+  { id: "w-craft", kind: "看工艺", main: "只经萎凋", sub: "不炒不揉 · 微发酵", answer: "white", tea: "白毫银针", tip: "白茶工艺最简：只经萎凋、干燥，保留满身白毫，属微发酵茶。" },
+  { id: "w-name", kind: "认茶名", main: "寿眉", sub: "福建福鼎 · 粗枝大叶", answer: "white", tea: "寿眉", tip: "寿眉采摘标准较粗老，常压成茶饼，陈放后容易出枣香、荷叶香。" },
+  { id: "y-name", kind: "认茶名", main: "君山银针", sub: "湖南岳阳 · 芽头肥壮", answer: "yellow", tea: "君山银针", tip: "君山银针是黄茶代表，冲泡时芽头竖立、三起三落。" },
+  { id: "y-craft", kind: "看工艺", main: "多一道闷黄", sub: "黄叶黄汤 · 杏黄明亮", answer: "yellow", tea: "君山银针", tip: "黄茶比绿茶多一道「闷黄」，叶色由绿转黄，于是黄叶黄汤。" },
+  { id: "y-soup", kind: "看汤色", main: "黄亮透碧", sub: "甜香 · 四川蒙顶山", answer: "yellow", tea: "蒙顶黄芽", tip: "蒙顶黄芽产自四川雅安蒙顶山，是黄芽茶的代表。" },
+  { id: "o-leaf", kind: "看叶底", main: "绿叶红镶边", sub: "兰花香 · 金黄汤色", answer: "oolong", tea: "铁观音", tip: "青茶（乌龙茶）是半发酵茶，做青摇出红边，铁观音最典型。" },
+  { id: "o-name", kind: "认茶名", main: "铁观音", sub: "福建安溪 · 颗粒紧结", answer: "oolong", tea: "铁观音", tip: "铁观音属青茶（乌龙茶），兰花香、观音韵，有「七泡有余香」之说。" },
+  { id: "o-dahongpao", kind: "认茶名", main: "大红袍", sub: "福建武夷山 · 岩骨花香", answer: "oolong", tea: "大红袍", tip: "大红袍是武夷岩茶，属青茶（乌龙茶），不是红茶。" },
+  { id: "b-name", kind: "认茶名", main: "正山小种", sub: "福建武夷山桐木关", answer: "black", tea: "正山小种", tip: "正山小种是世界最早的红茶，传统用松柴熏焙，带松烟香。" },
+  { id: "b-soup", kind: "看汤色", main: "红艳明亮", sub: "祁门香 · 似花似果似蜜", answer: "black", tea: "祁门红茶", tip: "祁门红茶是世界三大高香红茶之一，汤色红艳、香气高长。" },
+  { id: "b-craft", kind: "看工艺", main: "全发酵", sub: "红叶红汤 · 甜香", answer: "black", tea: "正山小种", tip: "红茶是全发酵茶，茶多酚氧化生成茶黄素、茶红素，形成红叶红汤。" },
+  { id: "d-craft", kind: "看工艺", main: "渥堆后发酵", sub: "陈香醇厚 · 汤色红浓", answer: "dark", tea: "普洱熟茶", tip: "黑茶靠渥堆后发酵，普洱熟茶、安化千两茶、六堡茶都属此类。" },
+  { id: "d-name", kind: "认茶名", main: "普洱熟茶", sub: "云南 · 陈香醇厚", answer: "dark", tea: "普洱熟茶", tip: "普洱熟茶经渥堆发酵，汤色红浓、陈香醇厚，属于黑茶。" },
+  { id: "d-aroma", kind: "看香型", main: "槟榔香", sub: "广西梧州 · 茶船古道", answer: "dark", tea: "六堡茶", tip: "六堡茶是广西梧州的黑茶，以「槟榔香」闻名，旧时经茶船古道远销南洋。" },
+  { id: "g-anji", kind: "认茶名", main: "安吉白茶", sub: "浙江湖州 · 名字带「白」", answer: "green", tea: "安吉白茶", tip: "安吉白茶是白化品种的绿茶：名字里的「白」指叶色，不是白茶。" },
+  { id: "o-craft", kind: "看工艺", main: "做青摇青", sub: "半发酵 · 绿叶红镶边", answer: "oolong", tea: "铁观音", tip: "青茶（乌龙茶）半发酵，做青（摇青）是形成「绿叶红镶边」的关键工序。" }
+];
+
+const ROUND_SIZE = 8;
+const LETTERS = ["A", "B", "C", "D"];
+/* 演示模式固定题目顺序：前 6 题覆盖 6 大茶类 */
+const DEMO_ORDER = [0, 9, 3, 12, 6, 15, 2, 13];
+
+/* ---------------- DOM refs ---------------- */
+const cardWidget = document.getElementById("cardWidget");
+const landingDevice = document.getElementById("landingDevice");
+const hostBtn = document.getElementById("hostBtn");
+const againBtn = document.getElementById("againBtn");
+const lDone = document.getElementById("lDone");
+const lRight = document.getElementById("lRight");
+const lStreak = document.getElementById("lStreak");
+const lBar = document.getElementById("lBar");
+const classTabs = document.getElementById("classTabs");
+const clsCard = document.getElementById("clsCard");
+const teaChips = document.getElementById("teaChips");
+const teaCard = document.getElementById("teaCard");
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+const teasOf = cls => TEAS.filter(t => t.cls === cls);
+const teaByName = name => TEAS.find(t => t.name === name);
+
+/* 抽一轮：每类保证至少 1 题，再补 2 题（共 8 题），顺序打乱 */
+function pickRoundIds() {
+  const byCls = {};
+  CLASS_ORDER.forEach(c => { byCls[c] = QUESTIONS.map((q, i) => (q.answer === c ? i : -1)).filter(i => i >= 0); });
+  const picked = [];
+  CLASS_ORDER.forEach(c => {
+    const pool = shuffle(byCls[c].slice());
+    picked.push(pool[0]);
+  });
+  const rest = QUESTIONS.map((_, i) => i).filter(i => !picked.includes(i));
+  shuffle(rest);
+  picked.push(...rest.slice(0, ROUND_SIZE - picked.length));
+  return shuffle(picked);
+}
+
+/* 四个选项：正确答案 + 其他 3 个茶类，顺序打乱（演示模式固定） */
+function makeOptions(q, slot, fixed) {
+  const others = CLASS_ORDER.filter(c => c !== q.answer);
+  if (fixed) {
+    const rot = (slot * 2 + 1) % 5;
+    const picks = [0, 1, 2].map(k => others[(rot + k) % 5]);
+    const arr = [q.answer, ...picks];
+    const shift = (slot + 2) % 4;
+    return [...arr.slice(shift), ...arr.slice(0, shift)];
+  }
+  const picks = shuffle(others.slice()).slice(0, 3);
+  return shuffle([q.answer, ...picks]);
+}
+
+function buildSession(useFixed) {
+  const ids = useFixed ? DEMO_ORDER.slice() : pickRoundIds();
+  const questions = ids.map((qi, slot) => {
+    const q = QUESTIONS[qi];
+    const opts = makeOptions(q, slot, useFixed);
+    return { q, opts, answerIdx: opts.indexOf(q.answer), slot };
+  });
+  return {
+    questions,
+    qi: 0,
+    phase: "question",
+    pickedIdx: null,
+    results: Array(ROUND_SIZE).fill(null),
+    correct: 0,
+    streak: 0,
+    best: 0
+  };
+}
+
+let session = buildSession(false);
+const land = { cls: "green", tea: "西湖龙井" };
+
+function syncLandingToQuestion(q) {
+  land.cls = q.answer;
+  land.tea = q.tea;
+}
+
+/* ---------------- 卡面渲染 ---------------- */
+function renderCard() {
+  const s = session;
+
+  if (s.phase === "summary") {
+    const pct = Math.round(s.correct / ROUND_SIZE * 100);
+    const rank = s.correct === ROUND_SIZE ? "茶中陆羽"
+      : s.correct >= 6 ? "辨茶高手"
+      : s.correct >= 4 ? "入门茶客" : "初识茶香";
+    cardWidget.dataset.state = "summary";
+    cardWidget.setAttribute("aria-label", "本组完成，答对 " + s.correct + " 题");
+    cardWidget.innerHTML = `
+      <div class="w-top"><span class="w-brand"><i></i>一盏茶</span><span class="w-pill">本组完成</span></div>
+      <div class="w-sum">
+        <p class="sum-eyebrow">一组 8 题已答完</p>
+        <div class="sum-score"><b>${s.correct}</b><span>/ ${ROUND_SIZE}</span></div>
+        <div class="sum-ring">
+          <div class="sum-bar"><i style="width:${pct}%"></i></div>
+          <span>正确率 ${pct}%</span>
+        </div>
+        <p class="sum-rank">辨茶段位 ·「${rank}」</p>
+        <div class="sum-stats">
+          <div><i>最高连对</i><strong>×${s.best}</strong></div>
+          <div><i>答错题数</i><strong>${ROUND_SIZE - s.correct}</strong></div>
+        </div>
+        <div class="sum-btns">
+          <button class="w-next lg" type="button" data-act="restart">再来一组</button>
+          <button class="w-link" type="button" data-act="land">翻茶类图鉴 →</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const cur = s.questions[s.qi];
+  const q = cur.q;
+  const c = CLASSES[q.answer];
+  const top = `<div class="w-top"><span class="w-brand"><i></i>一盏茶</span><span class="w-pill">${s.phase === "feedback" ? "已作答" : "第 " + (s.qi + 1) + " / " + ROUND_SIZE + " 题"}</span></div>`;
+
+  if (s.phase === "question") {
+    cardWidget.dataset.state = "question";
+    cardWidget.setAttribute("aria-label", q.main + "，选出正确的茶类");
+    cardWidget.innerHTML = `
+      ${top}
+      <div class="w-q">
+        <img class="w-cup" src="assets/${c.cup}" alt="${c.name}茶汤" draggable="false"/>
+        <p class="w-ask"><span class="w-kind">${q.kind}</span>这是哪一类茶？</p>
+        <h2 class="w-main">${q.main}</h2>
+        <p class="w-sub">${q.sub}</p>
+      </div>
+      <div class="w-opts">
+        ${cur.opts.map((clsId, i) => `<button class="opt" type="button" data-opt="${i}" data-cls="${clsId}"><span class="opt-key">${LETTERS[i]}</span><span class="opt-txt">${CLASSES[clsId].name}</span></button>`).join("")}
+      </div>
+      <div class="w-foot">
+        <span class="w-prog">连对 <b>${s.streak}</b> · 已答 <b>${s.results.filter(Boolean).length}</b>/${ROUND_SIZE}</span>
+        <button class="w-link" type="button" data-act="land">翻茶类图鉴 →</button>
+      </div>
+    `;
+    return;
+  }
+
+  /* feedback */
+  const ok = s.results[s.qi].correct;
+  cardWidget.dataset.state = "feedback";
+  cardWidget.setAttribute("aria-label", ok ? "回答正确" : "回答错误");
+  cardWidget.innerHTML = `
+    ${top}
+    <div class="w-q fb-q">
+      <img class="w-cup" src="assets/${c.cup}" alt="${c.name}茶汤" draggable="false"/>
+      <div class="fb-txt">
+        <p class="w-ask"><span class="w-kind">${q.kind}</span>${q.main}</p>
+        <h2 class="w-main">${c.name}</h2>
+        <p class="w-sub">${c.ferment} · ${c.trait}</p>
+      </div>
+    </div>
+    <div class="w-opts">
+      ${cur.opts.map((clsId, i) => {
+        let cls = "opt";
+        if (i === cur.answerIdx) cls += " correct";
+        else if (i === s.pickedIdx) cls += " wrong";
+        else cls += " dim";
+        return `<button class="${cls}" type="button" data-opt="${i}" data-cls="${clsId}" disabled><span class="opt-key">${LETTERS[i]}</span><span class="opt-txt">${CLASSES[clsId].name}</span></button>`;
+      }).join("")}
+    </div>
+    <div class="w-fb ${ok ? "is-ok" : "is-bad"}">
+      <p class="fb-line">${ok
+        ? `<span class="fb-mark">✓</span><span>答对了！</span><em>连对 ${s.streak}</em>`
+        : `<span class="fb-mark">✗</span><span>答错了，正确答案是 <b>${LETTERS[cur.answerIdx]} · ${c.name}</b></span>`}</p>
+      <p class="fb-ex">${q.tip}</p>
+    </div>
+    <div class="w-foot">
+      <button class="w-link" type="button" data-act="land">翻茶类图鉴 →</button>
+      <button class="w-next" type="button" data-act="next">${s.qi === ROUND_SIZE - 1 ? "看本组成绩 →" : "下一题 →"}</button>
+    </div>
+  `;
+}
+
+/* ---------------- 落地页渲染 ---------------- */
+function renderLanding(animate) {
+  const s = session;
+  const done = s.results.filter(Boolean).length;
+  lDone.textContent = done;
+  lRight.textContent = s.correct;
+  lStreak.textContent = s.streak;
+  lBar.style.width = Math.round(done / ROUND_SIZE * 100) + "%";
+
+  const c = CLASSES[land.cls];
+
+  classTabs.innerHTML = CLASS_ORDER.map(id => {
+    const cc = CLASSES[id];
+    return `<button class="ctab${id === land.cls ? " sel" : ""}" type="button" data-cls="${id}" style="--h:${cc.hue};--s:${cc.soft}" aria-pressed="${id === land.cls}">${cc.name}</button>`;
+  }).join("");
+
+  clsCard.innerHTML = `
+    <div class="cls-top" style="--h:${c.hue};--s:${c.soft}">
+      <span class="cls-name">${c.name}</span>
+      <span class="cls-badge">${c.ferment}</span>
+      <span class="cls-alias">${c.alias}</span>
+    </div>
+    <p class="cls-trait">${c.trait}</p>
+    <p class="cls-brew" style="--h:${c.hue}"><span>冲泡</span>${c.brew}</p>
+  `;
+
+  const list = teasOf(land.cls);
+  if (!list.some(t => t.name === land.tea)) land.tea = list[0].name;
+  teaChips.innerHTML = list.map(t => `<button class="tchip${t.name === land.tea ? " sel" : ""}" type="button" data-tea="${t.name}">${t.name}</button>`).join("");
+
+  const t = teaByName(land.tea);
+  const tc = CLASSES[t.cls];
+  teaCard.innerHTML = `
+    <div class="tc-head">
+      <h2 class="tc-name">${t.name}</h2>
+      <span class="tc-origin">${t.origin}</span>
+    </div>
+    <div class="tc-main">
+      <img class="tc-cup" src="assets/${tc.cup}" alt="${t.name}茶汤" draggable="false"/>
+      <dl class="tc-facts">
+        <div><dt>汤色</dt><dd>${t.soup}</dd></div>
+        <div><dt>叶底</dt><dd>${t.leaf}</dd></div>
+        <div><dt>香型</dt><dd>${t.aroma}</dd></div>
+        <div><dt>冲泡</dt><dd>${t.brew}</dd></div>
+      </dl>
+    </div>
+    <p class="tc-fact"><span class="fact-tag">冷知识</span><span class="fact-text">${t.fact}</span></p>
+  `;
+
+  if (animate) {
+    teaCard.classList.remove("swap");
+    void teaCard.offsetWidth;
+    teaCard.classList.add("swap");
+  }
+}
+
+function renderAll() {
+  renderCard();
+  renderLanding(false);
+}
+
+/* ---------------- 交互逻辑 ---------------- */
+function answer(optIdx) {
+  if (!session || session.phase !== "question") return false;
+  const cur = session.questions[session.qi];
+  const q = cur.q;
+  const ok = optIdx === cur.answerIdx;
+  session.results[session.qi] = { chosen: optIdx, cls: cur.opts[optIdx], correct: ok };
+  if (ok) {
+    session.correct++;
+    session.streak++;
+    session.best = Math.max(session.best, session.streak);
+  } else {
+    session.streak = 0;
+  }
+  session.pickedIdx = optIdx;
+  session.phase = "feedback";
+  syncLandingToQuestion(q);
+  renderAll();
+  return ok;
+}
+
+function nextQuestion() {
+  if (!session || session.phase !== "feedback") return false;
+  if (session.qi >= ROUND_SIZE - 1) {
+    session.phase = "summary";
+  } else {
+    session.qi++;
+    session.phase = "question";
+    session.pickedIdx = null;
+  }
+  syncLandingToQuestion(session.questions[session.qi].q);
+  renderAll();
+  return true;
+}
+
+function restartSession() {
+  session = buildSession(false);
+  syncLandingToQuestion(session.questions[0].q);
+  renderAll();
+  cardWidget.classList.remove("pop");
+  void cardWidget.offsetWidth;
+  cardWidget.classList.add("pop");
+}
+
+function goLanding() {
+  renderLanding(true);
+  landingDevice.classList.remove("flash");
+  void landingDevice.offsetWidth;
+  landingDevice.classList.add("flash");
+  const col = landingDevice.closest(".phone-col");
+  if (col && window.innerWidth < 860) col.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+cardWidget.addEventListener("click", e => {
+  const optEl = e.target.closest("[data-opt]");
+  if (optEl && !optEl.disabled) { answer(Number(optEl.dataset.opt)); return; }
+  const actEl = e.target.closest("[data-act]");
+  if (!actEl) return;
+  const act = actEl.dataset.act;
+  if (act === "land") goLanding();
+  else if (act === "next") nextQuestion();
+  else if (act === "restart") restartSession();
+});
+
+classTabs.addEventListener("click", e => {
+  const tab = e.target.closest("[data-cls]");
+  if (!tab) return;
+  land.cls = tab.dataset.cls;
+  const list = teasOf(land.cls);
+  if (!list.some(t => t.name === land.tea)) land.tea = list[0].name;
+  renderLanding(true);
+});
+
+teaChips.addEventListener("click", e => {
+  const chip = e.target.closest("[data-tea]");
+  if (!chip) return;
+  land.tea = chip.dataset.tea;
+  renderLanding(true);
+});
+
+hostBtn.addEventListener("click", goLanding);
+againBtn.addEventListener("click", restartSession);
+
+/* ---------------- 演示参数 ---------------- */
+const demoParam = new URLSearchParams(location.search).get("demo");
+if (demoParam) {
+  session = buildSession(true);
+  if (demoParam === "feedback") {
+    answer(session.questions[0].answerIdx);
+  } else if (demoParam === "wrong") {
+    answer((session.questions[0].answerIdx + 1) % 4);
+  } else if (demoParam === "summary") {
+    const pattern = [true, true, true, false, true, true, true, true];
+    let streak = 0;
+    pattern.forEach((ok, i) => {
+      const cur = session.questions[i];
+      session.results[i] = {
+        chosen: ok ? cur.answerIdx : (cur.answerIdx + 1) % 4,
+        cls: cur.opts[ok ? cur.answerIdx : (cur.answerIdx + 1) % 4],
+        correct: ok
+      };
+      if (ok) { session.correct++; streak++; session.best = Math.max(session.best, streak); }
+      else streak = 0;
+    });
+    session.streak = streak;
+    session.qi = ROUND_SIZE - 1;
+    session.phase = "summary";
+    syncLandingToQuestion(session.questions[0].q);
+    renderAll();
+  } else {
+    syncLandingToQuestion(session.questions[0].q);
+    renderAll();
+  }
+} else {
+  syncLandingToQuestion(session.questions[0].q);
+  renderAll();
+}
+
+/* ---------------- 验收用只读接口 ---------------- */
+window.teaAtlas = {
+  card: {
+    state() {
+      const cur = session.questions[session.qi] || null;
+      return {
+        phase: session.phase,
+        qi: session.qi,
+        total: ROUND_SIZE,
+        correct: session.correct,
+        streak: session.streak,
+        best: session.best,
+        answered: session.results.filter(Boolean).length,
+        pickedIdx: session.pickedIdx,
+        question: cur ? {
+          id: cur.q.id, kind: cur.q.kind, main: cur.q.main, sub: cur.q.sub,
+          answer: cur.q.answer, answerName: CLASSES[cur.q.answer].name,
+          answerIdx: cur.answerIdx, opts: cur.opts.slice(),
+          tea: cur.q.tea, tip: cur.q.tip
+        } : null,
+        results: session.results.map(r => r ? { chosen: r.chosen, cls: r.cls, correct: r.correct } : null)
+      };
+    }
+  },
+  landing: {
+    state() {
+      return { cls: land.cls, tea: land.tea };
+    }
+  }
+};
+</script>
+</body>
+</html>

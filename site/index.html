@@ -73,15 +73,15 @@
       <h1>抖音兴趣卡 · 作品集</h1>
       <p>一个仓库干两件事：<strong style="color:#e8c479">收录各类抖音兴趣卡</strong>（两级分类 · 可交互原型 · 素材 · 制作说明），以及<strong style="color:#e8c479">让你把看中的卡发到自己的抖音</strong>（完整发布教程 + 逐条命令清单 + 体检脚本）。内容仅供学习与娱乐参考。</p>
     </div>
-    <div class="stats"><div class="stat"><b>4</b><span>总卡片</span></div><div class="stat"><b>8</b><span>一级分类</span></div><div class="stat"><b>0</b><span>已上线</span></div><div class="stat"><b>4</b><span>原型阶段</span></div></div>
+    <div class="stats"><div class="stat"><b>10</b><span>总卡片</span></div><div class="stat"><b>8</b><span>一级分类</span></div><div class="stat"><b>0</b><span>已上线</span></div><div class="stat"><b>10</b><span>原型阶段</span></div></div>
   </header>
 
   <nav class="filters" id="filters" aria-label="按一级分类筛选">
-    <button class="filter active" data-filter="all" type="button">全部 <i>4</i></button>
-    <button class="filter" data-filter="fun" type="button">娱乐 <i>1</i></button>
-    <button class="filter" data-filter="game" type="button">游戏 <i>1</i></button>
-    <button class="filter" data-filter="study" type="button">学习 <i>2</i></button>
-    <button class="filter" data-filter="test" type="button">测评 <i>0</i></button>
+    <button class="filter active" data-filter="all" type="button">全部 <i>10</i></button>
+    <button class="filter" data-filter="fun" type="button">娱乐 <i>2</i></button>
+    <button class="filter" data-filter="game" type="button">游戏 <i>4</i></button>
+    <button class="filter" data-filter="study" type="button">学习 <i>3</i></button>
+    <button class="filter" data-filter="test" type="button">测评 <i>1</i></button>
     <button class="filter" data-filter="tool" type="button">工具 <i>0</i></button>
     <button class="filter" data-filter="life" type="button">生活 <i>0</i></button>
     <button class="filter" data-filter="culture" type="button">文化 <i>0</i></button>
@@ -89,6 +89,42 @@
   </nav>
 
   <main class="grid" id="grid">
+
+    <article class="card" data-primary="game" data-sub="puzzle">
+      <a class="cover" href="../cards/cat-house-count/prototype/index.html" target="_blank" rel="noopener">
+        <img src="../cards/cat-house-count/preview/01-%E5%88%9D%E5%A7%8B%E6%80%81.png" alt="猫屋点兵 预览" loading="lazy" />
+        <span class="status" style="--sc:#c9a45e">原型</span>
+      </a>
+      <div class="body">
+        <div class="meta"><span class="cat">游戏 · 解谜</span><span class="dot">·</span><span>v0.1.0</span></div>
+        <h3><a href="../cards/cat-house-count/prototype/index.html" target="_blank" rel="noopener">猫屋点兵</a></h3>
+        <p class="desc">记住屋里原有的小猫，盯紧小猫从左边进屋、从右边出屋，从 2×3 六个数字里选出屋里还剩几只；8 关由简到难，越往后猫越多、走得越快。</p>
+        <div class="tags"><span class="tag">#记忆</span><span class="tag">#数数</span><span class="tag">#小猫</span><span class="tag">#反应</span><span class="tag">#小游戏</span></div>
+        <div class="actions">
+          <a class="btn" href="../cards/cat-house-count/prototype/index.html" target="_blank" rel="noopener">打开原型 →</a>
+          <a class="btn ghost" href="../cards/cat-house-count/README.md" target="_blank" rel="noopener">制作说明</a>
+          
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-primary="game" data-sub="strategy">
+      <a class="cover" href="../cards/gomoku/prototype/index.html" target="_blank" rel="noopener">
+        <img src="../cards/gomoku/preview/01-%E5%88%9D%E5%A7%8B%E6%80%81.png" alt="落子无悔 预览" loading="lazy" />
+        <span class="status" style="--sc:#c9a45e">原型</span>
+      </a>
+      <div class="body">
+        <div class="meta"><span class="cat">游戏 · 策略经营</span><span class="dot">·</span><span>v0.1.0</span></div>
+        <h3><a href="../cards/gomoku/prototype/index.html" target="_blank" rel="noopener">落子无悔</a></h3>
+        <p class="desc">五子棋人机对战（简单 / 较难 / 地狱三档）或线下双人同屏轮流落子：卡面 11 路快棋，落地页 15 路标准棋盘，先连成五子者胜。</p>
+        <div class="tags"><span class="tag">#五子棋</span><span class="tag">#棋类</span><span class="tag">#人机对战</span><span class="tag">#双人同屏</span><span class="tag">#策略</span><span class="tag">#小游戏</span></div>
+        <div class="actions">
+          <a class="btn" href="../cards/gomoku/prototype/index.html" target="_blank" rel="noopener">打开原型 →</a>
+          <a class="btn ghost" href="../cards/gomoku/README.md" target="_blank" rel="noopener">制作说明</a>
+          
+        </div>
+      </div>
+    </article>
 
     <article class="card" data-primary="game" data-sub="casual">
       <a class="cover" href="../cards/gummy-garden/prototype/index.html" target="_blank" rel="noopener">
@@ -110,17 +146,71 @@
 
     <article class="card" data-primary="study" data-sub="language">
       <a class="cover" href="../cards/jp-daily-phrase/prototype/index.html" target="_blank" rel="noopener">
-        <img src="../cards/jp-daily-phrase/preview/01-%E5%88%9D%E5%A7%8B%E6%80%81.png" alt="每日一句日语 预览" loading="lazy" />
+        <img src="../cards/jp-daily-phrase/preview/01-%E5%88%9D%E5%A7%8B%E6%80%81.png" alt="一句一会 预览" loading="lazy" />
         <span class="status" style="--sc:#c9a45e">原型</span>
       </a>
       <div class="body">
         <div class="meta"><span class="cat">学习 · 语言学习</span><span class="dot">·</span><span>v0.1.0</span></div>
-        <h3><a href="../cards/jp-daily-phrase/prototype/index.html" target="_blank" rel="noopener">每日一句日语</a></h3>
-        <p class="desc">听日语日常用语选中文意思，A/B/C/D 四选一即时判定，10 句一组结算；落地页可看完整句表、假名、罗马音、用法提示并回听发音。</p>
-        <div class="tags"><span class="tag">#日语</span><span class="tag">#日常口语</span><span class="tag">#听音选义</span><span class="tag">#四选一</span><span class="tag">#语言学习</span></div>
+        <h3><a href="../cards/jp-daily-phrase/prototype/index.html" target="_blank" rel="noopener">一句一会</a></h3>
+        <p class="desc">24 句日语日常用语分入门 / 基础 / 进阶三档，每轮 12 题按 4 入门 → 4 基础 → 4 进阶由简入深出题：听发音选中文意思，四选一即时判定，12 题一组结算；落地页分级句库可看假名、罗马音、用法提示并回听发音。</p>
+        <div class="tags"><span class="tag">#日语</span><span class="tag">#日常口语</span><span class="tag">#听音选义</span><span class="tag">#四选一</span><span class="tag">#分级练习</span><span class="tag">#语言学习</span></div>
         <div class="actions">
           <a class="btn" href="../cards/jp-daily-phrase/prototype/index.html" target="_blank" rel="noopener">打开原型 →</a>
           <a class="btn ghost" href="../cards/jp-daily-phrase/README.md" target="_blank" rel="noopener">制作说明</a>
+          
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-primary="fun" data-sub="lucky">
+      <a class="cover" href="../cards/lucky-color/prototype/index.html" target="_blank" rel="noopener">
+        <img src="../cards/lucky-color/preview/01-%E5%88%9D%E5%A7%8B%E6%80%81.png" alt="今日幸运色 预览" loading="lazy" />
+        <span class="status" style="--sc:#c9a45e">原型</span>
+      </a>
+      <div class="body">
+        <div class="meta"><span class="cat">娱乐 · 好运锦鲤</span><span class="dot">·</span><span>v0.1.0</span></div>
+        <h3><a href="../cards/lucky-color/prototype/index.html" target="_blank" rel="noopener">今日幸运色</a></h3>
+        <p class="desc">轻点琉璃色球抽一抹今日色：卡面翻出大色块、色名、幸运数字与一件小事，落地页展开三色搭配比例、今日小建议和 24 格幸运色图鉴，可换一抹色继续抽。</p>
+        <div class="tags"><span class="tag">#幸运色</span><span class="tag">#配色卡</span><span class="tag">#每日一抽</span><span class="tag">#图鉴收集</span><span class="tag">#传统色</span><span class="tag">#娱乐</span></div>
+        <div class="actions">
+          <a class="btn" href="../cards/lucky-color/prototype/index.html" target="_blank" rel="noopener">打开原型 →</a>
+          <a class="btn ghost" href="../cards/lucky-color/README.md" target="_blank" rel="noopener">制作说明</a>
+          
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-primary="test" data-sub="ability">
+      <a class="cover" href="../cards/schulte-grid/prototype/index.html" target="_blank" rel="noopener">
+        <img src="../cards/schulte-grid/preview/01-%E5%88%9D%E5%A7%8B%E6%80%81.png" alt="舒尔特方格 预览" loading="lazy" />
+        <span class="status" style="--sc:#c9a45e">原型</span>
+      </a>
+      <div class="body">
+        <div class="meta"><span class="cat">测评 · 能力自测</span><span class="dot">·</span><span>v0.1.0</span></div>
+        <h3><a href="../cards/schulte-grid/prototype/index.html" target="_blank" rel="noopener">舒尔特方格</a></h3>
+        <p class="desc">5×5 方格中按 1→25 依次点击计时，点错记失误不罚时，结算给出用时、失误与四档速度评级，并记录历史最佳与最近 5 次成绩。</p>
+        <div class="tags"><span class="tag">#舒尔特方格</span><span class="tag">#专注力</span><span class="tag">#视觉搜索</span><span class="tag">#能力自测</span><span class="tag">#计时挑战</span><span class="tag">#速度评级</span></div>
+        <div class="actions">
+          <a class="btn" href="../cards/schulte-grid/prototype/index.html" target="_blank" rel="noopener">打开原型 →</a>
+          <a class="btn ghost" href="../cards/schulte-grid/README.md" target="_blank" rel="noopener">制作说明</a>
+          
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-primary="study" data-sub="knowledge">
+      <a class="cover" href="../cards/tea-atlas/prototype/index.html" target="_blank" rel="noopener">
+        <img src="../cards/tea-atlas/preview/01-%E5%88%9D%E5%A7%8B%E6%80%81.png" alt="一盏茶 预览" loading="lazy" />
+        <span class="status" style="--sc:#c9a45e">原型</span>
+      </a>
+      <div class="body">
+        <div class="meta"><span class="cat">学习 · 百科知识</span><span class="dot">·</span><span>v0.1.0</span></div>
+        <h3><a href="../cards/tea-atlas/prototype/index.html" target="_blank" rel="noopener">一盏茶</a></h3>
+        <p class="desc">看茶汤、叶底、香型、工艺或茶名线索，从六大茶类中四选一；8 题一组即时解析并结算段位，落地页可翻六大茶类图鉴和 19 款代表茶。</p>
+        <div class="tags"><span class="tag">#茶</span><span class="tag">#茶文化</span><span class="tag">#六大茶类</span><span class="tag">#四选一</span><span class="tag">#知识图鉴</span><span class="tag">#识茶</span></div>
+        <div class="actions">
+          <a class="btn" href="../cards/tea-atlas/prototype/index.html" target="_blank" rel="noopener">打开原型 →</a>
+          <a class="btn ghost" href="../cards/tea-atlas/README.md" target="_blank" rel="noopener">制作说明</a>
           
         </div>
       </div>
@@ -139,6 +229,24 @@
         <div class="actions">
           <a class="btn" href="../cards/today-fortune-stick/prototype/index.html" target="_blank" rel="noopener">打开原型 →</a>
           <a class="btn ghost" href="../cards/today-fortune-stick/README.md" target="_blank" rel="noopener">制作说明</a>
+          
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-primary="game" data-sub="reaction">
+      <a class="cover" href="../cards/whack-a-mole/prototype/index.html" target="_blank" rel="noopener">
+        <img src="../cards/whack-a-mole/preview/01-%E5%88%9D%E5%A7%8B%E6%80%81.png" alt="地鼠出没 预览" loading="lazy" />
+        <span class="status" style="--sc:#c9a45e">原型</span>
+      </a>
+      <div class="body">
+        <div class="meta"><span class="cat">游戏 · 反应挑战</span><span class="dot">·</span><span>v0.1.0</span></div>
+        <h3><a href="../cards/whack-a-mole/prototype/index.html" target="_blank" rel="noopener">地鼠出没</a></h3>
+        <p class="desc">30 秒手速挑战：3×3 洞口里地鼠随机冒头，冒头就敲、每只 +1 分、敲空不扣分；热身 / 提速 / 冲刺三段越来越快，按得分评四档段位，最高分保存在本机。</p>
+        <div class="tags"><span class="tag">#打地鼠</span><span class="tag">#手速</span><span class="tag">#反应挑战</span><span class="tag">#30秒挑战</span><span class="tag">#休闲</span><span class="tag">#小游戏</span></div>
+        <div class="actions">
+          <a class="btn" href="../cards/whack-a-mole/prototype/index.html" target="_blank" rel="noopener">打开原型 →</a>
+          <a class="btn ghost" href="../cards/whack-a-mole/README.md" target="_blank" rel="noopener">制作说明</a>
           
         </div>
       </div>
@@ -180,7 +288,7 @@
     </ul>
   </section>
 
-  <footer>自动生成于 2026-12-28T11:45:17.300Z · 运行 node tools/build-gallery.mjs 重新生成</footer>
+  <footer>自动生成于 2026-12-28T13:42:34.245Z · 运行 node tools/build-gallery.mjs 重新生成</footer>
 </div>
 <script>
 (function () {

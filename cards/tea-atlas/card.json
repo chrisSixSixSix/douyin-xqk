@@ -1,0 +1,29 @@
+{
+  "slug": "tea-atlas",
+  "name": "一盏茶",
+  "category": "study",
+  "subcategory": "knowledge",
+  "tags": [
+    "茶",
+    "茶文化",
+    "六大茶类",
+    "四选一",
+    "知识图鉴",
+    "识茶"
+  ],
+  "description": "看茶汤、叶底、香型、工艺或茶名线索，从六大茶类中四选一；8 题一组即时解析并结算段位，落地页可翻六大茶类图鉴和 19 款代表茶。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "茶类知识为传统茶文化科普整理，仅供学习参考。",
+  "license": "MIT"
+}

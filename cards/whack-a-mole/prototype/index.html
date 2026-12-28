@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>地鼠出没 · 抖音兴趣卡交互原型</title>
+<style>
+/* =========================================================
+   地鼠出没 · 抖音兴趣卡高保真交互原型
+   左侧：Feed 卡面（343×436，30 秒手速挑战 · 3×3 地鼠洞）
+   右侧：落地页（375×812，段位表 / 历史最佳 / 计分与难度）
+   玩法：点「开始挑战」→ 30 秒倒计时 → 冒头就敲，敲中 +1 分
+         难度三段（热身 0.9s/1.1s · 提速 0.7s/0.9s · 冲刺 0.55s/0.75s）
+   ========================================================= */
+:root{
+  --ink:#3B2614; --ink2:#8B6A46; --ink3:#A08060;
+  --cream:#FFF8EA; --paper:#FFFDF6; --line:rgba(150,110,60,.22);
+  --amber:#D6941F; --orange:#D95F31; --orange-d:#BE4821;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",sans-serif;
+  --num:"Arial Rounded MT Bold","Bahnschrift","DIN Alternate","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+[hidden]{display:none !important}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(900px 620px at 12% -6%, rgba(240,170,70,.20), transparent 62%),
+    radial-gradient(920px 640px at 88% 0%, rgba(110,160,86,.16), transparent 60%),
+    radial-gradient(820px 800px at 50% 112%, rgba(40,74,34,.5), transparent 62%),
+    #121a0f;
+  color:#f4ead6;
+  font-family:var(--sans);
+  overflow-x:hidden;
+  padding:52px 24px 56px;
+  -webkit-font-smoothing:antialiased;
+}
+.bg-glyph{
+  position:fixed; right:-40px; top:20px; z-index:0; pointer-events:none; user-select:none;
+  font-weight:900; font-size:480px; line-height:1;
+  color:rgba(244,205,140,.045);
+}
+.stage{position:relative; z-index:1; max-width:1120px; margin:0 auto}
+
+/* ---------- Hero ---------- */
+.hero{position:relative; text-align:center; margin-bottom:42px}
+.hero-sun{
+  position:absolute; left:50%; top:-6px; transform:translateX(-50%);
+  width:260px; height:260px; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle at 50% 46%, rgba(240,170,70,.24) 0%, rgba(240,170,70,.08) 46%, rgba(240,170,70,0) 70%);
+}
+.eyebrow{position:relative; margin:0 0 14px; font-size:12px; letter-spacing:.42em; color:#DDB06A; font-weight:700}
+.hero h1{
+  position:relative; margin:0; font-weight:900;
+  font-size:clamp(52px,6.6vw,84px); line-height:1.06; letter-spacing:.1em; padding-left:.1em;
+  background:linear-gradient(180deg,#FFF8E8 0%,#F5CE85 48%,#D89B45 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 10px 30px rgba(200,140,50,.24));
+}
+.hero .sub{position:relative; margin:16px 0 0; font-size:13.5px; letter-spacing:.14em; color:rgba(244,234,214,.62)}
+
+/* ---------- Phones row ---------- */
+.phones{display:flex; justify-content:center; align-items:flex-start; gap:64px; flex-wrap:wrap}
+.phone-col{display:flex; flex-direction:column; align-items:center}
+.phone-label{display:flex; align-items:center; gap:8px; margin-bottom:16px; font-size:12.5px; letter-spacing:.18em; color:#E3C08A}
+.phone-label .dot{width:6px; height:6px; border-radius:50%; background:#F2B33D; box-shadow:0 0 12px #F2B33D}
+.device{
+  position:relative; padding:10px; border-radius:50px;
+  background:linear-gradient(145deg,#38332A,#1C1915 55%,#0C0B08);
+  box-shadow:0 40px 90px rgba(0,0,0,.62), inset 0 0 0 1px rgba(255,232,190,.14), inset 0 0 0 4px rgba(0,0,0,.5);
+}
+.device.flash{animation:dev-flash .9s ease-out}
+@keyframes dev-flash{
+  0%{box-shadow:0 0 0 0 rgba(255,196,90,.9), 0 40px 90px rgba(0,0,0,.62)}
+  100%{box-shadow:0 0 0 18px rgba(255,196,90,0), 0 40px 90px rgba(0,0,0,.62)}
+}
+.screen{position:relative; width:375px; height:812px; border-radius:40px; overflow:hidden; background:#F4E9D2}
+.notch{position:absolute; top:22px; left:50%; transform:translateX(-50%); width:96px; height:24px; border-radius:14px; background:#0c0c0a; z-index:30; box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.phone-cap{margin:16px 0 0; font-size:12px; letter-spacing:.06em; color:rgba(244,234,214,.44)}
+
+/* ---------- Status bar ---------- */
+.statusbar{position:relative; z-index:20; display:flex; justify-content:space-between; align-items:center; padding:16px 26px 0; font-size:12px; font-weight:700; letter-spacing:.02em; color:#FFF6E6; font-family:var(--sans)}
+.statusbar .sb-right{display:flex; align-items:center; gap:5px; letter-spacing:0}
+.statusbar .bar{display:inline-block; width:16px; height:9px; border-radius:2.5px; border:1px solid currentColor; position:relative; opacity:.9}
+.statusbar .bar::after{content:""; position:absolute; left:1.5px; top:1.5px; bottom:1.5px; width:9px; background:currentColor; border-radius:1px}
+.statusbar.dark{color:#6B4A24}
+
+/* =========================================================
+   Phone 1 · Feed 卡面
+   ========================================================= */
+.feed-screen{display:flex; flex-direction:column; background:#E8B36B url("assets/bg-field.jpg") center/cover no-repeat}
+.feed-screen::before{
+  content:""; position:absolute; inset:0; z-index:1;
+  background:linear-gradient(180deg, rgba(58,34,10,.58) 0%, rgba(58,34,10,.16) 22%, rgba(42,26,8,.06) 46%, rgba(30,18,5,.5) 82%, rgba(22,14,4,.82) 100%);
+}
+.host-head{position:relative; z-index:5; display:flex; justify-content:space-between; align-items:center; padding:16px 22px 0}
+.host-title{display:flex; align-items:center; gap:9px; font-weight:900; font-size:19px; letter-spacing:.08em; color:#FFF8EA; text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.host-title .avatar{
+  width:26px; height:26px; border-radius:50%; background:linear-gradient(150deg,#E8834A,#B0421F);
+  box-shadow:0 0 0 1.5px rgba(255,236,206,.8), 0 2px 10px rgba(0,0,0,.35);
+  display:inline-flex; align-items:center; justify-content:center; color:#FFF6E4; font-size:13px; line-height:1; letter-spacing:0;
+}
+.host-more{font-size:10.5px; letter-spacing:.08em; color:rgba(255,244,228,.74); border:1px solid rgba(255,244,228,.26); padding:4px 10px; border-radius:20px; background:rgba(40,25,10,.28)}
+
+/* --- 卡面 Widget 本体 --- */
+.card-widget{
+  position:absolute; z-index:8; left:50%; top:172px; transform:translateX(-50%);
+  width:343px; height:436px; border-radius:18px; overflow:hidden;
+  display:flex; flex-direction:column; padding:10px 10px 8px;
+  border:1px solid rgba(255,250,236,.95);
+  background:
+    radial-gradient(circle at 1px 1px, rgba(180,120,50,.10) 1px, transparent 1.5px) 0 0/14px 14px,
+    radial-gradient(120% 70% at 92% 0%, rgba(255,226,170,.78) 0%, rgba(255,226,170,0) 55%),
+    radial-gradient(90% 60% at 0% 100%, rgba(198,226,170,.42) 0%, rgba(198,226,170,0) 60%),
+    linear-gradient(180deg,#FFF9EA 0%,#FCEFCF 100%);
+  box-shadow:0 26px 60px rgba(40,25,5,.5), inset 0 0 0 1px rgba(255,255,255,.55), inset 0 -18px 40px rgba(180,130,70,.1);
+  user-select:none;
+  -webkit-user-select:none;
+}
+.card-widget::before{content:""; position:absolute; left:26px; right:26px; top:0; height:2.5px; border-radius:0 0 4px 4px; background:linear-gradient(90deg,transparent,rgba(226,120,62,.9),transparent); z-index:9}
+
+.w-top{position:relative; z-index:2; flex:0 0 auto; height:22px; display:flex; justify-content:space-between; align-items:center; padding:0 2px}
+.w-brand{display:flex; align-items:center; gap:6px; font-weight:900; font-size:18px; line-height:1; letter-spacing:.06em; color:var(--ink)}
+.seal{
+  display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+  width:18px; height:18px; border-radius:5px; color:#FFF3DF; font-weight:900; font-size:11px; line-height:1; letter-spacing:0;
+  background:linear-gradient(150deg,#E0743F 0%,#B84A26 100%);
+  box-shadow:0 2px 5px rgba(150,60,30,.35), inset 0 0 0 1px rgba(255,235,210,.35);
+  transform:rotate(-4deg);
+}
+.w-pill{
+  display:inline-flex; align-items:center; gap:4px; height:21px; padding:0 9px 0 7px; border-radius:11px;
+  background:#FFFBF0; border:1px solid rgba(150,110,60,.32);
+  font-size:10.5px; font-weight:800; letter-spacing:.03em; color:#6B4A2A; white-space:nowrap;
+  box-shadow:0 1px 3px rgba(120,80,40,.1);
+}
+.w-pill svg{width:10px; height:10px; flex:0 0 auto}
+.w-pill em{font-style:normal}
+
+/* --- HUD --- */
+.hud{flex:0 0 auto; margin-top:4px; height:32px; display:flex; gap:5px}
+.hud-box{
+  flex:1; height:32px; display:flex; align-items:baseline; justify-content:center; gap:5px; padding:0 6px;
+  border-radius:10px; background:rgba(255,252,244,.82); border:1px solid rgba(150,110,60,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75); white-space:nowrap;
+}
+.hud-box i{font-style:normal; font-size:10px; font-weight:700; color:#8A6A48; letter-spacing:.05em}
+.hud-box b{display:inline-block; font-family:var(--num); font-size:19px; font-weight:900; color:var(--ink); line-height:30px; font-variant-numeric:tabular-nums}
+.hud-box b.hot{color:#D8522A}
+.hud-box b.bump{animation:num-bump .22s ease-out}
+@keyframes num-bump{0%{transform:scale(1)} 40%{transform:scale(1.3)} 100%{transform:scale(1)}}
+
+/* --- 倒计时条（仅挑战中） --- */
+.time-track{flex:0 0 auto; display:none; height:8px; margin-top:5px; border-radius:5px; background:rgba(130,85,40,.16); overflow:hidden}
+.card-widget[data-state="playing"] .time-track{display:block}
+.time-fill{height:100%; width:100%; border-radius:5px; background:linear-gradient(90deg,#86BE5F,#F0B03C)}
+.time-track.hurry .time-fill{background:linear-gradient(90deg,#F5A33C,#E14E2E); animation:hurry-pulse .5s ease-in-out infinite alternate}
+@keyframes hurry-pulse{from{filter:brightness(1)} to{filter:brightness(1.28)}}
+
+/* --- 3×3 地鼠洞 --- */
+.stage-area{position:relative; flex:1 1 auto; min-height:0; margin-top:6px}
+.grid{position:absolute; inset:0; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); gap:4px; z-index:1}
+.hole{
+  position:relative; padding:0; margin:0; border:0; background:transparent; cursor:pointer; font:inherit;
+  -webkit-tap-highlight-color:transparent; outline:none; overflow:visible; touch-action:manipulation;
+}
+.hole:focus-visible{box-shadow:0 0 0 2px rgba(214,148,31,.6); border-radius:16px}
+.rim{
+  position:absolute; left:1px; right:1px; bottom:2px; height:64px; border-radius:50%; z-index:1;
+  background:
+    radial-gradient(circle at 26% 64%, rgba(96,58,22,.32) 0 1.6px, transparent 2.2px),
+    radial-gradient(circle at 72% 34%, rgba(96,58,22,.26) 0 1.6px, transparent 2.2px),
+    radial-gradient(circle at 84% 62%, rgba(96,58,22,.24) 0 1.3px, transparent 2px),
+    linear-gradient(180deg,#DDA873 0%,#BA7F48 46%,#8E592B 100%);
+  box-shadow:0 5px 9px rgba(110,65,20,.26), inset 0 2px 0 rgba(255,236,205,.5), inset 0 -5px 7px rgba(90,50,15,.24);
+  transform-origin:50% 100%;
+}
+.pit{
+  position:absolute; left:9px; right:9px; bottom:10px; height:48px; border-radius:50%; z-index:2;
+  background:radial-gradient(ellipse at 50% 16%, #6B4220 0%, #3A1D0C 55%, #1B0C05 100%);
+  box-shadow:inset 0 8px 10px rgba(0,0,0,.75), inset 0 -2px 4px rgba(255,210,160,.16), 0 0 0 2px rgba(255,228,190,.22);
+}
+.zone{position:absolute; left:0; right:0; top:0; bottom:10px; overflow:hidden; pointer-events:none; z-index:3}
+.mole{
+  position:absolute; left:50%; bottom:2px; width:78px; height:86px; display:block; overflow:visible;
+  transform:translate(-50%, 96px); transition:transform .16s cubic-bezier(.22,1.4,.4,1);
+  will-change:transform;
+  clip-path:path("M-6 -10 H84 V74.5 Q39 101.5 -6 74.5 Z");
+}
+.hole.up .mole{transform:translate(-50%, 0)}
+.hole.up.peeking .mole{transform:translate(-50%, 38px); transition:transform .45s cubic-bezier(.22,1.3,.4,1)}
+.mole .ex{display:none}
+.mole[data-ex="normal"] .ex-normal,.mole[data-ex="peek"] .ex-peek,.mole[data-ex="hit"] .ex-hit{display:inline}
+
+/* --- 敲击反馈 --- */
+.fx-plus{
+  position:absolute; left:50%; top:0; z-index:6; pointer-events:none; opacity:0;
+  font-family:var(--num); font-size:23px; font-weight:900; line-height:1; color:#E8522A;
+  text-shadow:0 2px 0 #FFF4DC, 0 0 12px rgba(255,190,90,.9);
+  transform:translate(-50%, 8px) scale(.6);
+}
+.hole.hit .fx-plus{animation:plus-fly .62s cubic-bezier(.2,.8,.3,1) forwards}
+.hole.hold .fx-plus{opacity:1; transform:translate(-50%, -14px) scale(1.05); animation:none; top:0}
+@keyframes plus-fly{
+  0%{opacity:0; transform:translate(-50%, 10px) scale(.5)}
+  22%{opacity:1; transform:translate(-50%, -10px) scale(1.18)}
+  100%{opacity:0; transform:translate(-50%, -36px) scale(1)}
+}
+.fx-burst{
+  position:absolute; left:50%; top:2px; width:28px; height:28px; margin-left:-14px; border-radius:50%; z-index:6;
+  border:3px solid #FFD34F; box-shadow:0 0 0 5px rgba(255,211,79,.32), inset 0 0 0 2px rgba(255,255,255,.5);
+  opacity:0; pointer-events:none; transform:scale(.2);
+}
+.hole.hit .fx-burst{animation:burst .42s ease-out forwards}
+.hole.hold .fx-burst{opacity:.95; transform:scale(1.15); animation:none}
+@keyframes burst{0%{opacity:.95; transform:scale(.25)} 100%{opacity:0; transform:scale(1.75)}}
+.fx-miss{
+  position:absolute; left:50%; top:12px; z-index:6; pointer-events:none; opacity:0;
+  font-size:11px; font-weight:900; letter-spacing:.1em; color:#8A6238; text-shadow:0 1px 0 rgba(255,244,220,.9);
+  transform:translate(-50%, 4px);
+}
+.hole.miss .fx-miss{animation:miss-pop .4s ease-out}
+@keyframes miss-pop{0%{opacity:0; transform:translate(-50%, 4px)} 25%{opacity:1; transform:translate(-50%, -2px)} 100%{opacity:0; transform:translate(-50%, -10px)}}
+.hole.miss .rim,.hole.miss .pit,.hole.miss .zone{animation:hole-shake .28s ease-in-out}
+@keyframes hole-shake{0%,100%{transform:translateX(0)} 25%{transform:translateX(-3px)} 50%{transform:translateX(3px)} 75%{transform:translateX(-2px)}}
+.hole.hit .rim{animation:rim-bump .3s ease-out}
+@keyframes rim-bump{0%{transform:translateY(0) scaleY(1)} 35%{transform:translateY(1px) scaleY(.93)} 100%{transform:translateY(0) scaleY(1)}}
+.hole.wiggle .zone{animation:mole-wiggle .36s ease-in-out}
+@keyframes mole-wiggle{0%,100%{transform:translateX(0) rotate(0)} 25%{transform:translateX(-3px) rotate(-1.6deg)} 75%{transform:translateX(3px) rotate(1.6deg)}}
+@media (hover:hover){ .hole:hover .rim{filter:brightness(1.04)} }
+
+/* --- 结算面板 --- */
+.result-panel{
+  position:absolute; inset:0; z-index:2; border-radius:14px; padding:12px 14px 10px;
+  background:linear-gradient(180deg,#FFFDF7 0%,#FFF6E2 100%);
+  border:1px solid rgba(160,110,55,.26); box-shadow:inset 0 1px 0 #fff, 0 4px 14px rgba(140,90,30,.12);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center;
+}
+.rp-top{display:flex; align-items:center; gap:12px}
+.rp-medal{
+  position:relative; flex:0 0 56px; width:56px; height:56px; border-radius:50%; background:var(--c,#D6941F);
+  color:#FFF8E8; font-weight:900; font-size:25px; display:inline-flex; align-items:center; justify-content:center;
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.45), 0 5px 12px rgba(120,70,20,.28);
+}
+.rp-medal::after{content:""; position:absolute; inset:5px; border-radius:50%; border:1.5px dashed rgba(255,255,255,.55)}
+.rp-title{text-align:left}
+.rp-eyebrow{display:flex; align-items:center; gap:6px; font-size:10.5px; font-weight:800; letter-spacing:.14em; color:#8B6A46}
+.rp-eyebrow i{font-style:normal; background:linear-gradient(180deg,#F0522E,#CE3619); color:#FFF7E8; padding:2px 7px; border-radius:8px; letter-spacing:.08em; font-size:9.5px; transform:rotate(-2deg); box-shadow:0 2px 6px rgba(180,60,20,.3)}
+.rp-title h2{margin:2px 0 0; font-size:29px; line-height:1.15; font-weight:900; letter-spacing:.05em; color:var(--ink)}
+.rp-quote{margin:1px 0 0; font-size:12.5px; font-weight:700; color:#8B6A46; letter-spacing:.03em}
+.rp-stats{display:flex; gap:8px; margin-top:8px; width:100%}
+.rp-stats > div{
+  flex:1; background:rgba(255,255,255,.86); border:1px solid rgba(160,110,55,.16); border-radius:11px;
+  padding:6px 4px 5px; display:flex; flex-direction:column; gap:1px;
+}
+.rp-stats i{font-style:normal; font-size:10px; font-weight:700; color:#8B6A46; letter-spacing:.05em}
+.rp-stats b{font-family:var(--num); font-size:22px; font-weight:900; color:var(--ink); line-height:1.15}
+.rp-stats small{font-size:11px; font-weight:700; margin-left:1px}
+.rp-meta{margin:2px 0 0; font-size:10.5px; color:#A08060; letter-spacing:.02em}
+
+/* --- Widget 底部行 --- */
+.w-foot{flex:0 0 auto; margin-top:auto; height:30px; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 2px}
+.w-hint{font-size:10.5px; font-weight:700; color:#8B6A46; letter-spacing:.03em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.w-link{
+  flex:0 0 auto; border:none; background:none; padding:7px 3px; margin-right:-3px; cursor:pointer; font-family:inherit;
+  font-size:11.5px; font-weight:900; letter-spacing:.03em; color:#BE4B26; white-space:nowrap;
+}
+.w-link:hover{color:#93351A}
+
+/* --- 宿主底部按钮 --- */
+.host-foot{position:absolute; left:0; right:0; bottom:44px; z-index:6; display:flex; justify-content:center}
+.host-btn{
+  min-width:236px; height:50px; padding:0 30px; border:none; border-radius:26px; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  font-family:inherit; font-weight:900; font-size:16.5px; letter-spacing:.14em;
+  color:#FFF9EC; background:linear-gradient(180deg,#F0894C 0%,#D95F31 55%,#BE4821 100%);
+  box-shadow:0 10px 24px rgba(120,40,10,.45), inset 0 1px 0 rgba(255,235,205,.55), inset 0 -2px 0 rgba(120,40,10,.3);
+  transition:transform .12s, filter .15s, background .2s;
+}
+.host-btn .hb-ico{width:17px; height:17px; flex:0 0 auto}
+.host-btn:hover{filter:brightness(1.05)}
+.host-btn:active{transform:translateY(1px) scale(.99)}
+.host-btn.is-live{
+  background:linear-gradient(180deg,#5E4A39 0%,#443428 100%);
+  box-shadow:0 8px 18px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,235,205,.18);
+  cursor:default; letter-spacing:.06em; filter:none; transform:none;
+}
+.host-btn.is-live .hb-ico{display:none}
+
+/* =========================================================
+   Phone 2 · 落地页
+   ========================================================= */
+.landing-screen{display:flex; flex-direction:column; background:#FFF8EA}
+.sky-band{position:absolute; left:0; right:0; top:0; height:236px; pointer-events:none; background:url("assets/bg-field.jpg") 50% 34%/cover no-repeat}
+.sky-band::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(255,246,226,.32) 0%, rgba(255,248,234,.74) 46%, #FFF8EA 100%)}
+.landing-head{position:relative; z-index:3; display:flex; justify-content:space-between; align-items:center; padding:12px 20px 0}
+.lh-brand{display:flex; align-items:center; gap:7px; font-weight:900; font-size:18px; letter-spacing:.06em; color:var(--ink)}
+.lh-note{font-size:10.5px; font-weight:800; letter-spacing:.08em; color:#8B6A46; background:rgba(255,251,240,.82); border:1px solid rgba(150,110,60,.25); padding:4px 10px; border-radius:12px}
+.landing-body{position:relative; z-index:3; flex:1 1 auto; min-height:0; padding:14px 16px 0; display:flex; flex-direction:column; gap:13px; overflow:hidden}
+
+/* --- 历史最佳 / 本局战报 卡 --- */
+.best-card{
+  position:relative; flex:0 0 auto; border-radius:16px; padding:13px 14px 12px;
+  background:rgba(255,253,246,.95); border:1px solid rgba(165,115,55,.26);
+  box-shadow:0 6px 18px rgba(150,100,40,.13), inset 0 1px 0 #fff;
+}
+.bc-ribbon{
+  position:absolute; top:-8px; right:12px; padding:3px 10px; border-radius:10px; font-size:10px; font-weight:900; letter-spacing:.1em;
+  color:#FFF7E8; background:linear-gradient(180deg,#F2603A,#CE3B1E); box-shadow:0 3px 8px rgba(180,60,20,.35); transform:rotate(3deg);
+}
+.bc-main{display:flex; justify-content:space-between; align-items:center; gap:8px}
+.bc-left{display:flex; flex-direction:column; gap:1px; min-width:0}
+.bc-label{font-size:10.5px; font-weight:800; letter-spacing:.16em; color:#9A7A56}
+.best-card[data-mode="play"] .bc-label{color:#D26A2E}
+.bc-score{display:flex; align-items:baseline; gap:4px; line-height:1.05}
+.bc-score b{font-family:var(--num); font-size:42px; font-weight:900; color:var(--ink); letter-spacing:-.01em}
+.bc-score i{font-style:normal; font-size:12px; font-weight:800; color:#8B6A46}
+.best-card[data-mode="empty"] .bc-score b{color:#BCA485}
+.bc-sub{font-size:10.5px; color:#8B6A46; letter-spacing:.02em; margin-top:2px}
+.bc-right{flex:0 0 140px; display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center}
+.bc-medal{
+  width:40px; height:40px; border-radius:50%; background:var(--c,#B7A48C); color:#FFF8E8; font-weight:900; font-size:18px;
+  display:inline-flex; align-items:center; justify-content:center;
+  box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.45), 0 3px 8px rgba(120,70,20,.25);
+}
+.bc-rank{font-size:13.5px; font-weight:900; color:var(--ink); letter-spacing:.04em; line-height:1.1}
+.bc-quote{font-size:10px; line-height:1.45; color:#93724E}
+.bc-stats{display:flex; margin-top:11px; padding-top:10px; border-top:1px dashed rgba(165,115,55,.32)}
+.bc-stats > div{flex:1; display:flex; flex-direction:column; align-items:center; gap:1px}
+.bc-stats > div + div{border-left:1px solid rgba(165,115,55,.18)}
+.bc-stats i{font-style:normal; font-size:10px; font-weight:700; color:#9A7A56; letter-spacing:.04em}
+.bc-stats b{font-family:var(--num); font-size:17px; font-weight:900; color:var(--ink)}
+.bc-stats small{font-size:10px; font-weight:700}
+
+/* --- 三步上手 --- */
+.steps{flex:0 0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:6px}
+.best-card[data-mode="report"] ~ .steps,.best-card[data-mode="play"] ~ .steps{display:none}
+.step{
+  padding:8px 6px 7px; border-radius:12px; background:rgba(255,253,246,.82); border:1px solid rgba(165,115,55,.18);
+  display:flex; flex-direction:column; align-items:center; gap:2px; text-align:center;
+}
+.step .st-no{
+  width:18px; height:18px; border-radius:50%; background:linear-gradient(180deg,#F0894C,#D95F31); color:#FFF8E8;
+  font-family:var(--num); font-size:11px; font-weight:900; line-height:1; display:inline-flex; align-items:center; justify-content:center;
+  box-shadow:0 2px 5px rgba(180,80,30,.3);
+}
+.step b{font-size:11px; font-weight:900; color:var(--ink); letter-spacing:.02em; line-height:1.3}
+.step i{font-style:normal; font-size:9.5px; color:#93724E; line-height:1.35}
+
+/* --- 段位表 --- */
+.ranks,.rules{flex:0 0 auto}
+.sec-head{display:flex; align-items:baseline; justify-content:space-between; padding:0 2px; margin-bottom:7px}
+.sec-head h3{margin:0; font-size:14.5px; font-weight:900; color:var(--ink); letter-spacing:.04em}
+.sec-head span{font-size:10px; color:#9A7A56}
+.rank-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:5px}
+.rank-row{display:flex; align-items:center; gap:9px; padding:5px 9px; min-height:44px; border-radius:12px; background:rgba(255,253,246,.8); border:1px solid rgba(165,115,55,.16)}
+.rk-medal{
+  flex:0 0 30px; width:30px; height:30px; border-radius:50%; background:var(--c); color:#FFF8E8;
+  font-weight:900; font-size:13px; display:inline-flex; align-items:center; justify-content:center;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.45);
+}
+.rk-main{flex:1; min-width:0; display:flex; flex-direction:column}
+.rk-main b{font-size:13px; font-weight:900; color:var(--ink); line-height:1.25; letter-spacing:.03em}
+.rk-main i{font-style:normal; font-size:10px; color:#93724E; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rk-flag{display:none; flex:0 0 auto; font-size:9.5px; font-weight:900; color:#FFF7E8; background:var(--c); padding:2px 7px; border-radius:8px; letter-spacing:.08em}
+.rank-row.cur{background:#FFF3DA; border-color:rgba(214,148,31,.6); box-shadow:0 3px 10px rgba(190,130,30,.18)}
+.rank-row.cur .rk-flag{display:inline-flex}
+
+/* --- 计分与难度 --- */
+.phase-list{display:flex; flex-direction:column; gap:4px}
+.phase-item{display:flex; align-items:center; gap:8px; padding:5px 9px; min-height:30px; border-radius:10px; background:rgba(255,253,246,.72); border:1px solid rgba(165,115,55,.14)}
+.phase-item .ph-tag{flex:0 0 auto; font-size:10px; font-weight:900; color:#FFF8E8; background:var(--pc); padding:2px 8px; border-radius:8px; letter-spacing:.06em}
+.phase-item b{flex:0 0 58px; font-size:11px; font-weight:900; color:var(--ink); font-variant-numeric:tabular-nums}
+.phase-item i{flex:1; font-style:normal; font-size:10px; color:#8B6A46; white-space:nowrap}
+.phase-item.on{background:#FFF1D4; border-color:rgba(214,148,31,.55)}
+.rules-note{margin:7px 2px 0; font-size:10px; color:#9A7A56; letter-spacing:.02em}
+
+/* --- 落地页底部 --- */
+.landing-bar{
+  position:relative; z-index:3; flex:0 0 auto; padding:8px 16px 22px; display:flex; flex-direction:column; align-items:center; gap:7px;
+  background:linear-gradient(180deg, rgba(255,248,234,0) 0%, #FFF8EA 32%);
+}
+.again-btn{
+  width:100%; height:50px; border:none; border-radius:25px; cursor:pointer; font-family:inherit;
+  font-weight:900; font-size:16px; letter-spacing:.16em; padding-left:.16em; color:#FFF9EC;
+  background:linear-gradient(180deg,#F0894C 0%,#D95F31 55%,#BE4821 100%);
+  box-shadow:0 10px 22px rgba(150,60,20,.35), inset 0 1px 0 rgba(255,235,205,.55);
+}
+.again-btn:active{transform:translateY(1px)}
+.again-btn.is-live{background:linear-gradient(180deg,#6E5846 0%,#4C3B2E 100%); box-shadow:0 6px 14px rgba(60,40,20,.25), inset 0 1px 0 rgba(255,235,205,.18); cursor:default; letter-spacing:.05em; transform:none}
+.disclaimer{margin:0; font-size:10px; letter-spacing:.08em; color:#A08060}
+
+/* ---------- How ---------- */
+.how{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:42px}
+.how-item{border:1px solid rgba(224,178,94,.18); border-radius:14px; padding:18px 20px; background:linear-gradient(180deg, rgba(240,206,140,.055), rgba(240,206,140,.015))}
+.how-item .no{font-family:var(--num); font-size:26px; font-weight:900; line-height:1; color:#E0B468}
+.how-item h4{margin:8px 0 6px; font-size:15px; letter-spacing:.1em; color:#F8EEDA; font-weight:900}
+.how-item p{margin:0; font-size:12.5px; line-height:1.9; color:rgba(244,234,214,.62)}
+.footnote{margin:30px auto 0; text-align:center; font-size:11.5px; letter-spacing:.08em; color:rgba(244,234,214,.36)}
+
+@media (max-width:1040px){
+  .phones{gap:40px}
+  .how{grid-template-columns:1fr; max-width:640px}
+}
+@media (max-width:860px){
+  body{padding:34px 10px 44px}
+  .bg-glyph{display:none}
+  .phones{gap:36px}
+  .how{grid-template-columns:1fr}
+  .phone-cap{margin-top:8px}
+}
+@media (max-width:430px){
+  body{padding:30px 8px 40px}
+  .hero h1{font-size:44px}
+  .device{zoom:.85}
+  .phone-cap{margin-top:8px}
+}
+</style>
+</head>
+<body>
+<div class="bg-glyph" aria-hidden="true">鼠</div>
+
+<main class="stage">
+  <header class="hero">
+    <span class="hero-sun" aria-hidden="true"></span>
+    <p class="eyebrow">抖音兴趣卡 · 高保真交互原型</p>
+    <h1>地鼠出没</h1>
+    <p class="sub">30 秒手速挑战 · 三档节奏越敲越快 · 冒头就敲，敲中 +1 分</p>
+  </header>
+
+  <section class="phones">
+    <!-- ================= Phone 1 · 卡面 ================= -->
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>卡面 · Feed 信息流</div>
+      <div class="device" id="cardDevice">
+        <div class="screen feed-screen">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span class="sb-right"><span>5G</span><span class="bar"></span></span>
+          </div>
+
+          <div class="host-head">
+            <div class="host-title"><span class="avatar">鼠</span>地鼠出没</div>
+            <div class="host-more">不感兴趣</div>
+          </div>
+
+          <div class="card-widget" id="cardWidget" data-state="idle" role="group" aria-label="地鼠出没：30 秒手速挑战，点击冒头的地鼠计分">
+            <div class="w-top">
+              <span class="w-brand"><i class="seal">鼠</i>地鼠出没</span>
+              <span class="w-pill">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 9v4.4l3 1.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 3.2h5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                <em id="wPill">30 秒手速挑战</em>
+              </span>
+            </div>
+
+            <div class="hud">
+              <div class="hud-box"><i>得分</i><b id="hScore">0</b></div>
+              <div class="hud-box"><i>连中</i><b id="hCombo">—</b></div>
+              <div class="hud-box"><i>最佳</i><b id="hBest">—</b></div>
+            </div>
+
+            <div class="time-track" id="timeTrack"><div class="time-fill" id="timeFill"></div></div>
+
+            <div class="stage-area">
+              <div class="grid" id="grid" role="group" aria-label="3×3 地鼠洞，冒头就敲"></div>
+
+              <div class="result-panel" id="resultPanel" hidden aria-live="polite">
+                <div class="rp-top">
+                  <span class="rp-medal" id="rpMedal">克</span>
+                  <div class="rp-title">
+                    <span class="rp-eyebrow">本局段位<i id="rpNew" hidden>新纪录</i></span>
+                    <h2 id="rpRank">地鼠克星</h2>
+                  </div>
+                </div>
+                <p class="rp-quote" id="rpQuote">冒头就挨敲，地鼠有点怕你。</p>
+                <div class="rp-stats">
+                  <div><i>得分</i><b id="rpScore">23</b></div>
+                  <div><i>命中率</i><b id="rpAcc">79<small>%</small></b></div>
+                  <div><i>最高连中</i><b id="rpCombo">8</b></div>
+                </div>
+                <p class="rp-meta" id="rpMeta">新纪录 · 历史最佳 23 分</p>
+              </div>
+            </div>
+
+            <div class="w-foot">
+              <span class="w-hint" id="wHint">冒头就敲 · 敲空不扣分</span>
+              <button class="w-link" id="cLink" type="button">查看段位表 →</button>
+            </div>
+          </div>
+
+          <div class="host-foot">
+            <button class="host-btn" id="hostBtn" type="button">
+              <svg class="hb-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4.5 19.5 L13 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                <rect x="11.2" y="2.8" width="10.4" height="7" rx="2" transform="rotate(42 16.4 6.3)" fill="currentColor"/>
+              </svg>
+              <span id="hostBtnTxt">开始挑战</span>
+            </button>
+          </div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <p class="phone-cap">Widget 343 × 436 · 3×3 地鼠洞 · 30 秒手速挑战</p>
+    </div>
+
+    <!-- ================= Phone 2 · 落地页 ================= -->
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>落地页 · 段位与说明</div>
+      <div class="device" id="landingDevice">
+        <div class="screen landing-screen" id="landingScreen">
+          <span class="sky-band" aria-hidden="true"></span>
+          <div class="statusbar dark">
+            <span>9:41</span>
+            <span class="sb-right"><span>5G</span><span class="bar"></span></span>
+          </div>
+          <div class="landing-head">
+            <span class="lh-brand"><i class="seal">鼠</i>地鼠出没</span>
+            <span class="lh-note">30 秒手速挑战</span>
+          </div>
+
+          <div class="landing-body">
+            <section class="best-card" id="bestCard" data-mode="empty" aria-live="polite">
+              <span class="bc-ribbon" id="bcRibbon" hidden>新纪录</span>
+              <div class="bc-main">
+                <div class="bc-left">
+                  <span class="bc-label" id="bcLabel">历史最佳</span>
+                  <div class="bc-score"><b id="bcScore">—</b><i>分</i></div>
+                  <span class="bc-sub" id="bcSub">还没挑战过，去卡面敲一局吧</span>
+                </div>
+                <div class="bc-right">
+                  <span class="bc-medal" id="bcMedal">?</span>
+                  <span class="bc-rank" id="bcRank">待解锁</span>
+                  <span class="bc-quote" id="bcQuote">打完一局，这里记下你的段位</span>
+                </div>
+              </div>
+              <div class="bc-stats" id="bcStats" hidden>
+                <div><i>命中率</i><b id="bsAcc">—</b></div>
+                <div><i>最高连中</i><b id="bsCombo">—</b></div>
+                <div><i>敲空</i><b id="bsMiss">—</b></div>
+              </div>
+            </section>
+
+            <div class="steps" aria-label="三步上手">
+              <div class="step"><span class="st-no">1</span><b>点「开始挑战」</b><i>30 秒倒计时开始</i></div>
+              <div class="step"><span class="st-no">2</span><b>冒头就敲</b><i>敲中 +1 分，敲空不扣分</i></div>
+              <div class="step"><span class="st-no">3</span><b>时间到结算</b><i>看得分、命中率与段位</i></div>
+            </div>
+
+            <section class="ranks">
+              <div class="sec-head"><h3>段位表</h3><span>打满 30 秒，按得分定段位</span></div>
+              <ul class="rank-list" id="rankList"></ul>
+            </section>
+
+            <section class="rules">
+              <div class="sec-head"><h3>计分与难度</h3><span>每敲中一只 +1 分 · 敲空不扣分</span></div>
+              <div class="phase-list">
+                <div class="phase-item" data-p="0" style="--pc:#6FA05A"><span class="ph-tag">热身段</span><b>0–10 秒</b><i>每 0.9 秒冒一只 · 停留 1.1 秒</i></div>
+                <div class="phase-item" data-p="1" style="--pc:#D99A2B"><span class="ph-tag">提速段</span><b>10–20 秒</b><i>每 0.7 秒冒一只 · 停留 0.9 秒</i></div>
+                <div class="phase-item" data-p="2" style="--pc:#D2552F"><span class="ph-tag">冲刺段</span><b>20–30 秒</b><i>每 0.55 秒冒一只 · 停留 0.75 秒</i></div>
+              </div>
+              <p class="rules-note">同屏最多 3 只地鼠 · 同一洞口不会连续冒头 · 时间到自动结算</p>
+            </section>
+          </div>
+
+          <div class="landing-bar">
+            <button class="again-btn" id="againBtn" type="button">再来一局</button>
+            <p class="disclaimer">纯休闲计分玩法，仅供娱乐参考</p>
+          </div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <p class="phone-cap">落地页 375 × 812 · 段位表 · 历史最佳 · 计分与难度</p>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="how-item">
+      <span class="no">01</span>
+      <h4>30 秒手速挑战</h4>
+      <p>点「开始挑战」，9 个洞口里同时最多冒 3 只地鼠，冒头就敲，敲中 +1 分并弹出 +1 与小晕眩表情；敲空只有落空抖动，不扣分。倒计时 30 秒结束自动结算得分、命中率与段位。</p>
+    </div>
+    <div class="how-item">
+      <span class="no">02</span>
+      <h4>三档节奏越敲越快</h4>
+      <p>前 10 秒热身：约 0.9 秒冒一只、停留 1.1 秒；中间 10 秒提速：0.7 秒 / 0.9 秒；最后 10 秒冲刺：0.55 秒 / 0.75 秒。同一洞口不会连续冒头，运气不好也刷不到同一只。</p>
+    </div>
+    <div class="how-item">
+      <span class="no">03</span>
+      <h4>四档段位与历史最佳</h4>
+      <p>按 30 秒总得分评段位：见习打地鼠（0–9）、稳准手（10–19）、地鼠克星（20–29）、手速传说（30 分以上）。点「查看段位表 →」去落地页看完整段位表、历史最佳与计分说明，最佳成绩只存在本地。</p>
+    </div>
+  </section>
+
+  <p class="footnote">原型演示 · 纯休闲计分玩法，仅供娱乐参考 · 正式上线需接入抖音兴趣卡工程并通过平台审核</p>
+</main>
+
+<!-- 地鼠角色（普通 / 偷看 / 被敲中 三种表情） -->
+<template id="tplMole">
+  <svg class="mole" data-ex="normal" viewBox="0 0 100 110" width="78" height="86" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="mBody" cx="42%" cy="28%" r="82%">
+        <stop offset="0" stop-color="#CB8C56"/>
+        <stop offset="55%" stop-color="#A46B3C"/>
+        <stop offset="100%" stop-color="#7C4B25"/>
+      </radialGradient>
+      <radialGradient id="mBelly" cx="50%" cy="42%" r="66%">
+        <stop offset="0" stop-color="#FFF3DB"/>
+        <stop offset="100%" stop-color="#F5D9AE"/>
+      </radialGradient>
+    </defs>
+    <!-- 耳朵 -->
+    <circle cx="21" cy="35" r="11.5" fill="#8E5A32"/>
+    <circle cx="79" cy="35" r="11.5" fill="#8E5A32"/>
+    <circle cx="21" cy="35" r="6" fill="#E2A681"/>
+    <circle cx="79" cy="35" r="6" fill="#E2A681"/>
+    <!-- 头顶小芽 -->
+    <path d="M50 30 Q49 20 43 14" fill="none" stroke="#4F8A3C" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M46 17 Q35 14 33 5 Q45 5 49 14 Z" fill="#84C05F" stroke="#4F8A3C" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M49 19 Q61 16 66 8 Q53 7 49 16 Z" fill="#95CE6C" stroke="#4F8A3C" stroke-width="1.2" stroke-linejoin="round"/>
+    <!-- 身体 -->
+    <ellipse cx="50" cy="69" rx="36" ry="42" fill="url(#mBody)"/>
+    <!-- 奶油色肚皮 / 脸 -->
+    <ellipse cx="50" cy="79" rx="27" ry="24" fill="url(#mBelly)"/>
+    <!-- 腮红 -->
+    <ellipse cx="24" cy="76" rx="7" ry="4" fill="#F08E7C" opacity=".5"/>
+    <ellipse cx="76" cy="76" rx="7" ry="4" fill="#F08E7C" opacity=".5"/>
+    <!-- 胡须 -->
+    <path d="M24 70 L8 65 M24 76 L7 79 M76 70 L92 65 M76 76 L93 79" stroke="#6B4423" stroke-width="1.6" stroke-linecap="round" opacity=".45" fill="none"/>
+    <!-- 小爪子 -->
+    <ellipse cx="19" cy="103" rx="9.5" ry="7" fill="#F7DFB8" stroke="#D9B07E" stroke-width="1.2"/>
+    <ellipse cx="81" cy="103" rx="9.5" ry="7" fill="#F7DFB8" stroke="#D9B07E" stroke-width="1.2"/>
+    <!-- 鼻子（共用） -->
+    <ellipse cx="50" cy="66.5" rx="5.4" ry="4.2" fill="#EE8790"/>
+    <ellipse cx="48.3" cy="65.1" rx="1.6" ry="1" fill="#FFFFFF" opacity=".8"/>
+    <!-- 普通表情 -->
+    <g class="ex ex-normal">
+      <circle cx="38" cy="57.5" r="4.8" fill="#2F1B0E"/>
+      <circle cx="62" cy="57.5" r="4.8" fill="#2F1B0E"/>
+      <circle cx="36.4" cy="55.8" r="1.7" fill="#FFFFFF"/>
+      <circle cx="60.4" cy="55.8" r="1.7" fill="#FFFFFF"/>
+      <path d="M43.5 73 Q46.7 77 50 73 Q53.3 77 56.5 73" fill="none" stroke="#5B3219" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <!-- 偷看表情 -->
+    <g class="ex ex-peek">
+      <path d="M31 60.5 Q38 54.5 45 60.5 Q38 64 31 60.5 Z" fill="#FFF8E8" stroke="#2F1B0E" stroke-width="2"/>
+      <circle cx="40.8" cy="59.8" r="2.8" fill="#2F1B0E"/>
+      <path d="M55 60.5 Q62 54.5 69 60.5 Q62 64 55 60.5 Z" fill="#FFF8E8" stroke="#2F1B0E" stroke-width="2"/>
+      <circle cx="64.8" cy="59.8" r="2.8" fill="#2F1B0E"/>
+      <path d="M31 51 Q37 52.5 44 55 M69 51 Q63 52.5 56 55" fill="none" stroke="#6B4423" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M45 74.5 Q50 78 55.5 73.5" fill="none" stroke="#5B3219" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <!-- 被敲中表情 -->
+    <g class="ex ex-hit">
+      <path d="M33 53 L43 63 M43 53 L33 63 M57 53 L67 63 M67 53 L57 63" fill="none" stroke="#2F1B0E" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="50" cy="76" rx="6.2" ry="5.2" fill="#5A2A18"/>
+      <ellipse cx="50" cy="78.6" rx="4.2" ry="2.6" fill="#F29098"/>
+      <path d="M0 -6.5 L1.7 -1.7 L6.5 0 L1.7 1.7 L0 6.5 L-1.7 1.7 L-6.5 0 L-1.7 -1.7 Z" transform="translate(15 20) scale(1.12) rotate(-12)" fill="#FFD54A" stroke="#E2A21C" stroke-width="1"/>
+      <path d="M0 -6.5 L1.7 -1.7 L6.5 0 L1.7 1.7 L0 6.5 L-1.7 1.7 L-6.5 0 L-1.7 -1.7 Z" transform="translate(88 16) scale(.92) rotate(14)" fill="#FFD54A" stroke="#E2A21C" stroke-width="1"/>
+      <path d="M0 -6.5 L1.7 -1.7 L6.5 0 L1.7 1.7 L0 6.5 L-1.7 1.7 L-6.5 0 L-1.7 -1.7 Z" transform="translate(79 43) scale(.78) rotate(28)" fill="#FFD54A" stroke="#E2A21C" stroke-width="1"/>
+      <ellipse cx="69" cy="27" rx="6.5" ry="5.5" fill="#FFB09C" stroke="#E07C64" stroke-width="1.4"/>
+    </g>
+  </svg>
+</template>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+
+  /* ---------- 规则配置 ---------- */
+  const DURATION = 30;        // 单局 30 秒
+  const MAX_UP = 3;           // 同屏最多 3 只
+  const LS_KEY = 'xqk-whack-a-mole-best-v1';
+  const PHASES = [
+    { name: '热身段', gap: 900,  life: 1100 },   // 0–10 秒
+    { name: '提速段', gap: 700,  life: 900  },   // 10–20 秒
+    { name: '冲刺段', gap: 550,  life: 750  },   // 20–30 秒
+  ];
+  const PHASE_HINTS = ['热身 · 看清再敲', '提速 · 跟紧节奏', '冲刺 · 别手软'];
+  const RANKS = [
+    { id: 'novice', char: '见', min: 0,  max: 9,        range: '0–9 分',     name: '见习打地鼠', quote: '先熟悉节奏，下一局更顺手。',   color: '#6E9B58' },
+    { id: 'steady', char: '稳', min: 10, max: 19,       range: '10–19 分',   name: '稳准手',     quote: '眼快手稳，已经摸到门道。',   color: '#3E8FAE' },
+    { id: 'buster', char: '克', min: 20, max: 29,       range: '20–29 分',   name: '地鼠克星',   quote: '冒头就挨敲，地鼠有点怕你。', color: '#D6941F' },
+    { id: 'legend', char: '传', min: 30, max: Infinity, range: '30 分及以上', name: '手速传说',   quote: '这手速，地鼠都想搬家了！',   color: '#D24E2A' },
+  ];
+  const rankOf = (score) => RANKS.find((r) => score >= r.min && score <= r.max) || RANKS[0];
+
+  /* ---------- DOM ---------- */
+  const widget = $('#cardWidget'), grid = $('#grid'), resultPanel = $('#resultPanel');
+  const hScore = $('#hScore'), hCombo = $('#hCombo'), hBest = $('#hBest');
+  const wPill = $('#wPill'), wHint = $('#wHint'), timeTrack = $('#timeTrack'), timeFill = $('#timeFill');
+  const hostBtn = $('#hostBtn'), hostBtnTxt = $('#hostBtnTxt');
+  const rpMedal = $('#rpMedal'), rpRank = $('#rpRank'), rpQuote = $('#rpQuote'), rpScore = $('#rpScore');
+  const rpAcc = $('#rpAcc'), rpCombo = $('#rpCombo'), rpNew = $('#rpNew'), rpMeta = $('#rpMeta');
+  const bestCard = $('#bestCard'), bcRibbon = $('#bcRibbon'), bcLabel = $('#bcLabel'), bcScore = $('#bcScore');
+  const bcSub = $('#bcSub'), bcMedal = $('#bcMedal'), bcRank = $('#bcRank'), bcQuote = $('#bcQuote');
+  const bcStats = $('#bcStats'), bsAcc = $('#bsAcc'), bsCombo = $('#bsCombo'), bsMiss = $('#bsMiss');
+  const rankList = $('#rankList'), phaseItems = Array.from(document.querySelectorAll('.phase-item'));
+  const againBtn = $('#againBtn'), cLink = $('#cLink'), landingDevice = $('#landingDevice'), cardDevice = $('#cardDevice');
+
+  /* ---------- 状态 ---------- */
+  const G = {
+    state: 'idle', demo: false,
+    score: 0, hits: 0, misses: 0, combo: 0, maxCombo: 0, escapes: 0, acc: 0,
+    rank: null, newBest: false, phase: -1, elapsed: 0,
+    startedAt: 0, nextSpawnAt: 0, lastCell: -1,
+    cells: Array(9).fill(null), best: null,
+    log: [], maxUp: 0,
+  };
+  let holeEls = [];
+  let rafId = 0;
+  const timers = {
+    retract: Array(9).fill(0), reset: Array(9).fill(0),
+    miss: Array(9).fill(0), wiggle: Array(9).fill(0),
+  };
+
+  /* ---------- 本地最佳 ---------- */
+  function loadBest() {
+    try {
+      const raw = localStorage.getItem(LS_KEY);
+      if (!raw) return null;
+      const o = JSON.parse(raw);
+      if (o && typeof o.best === 'number' && isFinite(o.best)) return o;
+    } catch (e) { /* file:// 或隐私模式下不可用时忽略 */ }
+    return null;
+  }
+  function saveBest(o) {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(o)); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- 构建 3×3 洞口 ---------- */
+  function buildGrid() {
+    const tpl = document.getElementById('tplMole');
+    grid.innerHTML = '';
+    for (let i = 0; i < 9; i++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'hole';
+      b.dataset.i = String(i);
+      b.setAttribute('aria-label', '地鼠洞 ' + (i + 1));
+      b.innerHTML = '<span class="rim"></span><span class="pit"></span><span class="zone"></span><span class="fx-burst"></span><span class="fx-plus">+1</span><span class="fx-miss">扑空</span>';
+      b.querySelector('.zone').appendChild(tpl.content.cloneNode(true));
+      grid.appendChild(b);
+    }
+    holeEls = Array.from(grid.querySelectorAll('.hole'));
+  }
+  function paintIdlePeek() {
+    [2, 6].forEach((i) => {
+      const el = holeEls[i];
+      el.classList.add('up', 'peeking');
+      el.querySelector('.mole').dataset.ex = 'peek';
+    });
+  }
+
+  /* ---------- 构建段位表 ---------- */
+  function buildRankList() {
+    rankList.innerHTML = RANKS.map((r, i) =>
+      '<li class="rank-row" data-rank="' + i + '" style="--c:' + r.color + '">' +
+        '<span class="rk-medal">' + r.char + '</span>' +
+        '<span class="rk-main"><b>' + r.name + '</b><i>' + r.range + ' · ' + r.quote + '</i></span>' +
+        '<span class="rk-flag">当前</span>' +
+      '</li>'
+    ).join('');
+  }
+  function setRankHighlight(rank) {
+    Array.from(rankList.children).forEach((row) => {
+      row.classList.toggle('cur', !!rank && row.dataset.rank === String(RANKS.indexOf(rank)));
+    });
+  }
+  function markPhase(phase) {
+    phaseItems.forEach((el, idx) => el.classList.toggle('on', idx === phase));
+  }
+
+  /* ---------- 展示工具 ---------- */
+  function setPill(text) { wPill.textContent = text; }
+  function setHint(text) { wHint.textContent = text; }
+  function setBadge(rank) {
+    if (!rank) {
+      bcMedal.textContent = '?'; bcMedal.style.setProperty('--c', '#B7A48C');
+      bcRank.textContent = '待解锁'; bcQuote.textContent = '打完一局，这里记下你的段位';
+    } else {
+      bcMedal.textContent = rank.char; bcMedal.style.setProperty('--c', rank.color);
+      bcRank.textContent = rank.name; bcQuote.textContent = rank.quote;
+    }
+  }
+  function updateHud() {
+    hScore.textContent = String(G.score);
+    const shown = G.state === 'result' ? G.maxCombo : G.combo;
+    hCombo.textContent = shown >= 1 ? '×' + shown : '—';
+    hCombo.classList.toggle('hot', shown >= 2);
+    hBest.textContent = G.best ? String(G.best.best) : '—';
+  }
+  function bumpScore() {
+    hScore.classList.remove('bump'); void hScore.offsetWidth; hScore.classList.add('bump');
+  }
+
+  function renderResultCard() {
+    rpMedal.textContent = G.rank.char;
+    rpMedal.style.setProperty('--c', G.rank.color);
+    rpRank.textContent = G.rank.name;
+    rpQuote.textContent = G.rank.quote;
+    rpScore.textContent = String(G.score);
+    rpAcc.innerHTML = G.acc + '<small>%</small>';
+    rpCombo.textContent = String(G.maxCombo);
+    rpNew.hidden = !G.newBest;
+    rpMeta.textContent = G.newBest
+      ? '新纪录 · 历史最佳 ' + G.best.best + ' 分'
+      : '历史最佳 ' + G.best.best + ' 分 · 再敲 ' + (G.best.best - G.score + 1) + ' 只刷新纪录';
+    resultPanel.hidden = false;
+    grid.hidden = true;
+  }
+
+  function renderLanding() {
+    if (G.state === 'playing') {
+      const rem = Math.max(0, DURATION - G.elapsed);
+      bestCard.dataset.mode = 'play';
+      bcRibbon.hidden = true; bcStats.hidden = true;
+      bcLabel.textContent = '本局得分';
+      bcScore.textContent = String(G.score);
+      bcSub.textContent = '剩余 ' + rem.toFixed(1) + ' 秒 · 冒头就敲';
+      setBadge(rankOf(G.score));
+      setRankHighlight(rankOf(G.score));
+      againBtn.disabled = true; againBtn.classList.add('is-live');
+      againBtn.textContent = '挑战中 · ' + rem.toFixed(1) + '″';
+    } else if (G.state === 'result') {
+      bestCard.dataset.mode = 'report';
+      bcStats.hidden = false; bcRibbon.hidden = !G.newBest;
+      bcLabel.textContent = '本局战报';
+      bcScore.textContent = String(G.score);
+      bcSub.textContent = G.newBest
+        ? '刷新历史最佳 · 累计挑战 ' + (G.best.plays || 1) + ' 局'
+        : '历史最佳 ' + G.best.best + ' 分 · 累计挑战 ' + (G.best.plays || 1) + ' 局';
+      setBadge(G.rank); setRankHighlight(G.rank);
+      bsAcc.innerHTML = G.acc + '<small>%</small>';
+      bsCombo.textContent = String(G.maxCombo);
+      bsMiss.textContent = String(G.misses);
+      againBtn.disabled = false; againBtn.classList.remove('is-live'); againBtn.textContent = '再来一局';
+    } else {
+      bcStats.hidden = true; bcRibbon.hidden = true;
+      if (G.best) {
+        bestCard.dataset.mode = 'best';
+        bcLabel.textContent = '历史最佳';
+        bcScore.textContent = String(G.best.best);
+        bcSub.textContent = '累计挑战 ' + (G.best.plays || 1) + ' 局 · 最近一局 ' + (G.best.lastScore != null ? G.best.lastScore : G.best.best) + ' 分';
+        setBadge(rankOf(G.best.best)); setRankHighlight(rankOf(G.best.best));
+      } else {
+        bestCard.dataset.mode = 'empty';
+        bcLabel.textContent = '历史最佳';
+        bcScore.textContent = '—';
+        bcSub.textContent = '还没挑战过，去卡面敲一局吧';
+        setBadge(null); setRankHighlight(null);
+      }
+      againBtn.disabled = false; againBtn.classList.remove('is-live'); againBtn.textContent = '开始挑战';
+    }
+    if (G.state !== 'playing') markPhase(-1);
+  }
+
+  function idleHint() {
+    return G.best ? '最佳 ' + G.best.best + ' 分 · ' + rankOf(G.best.best).name : '冒头就敲 · 敲空不扣分';
+  }
+
+  /* ---------- 局面清理 ---------- */
+  function clearAllCells() {
+    for (let i = 0; i < 9; i++) {
+      clearTimeout(timers.retract[i]); clearTimeout(timers.reset[i]);
+      clearTimeout(timers.miss[i]); clearTimeout(timers.wiggle[i]);
+      G.cells[i] = null;
+      const el = holeEls[i]; if (!el) continue;
+      el.classList.remove('up', 'hit', 'hold', 'miss', 'peeking', 'wiggle');
+      el.querySelector('.mole').dataset.ex = 'normal';
+    }
+  }
+
+  /* ---------- 核心玩法 ---------- */
+  function pickCell() {
+    const free = [];
+    for (let i = 0; i < 9; i++) if (!G.cells[i] && i !== G.lastCell) free.push(i);
+    if (!free.length) return -1;
+    return free[(Math.random() * free.length) | 0];
+  }
+
+  function spawnAt(i, t, phase) {
+    const el = holeEls[i];
+    const moleEl = el.querySelector('.mole');
+    el.classList.remove('hit', 'hold', 'miss', 'wiggle');
+    el.classList.add('up');
+    moleEl.dataset.ex = Math.random() < 0.2 ? 'peek' : 'normal';
+    G.cells[i] = { mole: { hit: false, deadline: t + PHASES[phase].life / 1000 } };
+    G.lastCell = i;
+    const active = G.cells.filter(Boolean).length;
+    if (active > G.maxUp) G.maxUp = active;
+    G.log.push({ t: +t.toFixed(2), cell: i, phase });
+  }
+
+  function retireCell(i) {
+    const cell = G.cells[i]; if (!cell) return;
+    clearTimeout(timers.retract[i]);
+    G.cells[i] = null;
+    const el = holeEls[i];
+    el.classList.remove('up', 'hit', 'hold');
+    clearTimeout(timers.reset[i]);
+    timers.reset[i] = setTimeout(() => {
+      if (!G.cells[i]) el.querySelector('.mole').dataset.ex = 'normal';
+    }, 240);
+  }
+
+  function hitMole(i) {
+    const cell = G.cells[i]; if (!cell || cell.mole.hit) return;
+    cell.mole.hit = true;
+    G.score++; G.hits++; G.combo++;
+    if (G.combo > G.maxCombo) G.maxCombo = G.combo;
+    const el = holeEls[i];
+    el.querySelector('.mole').dataset.ex = 'hit';
+    el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
+    clearTimeout(timers.retract[i]);
+    timers.retract[i] = setTimeout(() => retireCell(i), 300);
+    updateHud(); bumpScore();
+    if (G.state === 'playing') {
+      bcScore.textContent = String(G.score);
+      setBadge(rankOf(G.score));
+      setRankHighlight(rankOf(G.score));
+    }
+  }
+
+  function missHit(i) {
+    G.misses++; G.combo = 0;
+    updateHud();
+    const el = holeEls[i];
+    el.classList.remove('miss'); void el.offsetWidth; el.classList.add('miss');
+    clearTimeout(timers.miss[i]);
+    timers.miss[i] = setTimeout(() => el.classList.remove('miss'), 380);
+    if (G.state === 'playing') { setBadge(rankOf(G.score)); }
+  }
+
+  function updateClock(rem) {
+    const r = Math.max(0, rem);
+    const label = r.toFixed(1) + '″';
+    timeFill.style.width = (r / DURATION * 100).toFixed(1) + '%';
+    timeTrack.classList.toggle('hurry', r <= 5);
+    hostBtnTxt.textContent = '挑战中 · ' + label;
+    againBtn.textContent = '挑战中 · ' + label;
+    bcSub.textContent = '剩余 ' + r.toFixed(1) + ' 秒 · 冒头就敲';
+  }
+
+  function loop(now) {
+    if (G.state !== 'playing' || G.demo) return;
+    const t = (now - G.startedAt) / 1000;
+    if (t >= DURATION) { finishRound(); return; }
+    G.elapsed = Math.max(0, t);
+    const phase = t < 10 ? 0 : t < 20 ? 1 : 2;
+    if (phase !== G.phase) {
+      G.phase = phase;
+      setPill(PHASES[phase].name);
+      setHint(PHASE_HINTS[phase]);
+      markPhase(phase);
+    }
+    // 冒头
+    let active = G.cells.filter(Boolean).length;
+    let guard = 0;
+    while (t >= G.nextSpawnAt && guard < 4) {
+      guard++;
+      if (active >= MAX_UP) break;
+      const ci = pickCell();
+      if (ci < 0) break;
+      spawnAt(ci, t, phase);
+      active++;
+      G.nextSpawnAt = t + PHASES[phase].gap / 1000;
+    }
+    // 超时缩回
+    for (let i = 0; i < 9; i++) {
+      const c = G.cells[i];
+      if (c && !c.mole.hit && t >= c.mole.deadline) { G.escapes++; retireCell(i); }
+    }
+    updateClock(DURATION - t);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function startRound() {
+    if (G.state === 'playing') return;
+    cancelAnimationFrame(rafId);
+    clearAllCells();
+    G.demo = false;
+    G.state = 'playing';
+    G.score = 0; G.hits = 0; G.misses = 0; G.combo = 0; G.maxCombo = 0; G.escapes = 0; G.acc = 0;
+    G.rank = null; G.newBest = false; G.phase = -1; G.elapsed = 0;
+    G.cells = Array(9).fill(null); G.lastCell = -1; G.log = []; G.maxUp = 0;
+    G.startedAt = performance.now(); G.nextSpawnAt = 0.35;
+    widget.dataset.state = 'playing';
+    resultPanel.hidden = true; grid.hidden = false;
+    hostBtn.classList.add('is-live'); hostBtn.disabled = true;
+    hostBtnTxt.textContent = '挑战中 · 30.0″';
+    setPill(PHASES[0].name);
+    setHint(PHASE_HINTS[0]);
+    updateHud();
+    renderLanding();
+    markPhase(0);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function finishRound() {
+    cancelAnimationFrame(rafId);
+    for (let i = 0; i < 9; i++) {
+      if (G.cells[i]) {
+        clearTimeout(timers.retract[i]);
+        G.cells[i] = null;
+        holeEls[i].classList.remove('up', 'hit', 'hold');
+        holeEls[i].querySelector('.mole').dataset.ex = 'normal';
+      }
+    }
+    G.state = 'result'; G.elapsed = DURATION; G.demo = false; G.phase = -1;
+    G.acc = (G.hits + G.misses) ? Math.round(G.hits / (G.hits + G.misses) * 100) : 0;
+    G.rank = rankOf(G.score);
+    const prev = loadBest();
+    const plays = (prev && prev.plays ? prev.plays : 0) + 1;
+    if (!prev || G.score > prev.best) {
+      G.newBest = true;
+      G.best = { best: G.score, rank: G.rank.id, plays, lastScore: G.score, lastAcc: G.acc };
+    } else {
+      G.best = Object.assign({}, prev, { plays, lastScore: G.score, lastAcc: G.acc });
+    }
+    saveBest(G.best);
+    widget.dataset.state = 'result';
+    setPill('挑战结束');
+    setHint(G.newBest ? '新纪录！刷新了最佳' : '本局 ' + G.score + ' 分 · 最佳 ' + G.best.best + ' 分');
+    hostBtn.classList.remove('is-live'); hostBtn.disabled = false;
+    hostBtnTxt.textContent = '再来一局';
+    renderResultCard();
+    updateHud();
+    renderLanding();
+  }
+
+  /* ---------- 演示模式（?demo=play | result | legend | best） ---------- */
+  function demoPlay() {
+    clearAllCells();
+    G.demo = true; G.state = 'playing'; G.phase = 1; G.elapsed = 12.4;
+    G.score = 7; G.hits = 7; G.misses = 1; G.combo = 2; G.maxCombo = 3; G.acc = 88;
+    widget.dataset.state = 'playing';
+    resultPanel.hidden = true; grid.hidden = false;
+    setPill(PHASES[1].name); setHint(PHASE_HINTS[1]);
+    const setup = [
+      { i: 1, ex: 'normal', hold: false },
+      { i: 4, ex: 'peek', hold: false },
+      { i: 7, ex: 'hit', hold: true },
+    ];
+    setup.forEach((s) => {
+      const el = holeEls[s.i];
+      el.querySelector('.mole').dataset.ex = s.ex;
+      el.classList.add('up');
+      if (s.hold) el.classList.add('hit', 'hold');
+      G.cells[s.i] = { mole: { hit: s.hold, deadline: 999 } };
+    });
+    G.lastCell = 7;
+    hostBtn.classList.add('is-live'); hostBtn.disabled = true;
+    const rem = DURATION - G.elapsed;
+    timeFill.style.width = (rem / DURATION * 100).toFixed(1) + '%';
+    timeTrack.classList.remove('hurry');
+    updateHud();
+    updateClock(rem);
+    renderLanding();
+    markPhase(1);
+  }
+
+  function demoResult(score, misses, maxCombo) {
+    clearAllCells();
+    G.demo = true; G.state = 'result'; G.elapsed = DURATION; G.phase = -1;
+    G.score = score; G.hits = score; G.misses = misses; G.combo = 0; G.maxCombo = maxCombo;
+    G.acc = Math.round(score / (score + misses) * 100);
+    G.rank = rankOf(score); G.newBest = true;
+    G.best = { best: score, rank: G.rank.id, plays: 1, lastScore: score, lastAcc: G.acc };
+    widget.dataset.state = 'result';
+    setPill('挑战结束'); setHint('新纪录！刷新了最佳'); markPhase(-1);
+    hostBtn.classList.remove('is-live'); hostBtn.disabled = false;
+    hostBtnTxt.textContent = '再来一局';
+    renderResultCard();
+    updateHud();
+    renderLanding();
+  }
+
+  function applyDemo(name) {
+    if (!name) return;
+    if (name === 'best') {
+      G.best = { best: 18, rank: 'steady', plays: 3, lastScore: 18, lastAcc: 72 };
+      setHint(idleHint()); updateHud(); renderLanding();
+    } else if (name === 'play') demoPlay();
+    else if (name === 'result') demoResult(23, 6, 8);
+    else if (name === 'legend') demoResult(34, 4, 12);
+  }
+
+  /* ---------- 交互 ---------- */
+  grid.addEventListener('click', (e) => {
+    const el = e.target.closest('.hole'); if (!el) return;
+    const i = Number(el.dataset.i);
+    if (G.state === 'playing' && !G.demo) {
+      if (G.cells[i]) { if (!G.cells[i].mole.hit) hitMole(i); }
+      else missHit(i);
+    } else if (G.state === 'idle') {
+      if (el.classList.contains('peeking')) {
+        el.classList.add('wiggle');
+        clearTimeout(timers.wiggle[i]);
+        timers.wiggle[i] = setTimeout(() => el.classList.remove('wiggle'), 380);
+      }
+    }
+  });
+
+  hostBtn.addEventListener('click', () => {
+    if (G.state === 'playing' || hostBtn.disabled) return;
+    startRound();
+  });
+
+  againBtn.addEventListener('click', () => {
+    if (G.state === 'playing') return;
+    startRound();
+    if (window.innerWidth < 860) cardDevice.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  function goLanding() {
+    landingDevice.classList.remove('flash'); void landingDevice.offsetWidth;
+    landingDevice.classList.add('flash');
+    const col = landingDevice.closest('.phone-col');
+    if (col && window.innerWidth < 860) col.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  cLink.addEventListener('click', goLanding);
+
+  /* ---------- 初始化 ---------- */
+  buildGrid();
+  buildRankList();
+  paintIdlePeek();
+  G.best = loadBest();
+  setHint(idleHint());
+  updateHud();
+  renderLanding();
+  const params = new URLSearchParams(location.search);
+  applyDemo(params.get('demo'));
+
+  /* ---------- 测试 / 调试接口 ---------- */
+  window.WhackAMole = {
+    G, RANKS, PHASES, DURATION, MAX_UP, rankOf,
+    start: startRound, finish: finishRound,
+    resetBest() { try { localStorage.removeItem(LS_KEY); } catch (e) {} G.best = null; if (G.state === 'idle') { setHint(idleHint()); updateHud(); renderLanding(); } },
+  };
+})();
+</script>
+</body>
+</html>

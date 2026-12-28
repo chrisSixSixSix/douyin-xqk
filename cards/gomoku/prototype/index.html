@@ -1,0 +1,1359 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>落子无悔 · 抖音兴趣卡交互原型</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Ma+Shan+Zheng&amp;family=Noto+Serif+SC:wght@400;600;700;900&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap"/>
+<style>
+/* =========================================================
+   落子无悔 · 抖音兴趣卡高保真交互原型
+   左侧：Feed 卡面（343×436，11 路快棋）
+   右侧：落地页（375×812，15 路标准棋盘）
+   玩法：五子棋 —— 人机三档（简单 / 较难 / 地狱）+ 线下双人同屏
+   ========================================================= */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+[hidden]{display:none !important}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(900px 620px at 10% -6%, rgba(214,160,80,.16), transparent 62%),
+    radial-gradient(1000px 720px at 90% 2%, rgba(84,142,120,.14), transparent 60%),
+    radial-gradient(800px 800px at 50% 112%, rgba(128,96,60,.16), transparent 62%),
+    #0c1411;
+  color:#f2e7d3;
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  overflow-x:hidden;
+  padding:52px 24px 56px;
+  -webkit-font-smoothing:antialiased;
+}
+.bg-glyph{
+  position:fixed; right:-36px; top:26px; z-index:0; pointer-events:none; user-select:none;
+  font-family:"Ma Shan Zheng","Noto Serif SC",serif; font-size:480px; line-height:1;
+  color:rgba(232,200,140,.042);
+}
+.stage{position:relative; z-index:1; max-width:1120px; margin:0 auto}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center; margin-bottom:40px}
+.eyebrow{margin:0 0 14px; font-size:11.5px; letter-spacing:.42em; color:#C9A15E; font-weight:700}
+.hero h1{
+  margin:0; font-family:"Ma Shan Zheng","Noto Serif SC",serif; font-weight:400;
+  font-size:clamp(62px,7.2vw,90px); line-height:1.04; letter-spacing:.12em; padding-left:.12em;
+  background:linear-gradient(180deg,#FFF7E6 0%,#EDD5A2 50%,#C99C55 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 10px 30px rgba(200,150,70,.2));
+}
+.hero .sub{margin:15px 0 0; font-size:13px; letter-spacing:.14em; color:rgba(240,230,210,.6)}
+
+/* ---------- Phones row ---------- */
+.phones{display:flex; justify-content:center; align-items:flex-start; gap:64px; flex-wrap:wrap}
+.phone-col{display:flex; flex-direction:column; align-items:center}
+.phone-label{display:flex; align-items:center; gap:8px; margin-bottom:16px; font-size:12.5px; letter-spacing:.18em; color:#D9B784}
+.phone-label .dot{width:6px; height:6px; border-radius:50%; background:#E0B25E; box-shadow:0 0 12px #E0B25E}
+.device{
+  position:relative; padding:10px; border-radius:50px;
+  background:linear-gradient(145deg,#34322C,#1B1A16 55%,#0B0B09);
+  box-shadow:0 40px 90px rgba(0,0,0,.62), inset 0 0 0 1px rgba(255,232,190,.14), inset 0 0 0 4px rgba(0,0,0,.5);
+}
+.screen{position:relative; width:375px; height:812px; border-radius:40px; overflow:hidden; background:#F4E9D2}
+.notch{position:absolute; top:22px; left:50%; transform:translateX(-50%); width:96px; height:24px; border-radius:14px; background:#0c0c0a; z-index:30; box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.phone-cap{margin:16px 0 0; font-size:12px; letter-spacing:.06em; color:rgba(240,230,210,.44)}
+
+/* ---------- Status bar ---------- */
+.statusbar{position:relative; z-index:20; display:flex; justify-content:space-between; align-items:center; padding:16px 26px 0; font-size:12px; font-weight:600; letter-spacing:.02em; color:rgba(255,246,236,.92); font-family:"Noto Sans SC","PingFang SC",sans-serif}
+.statusbar .sb-right{display:flex; align-items:center; gap:5px; letter-spacing:0}
+.statusbar .bar{display:inline-block; width:16px; height:9px; border-radius:2.5px; border:1px solid currentColor; position:relative; opacity:.85}
+.statusbar .bar::after{content:""; position:absolute; left:1.5px; top:1.5px; bottom:1.5px; width:9px; background:currentColor; border-radius:1px}
+.statusbar.dark{color:#6A563B}
+
+/* =========================================================
+   Phone 1 · Feed 卡面
+   ========================================================= */
+.feed-screen{background:#0F1A16 url("assets/bg-night.jpg") center/cover no-repeat}
+.feed-screen::before{
+  content:""; position:absolute; inset:0; z-index:1;
+  background:linear-gradient(180deg, rgba(7,14,11,.66) 0%, rgba(7,14,11,.12) 27%, rgba(7,14,11,.18) 58%, rgba(5,10,8,.86) 100%);
+}
+.host-head{position:relative; z-index:5; display:flex; justify-content:space-between; align-items:center; padding:18px 22px 0}
+.host-title{display:flex; align-items:center; gap:9px; font-family:"Ma Shan Zheng","Noto Serif SC",serif; font-size:19px; letter-spacing:.1em; color:#FFF6E6; text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.host-title .avatar{
+  width:26px; height:26px; border-radius:50%; background:linear-gradient(150deg,#D2583D,#A93620);
+  box-shadow:0 0 0 1.5px rgba(255,235,205,.75), 0 2px 10px rgba(0,0,0,.35);
+  display:inline-flex; align-items:center; justify-content:center; color:#FFF4DE; font-size:14px; letter-spacing:0; line-height:1;
+}
+.host-more{font-size:10.5px; letter-spacing:.08em; color:rgba(255,240,225,.62); border:1px solid rgba(255,240,225,.22); padding:4px 10px; border-radius:20px; background:rgba(10,18,14,.32); font-family:"Noto Sans SC",sans-serif}
+
+/* --- 卡面 Widget 本体 --- */
+.card-widget{
+  position:absolute; z-index:8; left:50%; top:186px; transform:translateX(-50%);
+  width:343px; height:436px; border-radius:16px; overflow:hidden;
+  display:flex; flex-direction:column; padding:10px 10px 8px;
+  border:1px solid rgba(255,250,236,.92);
+  background:
+    radial-gradient(120% 70% at 90% 0%, rgba(255,228,186,.8) 0%, rgba(255,228,186,0) 55%),
+    radial-gradient(90% 60% at 0% 100%, rgba(210,234,216,.5) 0%, rgba(210,234,216,0) 60%),
+    linear-gradient(180deg,#FCF4E3 0%,#F2E4C7 100%);
+  box-shadow:0 26px 60px rgba(0,0,0,.52), inset 0 0 0 1px rgba(255,255,255,.5), inset 0 -18px 40px rgba(180,130,70,.12);
+  user-select:none;
+}
+.card-widget::before{content:""; position:absolute; left:26px; right:26px; top:0; height:2px; border-radius:0 0 4px 4px; background:linear-gradient(90deg,transparent,rgba(206,92,62,.85),transparent)}
+
+.w-top{position:relative; z-index:2; flex:0 0 auto; height:22px; display:flex; justify-content:space-between; align-items:center}
+.w-brand{display:flex; align-items:center; gap:6px; font-family:"Ma Shan Zheng","Noto Serif SC",serif; font-size:19px; line-height:1; letter-spacing:.07em; color:#2C2319}
+.seal{
+  display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+  width:17px; height:17px; border-radius:4px; color:#FFF3DF; font-family:"Noto Serif SC",serif; font-weight:900; font-size:10.5px; line-height:1; letter-spacing:0;
+  background:linear-gradient(150deg,#D45A3E 0%,#A93721 100%);
+  box-shadow:0 2px 5px rgba(150,50,30,.35), inset 0 0 0 1px rgba(255,235,210,.32);
+  transform:rotate(-4deg);
+}
+.w-turn{
+  display:inline-flex; align-items:center; gap:5px; height:21px; padding:0 9px; border-radius:11px;
+  background:#FFFBF0; border:1px solid rgba(150,110,60,.32);
+  font-family:"Noto Sans SC",sans-serif; font-size:10.5px; font-weight:700; letter-spacing:.03em; color:#59452E; white-space:nowrap;
+  box-shadow:0 1px 3px rgba(120,80,40,.1); transition:background .2s,color .2s,border-color .2s;
+}
+.sd{width:10px; height:10px; border-radius:50%; flex:0 0 auto; display:inline-block}
+.sd.b{background:radial-gradient(circle at 34% 30%, #726E67 0%, #2C2723 45%, #0D0B09 100%); box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.sd.w{background:radial-gradient(circle at 34% 30%, #FFFFFF 0%, #F4EEE1 55%, #CABFA8 100%); box-shadow:0 0 0 1px rgba(120,100,70,.35)}
+.sd.half{background:linear-gradient(90deg,#2C2723 0 50%,#F3ECDC 50% 100%); box-shadow:0 0 0 1px rgba(60,45,30,.3)}
+.sd.pul{animation:pulseDot .85s ease-in-out infinite}
+.w-turn.think{color:#7C5A26; background:#FFF3D8; border-color:rgba(200,150,70,.48)}
+.w-turn.win{background:linear-gradient(150deg,#D2583D,#AE3A24); border-color:#8E2C19; color:#FFF5E2; box-shadow:0 3px 9px rgba(160,50,30,.35)}
+.w-turn.win .sd{box-shadow:0 0 0 1px rgba(255,236,210,.7)}
+.w-turn.lose{background:#37312A; border-color:#2A251F; color:#F2E2C2}
+
+/* 棋盘托盘（木纹） */
+.board-wrap{
+  position:relative; flex:0 0 auto; margin:5px auto 0; border-radius:11px; overflow:hidden;
+  background:linear-gradient(152deg,#F0D19B 0%,#E4BC7E 48%,#D5A560 100%);
+  box-shadow:0 0 0 1px rgba(255,248,230,.85), 0 5px 14px rgba(110,70,25,.22), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 6px rgba(120,70,20,.18);
+}
+.board-wrap::before{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.55; z-index:1;
+  background:
+    repeating-linear-gradient(92deg, rgba(120,72,20,.055) 0 2px, rgba(255,240,210,0) 2px 8px),
+    repeating-linear-gradient(87deg, rgba(90,50,10,.04) 0 1px, rgba(0,0,0,0) 1px 13px);
+}
+.board-wrap.sweep{animation:boardSweep .3s ease}
+.board{position:relative; z-index:2}
+.board .grid{position:absolute; inset:0; width:100%; height:100%; display:block}
+.board .grid line{stroke:rgba(74,44,16,.52)}
+.board .grid circle{fill:rgba(74,44,16,.62)}
+.board .winlayer{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:5}
+.board .winlayer line{stroke:#C8482F; stroke-linecap:round; filter:drop-shadow(0 0 4px rgba(200,72,47,.55)); animation:winDraw .4s ease both}
+
+/* 交叉点 */
+.pt{position:absolute; padding:0; margin:0; border:0; background:none; cursor:pointer; z-index:2; -webkit-tap-highlight-color:transparent; touch-action:manipulation; font:inherit; border-radius:50%}
+.pt .ghost,.pt .stone,.pt .mark{position:absolute; left:50%; top:50%; border-radius:50%; pointer-events:none}
+.pt .ghost{width:82%; height:82%; transform:translate(-50%,-50%); opacity:0; transition:opacity .12s}
+.board.can-hover.turn-b .pt:not(.has):hover .ghost{opacity:.3; background:radial-gradient(circle at 34% 30%, #726E67 0%, #2C2723 45%, #0D0B09 100%)}
+.board.can-hover.turn-w .pt:not(.has):hover .ghost{opacity:.5; background:radial-gradient(circle at 34% 30%, #FFFFFF 0%, #F4EEE1 55%, #CABFA8 100%)}
+.pt .stone{width:82%; height:82%; transform:translate(-50%,-50%) scale(0); box-shadow:0 2px 3px rgba(60,35,10,.35)}
+.pt.has .stone{transform:translate(-50%,-50%) scale(1)}
+.pt.b .stone{background:radial-gradient(circle at 33% 28%, #79746C 0%, #35302B 32%, #171310 68%, #080706 100%); box-shadow:0 2px 3px rgba(40,22,6,.45), inset 0 -1.5px 2px rgba(0,0,0,.5), inset 0 1px 1px rgba(255,255,255,.22)}
+.pt.w .stone{background:radial-gradient(circle at 33% 28%, #FFFFFF 0%, #FAF6EC 42%, #E2D8C2 78%, #C2B599 100%); box-shadow:0 2px 3px rgba(60,35,10,.38), inset 0 -1.5px 2px rgba(150,130,95,.45), inset 0 1px 1px rgba(255,255,255,.9)}
+.pt.new .stone{animation:stonePop .22s cubic-bezier(.25,1.25,.4,1) both}
+.pt .mark{width:calc(var(--cell) * .22); height:calc(var(--cell) * .22); background:#D24A30; box-shadow:0 0 0 1px rgba(255,240,220,.7); transform:translate(-50%,-50%) scale(0); transition:transform .15s}
+.pt.last .mark{transform:translate(-50%,-50%) scale(1)}
+.pt.win{z-index:4}
+.pt.win .stone{animation:winPulse 1.1s ease-in-out infinite; box-shadow:0 0 0 2px #D24A30, 0 0 12px rgba(210,74,48,.7)}
+
+.hint-chip{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:6; pointer-events:none; white-space:nowrap;
+  padding:6px 13px; border-radius:16px; background:rgba(255,251,240,.94); border:1px solid rgba(160,115,60,.35);
+  font-family:"Noto Sans SC",sans-serif; color:#6B5233; font-size:10.5px; font-weight:700; letter-spacing:.04em; box-shadow:0 4px 12px rgba(110,70,25,.18);
+  transition:opacity .2s, transform .2s;
+}
+.hint-chip.hide{opacity:0; transform:translate(-50%,-50%) scale(.94)}
+
+/* 卡面模式 / 难度四格（拇指区，44px 高） */
+.w-modes{flex:0 0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin-top:6px; height:44px}
+.mode{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; height:44px; padding:0;
+  border-radius:11px; border:1px solid rgba(150,108,56,.3);
+  background:linear-gradient(180deg,#FFFCF4,#F6EAD2); color:#6C5637; cursor:pointer; font-family:inherit;
+  box-shadow:0 2px 5px rgba(120,80,35,.1), inset 0 1px 0 rgba(255,255,255,.8);
+  transition:transform .12s, box-shadow .15s, background .15s, color .15s, border-color .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.mode i{font-style:normal; font-family:"Noto Sans SC",sans-serif; font-size:8.5px; line-height:1.2; letter-spacing:.16em; opacity:.72; padding-left:.16em}
+.mode b{font-size:12.5px; line-height:1.25; font-weight:800; letter-spacing:.05em}
+.mode:active{transform:scale(.97)}
+.mode.on{background:linear-gradient(155deg,#D65A3E 0%,#B43D26 100%); border-color:#8E2C19; color:#FFF5E2; box-shadow:0 4px 10px rgba(160,50,30,.32), inset 0 1px 0 rgba(255,220,190,.4)}
+.mode.on i{opacity:.84}
+
+/* 卡面底栏 */
+.w-foot{flex:0 0 auto; margin-top:auto; height:26px; display:flex; align-items:center; justify-content:space-between}
+.w-restart{border:none; background:none; padding:4px 2px; font-family:"Noto Sans SC",sans-serif; font-size:10.5px; font-weight:700; letter-spacing:.03em; color:#7E6A4E; cursor:pointer; display:inline-flex; align-items:center; gap:4px; -webkit-tap-highlight-color:transparent; white-space:nowrap}
+.w-restart svg{width:11px; height:11px; display:block}
+.w-restart.primary{background:linear-gradient(150deg,#D65A3E,#B43D26); color:#FFF5E2; padding:4px 12px 4px 9px; border-radius:13px; box-shadow:0 3px 8px rgba(160,50,30,.3)}
+.w-link{border:none; background:none; padding:4px 2px; font-family:"Noto Sans SC",sans-serif; font-size:11.5px; font-weight:800; letter-spacing:.03em; color:#B8432C; cursor:pointer; text-decoration:underline; text-underline-offset:4px; text-decoration-color:rgba(184,67,44,.35); white-space:nowrap; -webkit-tap-highlight-color:transparent}
+.w-link:hover{color:#9A3320}
+
+/* host 底部按钮 */
+.host-foot{position:absolute; left:0; right:0; bottom:44px; z-index:6; display:flex; justify-content:center}
+.host-btn{
+  border:none; cursor:pointer; font-family:"Noto Serif SC",serif; font-weight:900; font-size:14.5px; letter-spacing:.18em;
+  color:#FFF4DE; padding:12px 46px 12px calc(46px + .18em); border-radius:26px;
+  background:linear-gradient(155deg,#D2583D,#A93620);
+  box-shadow:0 12px 28px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,220,190,.45);
+}
+.host-btn:active{transform:translateY(1px)}
+
+/* =========================================================
+   Phone 2 · 落地页
+   ========================================================= */
+.landing-screen{
+  display:flex; flex-direction:column; color:#2E251B;
+  background:#F4E9D2 url("assets/bg-paper.jpg") center/cover no-repeat;
+}
+.landing-screen::before{content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg, rgba(250,243,228,.36) 0%, rgba(250,243,228,.1) 30%, rgba(250,243,228,.42) 100%)}
+.landing-screen > *{position:relative; z-index:2}
+
+.landing-head{flex:0 0 auto; display:flex; justify-content:space-between; align-items:center; padding:8px 18px 8px}
+.lh-brand{display:flex; align-items:center; gap:7px; font-family:"Ma Shan Zheng","Noto Serif SC",serif; font-size:22px; letter-spacing:.07em; line-height:1; color:#2C2319}
+.lh-brand .seal{width:21px; height:21px; font-size:13px; border-radius:5px}
+.lh-note{font-family:"Noto Sans SC",sans-serif; font-size:10px; font-weight:700; letter-spacing:.04em; color:#8C5A2E; background:rgba(255,251,240,.78); border:1px solid rgba(170,120,65,.4); padding:4px 10px; border-radius:20px; white-space:nowrap}
+
+.landing-body{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; padding:4px 15px 0}
+
+.l-tabs{flex:0 0 auto; display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:4px; border-radius:15px; background:rgba(120,84,42,.11); border:1px solid rgba(160,115,60,.24)}
+.l-tab{height:44px; border:none; border-radius:11px; background:transparent; font-family:"Noto Serif SC",serif; font-size:14.5px; font-weight:900; letter-spacing:.1em; color:#7A6446; cursor:pointer; transition:background .15s,color .15s,box-shadow .15s; -webkit-tap-highlight-color:transparent}
+.l-tab.on{background:linear-gradient(160deg,#FFFDF5,#F7EAD2); color:#2C2319; box-shadow:0 2px 7px rgba(120,80,35,.2), inset 0 0 0 1px rgba(255,255,255,.85)}
+
+.l-levels{flex:0 0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:8px; height:50px}
+.lv{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; height:50px; padding:0;
+  border-radius:12px; border:1px solid rgba(150,108,56,.3);
+  background:linear-gradient(180deg, rgba(255,252,244,.94), rgba(246,234,210,.94)); color:#6C5637; cursor:pointer; font-family:inherit;
+  box-shadow:0 2px 5px rgba(120,80,35,.09); transition:background .15s,color .15s,transform .12s,box-shadow .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.lv b{font-size:13.5px; font-weight:900; letter-spacing:.1em; line-height:1.25; padding-left:.1em}
+.lv i{font-style:normal; font-family:"Noto Sans SC",sans-serif; font-size:9px; letter-spacing:.02em; opacity:.72; line-height:1.25; white-space:nowrap}
+.lv:active{transform:scale(.97)}
+.lv.on{background:linear-gradient(155deg,#D65A3E,#B43D26); border-color:#8E2C19; color:#FFF5E2; box-shadow:0 4px 10px rgba(160,50,30,.3), inset 0 1px 0 rgba(255,220,190,.4)}
+.lv.on i{opacity:.86}
+
+.l-duo{
+  flex:0 0 auto; margin-top:8px; height:50px; display:flex; align-items:center; justify-content:center; gap:8px;
+  border-radius:12px; border:1px dashed rgba(160,115,60,.5); background:rgba(255,251,240,.62);
+  font-size:11.5px; font-weight:700; color:#6B5233; letter-spacing:.02em; white-space:nowrap;
+}
+.l-duo .sd{width:11px; height:11px}
+
+.l-status{flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; margin-top:9px; padding:0 4px; height:24px}
+.l-turn{display:inline-flex; align-items:center; gap:7px; font-size:13.5px; font-weight:900; letter-spacing:.03em; color:#3A2E20}
+.l-turn .sd{width:13px; height:13px}
+.l-turn.think{color:#8A6427}
+.l-turn.win{color:#B03B25}
+.l-turn.lose{color:#4A3D2C}
+.l-steps{font-family:"Noto Sans SC",sans-serif; font-size:10.5px; font-weight:700; color:#8B7658; letter-spacing:.02em; white-space:nowrap}
+.l-steps b{font-family:"Noto Serif SC",serif; font-size:13.5px; color:#4A3A26; margin:0 1px}
+
+.l-board-wrap{margin:7px auto 0}
+.l-desc{flex:0 0 auto; margin:9px 2px 0; text-align:center; font-size:11.5px; line-height:1.5; color:#75603F; letter-spacing:.02em; min-height:17px; white-space:nowrap}
+.l-record{
+  flex:0 0 auto; margin-top:8px; height:36px; display:flex; align-items:center; justify-content:center; gap:13px;
+  border-radius:11px; background:rgba(255,251,242,.7); border:1px solid rgba(170,125,70,.28);
+  font-family:"Noto Sans SC",sans-serif; font-size:10.5px; color:#6B5233; letter-spacing:.02em; white-space:nowrap;
+}
+.l-record .lr-title{font-weight:700; color:#7A6446}
+.l-record .lr em{font-style:normal; opacity:.75; margin-right:2px}
+.l-record .lr b{font-family:"Noto Serif SC",serif; font-size:13.5px; font-weight:900; color:#B03B25}
+.l-rules{margin:auto 0 6px; padding-top:8px; text-align:center; font-family:"Noto Sans SC",sans-serif; font-size:9.5px; letter-spacing:.03em; color:#97825F; white-space:nowrap}
+
+.landing-bar{flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:6px; padding:8px 22px 14px; background:linear-gradient(180deg, rgba(247,238,220,0) 0%, rgba(247,238,220,.86) 45%)}
+.again-btn{
+  border:none; cursor:pointer; font-family:"Noto Serif SC",serif; font-weight:900; font-size:14px; letter-spacing:.18em; padding:12px 46px 12px calc(46px + .18em); border-radius:26px; color:#FFF5E2;
+  background:linear-gradient(155deg,#D65A3E,#B43D26);
+  box-shadow:0 10px 22px rgba(160,50,30,.28), inset 0 1px 0 rgba(255,220,190,.45);
+}
+.again-btn:active{transform:translateY(1px)}
+.disclaimer{margin:0; font-family:"Noto Sans SC",sans-serif; font-size:9.5px; letter-spacing:.04em; color:#96805F}
+
+/* flash when navigating to landing */
+.device.flash{animation:flashRing 1.1s ease}
+@keyframes flashRing{
+  0%{box-shadow:0 0 0 0 rgba(214,90,62,.7), 0 40px 90px rgba(0,0,0,.62)}
+  100%{box-shadow:0 0 0 24px rgba(214,90,62,0), 0 40px 90px rgba(0,0,0,.62)}
+}
+
+/* ---------- How-to strip ---------- */
+.how{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; max-width:1080px; margin:50px auto 0}
+.how-item{border:1px solid rgba(224,178,94,.18); border-radius:14px; padding:18px 20px; background:linear-gradient(180deg, rgba(240,206,140,.055), rgba(240,206,140,.015))}
+.how-item .no{font-family:"Ma Shan Zheng","Noto Serif SC",serif; font-size:28px; line-height:1; color:#DDB267}
+.how-item h4{margin:7px 0 6px; font-size:15px; letter-spacing:.12em; color:#F8EEDA; font-weight:900}
+.how-item p{margin:0; font-size:12.5px; line-height:1.9; color:rgba(240,230,210,.6)}
+.footnote{margin:30px auto 0; text-align:center; font-size:11.5px; letter-spacing:.08em; color:rgba(240,230,210,.34)}
+
+/* ---------- Motion ---------- */
+@keyframes pulseDot{0%,100%{opacity:1; transform:scale(1)} 50%{opacity:.35; transform:scale(.8)}}
+@keyframes stonePop{0%{transform:translate(-50%,-50%) scale(.25); opacity:.45} 70%{transform:translate(-50%,-50%) scale(1.12)} 100%{transform:translate(-50%,-50%) scale(1); opacity:1}}
+@keyframes winDraw{from{opacity:0} to{opacity:.92}}
+@keyframes winPulse{0%,100%{box-shadow:0 0 0 2px #D24A30, 0 0 10px rgba(210,74,48,.55)} 50%{box-shadow:0 0 0 2.5px #D24A30, 0 0 16px rgba(210,74,48,.9)}}
+@keyframes boardSweep{0%{filter:brightness(1.16)} 100%{filter:brightness(1)}}
+
+@media (max-width:1040px){
+  .phones{gap:40px}
+  .how{grid-template-columns:1fr; max-width:640px}
+}
+@media (max-width:860px){
+  .phones{flex-direction:column; align-items:center; gap:46px}
+  .bg-glyph{display:none}
+}
+@media (max-width:430px){
+  body{padding:34px 8px 40px}
+  .hero h1{font-size:46px}
+  .device{zoom:.86}
+  .phone-cap{margin-top:8px}
+}
+</style>
+</head>
+<body>
+<div class="bg-glyph" aria-hidden="true">棋</div>
+
+<main class="stage">
+  <header class="hero">
+    <p class="eyebrow">抖音兴趣卡 · 高保真交互原型</p>
+    <h1>落子无悔</h1>
+    <p class="sub">五子棋 · 人机三档难度（简单 / 较难 / 地狱）+ 线下双人同屏 · 先连成五子者胜</p>
+  </header>
+
+  <section class="phones">
+    <!-- ================= Phone 1 · 卡面 ================= -->
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>卡面 · Feed 信息流</div>
+      <div class="device" id="cardDevice">
+        <div class="screen feed-screen">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span class="sb-right"><span>5G</span><span class="bar"></span></span>
+          </div>
+
+          <div class="host-head">
+            <div class="host-title"><span class="avatar">弈</span>落子无悔</div>
+            <div class="host-more">不感兴趣</div>
+          </div>
+
+          <div class="card-widget" id="cardWidget" data-state="play" role="group" aria-label="落子无悔五子棋：11 路快棋，人机三档难度或双人同屏对弈">
+            <div class="w-top">
+              <span class="w-brand"><i class="seal">弈</i>落子无悔</span>
+              <span class="w-turn" id="cTurn"></span>
+            </div>
+            <div class="board-wrap" id="cBoardWrap">
+              <div class="board can-hover" id="cardBoard" role="group" aria-label="11 路棋盘"></div>
+              <div class="hint-chip" id="cHint"></div>
+            </div>
+            <div class="w-modes" id="cardModes" role="group" aria-label="选择对战模式与难度">
+              <button class="mode" type="button" data-mode="ai" data-level="easy" aria-pressed="false"><i>人机</i><b>简单</b></button>
+              <button class="mode" type="button" data-mode="ai" data-level="hard" aria-pressed="false"><i>人机</i><b>较难</b></button>
+              <button class="mode" type="button" data-mode="ai" data-level="hell" aria-pressed="false"><i>人机</i><b>地狱</b></button>
+              <button class="mode" type="button" data-mode="duo" aria-pressed="false"><i>双人</i><b>对弈</b></button>
+            </div>
+            <div class="w-foot">
+              <button class="w-restart" id="cRestart" type="button"></button>
+              <button class="w-link" id="cLink" type="button" data-act="land">15 路棋盘 →</button>
+            </div>
+          </div>
+
+          <div class="host-foot">
+            <button class="host-btn" id="hostBtn" type="button">开局对弈</button>
+          </div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <p class="phone-cap">Widget 343 × 436 · 11 路快棋 · 人机三档 / 双人同屏</p>
+    </div>
+
+    <!-- ================= Phone 2 · 落地页 ================= -->
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>落地页 · 15 路标准棋盘</div>
+      <div class="device" id="landingDevice">
+        <div class="screen landing-screen" id="landingScreen">
+          <div class="statusbar dark">
+            <span>9:41</span>
+            <span class="sb-right"><span>5G</span><span class="bar"></span></span>
+          </div>
+          <div class="landing-head">
+            <span class="lh-brand"><i class="seal">弈</i>落子无悔</span>
+            <span class="lh-note">15 路标准棋盘 · 无禁手</span>
+          </div>
+
+          <div class="landing-body">
+            <div class="l-tabs" id="lTabs" role="group" aria-label="对弈模式">
+              <button class="l-tab" type="button" data-mode="ai">人机对战</button>
+              <button class="l-tab" type="button" data-mode="duo">双人对弈</button>
+            </div>
+            <div class="l-levels" id="lLevels" role="group" aria-label="人机难度">
+              <button class="lv" type="button" data-level="easy"><b>简单</b><i>随手落子 · 偶尔漏防</i></button>
+              <button class="lv" type="button" data-level="hard"><b>较难</b><i>会堵三拦四 · 会做杀</i></button>
+              <button class="lv" type="button" data-level="hell"><b>地狱</b><i>算得深 · 抓失误</i></button>
+            </div>
+            <div class="l-duo" id="lDuo" hidden><i class="sd b"></i>线下同屏 · 黑先白后 · 一台手机轮流落子 · 不联网<i class="sd w"></i></div>
+
+            <div class="l-status">
+              <div class="l-turn" id="lTurn"></div>
+              <div class="l-steps" id="lSteps"></div>
+            </div>
+
+            <div class="board-wrap l-board-wrap" id="lBoardWrap">
+              <div class="board can-hover" id="landBoard" role="group" aria-label="15 路棋盘"></div>
+              <div class="hint-chip" id="lHint"></div>
+            </div>
+
+            <p class="l-desc" id="lDesc"></p>
+            <div class="l-record" id="lRecord"></div>
+            <p class="l-rules">横 · 竖 · 斜任意方向先连成五子者胜 · 无禁手 · 下满和棋</p>
+          </div>
+
+          <div class="landing-bar">
+            <button class="again-btn" id="againBtn" type="button">重新开局</button>
+            <p class="disclaimer">纯策略对弈 · 无押注无筹码 · 无联网对战 · 内容仅供娱乐参考</p>
+          </div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <p class="phone-cap">落地页 375 × 812 · 15 路标准棋盘 · 三档人机 / 双人轮流</p>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="how-item">
+      <span class="no">01</span>
+      <h4>三档人机</h4>
+      <p>简单随手落子、偶尔漏防；较难会堵三拦四、自己找机会做杀；地狱算得深、抓失误，一步错满盘输。玩家执黑先行，电脑执白应招。</p>
+    </div>
+    <div class="how-item">
+      <span class="no">02</span>
+      <h4>双人同屏</h4>
+      <p>线下两个人一台手机：黑先白后轮流落子，顶部随时提示轮到哪一方。只在本地轮流对弈，不联网、不匹配、无押注、无筹码。</p>
+    </div>
+    <div class="how-item">
+      <span class="no">03</span>
+      <h4>11 路快棋 + 15 路标准棋盘</h4>
+      <p>卡面是 11 路快棋，随时来一局；点「15 路棋盘 →」到落地页下标准 15 路大棋盘，模式与难度自动带上，人机战绩与同屏战绩留在本地。</p>
+    </div>
+  </section>
+
+  <p class="footnote">原型演示 · 内容仅供娱乐参考 · 正式上线需接入抖音兴趣卡工程并通过平台审核</p>
+</main>
+
+<script>
+/* =========================================================
+   落子无悔 · 五子棋引擎（纯逻辑，无 DOM）
+   规则：黑先白后，横 / 竖 / 斜任意方向连成 5 子及以上即胜；无禁手；下满和棋
+   评估：全部「5 格窗口」增量计分 —— 活四 / 冲四 / 活三 / 眠三 由窗口重数自然体现
+   搜索：负极大值 Alpha-Beta + 迭代加深 + 必胜 / 必挡剪枝 + 候选点启发式排序
+   ========================================================= */
+const GomokuEngine = (() => {
+  const EMPTY = 0, BLACK = 1, WHITE = 2;
+
+  /* 窗口计分表：窗口内只有己方 a 子（无对方子）时计 WVAL[a] */
+  const WVAL = [0, 1, 14, 160, 2200, 100000];
+  const DEF_FACTOR = 1.08;      // 静态评估里对手威胁的权重（略偏防守）
+  const WIN_SCORE = 100000000;  // 必胜分值（减去层数让快胜优先）
+  const INF = 1000000000;
+  const TIMEOUT = { timeout: true };
+
+  /* 三档人机难度 */
+  const LEVELS = {
+    easy: { key: "easy", name: "简单", type: "greedy" },
+    hard: { key: "hard", name: "较难", type: "search", minDepth: 2, maxDepth: 2, rootLimit: 10, nodeLimit: 8000, timeLimit: 400 },
+    hell: { key: "hell", name: "地狱", type: "search", minDepth: 2, maxDepth: 8, rootLimit: 12, nodeLimit: 60000, timeLimit: 1200 },
+  };
+
+  /* ---------- 每种棋盘尺寸的静态数据：5 格窗口、邻域 ---------- */
+  const dimsCache = new Map();
+
+  function getDims(N) {
+    let d = dimsCache.get(N);
+    if (d) return d;
+    const windows = [];
+    const dirs = [[0, 1], [1, 0], [1, 1], [1, -1]];
+    for (const [dr, dc] of dirs) {
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          const er = r + dr * 4, ec = c + dc * 4;
+          if (er < 0 || er >= N || ec < 0 || ec >= N) continue;
+          windows.push([
+            r * N + c,
+            (r + dr) * N + (c + dc),
+            (r + 2 * dr) * N + (c + 2 * dc),
+            (r + 3 * dr) * N + (c + 3 * dc),
+            (r + 4 * dr) * N + (c + 4 * dc),
+          ]);
+        }
+      }
+    }
+    const M = windows.length;
+    const cellWindows = Array.from({ length: N * N }, () => []);
+    for (let w = 0; w < M; w++) {
+      for (const idx of windows[w]) cellWindows[idx].push(w);
+    }
+    const neighbors = Array.from({ length: N * N }, () => []);
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        const list = neighbors[r * N + c];
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            if (!dr && !dc) continue;
+            const nr = r + dr, nc = c + dc;
+            if (nr >= 0 && nr < N && nc >= 0 && nc < N) list.push(nr * N + nc);
+          }
+        }
+      }
+    }
+    d = { N, M, windows, cellWindows, neighbors };
+    dimsCache.set(N, d);
+    return d;
+  }
+
+  /* ---------- 增量状态 ---------- */
+  function createState(N) {
+    const d = getDims(N);
+    return {
+      N,
+      M: d.M,
+      windows: d.windows,
+      cellWindows: d.cellWindows,
+      neighbors: d.neighbors,
+      board: new Int8Array(N * N),
+      winB: new Uint8Array(d.M),
+      winW: new Uint8Array(d.M),
+      near: new Uint8Array(N * N),
+      scoreB: 0,
+      scoreW: 0,
+      stones: 0,
+      last: -1,
+    };
+  }
+
+  function bumpNear(st, idx, delta) {
+    const nb = st.neighbors[idx];
+    for (let k = 0; k < nb.length; k++) st.near[nb[k]] += delta;
+  }
+
+  function place(st, idx, p) {
+    st.board[idx] = p;
+    st.stones++;
+    st.last = idx;
+    bumpNear(st, idx, 1);
+    const cw = st.cellWindows[idx];
+    if (p === BLACK) {
+      for (let k = 0; k < cw.length; k++) {
+        const w = cw[k];
+        const b = st.winB[w], ww = st.winW[w];
+        if (ww === 0) st.scoreB += WVAL[b + 1] - WVAL[b];
+        if (b === 0) st.scoreW -= WVAL[ww];
+        st.winB[w] = b + 1;
+      }
+    } else {
+      for (let k = 0; k < cw.length; k++) {
+        const w = cw[k];
+        const b = st.winB[w], ww = st.winW[w];
+        if (b === 0) st.scoreW += WVAL[ww + 1] - WVAL[ww];
+        if (ww === 0) st.scoreB -= WVAL[b];
+        st.winW[w] = ww + 1;
+      }
+    }
+  }
+
+  function unplace(st, idx, p) {
+    const cw = st.cellWindows[idx];
+    if (p === BLACK) {
+      for (let k = 0; k < cw.length; k++) {
+        const w = cw[k];
+        const b = st.winB[w], ww = st.winW[w];
+        if (ww === 0) st.scoreB -= WVAL[b] - WVAL[b - 1];
+        if (b === 1) st.scoreW += WVAL[ww];
+        st.winB[w] = b - 1;
+      }
+    } else {
+      for (let k = 0; k < cw.length; k++) {
+        const w = cw[k];
+        const b = st.winB[w], ww = st.winW[w];
+        if (b === 0) st.scoreW -= WVAL[ww] - WVAL[ww - 1];
+        if (ww === 1) st.scoreB += WVAL[b];
+        st.winW[w] = ww - 1;
+      }
+    }
+    bumpNear(st, idx, -1);
+    st.board[idx] = EMPTY;
+    st.stones--;
+  }
+
+  /* 在 idx 落 p 子，是否立刻连成五子（由窗口计数判断，O(窗口数)） */
+  function isWinningPoint(st, idx, p) {
+    const cw = st.cellWindows[idx];
+    if (p === BLACK) {
+      for (let k = 0; k < cw.length; k++) {
+        const w = cw[k];
+        if (st.winW[w] === 0 && st.winB[w] === 4) return true;
+      }
+    } else {
+      for (let k = 0; k < cw.length; k++) {
+        const w = cw[k];
+        if (st.winB[w] === 0 && st.winW[w] === 4) return true;
+      }
+    }
+    return false;
+  }
+
+  /* 在 idx 落 p 子，己方总分的增量（进攻价值） */
+  function pointGain(st, idx, p) {
+    const cw = st.cellWindows[idx];
+    let g = 0;
+    if (p === BLACK) {
+      for (let k = 0; k < cw.length; k++) {
+        const w = cw[k];
+        if (st.winW[w] === 0) {
+          const b = st.winB[w];
+          g += WVAL[b + 1] - WVAL[b];
+        }
+      }
+    } else {
+      for (let k = 0; k < cw.length; k++) {
+        const w = cw[k];
+        if (st.winB[w] === 0) {
+          const ww = st.winW[w];
+          g += WVAL[ww + 1] - WVAL[ww];
+        }
+      }
+    }
+    return g;
+  }
+
+  function evalFor(st, toMove) {
+    return toMove === BLACK
+      ? st.scoreB - DEF_FACTOR * st.scoreW
+      : st.scoreW - DEF_FACTOR * st.scoreB;
+  }
+
+  /* 收集邻近空点（2 格范围内有子） */
+  function collectCells(st) {
+    const out = [];
+    const n2 = st.N * st.N;
+    const { board, near } = st;
+    for (let i = 0; i < n2; i++) {
+      if (board[i] === 0 && near[i] > 0) out.push(i);
+    }
+    return out;
+  }
+
+  /* =============== 简单：贪心 + 噪声（会漏防） =============== */
+  function easyMove(st, player, opts) {
+    const opp = 3 - player;
+    const n2 = st.N * st.N;
+    const rnd = (opts && opts.random) || Math.random;
+    const cells = collectCells(st);
+    if (!cells.length) {
+      for (let i = 0; i < n2; i++) if (st.board[i] === 0) return i;
+      return -1;
+    }
+    // 能赢就赢
+    const wins = [];
+    for (const c of cells) if (isWinningPoint(st, c, player)) wins.push(c);
+    if (wins.length) return wins[Math.floor(rnd() * wins.length)];
+    // 对手能一步赢：约七成会挡，三成“没看见”
+    const blocks = [];
+    for (const c of cells) if (isWinningPoint(st, c, opp)) blocks.push(c);
+    let pool = cells;
+    if (blocks.length) {
+      if (rnd() < 0.7) return blocks[Math.floor(rnd() * blocks.length)];
+      const others = cells.filter((c) => blocks.indexOf(c) === -1);
+      if (others.length) pool = others;
+    }
+    // 其余：自己进攻 + 三成防守 + 随机噪声
+    let best = pool[0], bestScore = -Infinity;
+    for (const c of pool) {
+      const s = pointGain(st, c, player) + pointGain(st, c, opp) * 0.3 + rnd() * 90;
+      if (s > bestScore) { bestScore = s; best = c; }
+    }
+    return best;
+  }
+
+  /* =============== 较难 / 地狱：Alpha-Beta 搜索 =============== */
+  function negamax(st, ctx, depth, alpha, beta, toMove, ply) {
+    ctx.nodes++;
+    if ((ctx.nodes & 1023) === 0 && Date.now() > ctx.deadline) throw TIMEOUT;
+    if (ctx.nodes > ctx.nodeLimit) throw TIMEOUT;
+
+    if (depth <= 0) return evalFor(st, toMove);
+
+    const opp = 3 - toMove;
+    const n2 = st.N * st.N;
+    const { board, near } = st;
+    const cells = [];
+    for (let i = 0; i < n2; i++) {
+      if (board[i] === 0 && near[i] > 0) cells.push(i);
+    }
+    if (!cells.length) return 0; // 下满和棋
+
+    // 己方一步胜：直接返回必胜分
+    for (let k = 0; k < cells.length; k++) {
+      if (isWinningPoint(st, cells[k], toMove)) return WIN_SCORE - ply;
+    }
+    // 对方一步胜：必须堵；两个以上杀点则无解
+    let blocks = null;
+    for (let k = 0; k < cells.length; k++) {
+      if (isWinningPoint(st, cells[k], opp)) (blocks || (blocks = [])).push(cells[k]);
+    }
+    let moves;
+    if (blocks) {
+      if (blocks.length > 1) return -(WIN_SCORE - ply - 2);
+      moves = blocks;
+    } else {
+      // 启发式排序：自己的进攻增量 + 0.9 × 对手若占此点的增量
+      const scored = [];
+      for (let k = 0; k < cells.length; k++) {
+        const c = cells[k];
+        const s = Math.round(pointGain(st, c, toMove) + pointGain(st, c, opp) * 0.9);
+        scored.push(s * 256 + c);
+      }
+      scored.sort((a, b) => b - a);
+      const lim = depth >= 5 ? ctx.widthHi : depth >= 3 ? ctx.widthMid : ctx.widthLo;
+      if (scored.length > lim) scored.length = lim;
+      moves = scored;
+    }
+
+    let best = -INF;
+    for (let k = 0; k < moves.length; k++) {
+      const m = blocks ? moves[k] : moves[k] % 256;
+      place(st, m, toMove);
+      let val;
+      try {
+        val = -negamax(st, ctx, depth - 1, -beta, -alpha, opp, ply + 1);
+      } finally {
+        unplace(st, m, toMove);
+      }
+      if (val > best) best = val;
+      if (val > alpha) alpha = val;
+      if (alpha >= beta) break;
+    }
+    return best;
+  }
+
+  function searchMove(st, player, cfg, opts) {
+    const opp = 3 - player;
+    const n2 = st.N * st.N;
+    const cells = collectCells(st);
+    if (!cells.length) {
+      for (let i = 0; i < n2; i++) if (st.board[i] === 0) return i;
+      return -1;
+    }
+    // 己方一步胜
+    for (const c of cells) if (isWinningPoint(st, c, player)) return c;
+    // 对方一步胜：单点必挡；多点只能挑最值得堵的一个
+    const blocks = [];
+    for (const c of cells) if (isWinningPoint(st, c, opp)) blocks.push(c);
+    if (blocks.length === 1) return blocks[0];
+    if (blocks.length > 1) {
+      let best = blocks[0], bs = -1;
+      for (const c of blocks) {
+        const s = pointGain(st, c, opp) + pointGain(st, c, player) * 0.5;
+        if (s > bs) { bs = s; best = c; }
+      }
+      return best;
+    }
+
+    // 根节点候选：按启发式排序后取前 rootLimit 个
+    const scored = [];
+    for (const c of cells) {
+      scored.push((Math.round(pointGain(st, c, player) + pointGain(st, c, opp) * 0.9) * 256) + c);
+    }
+    scored.sort((a, b) => b - a);
+    if (scored.length > cfg.rootLimit) scored.length = cfg.rootLimit;
+    const rootMoves = scored.map((v) => v % 256);
+
+    const ctx = {
+      nodes: 0,
+      nodeLimit: cfg.nodeLimit || 50000,
+      deadline: Date.now() + (cfg.timeLimit || 1000),
+      widthHi: 10,
+      widthMid: 8,
+      widthLo: 6,
+    };
+
+    let best = rootMoves[0];
+    let bestScore = -INF;
+    let reachedDepth = 0, usedNodes = 0;
+    for (let depth = cfg.minDepth || 2; depth <= (cfg.maxDepth || 2); depth += 2) {
+      ctx.nodes = 0;
+      let alpha = -INF;
+      let curBest = rootMoves[0];
+      let curScore = -INF;
+      let completed = false;
+      try {
+        for (let k = 0; k < rootMoves.length; k++) {
+          const m = rootMoves[k];
+          place(st, m, player);
+          let val;
+          try {
+            val = -negamax(st, ctx, depth - 1, -INF, -alpha, opp, 1);
+          } finally {
+            unplace(st, m, player);
+          }
+          if (val > curScore) { curScore = val; curBest = m; }
+          if (val > alpha) alpha = val;
+          if (curScore >= WIN_SCORE - 50) break; // 已经找到必胜手
+        }
+        completed = true;
+      } catch (e) {
+        if (e !== TIMEOUT) throw e;
+      }
+      if (!completed) break; // 超时：沿用上一层的完整结果
+      best = curBest;
+      bestScore = curScore;
+      reachedDepth = depth;
+      usedNodes = ctx.nodes;
+      // 已经确定必胜 / 必败，不必再深
+      if (Math.abs(bestScore) >= WIN_SCORE - 200) break;
+    }
+    if (opts && opts.debug) { opts.debug.depthScore = bestScore; opts.debug.depth = reachedDepth; opts.debug.nodes = usedNodes; }
+    return best;
+  }
+
+  function bestMove(st, player, levelKey, opts) {
+    const cfg = LEVELS[levelKey] || LEVELS.hard;
+    if (st.stones === 0) {
+      const mid = Math.floor(st.N / 2);
+      return mid * st.N + mid;
+    }
+    if (cfg.type === "greedy") return easyMove(st, player, opts);
+    return searchMove(st, player, cfg, opts);
+  }
+
+  /* 找到经过 idx 的五连（≥5 子）并返回所有连线格子，供高亮 */
+  function findWinLine(board, N, idx) {
+    const p = board[idx];
+    if (!p) return null;
+    const dirs = [[0, 1], [1, 0], [1, 1], [1, -1]];
+    const r0 = Math.floor(idx / N), c0 = idx % N;
+    for (const [dr, dc] of dirs) {
+      const line = [idx];
+      for (let s = 1; s < 9; s++) {
+        const r = r0 + dr * s, c = c0 + dc * s;
+        if (r < 0 || r >= N || c < 0 || c >= N) break;
+        const i = r * N + c;
+        if (board[i] !== p) break;
+        line.push(i);
+      }
+      for (let s = 1; s < 9; s++) {
+        const r = r0 - dr * s, c = c0 - dc * s;
+        if (r < 0 || r >= N || c < 0 || c >= N) break;
+        const i = r * N + c;
+        if (board[i] !== p) break;
+        line.unshift(i);
+      }
+      if (line.length >= 5) return line;
+    }
+    return null;
+  }
+
+  return {
+    EMPTY, BLACK, WHITE,
+    WVAL, LEVELS, WIN_SCORE,
+    getDims, createState, place, unplace,
+    isWinningPoint, pointGain, evalFor,
+    bestMove, findWinLine,
+  };
+})();
+
+/* =========================================================
+   落子无悔 · 页面交互
+   ========================================================= */
+(() => {
+  const E = GomokuEngine;
+  const B = E.BLACK, W = E.WHITE;
+  const AI_DELAY = 240;
+  const RECORD_KEY = "gomoku-record-v1";
+
+  const LEVEL_META = {
+    easy: { name: "简单", desc: "简单：随手落子、偶尔漏防，先热热身" },
+    hard: { name: "较难", desc: "较难：会堵你的三和四，也会自己找机会做杀" },
+    hell: { name: "地狱", desc: "地狱：算得深、抓失误，一步错满盘输" },
+  };
+
+  const RESTART_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>';
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  /* ---------- 本地战绩 ---------- */
+  function loadRecord() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(RECORD_KEY) || "null");
+      if (raw && raw.ai && raw.duo) {
+        for (const k of ["easy", "hard", "hell"]) {
+          if (!raw.ai[k] || typeof raw.ai[k].w !== "number") raw.ai[k] = { w: 0, l: 0, d: 0 };
+        }
+        if (typeof raw.duo.b !== "number") raw.duo = { b: 0, w: 0, d: 0 };
+        return raw;
+      }
+    } catch (err) { /* localStorage 不可用时静默降级 */ }
+    return { ai: { easy: { w: 0, l: 0, d: 0 }, hard: { w: 0, l: 0, d: 0 }, hell: { w: 0, l: 0, d: 0 } }, duo: { b: 0, w: 0, d: 0 } };
+  }
+  function saveRecord(r) {
+    try { localStorage.setItem(RECORD_KEY, JSON.stringify(r)); } catch (err) { /* 忽略 */ }
+  }
+  function recordResult(g) {
+    const r = loadRecord();
+    if (g.mode === "ai") {
+      const x = r.ai[g.level] || (r.ai[g.level] = { w: 0, l: 0, d: 0 });
+      if (g.status === "draw") x.d++;
+      else if (g.winner === B) x.w++;
+      else x.l++;
+    } else {
+      if (g.status === "draw") r.duo.d++;
+      else if (g.winner === B) r.duo.b++;
+      else r.duo.w++;
+    }
+    saveRecord(r);
+    if (landCtlRef) renderLand(landCtlRef);
+  }
+
+  /* ---------- 棋盘 DOM ---------- */
+  function buildBoard(boardEl, N, cell) {
+    const size = N * cell;
+    const half = cell / 2;
+    const end = half + (N - 1) * cell;
+    boardEl.style.width = size + "px";
+    boardEl.style.height = size + "px";
+    boardEl.style.setProperty("--cell", cell + "px");
+    let grid = "";
+    for (let i = 0; i < N; i++) {
+      const p = half + i * cell;
+      const w = i === 0 || i === N - 1 ? 1.5 : 0.85;
+      grid += `<line x1="${p}" y1="${half}" x2="${p}" y2="${end}" stroke-width="${w}"/><line x1="${half}" y1="${p}" x2="${end}" y2="${p}" stroke-width="${w}"/>`;
+    }
+    const stars = N === 15 ? [[3, 3], [3, 11], [7, 7], [11, 3], [11, 11]] : N === 11 ? [[2, 2], [2, 8], [5, 5], [8, 2], [8, 8]] : [[Math.floor(N / 2), Math.floor(N / 2)]];
+    let dots = "";
+    for (const [r, c] of stars) dots += `<circle cx="${half + c * cell}" cy="${half + r * cell}" r="${(cell * 0.1).toFixed(2)}"/>`;
+    let pts = "";
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        const i = r * N + c;
+        pts += `<button type="button" class="pt" data-i="${i}" tabindex="-1" aria-label="第 ${r + 1} 行第 ${c + 1} 列" style="left:${c * cell}px;top:${r * cell}px;width:${cell}px;height:${cell}px"><i class="ghost"></i><i class="stone"></i><i class="mark"></i></button>`;
+      }
+    }
+    boardEl.innerHTML = `<svg class="grid" viewBox="0 0 ${size} ${size}" aria-hidden="true">${grid}${dots}</svg><svg class="winlayer" viewBox="0 0 ${size} ${size}" aria-hidden="true"></svg>${pts}`;
+    return { cell, size, pts: $$(".pt", boardEl) };
+  }
+
+  function renderBoard(boardEl, meta, g) {
+    const { cell, pts } = meta;
+    const half = cell / 2;
+    const winLine = g.winLine || [];
+    for (let i = 0; i < pts.length; i++) {
+      const pt = pts[i];
+      const v = g.st.board[i];
+      const cur = +pt.dataset.v || 0;
+      if (cur !== v) {
+        pt.dataset.v = v;
+        pt.classList.toggle("has", v !== 0);
+        pt.classList.toggle("b", v === B);
+        pt.classList.toggle("w", v === W);
+        pt.classList.remove("new");
+        if (v !== 0) { void pt.offsetWidth; pt.classList.add("new"); }
+      }
+      pt.classList.toggle("last", i === g.last);
+      pt.classList.toggle("win", winLine.indexOf(i) !== -1);
+    }
+    const svg = boardEl.querySelector(".winlayer");
+    if (winLine.length >= 2) {
+      const a = winLine[0], b = winLine[winLine.length - 1];
+      const ax = half + (a % g.N) * cell, ay = half + Math.floor(a / g.N) * cell;
+      const bx = half + (b % g.N) * cell, by = half + Math.floor(b / g.N) * cell;
+      const sw = Math.max(3, cell * 0.15);
+      svg.innerHTML = `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke-width="${sw}"/>`;
+    } else if (svg.firstChild) {
+      svg.innerHTML = "";
+    }
+    const playing = g.status === "playing";
+    boardEl.classList.toggle("turn-b", playing && g.turn === B);
+    boardEl.classList.toggle("turn-w", playing && g.turn === W);
+    boardEl.classList.toggle("is-locked", !playing || g.thinking || (g.mode === "ai" && g.turn === W));
+  }
+
+  /* ---------- 游戏核心 ---------- */
+  function newGameState(N, mode, level) {
+    return {
+      N, st: E.createState(N), mode: mode || "ai", level: level || "hard",
+      turn: B, status: "playing", winner: 0, winLine: null,
+      last: -1, moves: 0, thinking: false, demo: false, seq: 0, timer: null,
+    };
+  }
+
+  function clearGame(g) {
+    if (g.timer) { clearTimeout(g.timer); g.timer = null; }
+    g.seq++;
+    g.st = E.createState(g.N);
+    g.turn = B;
+    g.status = "playing"; g.winner = 0; g.winLine = null;
+    g.last = -1; g.moves = 0; g.thinking = false;
+  }
+
+  function doMove(g, idx) {
+    if (g.status !== "playing") return false;
+    if (idx < 0 || idx >= g.N * g.N || g.st.board[idx] !== 0) return false;
+    const p = g.turn;
+    E.place(g.st, idx, p);
+    g.last = idx;
+    g.moves++;
+    const line = E.findWinLine(g.st.board, g.N, idx);
+    if (line) { g.status = "win"; g.winner = p; g.winLine = line; }
+    else if (g.moves >= g.N * g.N) { g.status = "draw"; g.winner = 0; }
+    else g.turn = 3 - p;
+    return true;
+  }
+
+  function createController(cfg) {
+    const g = newGameState(cfg.N, cfg.mode, cfg.level);
+    const meta = buildBoard(cfg.boardEl, cfg.N, cfg.cell);
+    const ctl = { g, meta, boardEl: cfg.boardEl, wrapEl: cfg.wrapEl, onChange: cfg.onChange };
+
+    ctl.sync = () => { renderBoard(ctl.boardEl, ctl.meta, ctl.g); ctl.onChange(ctl); };
+
+    ctl.finish = () => {
+      if (!ctl.g.demo) recordResult(ctl.g);
+    };
+
+    ctl.scheduleAI = () => {
+      const gg = ctl.g;
+      if (gg.mode !== "ai" || gg.status !== "playing" || gg.turn !== W) return;
+      const mySeq = ++gg.seq;
+      gg.thinking = true;
+      ctl.sync();
+      gg.timer = setTimeout(() => {
+        gg.timer = null;
+        if (mySeq !== gg.seq || gg.status !== "playing") return;
+        const m = E.bestMove(gg.st, W, gg.level);
+        if (mySeq !== gg.seq) return;
+        gg.thinking = false;
+        if (m >= 0) doMove(gg, m);
+        ctl.sync();
+        if (gg.status !== "playing") ctl.finish();
+      }, AI_DELAY);
+    };
+
+    ctl.reset = (opts) => {
+      opts = opts || {};
+      clearGame(g);
+      g.demo = false;
+      if (opts.mode) g.mode = opts.mode;
+      if (opts.level) g.level = opts.level;
+      ctl.sync();
+    };
+
+    ctl.tap = (idx) => {
+      if (g.status !== "playing" || g.thinking) return false;
+      if (g.mode === "ai" && g.turn !== B) return false;
+      if (!doMove(g, idx)) return false;
+      if (g.status === "playing") {
+        if (g.mode === "ai") ctl.scheduleAI(); // 轮到白棋时由 AI 应招（内部会 sync）
+        ctl.sync();
+      } else { ctl.sync(); ctl.finish(); }
+      return true;
+    };
+
+    ctl.setPosition = (moves, opts) => {
+      opts = opts || {};
+      clearGame(g);
+      if (opts.mode) g.mode = opts.mode;
+      if (opts.level) g.level = opts.level;
+      g.demo = !!opts.demo;
+      for (const idx of moves) {
+        if (!doMove(g, idx)) break;
+        if (g.status !== "playing") break;
+      }
+      ctl.sync();
+    };
+
+    cfg.boardEl.addEventListener("click", (ev) => {
+      const pt = ev.target.closest(".pt");
+      if (!pt) return;
+      ctl.tap(+pt.dataset.i);
+    });
+
+    return ctl;
+  }
+
+  /* ---------- 卡面视图（343×436 · 11 路快棋） ---------- */
+  const cardWidget = $("#cardWidget");
+  const cardTurn = $("#cTurn");
+  const cardHint = $("#cHint");
+  const cardRestart = $("#cRestart");
+  const cardModes = $("#cardModes");
+
+  function cardStatusInfo(g) {
+    if (g.status === "win") {
+      if (g.mode === "ai") {
+        return g.winner === B
+          ? { cls: "win", html: '<i class="sd b"></i>你赢了！' }
+          : { cls: "lose", html: '<i class="sd w"></i>白棋胜' };
+      }
+      return g.winner === B
+        ? { cls: "win", html: '<i class="sd b"></i>黑棋胜！' }
+        : { cls: "win", html: '<i class="sd w"></i>白棋胜！' };
+    }
+    if (g.status === "draw") return { cls: "", html: '<i class="sd half"></i>和棋' };
+    if (g.mode === "duo") {
+      return g.turn === B
+        ? { cls: "", html: '<i class="sd b"></i>轮到黑棋' }
+        : { cls: "", html: '<i class="sd w"></i>轮到白棋' };
+    }
+    if (g.thinking || g.turn === W) return { cls: "think", html: '<i class="sd w pul"></i>白棋思考中…' };
+    return { cls: "", html: '<i class="sd b"></i>轮到你' };
+  }
+
+  function renderCard(ctl) {
+    const g = ctl.g;
+    const info = cardStatusInfo(g);
+    cardTurn.className = "w-turn " + info.cls;
+    cardTurn.innerHTML = info.html;
+
+    const showHint = g.status === "playing" && g.moves === 0;
+    cardHint.classList.toggle("hide", !showHint);
+    if (showHint) cardHint.textContent = g.mode === "duo" ? "黑棋先行 · 点交叉点落子" : "点交叉点 · 落第一颗黑子";
+
+    $$(".mode", cardModes).forEach((btn) => {
+      const on = g.mode === "duo" ? btn.dataset.mode === "duo" : (btn.dataset.mode === "ai" && btn.dataset.level === g.level);
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+
+    const ended = g.status !== "playing";
+    cardRestart.classList.toggle("primary", ended);
+    cardRestart.innerHTML = RESTART_SVG + (ended ? "再来一局" : "重新开局");
+
+    cardWidget.dataset.mode = g.mode;
+    cardWidget.dataset.level = g.level;
+    cardWidget.dataset.status = g.status;
+    cardWidget.dataset.thinking = g.thinking ? "1" : "0";
+  }
+
+  /* ---------- 落地页视图（375×812 · 15 路标准棋盘） ---------- */
+  const landingDevice = $("#landingDevice");
+  const landTabs = $("#lTabs");
+  const landLevels = $("#lLevels");
+  const landDuo = $("#lDuo");
+  const landTurn = $("#lTurn");
+  const landSteps = $("#lSteps");
+  const landHint = $("#lHint");
+  const landDesc = $("#lDesc");
+  const landRecord = $("#lRecord");
+  const againBtn = $("#againBtn");
+  const landScreen = $("#landingScreen");
+
+  function landStatusInfo(g) {
+    if (g.status === "win") {
+      if (g.mode === "ai") {
+        return g.winner === B
+          ? { cls: "win", html: '<i class="sd b"></i>你赢了 · 五连！' }
+          : { cls: "lose", html: '<i class="sd w"></i>白棋胜 · 五连' };
+      }
+      return g.winner === B
+        ? { cls: "win", html: '<i class="sd b"></i>黑棋胜 · 五连！' }
+        : { cls: "win", html: '<i class="sd w"></i>白棋胜 · 五连！' };
+    }
+    if (g.status === "draw") return { cls: "", html: '<i class="sd half"></i>和棋 · 棋盘下满了' };
+    if (g.mode === "duo") {
+      return g.turn === B
+        ? { cls: "", html: '<i class="sd b"></i>轮到黑棋' }
+        : { cls: "", html: '<i class="sd w"></i>轮到白棋' };
+    }
+    if (g.thinking || g.turn === W) return { cls: "think", html: '<i class="sd w pul"></i>白棋思考中…' };
+    return { cls: "", html: '<i class="sd b"></i>轮到你 · 执黑' };
+  }
+
+  function recordHTML(g) {
+    const r = loadRecord();
+    if (g.mode === "ai") {
+      const x = r.ai[g.level] || { w: 0, l: 0, d: 0 };
+      return `<span class="lr-title">人机战绩 · ${LEVEL_META[g.level].name}</span>` +
+        `<span class="lr"><em>胜</em><b>${x.w}</b></span><span class="lr"><em>负</em><b>${x.l}</b></span><span class="lr"><em>和</em><b>${x.d}</b></span>`;
+    }
+    return `<span class="lr-title">同屏战绩</span>` +
+      `<span class="lr"><em>黑胜</em><b>${r.duo.b}</b></span><span class="lr"><em>白胜</em><b>${r.duo.w}</b></span><span class="lr"><em>和</em><b>${r.duo.d}</b></span>`;
+  }
+
+  function renderLand(ctl) {
+    const g = ctl.g;
+    $$(".l-tab", landTabs).forEach((btn) => {
+      const on = btn.dataset.mode === g.mode;
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    $$(".lv", landLevels).forEach((btn) => {
+      const on = btn.dataset.level === g.level;
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    landLevels.hidden = g.mode !== "ai";
+    landDuo.hidden = g.mode !== "duo";
+
+    const info = landStatusInfo(g);
+    landTurn.className = "l-turn " + info.cls;
+    landTurn.innerHTML = info.html;
+    landSteps.innerHTML = g.status === "playing" ? `已下 <b>${g.moves}</b> 手` : `共 <b>${g.moves}</b> 手`;
+
+    const showHint = g.status === "playing" && g.moves === 0;
+    landHint.classList.toggle("hide", !showHint);
+    if (showHint) landHint.textContent = g.mode === "duo" ? "黑棋先行 · 点交叉点落子" : "点交叉点 · 落第一颗黑子";
+
+    landDesc.textContent = g.mode === "duo" ? "双人同屏：黑先白后，两个人一台手机轮流落子（仅线下）" : LEVEL_META[g.level].desc;
+    landRecord.innerHTML = recordHTML(g);
+
+    const ended = g.status !== "playing";
+    againBtn.textContent = ended ? "再来一局" : "重新开局";
+
+    landScreen.dataset.mode = g.mode;
+    landScreen.dataset.level = g.level;
+    landScreen.dataset.status = g.status;
+    landScreen.dataset.thinking = g.thinking ? "1" : "0";
+  }
+
+  /* ---------- 控制器实例 ---------- */
+  let landCtlRef = null;
+
+  const cardCtl = createController({
+    N: 11, cell: 28,
+    boardEl: $("#cardBoard"), wrapEl: $("#cBoardWrap"),
+    mode: "ai", level: "hard",
+    onChange: renderCard,
+  });
+
+  const landCtl = createController({
+    N: 15, cell: 23,
+    boardEl: $("#landBoard"), wrapEl: $("#lBoardWrap"),
+    mode: "ai", level: "hard",
+    onChange: renderLand,
+  });
+  landCtlRef = landCtl;
+
+  /* ---------- 事件绑定 ---------- */
+  function sweep(wrapEl) {
+    wrapEl.classList.remove("sweep");
+    void wrapEl.offsetWidth;
+    wrapEl.classList.add("sweep");
+  }
+
+  cardModes.addEventListener("click", (ev) => {
+    const btn = ev.target.closest(".mode");
+    if (!btn) return;
+    const g = cardCtl.g;
+    if (btn.dataset.mode === "duo") {
+      if (g.mode === "duo") return;
+      cardCtl.reset({ mode: "duo" });
+    } else {
+      if (g.mode === "ai" && g.level === btn.dataset.level) return;
+      cardCtl.reset({ mode: "ai", level: btn.dataset.level });
+    }
+    sweep($("#cBoardWrap"));
+  });
+
+  cardRestart.addEventListener("click", () => {
+    cardCtl.reset();
+    sweep($("#cBoardWrap"));
+  });
+
+  landTabs.addEventListener("click", (ev) => {
+    const btn = ev.target.closest(".l-tab");
+    if (!btn) return;
+    if (landCtl.g.mode === btn.dataset.mode) return;
+    landCtl.reset({ mode: btn.dataset.mode });
+    sweep($("#lBoardWrap"));
+  });
+
+  landLevels.addEventListener("click", (ev) => {
+    const btn = ev.target.closest(".lv");
+    if (!btn) return;
+    if (landCtl.g.mode === "ai" && landCtl.g.level === btn.dataset.level) return;
+    landCtl.reset({ mode: "ai", level: btn.dataset.level });
+    sweep($("#lBoardWrap"));
+  });
+
+  againBtn.addEventListener("click", () => {
+    landCtl.reset();
+    sweep($("#lBoardWrap"));
+  });
+
+  function goLanding() {
+    const cg = cardCtl.g;
+    landCtl.reset({ mode: cg.mode, level: cg.level });
+    sweep($("#lBoardWrap"));
+    landingDevice.classList.remove("flash");
+    void landingDevice.offsetWidth;
+    landingDevice.classList.add("flash");
+    const col = landingDevice.closest(".phone-col");
+    if (col && window.innerWidth < 860) col.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  $("#cLink").addEventListener("click", goLanding);
+  $("#hostBtn").addEventListener("click", goLanding);
+
+  /* ---------- 演示参数（?demo=ai / duel / win）与测试接口 ---------- */
+  /* 演示棋谱：真实引擎自对弈导出的落子序列（?demo=ai / duel / win） */
+  const DEMO = {
+    ai: {
+      card: { mode: "ai", level: "hell", moves: [60, 82, 72, 84, 48, 73, 83, 61, 49, 51, 62, 71] },
+      land: { mode: "ai", level: "hard", moves: [112, 128, 126, 98, 113, 114, 110, 109, 142, 94, 127, 97, 157, 172, 158, 174, 95, 124] },
+    },
+    duel: {
+      card: { mode: "duo", level: "hard", moves: [60, 72, 70, 50, 61, 62, 59, 58, 48, 81, 26] },
+      land: { mode: "duo", level: "hard", moves: [112, 128, 126, 98, 113, 114, 110, 109, 142, 94, 127, 97, 157, 172, 158, 174] },
+    },
+    win: {
+      card: { mode: "ai", level: "hard", moves: [60, 72, 82, 71, 70, 73, 74, 83, 50, 40, 62, 38, 94, 58, 106, 118, 86, 98, 64, 84, 75, 97, 63, 61, 85, 96, 41, 52, 95, 108, 120, 105, 39, 51, 28, 91, 81, 80, 53, 42, 17, 6, 29, 5, 65] },
+      land: { mode: "ai", level: "hell", moves: [112, 97, 98, 126, 128, 113, 129, 65, 81, 96, 144, 160, 114, 99, 130, 82, 131, 127, 132] },
+    },
+  };
+
+  function loadDemo(name) {
+    const d = DEMO[name];
+    if (!d) return false;
+    cardCtl.setPosition(d.card.moves, { mode: d.card.mode, level: d.card.level, demo: true });
+    landCtl.setPosition(d.land.moves, { mode: d.land.mode, level: d.land.level, demo: true });
+    return true;
+  }
+
+  function publicApi(ctl) {
+    return {
+      state() {
+        const g = ctl.g;
+        return {
+          N: g.N, mode: g.mode, level: g.level, turn: g.turn, status: g.status, winner: g.winner,
+          last: g.last, moves: g.moves, thinking: g.thinking,
+          winLine: g.winLine ? g.winLine.slice() : null,
+          board: Array.from(g.st.board),
+        };
+      },
+      tap: (idx) => ctl.tap(idx),
+      setMode: (mode, level) => ctl.reset({ mode, level }),
+      restart: () => ctl.reset(),
+      setPosition: (moves, opts) => ctl.setPosition(moves, opts),
+    };
+  }
+
+  window.gomoku = {
+    engine: E,
+    card: publicApi(cardCtl),
+    land: publicApi(landCtl),
+    loadDemo,
+    aiDelay: AI_DELAY,
+  };
+
+  /* ---------- 初次渲染 ---------- */
+  const params = new URLSearchParams(location.search);
+  const demo = params.get("demo");
+  renderCard(cardCtl);
+  renderBoard(landCtl.boardEl, landCtl.meta, landCtl.g);
+  renderLand(landCtl);
+  if (demo) loadDemo(demo);
+})();
+</script>
+</body>
+</html>

@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>每日一句日语 · 抖音兴趣卡交互原型</title>
+<title>一句一会 · 抖音兴趣卡交互原型</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&amp;display=swap"/>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"/>
 <style>
 /* =========================================================
-   每日一句日语 · 抖音兴趣卡高保真交互原型
+   一句一会 · 抖音兴趣卡高保真交互原型
    左侧：Feed 卡面（343×436） 右侧：落地页（375×812）
+   24 句句库分 入门 / 基础 / 进阶 三档，每轮 12 题按难度递增出题
    ========================================================= */
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -134,7 +135,8 @@ body{
 .w-brand i{display:block;width:6px;height:6px;border-radius:50%;background:#d6533a;box-shadow:0 0 8px rgba(214,83,58,.9)}
 .w-pill{
   font-size:10px;letter-spacing:.12em;color:rgba(246,230,200,.66);
-  border:1px solid rgba(233,201,143,.3);border-radius:20px;padding:3px 9px;background:rgba(0,0,0,.22);
+  border:1px solid rgba(233,201,143,.3);border-radius:20px;padding:2px 9px;background:rgba(0,0,0,.22);
+  white-space:nowrap;
 }
 
 /* question block */
@@ -157,6 +159,7 @@ body{
 .w-phrase.f-lg{font-size:40px}
 .w-phrase.f-md{font-size:34px}
 .w-phrase.f-sm{font-size:29px}
+.w-phrase.f-xs{font-size:26px}
 .w-romaji{
   margin:3px 0 0;font-family:"JetBrains Mono",ui-monospace,"SFMono-Regular",monospace;
   font-size:11.5px;letter-spacing:.03em;color:rgba(244,226,190,.6);white-space:nowrap;
@@ -190,9 +193,12 @@ body{
 .card-widget.playing .snd-bars i:nth-child(5){animation-delay:.28s}
 
 /* feedback block */
-.fb-q{margin-top:4px}
-.w-readrow{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:5px}
-.w-readrow .w-romaji{margin:0}
+.fb-q{margin-top:2px}
+.w-readrow{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:5px}
+.w-readrow .w-read{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:4px;row-gap:1px;min-width:0}
+.w-readrow .w-kana{font-family:"Noto Serif JP","Noto Serif SC",serif;font-size:11px;letter-spacing:.02em;color:rgba(244,226,190,.68);white-space:nowrap}
+.w-readrow .rdot{opacity:.55;font-size:11px;color:rgba(244,226,190,.6)}
+.w-readrow .w-romaji{margin:0;font-size:11px;letter-spacing:.02em}
 .w-replay{
   flex:0 0 auto;width:26px;height:26px;border-radius:50%;cursor:pointer;padding:0;
   display:inline-flex;align-items:center;justify-content:center;
@@ -203,11 +209,11 @@ body{
 .w-replay svg{width:13px;height:13px;display:block}
 .card-widget.playing .w-replay{box-shadow:0 0 0 4px rgba(233,201,143,.15);border-color:#E9C98F}
 
-/* options */
-.w-opts{flex:0 0 auto;display:flex;flex-direction:column;gap:7px;margin-top:auto}
+/* options：贴住 Widget 底部拇指区，47px 高便于单手点按 */
+.w-opts{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;margin-top:auto}
 .card-widget[data-state="feedback"] .w-opts{margin-top:6px}
 .opt{
-  display:flex;align-items:center;gap:10px;width:100%;height:45px;padding:0 12px;
+  display:flex;align-items:center;gap:10px;width:100%;height:47px;padding:0 12px;
   border-radius:12px;border:1px solid rgba(244,228,196,.14);
   background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.035));
   color:#F1E5CF;font-family:inherit;font-size:14px;font-weight:600;letter-spacing:.01em;
@@ -240,7 +246,7 @@ body{
 
 /* feedback */
 .w-fb{
-  flex:0 0 auto;margin-top:6px;padding:6px 10px 7px;border-radius:10px;
+  flex:0 0 auto;margin-top:5px;padding:5px 10px 6px;border-radius:10px;
   animation:riseIn .28s ease both;
 }
 .w-fb.is-ok{background:rgba(114,214,194,.1);border:1px solid rgba(114,214,194,.28)}
@@ -260,8 +266,8 @@ body{
 }
 
 /* footer */
-.w-foot{flex:0 0 auto;margin-top:8px;display:flex;justify-content:space-between;align-items:center;min-height:32px}
-.w-fb + .w-foot{margin-top:6px}
+.w-foot{flex:0 0 auto;margin-top:8px;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.w-fb + .w-foot{margin-top:5px}
 .w-prog{font-size:11px;letter-spacing:.04em;color:rgba(246,228,194,.56);white-space:nowrap}
 .w-prog b{color:#E9C98F;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;font-weight:600}
 .w-link{
@@ -285,7 +291,7 @@ body{
 /* summary state */
 .w-sum{
   flex:1 1 auto;display:flex;flex-direction:column;align-items:center;
-  padding-top:14px;animation:riseIn .4s ease both;
+  padding-top:12px;animation:riseIn .4s ease both;
 }
 .sum-eyebrow{margin:0;font-size:11px;letter-spacing:.24em;padding-left:.24em;color:rgba(246,228,194,.56);font-weight:600}
 .sum-score{display:flex;align-items:baseline;gap:6px;margin-top:4px}
@@ -300,8 +306,15 @@ body{
 .sum-bar{width:176px;height:5px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
 .sum-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#72D6C2,#E9C98F)}
 .sum-ring span{font-size:11px;letter-spacing:.14em;color:rgba(244,226,190,.66)}
+.sum-levels{display:flex;gap:6px;margin-top:10px}
+.sum-levels span{
+  display:inline-flex;align-items:baseline;gap:4px;padding:4px 9px;border-radius:16px;
+  border:1px solid rgba(233,201,143,.26);background:rgba(255,255,255,.04);
+  font-size:10.5px;letter-spacing:.08em;color:rgba(244,226,190,.68);white-space:nowrap;
+}
+.sum-levels b{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;font-weight:600;color:#E9C98F;letter-spacing:0}
 .sum-stats{
-  display:flex;width:100%;margin-top:18px;padding:12px 0;
+  display:flex;width:100%;margin-top:12px;padding:10px 0;
   border-top:1px dashed rgba(233,201,143,.22);border-bottom:1px dashed rgba(233,201,143,.22);
 }
 .sum-stats div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border-right:1px solid rgba(233,201,143,.12)}
@@ -367,12 +380,12 @@ body{
   box-shadow:0 12px 26px rgba(70,45,20,.12),inset 0 0 0 1px rgba(255,255,255,.5);
 }
 .word-card.swap{animation:paperSwap .45s ease both}
-.wc-top{display:flex;justify-content:space-between;align-items:center}
-.wc-no{font-size:10.5px;letter-spacing:.14em;color:#9a7a52;font-weight:600}
+.wc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.wc-no{font-size:10.5px;letter-spacing:.14em;color:#9a7a52;font-weight:600;white-space:nowrap}
 .wc-no i{font-style:normal;opacity:.6;margin:0 2px}
 .wc-status{
-  font-size:10.5px;letter-spacing:.06em;padding:3px 9px;border-radius:20px;font-weight:600;
-  color:#7c6a55;border:1px solid rgba(120,95,60,.3);background:rgba(255,255,255,.42);
+  flex:0 0 auto;font-size:10.5px;letter-spacing:.06em;padding:3px 9px;border-radius:20px;font-weight:600;
+  color:#7c6a55;border:1px solid rgba(120,95,60,.3);background:rgba(255,255,255,.42);white-space:nowrap;
 }
 .wc-status.ok{color:#1E6A50;border-color:rgba(46,125,91,.45);background:rgba(46,125,91,.12)}
 .wc-status.bad{color:#A33724;border-color:rgba(180,59,44,.42);background:rgba(180,59,44,.1)}
@@ -383,14 +396,15 @@ body{
 .wc-phrase.f-lg{font-size:42px}
 .wc-phrase.f-md{font-size:35px}
 .wc-phrase.f-sm{font-size:30px}
+.wc-phrase.f-xs{font-size:26px}
 .wc-readrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:5px}
 .wc-read{
-  margin:0;min-width:0;display:flex;align-items:center;gap:6px;
-  font-size:11.5px;color:#8b7358;letter-spacing:.01em;white-space:nowrap;overflow:hidden;
+  margin:0;min-width:0;display:flex;flex-wrap:wrap;align-items:center;column-gap:5px;row-gap:1px;
+  font-size:11.5px;color:#8b7358;letter-spacing:.01em;
 }
-.wc-kana{font-family:"Noto Serif JP","Noto Serif SC",serif;font-size:12.5px;letter-spacing:.02em}
+.wc-kana{font-family:"Noto Serif JP","Noto Serif SC",serif;font-size:12.5px;letter-spacing:.02em;white-space:nowrap}
 .wc-dot{opacity:.55}
-.wc-romaji{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.01em}
+.wc-romaji{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.01em;white-space:nowrap}
 .wc-play{
   flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:none;cursor:pointer;padding:0;
   display:inline-flex;align-items:center;justify-content:center;
@@ -413,20 +427,33 @@ body{
   font-size:10px;font-weight:700;letter-spacing:.08em;color:#fff8ed;background:#B43B2C;
 }
 
-.list-head{flex:0 0 auto;display:flex;justify-content:space-between;align-items:baseline;margin:12px 2px 6px}
+.list-head{flex:0 0 auto;display:flex;justify-content:space-between;align-items:baseline;margin:10px 2px 5px}
 .list-head span:first-child{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.18em;color:#6f4f2c}
 .list-head span:first-child::before{content:"";width:5px;height:5px;background:#B43B2C;transform:rotate(45deg)}
 .list-head span:last-child{font-size:10px;letter-spacing:.04em;color:#9a8369}
 
+/* 三档切换 tab */
+.ltabs{flex:0 0 auto;display:flex;gap:6px;margin:0 0 7px}
+.ltab{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:5px;height:27px;
+  border-radius:8px;border:1px solid rgba(140,105,60,.26);background:rgba(255,252,245,.5);
+  font-family:inherit;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:#7a6248;cursor:pointer;
+  transition:border-color .15s,background .15s,color .15s;
+}
+.ltab b{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9.5px;font-weight:600;letter-spacing:0;color:#9a8369}
+.ltab:hover{border-color:rgba(150,110,55,.5)}
+.ltab.active{background:linear-gradient(180deg,#2f4a66,#1d3248);border-color:#1d3248;color:#F5E8CE;box-shadow:0 4px 10px rgba(20,40,60,.25)}
+.ltab.active b{color:#E9C98F}
+
 .word-grid{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}
 .wchip{
-  display:flex;align-items:center;justify-content:space-between;gap:5px;height:31px;padding:0 9px 0 10px;
+  display:flex;align-items:center;justify-content:space-between;gap:4px;height:30px;padding:0 8px;
   border-radius:8px;border:1px solid rgba(140,105,60,.24);background:rgba(255,252,245,.55);
-  cursor:pointer;font-family:"Noto Serif JP","Noto Serif SC",serif;font-size:12px;color:#3a2b1d;
+  cursor:pointer;font-family:"Noto Serif JP","Noto Serif SC",serif;font-size:11.5px;color:#3a2b1d;
   transition:border-color .15s,background .15s,box-shadow .15s;
 }
 .wchip:hover{border-color:rgba(150,110,55,.55);background:rgba(255,252,245,.85)}
-.wchip-word{font-weight:600;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wchip-word{font-weight:600;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wchip-mark{flex:0 0 auto;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;font-weight:600;color:#b3a18c}
 .wchip.ok{border-color:rgba(46,125,91,.4);background:rgba(46,125,91,.1)}
 .wchip.ok .wchip-mark{color:#1E6A50;font-size:11px;font-family:"Noto Serif SC",serif}
@@ -526,8 +553,8 @@ body{
   <header class="hero">
     <span class="hero-sun" aria-hidden="true"></span>
     <p class="eyebrow">抖音兴趣卡 · 高保真交互原型</p>
-    <h1>每日一句日语</h1>
-    <p class="sub">听发音，选中文意思 · 十句日常用语，听一听就会用</p>
+    <h1>一句一会</h1>
+    <p class="sub">听发音，选中文意思 · 二十四句日常用语，由浅入深</p>
   </header>
 
   <section class="phones">
@@ -542,11 +569,11 @@ body{
           </div>
 
           <div class="host-head">
-            <div class="host-title"><span class="avatar">語</span>每日一句日语</div>
+            <div class="host-title"><span class="avatar">語</span>一句一会</div>
             <div class="host-more">不感兴趣</div>
           </div>
 
-          <div class="card-widget" id="cardWidget" data-state="question" role="button" aria-label="每日一句日语答题卡"></div>
+          <div class="card-widget" id="cardWidget" data-state="question" role="button" aria-label="一句一会答题卡"></div>
 
           <div class="host-foot">
             <button class="host-btn" id="hostBtn" type="button">查看句表</button>
@@ -559,7 +586,7 @@ body{
 
     <!-- ================= Phone 2 · 落地页 ================= -->
     <div class="phone-col">
-      <div class="phone-label"><span class="dot"></span>落地页 · 今日句表</div>
+      <div class="phone-label"><span class="dot"></span>落地页 · 分级句库</div>
       <div class="device" id="landingDevice">
         <div class="screen landing-screen" id="landingScreen">
           <div class="statusbar dark">
@@ -567,14 +594,14 @@ body{
             <span class="sb-right"><span>5G</span><span class="bar"></span></span>
           </div>
           <div class="landing-head">
-            <span class="lh-brand"><i class="lh-seal">語</i>每日一句日语</span>
-            <span class="lh-note">今日句表 · 10 句</span>
+            <span class="lh-brand"><i class="lh-seal">語</i>一句一会</span>
+            <span class="lh-note">分级句库 · 24 句</span>
           </div>
 
           <div class="landing-body">
             <div class="stat-strip">
               <div class="stat-top">
-                <span>本组进度 <b id="lDone">0</b> / 10</span>
+                <span>本组进度 <b id="lDone">0</b> / 12</span>
                 <span>正确 <b id="lRight">0</b> · 连对 <b id="lStreak">0</b></span>
               </div>
               <div class="stat-bar"><i id="lBar"></i></div>
@@ -582,10 +609,11 @@ body{
 
             <article class="word-card" id="wordCard"></article>
 
-            <div class="list-head"><span>本组句表</span><span>点句子切换</span></div>
+            <div class="list-head"><span>分级句库</span><span>24 句 · 点句切换</span></div>
+            <div class="ltabs" id="levelTabs"></div>
             <div class="word-grid" id="wordGrid"></div>
 
-            <p class="landing-note"><span>提示</span>答错的句子会标为「需复习」，点喇叭可以反复听发音，跟着读一遍记得更牢。</p>
+            <p class="landing-note"><span>提示</span>每轮按 入门 → 基础 → 进阶 出题，由简入深；答错的句子标「需复习」，点喇叭反复听发音，跟着读一遍记得更牢。</p>
           </div>
 
           <div class="landing-bar">
@@ -603,17 +631,17 @@ body{
     <div class="how-item">
       <span class="no">01</span>
       <h4>听音选义</h4>
-      <p>卡面给出一句日语日常用语和发音按钮，下面 A / B / C / D 四个中文意思，点一下选项立即判定。</p>
+      <p>卡面给出一句日语日常用语和发音按钮，下面 A / B / C / D 四个中文意思贴着卡面底部排开，单手拇指就能够到，点一下立即判定。</p>
     </div>
     <div class="how-item">
       <span class="no">02</span>
-      <h4>即时反馈</h4>
-      <p>答对亮起青绿，答错标红并指出正确答案，同时说明使用场景；点「下一题」继续，10 句一组自动结算。</p>
+      <h4>由简入深</h4>
+      <p>句库分 入门 / 基础 / 进阶 三档共 24 句：每轮 12 题，按 4 句入门 → 4 句基础 → 4 句进阶 出题，越往后句子越长、越礼貌。</p>
     </div>
     <div class="how-item">
       <span class="no">03</span>
-      <h4>今日句表</h4>
-      <p>落地页收齐本组 10 句，点句子回听发音，看假名、罗马音、释义和用法提示，答过的句子标记「已掌握 / 需复习」。</p>
+      <h4>分级句库</h4>
+      <p>落地页收齐 24 句，按三档切换查看；点句子回听发音，看假名、罗马音、释义和用法提示，答过的句子标记「已掌握 / 需复习」。</p>
     </div>
   </section>
 
@@ -622,61 +650,142 @@ body{
 
 <script>
 /* =========================================================
-   句库：10 句常见日语日常用语，听音选中文意思
+   句库：24 句常见日语日常用语，分 入门 / 基础 / 进阶 三档
+   每轮 12 题：每档 4 句，按 入门 → 基础 → 进阶 出题，由简入深
    ========================================================= */
+const LEVELS = [
+  { name: "入门", sub: "日常问候" },
+  { name: "基础", sub: "生活常用" },
+  { name: "进阶", sub: "礼貌与职场" }
+];
 const PHRASES = [
+  /* ---------- 入门 · 日常问候（01–08） ---------- */
   {
-    jp: "おはようございます", romaji: "ohayou gozaimasu", scene: "早晨问候",
+    level: 0, jp: "おはようございます", romaji: "ohayou gozaimasu", scene: "早晨问候",
     meaning: "早上好", note: "早晨见到家人、同事或邻居时的礼貌问候。",
     audio: "assets/audio/01.mp3"
   },
   {
-    jp: "ありがとうございます", romaji: "arigatou gozaimasu", scene: "表达感谢",
-    meaning: "谢谢", note: "受到帮助或收到东西时的礼貌道谢。",
+    level: 0, jp: "こんにちは", romaji: "konnichiwa", scene: "白天问候",
+    meaning: "你好", note: "白天见面时最常用的问候语。",
     audio: "assets/audio/02.mp3"
   },
   {
-    jp: "すみません", romaji: "sumimasen", scene: "搭话 · 道歉",
-    meaning: "不好意思；打扰一下", note: "叫住别人或问路时开口，也可表示轻微歉意。",
+    level: 0, jp: "こんばんは", romaji: "konbanwa", scene: "晚间问候",
+    meaning: "晚上好", note: "晚上见面时的问候语，和「こんにちは」写法不同。",
     audio: "assets/audio/03.mp3"
   },
   {
-    jp: "お願いします", kana: "おねがいします", romaji: "onegai shimasu", scene: "请求帮忙",
-    meaning: "拜托了；请", note: "请人帮忙、点单或提出请求时的礼貌说法。",
+    level: 0, jp: "ありがとうございます", romaji: "arigatou gozaimasu", scene: "表达感谢",
+    meaning: "谢谢", note: "受到帮助或收到东西时的礼貌道谢。",
     audio: "assets/audio/04.mp3"
   },
   {
-    jp: "いただきます", romaji: "itadakimasu", scene: "饭前",
-    meaning: "我开动了", note: "动筷子前说的一句话，用来表达对食物的感谢。",
+    level: 0, jp: "すみません", romaji: "sumimasen", scene: "道歉搭话",
+    meaning: "不好意思；劳驾", note: "叫住别人、问路时开口，也可表示轻微歉意。",
     audio: "assets/audio/05.mp3"
   },
   {
-    jp: "ごちそうさまでした", romaji: "gochisousama deshita", scene: "饭后",
-    meaning: "谢谢款待", note: "吃完饭放下筷子后说，感谢主人的款待。",
+    level: 0, jp: "いただきます", romaji: "itadakimasu", scene: "饭前致谢",
+    meaning: "我开动了", note: "动筷子前说的一句话，用来表达对食物的感谢。",
     audio: "assets/audio/06.mp3"
   },
   {
-    jp: "いってきます", romaji: "ittekimasu", scene: "出门",
-    meaning: "我出门了", note: "出门时说的一句话，对方常回「いってらっしゃい」。",
+    level: 0, jp: "ごちそうさまでした", romaji: "gochisousama deshita", scene: "饭后致谢",
+    meaning: "谢谢款待", note: "吃完饭放下筷子后说，感谢主人的款待。",
     audio: "assets/audio/07.mp3"
   },
   {
-    jp: "おかえりなさい", romaji: "okaerinasai", scene: "迎接回家",
-    meaning: "你回来啦", note: "迎接家人或朋友回家时说的话。",
+    level: 0, jp: "はじめまして", romaji: "hajimemashite", scene: "初次见面",
+    meaning: "初次见面", note: "第一次见到对方时的开场白，后面常接「よろしく」。",
     audio: "assets/audio/08.mp3"
   },
+  /* ---------- 基础 · 生活常用（09–16） ---------- */
   {
-    jp: "お疲れさまです", kana: "おつかれさまです", romaji: "otsukaresama desu", scene: "职场问候",
-    meaning: "辛苦了", note: "同事下班或碰面时的常用问候，语气礼貌。",
+    level: 1, jp: "お願いします", kana: "おねがいします", romaji: "onegai shimasu", scene: "请求帮忙",
+    meaning: "拜托了；请", note: "请人帮忙、点单或提出请求时的礼貌说法。",
     audio: "assets/audio/09.mp3"
   },
   {
-    jp: "はじめまして", romaji: "hajimemashite", scene: "初次见面",
-    meaning: "初次见面", note: "第一次见到对方时的开场白，后面常接「よろしく」。",
+    level: 1, jp: "いってきます", romaji: "ittekimasu", scene: "出门道别",
+    meaning: "我出门了", note: "出门时说的一句话，对方常回「いってらっしゃい」。",
     audio: "assets/audio/10.mp3"
+  },
+  {
+    level: 1, jp: "いってらっしゃい", romaji: "itterasshai", scene: "送人出门",
+    meaning: "走好；慢走", note: "送家人出门时说，回应「いってきます」。",
+    audio: "assets/audio/11.mp3"
+  },
+  {
+    level: 1, jp: "おかえりなさい", romaji: "okaerinasai", scene: "迎接回家",
+    meaning: "你回来啦", note: "迎接家人或朋友回家时说的话。",
+    audio: "assets/audio/12.mp3"
+  },
+  {
+    level: 1, jp: "おやすみなさい", romaji: "oyasuminasai", scene: "睡前道别",
+    meaning: "晚安", note: "睡前和家人、朋友道别时说的晚安。",
+    audio: "assets/audio/13.mp3"
+  },
+  {
+    level: 1, jp: "お疲れさまです", kana: "おつかれさまです", romaji: "otsukaresama desu", scene: "职场问候",
+    meaning: "辛苦了", note: "同事碰面或下班时的常用问候，语气礼貌。",
+    audio: "assets/audio/14.mp3"
+  },
+  {
+    level: 1, jp: "おじゃまします", romaji: "ojamashimasu", scene: "进门前客套",
+    meaning: "打扰了（进屋时）", note: "进别人家或房间时的客气话，主人常回「どうぞ」。",
+    audio: "assets/audio/15.mp3"
+  },
+  {
+    level: 1, jp: "よろしくお願いします", kana: "よろしくおねがいします", romaji: "yoroshiku onegai shimasu", scene: "自我介绍收尾",
+    meaning: "请多关照", note: "自我介绍或拜托别人时的收尾句，语气客气。",
+    audio: "assets/audio/16.mp3"
+  },
+  /* ---------- 进阶 · 礼貌与职场（17–24） ---------- */
+  {
+    level: 2, jp: "お世話になっております", kana: "おせわになっております", romaji: "osewa ni natte orimasu", scene: "商务开场",
+    meaning: "承蒙关照（商务寒暄）", note: "给客户、合作方打电话或发邮件时的固定开场白。",
+    audio: "assets/audio/17.mp3"
+  },
+  {
+    level: 2, jp: "申し訳ございません", kana: "もうしわけございません", romaji: "moushiwake gozaimasen", scene: "郑重道歉",
+    meaning: "非常抱歉", note: "郑重道歉时的说法，比「すみません」更正式。",
+    audio: "assets/audio/18.mp3"
+  },
+  {
+    level: 2, jp: "お先に失礼します", kana: "おさきにしつれいします", romaji: "osaki ni shitsurei shimasu", scene: "下班先走",
+    meaning: "我先走了", note: "比同事早下班、先离开场合时的礼貌说法。",
+    audio: "assets/audio/19.mp3"
+  },
+  {
+    level: 2, jp: "ご無沙汰しております", kana: "ごぶさたしております", romaji: "gobusata shite orimasu", scene: "久别问候",
+    meaning: "好久不见（久疏问候）", note: "很久没联系后，正式场合对长辈或客户的问候。",
+    audio: "assets/audio/20.mp3"
+  },
+  {
+    level: 2, jp: "お待たせいたしました", kana: "おまたせいたしました", romaji: "omatase itashimashita", scene: "服务接待",
+    meaning: "让您久等了", note: "把东西递给等候客人时的客气说法。",
+    audio: "assets/audio/21.mp3"
+  },
+  {
+    level: 2, jp: "かしこまりました", romaji: "kashikomarimashita", scene: "敬语应答",
+    meaning: "明白了，好的", note: "店员或下属应答客人、上级时说的「好的」，更正式。",
+    audio: "assets/audio/22.mp3"
+  },
+  {
+    level: 2, jp: "いらっしゃいませ", romaji: "irasshaimase", scene: "店铺迎客",
+    meaning: "欢迎光临", note: "店员迎接顾客进店时的固定用语。",
+    audio: "assets/audio/23.mp3"
+  },
+  {
+    level: 2, jp: "ご遠慮ください", kana: "ごえんりょください", romaji: "goenryo kudasai", scene: "公共提示",
+    meaning: "请勿；请克制", note: "告示或广播里请人不要做某事的客气说法。",
+    audio: "assets/audio/24.mp3"
   }
 ];
-const TOTAL = PHRASES.length;
+const TOTAL = PHRASES.length;                       // 24 句句库
+const ROUND_PER_LEVEL = 4;                          // 每档每轮抽 4 句
+const ROUND_SIZE = LEVELS.length * ROUND_PER_LEVEL; // 每轮 12 题
 const LETTERS = ["A", "B", "C", "D"];
 
 const ICON_SPEAKER = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.4v5.2h3.3l4.4 3.5V5.9L7.3 9.4H4z" fill="currentColor" stroke="none"/><path d="M15.3 9.2a4.1 4.1 0 0 1 0 5.6"/><path d="M18 6.6a7.8 7.8 0 0 1 0 10.8"/></svg>`;
@@ -691,6 +800,7 @@ const lRight = document.getElementById("lRight");
 const lStreak = document.getElementById("lStreak");
 const lBar = document.getElementById("lBar");
 const wordCard = document.getElementById("wordCard");
+const levelTabs = document.getElementById("levelTabs");
 const wordGrid = document.getElementById("wordGrid");
 
 const pad2 = n => String(n).padStart(2, "0");
@@ -704,25 +814,38 @@ function shuffle(arr) {
 function jpLen(s) {
   return [...s].length;
 }
-function cardSizeClass(jp) {
+/* 句子越长字号越小：≤6 字 40px / 7–8 字 34px / 9–10 字 29px / ≥11 字 26px */
+function sizeClass(jp) {
   const n = jpLen(jp);
+  if (n >= 11) return "f-xs";
   if (n >= 9) return "f-sm";
   if (n >= 7) return "f-md";
   return "f-lg";
 }
-function landingSizeClass(jp) {
-  const n = jpLen(jp);
-  if (n >= 9) return "f-sm";
-  if (n >= 7) return "f-md";
-  return "f-lg";
+function levelIdsInRound(lv) {
+  return session.questions
+    .filter(q => PHRASES[q.phraseIndex].level === lv)
+    .map(q => q.phraseIndex);
 }
 
-/* 截图演示用固定顺序（?demo=feedback / wrong / summary） */
-const FIXED_ORDER = [0, 5, 2, 8, 4, 9, 1, 6, 7, 3];
+/* 截图演示用固定顺序（?demo=feedback / wrong / summary）：
+   入门 4 句 → 基础 4 句 → 进阶 4 句 */
+const FIXED_ORDER = [0, 4, 1, 6, 8, 12, 9, 14, 16, 20, 17, 22];
 const demoParam = new URLSearchParams(location.search).get("demo");
 
+function roundOrder(useFixed) {
+  if (useFixed) return FIXED_ORDER.slice();
+  const out = [];
+  for (let lv = 0; lv < LEVELS.length; lv++) {
+    const pool = [];
+    for (let i = 0; i < TOTAL; i++) if (PHRASES[i].level === lv) pool.push(i);
+    out.push(...shuffle(pool).slice(0, ROUND_PER_LEVEL));
+  }
+  return out;
+}
+
 function buildSession(useFixed) {
-  const order = useFixed ? FIXED_ORDER.slice() : shuffle([...Array(TOTAL).keys()]);
+  const order = roundOrder(useFixed);
   const questions = order.map((wi, qi) => {
     const cw = PHRASES[wi];
     const correctText = cw.meaning;
@@ -750,7 +873,8 @@ function buildSession(useFixed) {
     correct: 0,
     streak: 0,
     best: 0,
-    selected: order[0]
+    selected: order[0],
+    landLevel: PHRASES[order[0]].level
   };
 }
 
@@ -811,21 +935,27 @@ function renderCard() {
   const s = session;
 
   if (s.phase === "summary") {
-    const pct = Math.round(s.correct / TOTAL * 100);
+    const pct = Math.round(s.correct / ROUND_SIZE * 100);
+    const lvStats = LEVELS.map((lv, li) => {
+      const ids = levelIdsInRound(li);
+      const ok = ids.filter(i => s.results[i] && s.results[i].correct).length;
+      return `<span>${lv.name} <b>${ok}/${ids.length}</b></span>`;
+    }).join("");
     cardWidget.dataset.state = "summary";
     cardWidget.setAttribute("aria-label", "本组完成，答对 " + s.correct + " 题");
     cardWidget.innerHTML = `
-      <div class="w-top"><span class="w-brand"><i></i>每日一句日语</span><span class="w-pill">本组完成</span></div>
+      <div class="w-top"><span class="w-brand"><i></i>一句一会</span><span class="w-pill">本组完成</span></div>
       <div class="w-sum">
-        <p class="sum-eyebrow">本组 10 句已练完</p>
-        <div class="sum-score"><b>${s.correct}</b><span>/ ${TOTAL}</span></div>
+        <p class="sum-eyebrow">本组 ${ROUND_SIZE} 句已练完</p>
+        <div class="sum-score"><b>${s.correct}</b><span>/ ${ROUND_SIZE}</span></div>
         <div class="sum-ring">
           <div class="sum-bar"><i style="width:${pct}%"></i></div>
           <span>正确率 ${pct}%</span>
         </div>
+        <div class="sum-levels">${lvStats}</div>
         <div class="sum-stats">
           <div><i>最高连对</i><strong>×${s.best}</strong></div>
-          <div><i>答错句数</i><strong>${TOTAL - s.correct}</strong></div>
+          <div><i>答错句数</i><strong>${ROUND_SIZE - s.correct}</strong></div>
         </div>
         <div class="sum-btns">
           <button class="w-next lg" type="button" data-act="restart">再来一组</button>
@@ -838,7 +968,11 @@ function renderCard() {
 
   const q = s.questions[s.qi];
   const w = PHRASES[q.phraseIndex];
-  const top = `<div class="w-top"><span class="w-brand"><i></i>每日一句日语</span><span class="w-pill">${s.phase === "feedback" ? "已作答" : "第 " + (s.qi + 1) + " / " + TOTAL + " 题"}</span></div>`;
+  const lv = LEVELS[w.level];
+  const pillText = s.phase === "feedback"
+    ? `${lv.name} · 已作答`
+    : `${lv.name} · 第 ${s.qi + 1} / ${ROUND_SIZE} 题`;
+  const top = `<div class="w-top"><span class="w-brand"><i></i>一句一会</span><span class="w-pill">${pillText}</span></div>`;
 
   if (s.phase === "question") {
     cardWidget.dataset.state = "question";
@@ -847,7 +981,7 @@ function renderCard() {
       ${top}
       <div class="w-q">
         <p class="w-ask">听发音 · 选出中文意思</p>
-        <div class="w-sun"><h2 class="w-phrase ${cardSizeClass(w.jp)}">${w.jp}</h2></div>
+        <div class="w-sun"><h2 class="w-phrase ${sizeClass(w.jp)}">${w.jp}</h2></div>
         <p class="w-romaji">${w.romaji}</p>
         <button class="w-sound" type="button" data-act="play">
           ${ICON_SPEAKER}
@@ -859,7 +993,7 @@ function renderCard() {
         ${q.opts.map((txt, i) => `<button class="opt" type="button" data-opt="${i}"><span class="opt-key">${LETTERS[i]}</span><span class="opt-txt">${txt}</span></button>`).join("")}
       </div>
       <div class="w-foot">
-        <span class="w-prog">连对 <b>${s.streak}</b> · 已答 <b>${s.results.filter(Boolean).length}</b>/${TOTAL}</span>
+        <span class="w-prog">连对 <b>${s.streak}</b> · 已答 <b>${s.results.filter(Boolean).length}</b>/${ROUND_SIZE}</span>
         <button class="w-link" type="button" data-act="land">查看句表 →</button>
       </div>
     `;
@@ -873,9 +1007,9 @@ function renderCard() {
   cardWidget.innerHTML = `
     ${top}
     <div class="w-q fb-q">
-      <h2 class="w-phrase ${cardSizeClass(w.jp)}">${w.jp}</h2>
+      <h2 class="w-phrase ${sizeClass(w.jp)}">${w.jp}</h2>
       <div class="w-readrow">
-        <span class="w-romaji">${w.kana ? w.kana + " · " : ""}${w.romaji}</span>
+        <span class="w-read">${w.kana ? `<span class="w-kana">${w.kana}</span><span class="rdot">·</span>` : ""}<span class="w-romaji">${w.romaji}</span></span>
         <button class="w-replay" type="button" data-act="play" aria-label="重听发音">${ICON_SPEAKER}</button>
       </div>
     </div>
@@ -896,7 +1030,7 @@ function renderCard() {
     </div>
     <div class="w-foot">
       <button class="w-link" type="button" data-act="land">查看句表 →</button>
-      <button class="w-next" type="button" data-act="next">${s.qi === TOTAL - 1 ? "查看成绩 →" : "下一题 →"}</button>
+      <button class="w-next" type="button" data-act="next">${s.qi === ROUND_SIZE - 1 ? "查看成绩 →" : "下一题 →"}</button>
     </div>
   `;
 }
@@ -908,7 +1042,7 @@ function renderLanding(animate) {
   lDone.textContent = done;
   lRight.textContent = s.correct;
   lStreak.textContent = s.streak;
-  lBar.style.width = Math.round(done / TOTAL * 100) + "%";
+  lBar.style.width = Math.round(done / ROUND_SIZE * 100) + "%";
 
   const idx = s.selected;
   const w = PHRASES[idx];
@@ -922,10 +1056,10 @@ function renderLanding(animate) {
   const kanaBit = w.kana ? `<span class="wc-kana">${w.kana}</span><span class="wc-dot">·</span>` : "";
   wordCard.innerHTML = `
     <div class="wc-top">
-      <span class="wc-no">NO. ${pad2(idx + 1)} <i>·</i> ${w.scene}</span>
+      <span class="wc-no">NO. ${pad2(idx + 1)} <i>·</i> ${LEVELS[w.level].name} <i>·</i> ${w.scene}</span>
       <span class="wc-status ${stCls}">${stTxt}</span>
     </div>
-    <h2 class="wc-phrase ${landingSizeClass(w.jp)}">${w.jp}</h2>
+    <h2 class="wc-phrase ${sizeClass(w.jp)}">${w.jp}</h2>
     <div class="wc-readrow">
       <p class="wc-read">${kanaBit}<span class="wc-romaji">${w.romaji}</span></p>
       <button class="wc-play" type="button" data-act="play" aria-label="听发音">${ICON_SPEAKER}</button>
@@ -934,12 +1068,22 @@ function renderLanding(animate) {
     <div class="wc-note"><span class="note-tag">用法</span><span>${w.note}</span></div>
   `;
 
-  wordGrid.innerHTML = PHRASES.map((item, i) => {
-    const r = s.results[i];
+  /* 三档 tab：显示本组各档已答对 / 应答题数 */
+  levelTabs.innerHTML = LEVELS.map((lv, li) => {
+    const ids = levelIdsInRound(li);
+    const ok = ids.filter(i => s.results[i] && s.results[i].correct).length;
+    return `<button class="ltab${li === s.landLevel ? " active" : ""}" type="button" data-level="${li}">${lv.name}<b>${ok}/${ids.length}</b></button>`;
+  }).join("");
+
+  /* 当前档 8 句 */
+  const rows = [];
+  for (let i = 0; i < TOTAL; i++) if (PHRASES[i].level === s.landLevel) rows.push(i);
+  wordGrid.innerHTML = rows.map((wi, k) => {
+    const r = s.results[wi];
     const st = r ? (r.correct ? "ok" : "bad") : "todo";
-    const mark = r ? (r.correct ? "✓" : "✗") : pad2(i + 1);
-    const sel = i === idx ? " sel" : "";
-    return `<button class="wchip ${st}${sel}" type="button" data-word="${i}"><span class="wchip-word">${item.jp}</span><span class="wchip-mark">${mark}</span></button>`;
+    const mark = r ? (r.correct ? "✓" : "✗") : pad2(k + 1);
+    const sel = wi === idx ? " sel" : "";
+    return `<button class="wchip ${st}${sel}" type="button" data-word="${wi}"><span class="wchip-word">${PHRASES[wi].jp}</span><span class="wchip-mark">${mark}</span></button>`;
   }).join("");
 
   if (animate) {
@@ -972,6 +1116,7 @@ function answer(optIdx) {
   session.picked = optIdx;
   session.phase = "feedback";
   session.selected = q.phraseIndex;
+  session.landLevel = PHRASES[q.phraseIndex].level;
   renderAll();
 }
 
@@ -985,13 +1130,14 @@ function autoPlayCurrent() {
 function nextQuestion() {
   if (!session || session.phase !== "feedback") return;
   stopAudio();
-  if (session.qi >= TOTAL - 1) {
+  if (session.qi >= ROUND_SIZE - 1) {
     session.phase = "summary";
   } else {
     session.qi++;
     session.phase = "question";
     session.picked = null;
     session.selected = session.questions[session.qi].phraseIndex;
+    session.landLevel = PHRASES[session.selected].level;
   }
   renderAll();
   autoPlayCurrent();
@@ -1011,6 +1157,7 @@ function goLanding() {
   stopAudio();
   if (session.phase !== "summary") {
     session.selected = session.questions[session.qi].phraseIndex;
+    session.landLevel = PHRASES[session.selected].level;
   }
   renderLanding(true);
   syncPlayingUI();
@@ -1042,11 +1189,20 @@ wordCard.addEventListener("click", e => {
   if (btn) playPhrase(session.selected, "landing");
 });
 
+levelTabs.addEventListener("click", e => {
+  const tab = e.target.closest("[data-level]");
+  if (!tab) return;
+  session.landLevel = Number(tab.dataset.level);
+  renderLanding(false);
+  syncPlayingUI();
+});
+
 wordGrid.addEventListener("click", e => {
   const chip = e.target.closest("[data-word]");
   if (!chip) return;
   stopAudio();
   session.selected = Number(chip.dataset.word);
+  session.landLevel = PHRASES[session.selected].level;
   renderLanding(true);
   syncPlayingUI();
 });
@@ -1056,8 +1212,9 @@ againBtn.addEventListener("click", restartSession);
 
 /* 截图演示：?demo=1 / feedback / wrong / summary */
 function simulateSummary() {
-  const pattern = [true, true, true, false, true, true, false, true, true, true];
-  for (let i = 0; i < TOTAL; i++) {
+  /* 入门 4/4 → 基础 3/4 → 进阶 2/4：越往后越难，得分递减 */
+  const pattern = [true, true, true, true, true, true, true, false, true, true, false, false];
+  for (let i = 0; i < ROUND_SIZE; i++) {
     const q = session.questions[i];
     const ok = pattern[i];
     session.results[q.phraseIndex] = { chosen: ok ? q.answer : (q.answer + 1) % 4, correct: ok };
@@ -1069,9 +1226,10 @@ function simulateSummary() {
       session.streak = 0;
     }
   }
-  session.qi = TOTAL - 1;
+  session.qi = ROUND_SIZE - 1;
   session.phase = "summary";
   session.selected = session.questions[0].phraseIndex;
+  session.landLevel = PHRASES[session.selected].level;
 }
 
 if (demoParam === "feedback") {

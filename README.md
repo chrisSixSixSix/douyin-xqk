@@ -12,7 +12,7 @@
 
 ![License](https://img.shields.io/badge/License-MIT-16a34a?style=flat-square)
 ![Node](https://img.shields.io/badge/Node.js-%E2%89%A5%2022-339933?style=flat-square)
-![Cards](https://img.shields.io/badge/Cards-6-f59e0b?style=flat-square)
+![Cards](https://img.shields.io/badge/Cards-9-f59e0b?style=flat-square)
 ![Categories](https://img.shields.io/badge/Categories-8%20%C3%97%2039-7c3aed?style=flat-square)
 ![Dependencies](https://img.shields.io/badge/Dependencies-0-0ea5e9?style=flat-square)
 
@@ -66,6 +66,29 @@
 <a href="cards/schulte-grid/README.md"><img src="assets/readme/schulte-grid.gif" alt="舒尔特方格：按 1→25 依次点击 5×5 方格，点错抖动记一次失误，18.4 秒完成评定 S 级眼疾手快，落地页展示四档评级与最近 5 次成绩折线" width="100%"></a><br>
 <b>按序点击 · 计时四档评级 · 最佳纪录与折线</b>
 </td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<b>07-</b> <strong>今日幸运色</strong><br>
+<sub>娱乐 · 好运锦鲤 · 每日一抽</sub><br><br>
+<a href="cards/lucky-color/README.md"><img src="assets/readme/lucky-color.gif" alt="今日幸运色：点击琉璃色球抽出朱砂，落地页展开大色卡、三色比例、幸运数字与 24 格幸运色图鉴，换一抹色再抽落日橘" width="100%"></a><br>
+<b>点色球抽一抹色 · 三色配色卡 + 图鉴 · 换一抹色</b>
+</td>
+<td width="50%" align="center">
+<b>08-</b> <strong>一盏茶</strong><br>
+<sub>学习 · 百科知识 · 看线索猜六大茶类</sub><br><br>
+<a href="cards/tea-atlas/README.md"><img src="assets/readme/tea-atlas.gif" alt="一盏茶：卡面看青瓷茶盏的汤色、叶底、香型、工艺线索，从六大茶类里四选一；答错标红并亮出正确答案，落地页自动翻到对应茶类的图鉴与代表茶" width="100%"></a><br>
+<b>线索四选一 · 8 题一组即时解析 · 六类茶图鉴</b>
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<b>09-</b> <strong>地鼠出没</strong><br>
+<sub>游戏 · 反应挑战 · 30 秒手速挑战</sub><br><br>
+<a href="cards/whack-a-mole/README.md"><img src="assets/readme/whack-a-mole.gif" alt="地鼠出没：343×436 卡面 3×3 地鼠洞，30 秒内冒头就敲、每只 +1 分、敲空不扣分；热身 / 提速 / 冲刺三段越来越快，按得分评四档段位并记录本机最佳" width="100%"></a><br>
+<b>冒头就敲 · 三档节奏越敲越快 · 四档段位与历史最佳</b>
+</td>
+<td width="50%" align="center"></td>
 </tr>
 </table>
 
@@ -151,8 +174,8 @@ node tools/publish-doctor.mjs today-fortune-stick
 
 ### Step 2：在浏览器里玩原型
 
-- 单卡原型：[今日运势签](cards/today-fortune-stick/prototype/index.html)、[一词一会](cards/word-quiz/prototype/index.html)、[一句一会](cards/jp-daily-phrase/prototype/index.html)、[软糖花园](cards/gummy-garden/prototype/index.html)、[落子无悔](cards/gomoku/prototype/index.html)、[舒尔特方格](cards/schulte-grid/prototype/index.html)。
-- 演示参数：「一词一会」「一句一会」支持 `?demo=1` 固定顺序，`?demo=feedback`、`?demo=wrong`、`?demo=summary` 直达对应状态；「软糖花园」支持 `?seed=20261228` 用可复现随机数开局；「落子无悔」支持 `?demo=ai`（人机对弈中局）、`?demo=duel`（双人同屏轮流落子）、`?demo=win`（五连获胜）直达对应状态。方便截图和验收。
+- 单卡原型：[今日运势签](cards/today-fortune-stick/prototype/index.html)、[一词一会](cards/word-quiz/prototype/index.html)、[一句一会](cards/jp-daily-phrase/prototype/index.html)、[软糖花园](cards/gummy-garden/prototype/index.html)、[落子无悔](cards/gomoku/prototype/index.html)、[舒尔特方格](cards/schulte-grid/prototype/index.html)、[今日幸运色](cards/lucky-color/prototype/index.html)、[地鼠出没](cards/whack-a-mole/prototype/index.html)。
+- 演示参数：「一词一会」「一句一会」支持 `?demo=1` 固定顺序，`?demo=feedback`、`?demo=wrong`、`?demo=summary` 直达对应状态；「软糖花园」支持 `?seed=20261228` 用可复现随机数开局；「落子无悔」支持 `?demo=ai`（人机对弈中局）、`?demo=duel`（双人同屏轮流落子）、`?demo=win`（五连获胜）直达对应状态；「今日幸运色」支持 `?demo=<1..24>` 直达某色结果态、`?demo=collect` 预置 7 色图鉴、`?seq=7,14,2` 按顺序抽色（演示模式不写本地记录）；「地鼠出没」支持 `?demo=play`（提速段追打中）、`?demo=result`（地鼠克星结算）、`?demo=legend`（手速传说结算）、`?demo=best`（历史最佳）直达对应状态（演示模式不写本地记录）。方便截图和验收。
 - 原型约定：左侧卡面 343×436（含宿主标题栏与底部按钮），右侧落地页 375×812；只做点击交互，不请求外网资源。
 
 ### Step 3：挑一条路线发布
@@ -188,6 +211,8 @@ douyin-xqk/
 │  ├─ gummy-garden/             软糖花园（结构同上，6×6 / 7×7 三消小游戏原型）
 │  ├─ gomoku/                   落子无悔（结构同上，11 路 / 15 路五子棋人机三档 + 双人同屏原型）
 │  ├─ schulte-grid/             舒尔特方格（结构同上，5×5 方格 1→25 计时 + 四档速度评级原型）
+│  ├─ lucky-color/              今日幸运色（结构同上，琉璃色球抽 24 色配色卡 + 幸运色图鉴原型）
+│  ├─ whack-a-mole/             地鼠出没（结构同上，3×3 地鼠洞 30 秒手速挑战原型）
 ├─ assets/readme/               README 演示动图（卡片交互 GIF）
 ├─ templates/card-template/     新卡模板
 ├─ tools/
@@ -391,6 +416,9 @@ node tools/publish-doctor.mjs lucky-color
 - [x] 第四张卡片「软糖花园」原型、预览图与演示动图（游戏 / 休闲）
 - [x] 第五张卡片「落子无悔」原型、预览图与演示动图（游戏 / 策略经营，五子棋人机三档 + 线下双人同屏）
 - [x] 第六张卡片「舒尔特方格」原型、预览图与演示动图（测评 / 能力自测，5×5 按序点击计时 + 四档速度评级）
+- [x] 第七张卡片「今日幸运色」原型、预览图与演示动图（娱乐 / 好运锦鲤，琉璃色球抽 24 色配色卡 + 幸运色图鉴）
+- [x] 第八张卡片「一盏茶」原型、预览图与演示动图（学习 / 百科知识，看汤色叶底香型工艺四选一猜六大茶类 + 茶类图鉴）
+- [x] 第九张卡片「地鼠出没」原型、预览图与演示动图（游戏 / 反应挑战，30 秒手速挑战 + 热身 / 提速 / 冲刺三档节奏 + 四档段位与本地最佳）
 - [ ] 🔥 完成实名后创建官方工程，补齐各卡片 `official/` 源码与封面
 - [ ] 首张卡片上线抖音并回填作品链接
 - [ ] 扩充卡片类型：测评、工具、生活、文化、互动
