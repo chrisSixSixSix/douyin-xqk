@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>舒尔特方格 · 抖音兴趣卡交互原型</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&amp;family=JetBrains+Mono:wght@500;700;800&amp;display=swap"/>
+<style>
+/* =========================================================
+   舒尔特方格 · 抖音兴趣卡高保真交互原型
+   左侧：Feed 卡面（343×436） 右侧：落地页（375×812）
+   玩法：5×5 方格按 1→25 依次点击，计时并给四档速度评级
+   ========================================================= */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(900px 600px at 10% -6%, rgba(255,112,64,.20), transparent 62%),
+    radial-gradient(920px 680px at 90% 2%, rgba(56,190,152,.13), transparent 58%),
+    radial-gradient(760px 760px at 50% 112%, rgba(255,194,71,.10), transparent 64%),
+    #131a2b;
+  color:#fff4e8;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  overflow-x:hidden;
+  padding:52px 24px 56px;
+  -webkit-font-smoothing:antialiased;
+}
+.bg-glyph{
+  position:fixed;right:-46px;top:30px;z-index:0;pointer-events:none;user-select:none;
+  font-family:"JetBrains Mono","Noto Sans SC",monospace;font-weight:800;font-size:420px;line-height:1;letter-spacing:-.1em;
+  color:rgba(255,138,76,.05);
+}
+.stage{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;margin-bottom:42px}
+.eyebrow{margin:0 0 14px;font-size:12px;letter-spacing:.42em;color:#ffab85;font-weight:700}
+.hero h1{
+  margin:0;font-weight:900;
+  font-size:clamp(52px,6.6vw,80px);line-height:1.08;letter-spacing:.10em;padding-left:.10em;
+  background:linear-gradient(180deg,#FFF9ED 0%,#FFD9AE 48%,#FF8F5E 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 28px rgba(255,110,64,.22));
+}
+.hero .sub{margin:16px 0 0;font-size:13.5px;letter-spacing:.10em;color:rgba(255,240,230,.62)}
+
+/* ---------- Phones row ---------- */
+.phones{display:flex;justify-content:center;align-items:flex-start;gap:64px;flex-wrap:wrap}
+.phone-col{display:flex;flex-direction:column;align-items:center}
+.phone-label{display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:12.5px;letter-spacing:.18em;color:#ffb691}
+.phone-label .dot{width:6px;height:6px;border-radius:50%;background:#ff7a4a;box-shadow:0 0 12px #ff7a4a}
+.device{
+  position:relative;padding:10px;border-radius:50px;
+  background:linear-gradient(145deg,#3a3b4a,#202233 55%,#0d0f18);
+  box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,225,205,.14),inset 0 0 0 4px rgba(0,0,0,.5);
+}
+.screen{position:relative;width:375px;height:812px;border-radius:40px;overflow:hidden;background:#FFF7EA}
+.notch{
+  position:absolute;top:22px;left:50%;transform:translateX(-50%);
+  width:96px;height:24px;border-radius:14px;background:#111420;z-index:30;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);
+}
+.phone-cap{margin:16px 0 0;font-size:12px;letter-spacing:.06em;color:rgba(255,240,230,.44)}
+
+/* ---------- Status bar ---------- */
+.statusbar{
+  position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;
+  padding:16px 26px 0;font-size:12px;font-weight:700;letter-spacing:.02em;
+  color:#17233B;
+}
+.statusbar .sb-right{display:flex;align-items:center;gap:5px;letter-spacing:0}
+.statusbar .bar{display:inline-block;width:16px;height:9px;border-radius:2.5px;border:1px solid currentColor;position:relative;opacity:.85}
+.statusbar .bar::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:9px;background:currentColor;border-radius:1px}
+
+/* =========================================================
+   Phone 1 · Feed 卡面
+   ========================================================= */
+.feed-screen{
+  background:
+    radial-gradient(circle at 88% 21%, #FF6B42 0 44px, rgba(255,138,76,.24) 45px 66px, transparent 67px),
+    radial-gradient(circle at 7% 84%, rgba(31,169,122,.20) 0 88px, transparent 89px),
+    linear-gradient(155deg,#FFF9ED 0%,#F4ECDD 52%,#E8F2EC 100%);
+}
+.feed-screen::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-image:linear-gradient(rgba(23,35,59,.06) 1px, transparent 1px),linear-gradient(90deg, rgba(23,35,59,.06) 1px, transparent 1px);
+  background-size:26px 26px;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,.35) 55%,rgba(0,0,0,.75));
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,.35) 55%,rgba(0,0,0,.75));
+}
+.feed-screen::after{
+  content:"25";position:absolute;right:-14px;top:104px;z-index:1;pointer-events:none;
+  font-family:"JetBrains Mono",monospace;font-weight:800;font-size:172px;letter-spacing:-.12em;line-height:1;
+  color:rgba(23,35,59,.05);
+}
+.host-head{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 22px 0}
+.host-title{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:900;letter-spacing:.10em;color:#17233B}
+.host-title .avatar{
+  width:26px;height:26px;border-radius:50%;background:#17233B;color:#FFF3E4;
+  display:inline-flex;align-items:center;justify-content:center;overflow:hidden;
+  font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:800;letter-spacing:-.04em;
+  box-shadow:0 2px 8px rgba(23,35,59,.26);
+}
+.host-more{
+  font-size:10.5px;letter-spacing:.08em;color:rgba(23,35,59,.56);
+  border:1px solid rgba(23,35,59,.16);padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.42);
+}
+
+/* --- 卡面 Widget 本体 --- */
+.card-widget{
+  position:absolute;z-index:8;left:50%;top:190px;transform:translateX(-50%);
+  width:343px;height:436px;border-radius:18px;overflow:hidden;
+  display:flex;flex-direction:column;padding:11px 14px 9px;
+  border:1.5px solid rgba(255,255,255,.95);
+  background:
+    radial-gradient(120% 72% at 100% 0%, rgba(255,214,196,.55) 0%, rgba(255,214,196,0) 58%),
+    radial-gradient(90% 60% at 0% 100%, rgba(213,244,232,.62) 0%, rgba(213,244,232,0) 60%),
+    linear-gradient(180deg,#FFFDF8 0%,#FCF5EA 100%);
+  box-shadow:0 24px 54px rgba(60,42,24,.28),inset 0 0 0 1px rgba(255,255,255,.65);
+  user-select:none;
+}
+.card-widget::before{
+  content:"";position:absolute;left:24px;right:24px;top:0;height:3px;border-radius:0 0 4px 4px;
+  background:linear-gradient(90deg,transparent,#FF6B42,#FFC247,transparent);
+}
+.card-widget.pop{animation:cardPop .42s ease}
+
+.w-top{position:relative;z-index:2;flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;height:19px}
+.w-brand{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:900;letter-spacing:.07em;color:#17233B}
+.w-brand .mark{
+  position:relative;display:block;width:13px;height:13px;border-radius:4px;
+  background:linear-gradient(135deg,#FF7A4A,#ED4824);box-shadow:0 2px 5px rgba(237,72,36,.32);
+}
+.w-brand .mark::after{content:"";position:absolute;inset:4px;border-radius:1.5px;background:#FFF8EE}
+.w-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:9.5px;font-weight:800;letter-spacing:.03em;color:#AD4A2B;
+  border:1px solid #FFD0BA;border-radius:20px;padding:3px 9px;background:#FFF0E6;
+  white-space:nowrap;
+}
+.w-pill b{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:800;color:#E24822}
+.w-pill.sg-timer{background:#17233B;border-color:#17233B;color:#FFE9D6;padding:4px 10px 4px 8px;min-width:64px;justify-content:center}
+.w-pill.sg-timer .dot{width:6px;height:6px;border-radius:50%;background:#FF7A4A;animation:blink 1s ease-in-out infinite}
+.w-pill.sg-timer b{color:#FFF8EE;font-size:13px;min-width:30px;text-align:right}
+.w-pill.sg-timer i{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:9px;color:#FFC247;font-weight:700}
+
+.w-foot{flex:0 0 auto;margin-top:auto;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.sg-foot{border-top:1px dashed rgba(23,35,59,.12);padding-top:5px}
+.sg-foot-hint{font-size:9.5px;letter-spacing:.02em;color:#968A9A;white-space:nowrap}
+.w-link{
+  background:none;border:none;cursor:pointer;font-family:inherit;font-size:11px;font-weight:800;letter-spacing:.02em;
+  color:#C44A28;padding:6px 2px;white-space:nowrap;
+  text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(196,74,40,.32);
+  transition:color .15s;
+}
+.w-link:hover{color:#A93A1B}
+
+/* 主操作按钮 */
+.sg-start{
+  border:none;cursor:pointer;font-family:"Noto Sans SC",sans-serif;font-weight:900;
+  font-size:15px;letter-spacing:.12em;color:#FFF9F0;
+  height:48px;padding:0 38px;border-radius:24px;white-space:nowrap;
+  background:linear-gradient(135deg,#FF7046,#EA4723);
+  box-shadow:0 9px 18px rgba(234,71,35,.32),inset 0 1px 0 rgba(255,255,255,.44);
+  transition:transform .12s,filter .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.sg-start:hover{filter:brightness(1.04)}
+.sg-start:active{transform:translateY(1px)}
+.sg-start.sm{height:46px;padding:0 42px;font-size:14px}
+
+/* ---------- 初始态 ---------- */
+.sg-init{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:1px}
+.sg-eyebrow{margin:0;font-size:9px;font-weight:800;letter-spacing:.15em;color:#BC4C29;background:#FFF0E6;border:1px solid #FFD2BF;padding:2px 8px;border-radius:20px}
+.sg-title{margin:5px 0 0;font-size:28px;font-weight:900;letter-spacing:.01em;line-height:1.15;color:#17233B}
+.sg-title b{font-family:"JetBrains Mono",monospace;font-weight:800;color:#FF5A36;font-size:31px}
+.sg-title i{font-style:normal;font-weight:700;color:#C0B4A4;font-size:22px;margin:0 3px}
+.sg-sub{margin:4px 0 0;font-size:10.5px;letter-spacing:.04em;color:#81788C}
+.sg-preview{
+  margin-top:8px;padding:5px;border-radius:14px;background:#EFE7D9;border:1px solid #E2D7C6;
+  box-shadow:inset 0 1px 3px rgba(70,50,25,.08),0 3px 8px rgba(70,50,25,.05);
+}
+.sg-pv-grid{display:grid;grid-template-columns:repeat(5,28px);grid-template-rows:repeat(5,28px);gap:4px}
+.pv-tile{
+  display:flex;align-items:center;justify-content:center;border-radius:7px;
+  background:#FFFDF8;border:1px solid #E8DECD;
+  font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;color:#9A94A0;
+}
+.pv-tile.lit{background:#FFE4D6;border-color:#FFB497;color:#D2471F}
+.pv-tile.next{background:#FFF;border:1.5px solid #FF5A36;color:#FF5A36;box-shadow:0 0 0 2px rgba(255,90,54,.15)}
+.sg-best{margin:7px 0 0;font-size:9.5px;letter-spacing:.02em;color:#8E8296;min-height:13px;white-space:nowrap}
+.sg-best b{font-family:"JetBrains Mono",monospace;font-weight:800;color:#17233B;font-size:10.5px}
+.sg-init .sg-start{margin-top:9px;width:214px;padding:0}
+
+/* ---------- 进行中 ---------- */
+.sg-hud{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;height:42px;margin-top:4px}
+.sg-next-box{
+  display:flex;align-items:center;gap:7px;height:38px;padding:0 10px 0 11px;border-radius:12px;
+  background:#FFF0E6;border:1.5px solid #FFC5AC;
+}
+.sg-next-box span{font-size:9.5px;font-weight:800;letter-spacing:.07em;color:#B14D2E;white-space:nowrap}
+.sg-next-box b{font-family:"JetBrains Mono",monospace;font-size:23px;font-weight:800;line-height:1;color:#FF5A36;min-width:28px;text-align:center}
+.sg-next-box b.pop{animation:numPop .26s ease}
+.sg-stats{display:flex;align-items:center;gap:9px;font-size:9.5px;font-weight:700;letter-spacing:.01em;color:#8A7F92;white-space:nowrap}
+.sg-stats b{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:800;color:#17233B}
+.sg-stats .sep{width:1px;height:10px;background:#E3D7C8}
+.sg-progress{flex:0 0 auto;height:4px;border-radius:4px;background:#EFE5D7;margin-top:2px;overflow:hidden}
+.sg-progress i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#FFC247,#FF5A36);transition:width .18s ease}
+.sg-board-wrap{
+  position:relative;flex:0 0 auto;margin:6px auto 0;padding:5px;border-radius:16px;
+  background:linear-gradient(150deg,#F2EADB,#ECE2D1);border:1px solid #E2D7C6;
+  box-shadow:inset 0 2px 5px rgba(70,50,25,.09),0 4px 10px rgba(70,50,25,.07);
+}
+.sg-grid{display:grid;grid-template-columns:repeat(5,53px);grid-template-rows:repeat(5,53px);gap:5px}
+.sg-tile{
+  position:relative;display:flex;align-items:center;justify-content:center;padding:0;
+  border:1.5px solid #E6DCCB;border-radius:11px;background:#FFFDF8;color:#17233B;
+  font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:800;line-height:1;cursor:pointer;
+  box-shadow:0 2px 0 #E2D7C6;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:transform .1s ease,background .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease;
+}
+.sg-tile:hover{transform:translateY(-1px);border-color:#FFB497}
+.sg-tile:active{transform:translateY(1px);box-shadow:0 1px 0 #E2D7C6}
+.sg-tile.lit{background:#E2F7EC;border-color:#7BD1AA;color:#147C58;box-shadow:0 2px 0 #BFE5D3;cursor:default}
+.sg-tile.lit:hover{transform:none;border-color:#7BD1AA}
+.sg-tile.lit::after{content:"";position:absolute;right:4px;top:4px;width:5px;height:5px;border-radius:50%;background:#1FA97A}
+.sg-tile.wrong{animation:sgShake .32s ease;background:#FFE7E4;border-color:#F09590;color:#C73238}
+.sg-tile.hint{border:2px dashed #FF5A36;animation:hintPulse 1s ease-in-out infinite}
+.sg-tile.hint.lit{animation:none;border-style:solid}
+
+/* ---------- 结算态 ---------- */
+.sg-result{flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:2px;animation:riseIn .32s ease both}
+.rs-card{
+  width:100%;position:relative;overflow:hidden;padding:11px 12px 10px;border-radius:18px;
+  background:linear-gradient(155deg,#FFFDF9 0%,var(--rsoft,#FFF2EA) 100%);
+  border:1.5px solid rgba(255,255,255,.96);
+  box-shadow:0 6px 16px rgba(90,70,50,.12);
+}
+.rs-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--r1),var(--r2))}
+.rs-head{display:flex;align-items:center;gap:9px}
+.rs-grade{
+  flex:0 0 auto;width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(150deg,var(--r1),var(--r2));color:#fff;
+  font-family:"JetBrains Mono",monospace;font-size:27px;font-weight:800;
+  box-shadow:0 6px 12px var(--rglow),inset 0 1px 0 rgba(255,255,255,.55);
+  animation:gradePop .5s cubic-bezier(.25,1.4,.45,1) both .08s;
+}
+.rs-info{flex:1 1 auto;min-width:0}
+.rs-eyebrow{margin:0;font-size:8.5px;font-weight:800;letter-spacing:.14em;color:#A9857B}
+.rs-name{margin:1px 0 0;font-size:20px;font-weight:900;line-height:1.16;letter-spacing:.04em;color:var(--rink,#C43A1A);white-space:nowrap}
+.rs-record{flex:0 0 auto;align-self:flex-start;margin-top:1px;font-size:9px;font-weight:800;letter-spacing:.02em;padding:3px 7px;border-radius:10px;white-space:nowrap}
+.rs-record.new{background:linear-gradient(135deg,#FFD36A,#FF8A4C);color:#7A360E}
+.rs-record.plain{background:#F4EAE0;color:#8B7468}
+.rs-time{display:flex;align-items:baseline;gap:4px;margin-top:3px}
+.rs-time b{font-family:"JetBrains Mono",monospace;font-size:45px;line-height:1.02;font-weight:800;letter-spacing:-.03em;color:#17233B}
+.rs-time span{font-size:12px;font-weight:800;color:#827688}
+.rs-copy{margin:2px 0 0;font-size:10.5px;line-height:1.45;color:#6F6378}
+.rs-meta{display:flex;align-items:center;gap:7px;margin-top:4px;font-size:9.5px;font-weight:600;color:#8B7F92;white-space:nowrap}
+.rs-meta b{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:800;color:#17233B}
+.rs-meta i{width:1px;height:9px;background:#DDD0C2;font-style:normal}
+.rs-ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
+.rs-node{
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;border-radius:9px;
+  background:rgba(255,255,255,.48);border:1px solid #EDE2D6;
+  font-size:8.5px;font-weight:700;color:#B3A5B1;white-space:nowrap;
+}
+.rs-node i{display:block;width:16px;height:16px;line-height:16px;text-align:center;border-radius:50%;background:#EFE5DB;color:#A698A4;font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:800;font-style:normal}
+.rs-node.done{color:#8C7E90;border-color:#E3D6C8}
+.rs-node.done i{background:#E9DCCB;color:#7A6B7E}
+.rs-node.cur{background:#FFF;border-color:var(--r1);color:var(--rink);box-shadow:0 2px 6px var(--rglow)}
+.rs-node.cur i{background:linear-gradient(150deg,var(--r1),var(--r2));color:#fff}
+.rs-next{margin:6px 0 0;text-align:center;font-size:9.5px;font-weight:700;color:#7F7186;min-height:13px}
+.rs-next b{color:var(--rink);font-weight:800}
+.rs-btns{margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.rs-btns .w-link{padding:5px 2px}
+
+/* 评级配色（结算卡片 + 落地页评级卡共用） */
+.rk-s{--r1:#FF7A4A;--r2:#E94822;--rink:#C43A1A;--rsoft:#FFF2EA;--rglow:rgba(233,72,34,.28)}
+.rk-a{--r1:#3FC79A;--r2:#16926B;--rink:#147C58;--rsoft:#EDFAF4;--rglow:rgba(22,146,107,.26)}
+.rk-b{--r1:#6CA6F2;--r2:#3F78D8;--rink:#2F62B4;--rsoft:#EEF5FF;--rglow:rgba(63,120,216,.26)}
+.rk-c{--r1:#A99BC8;--r2:#7B6CA4;--rink:#64548E;--rsoft:#F5F1FB;--rglow:rgba(123,108,164,.24)}
+
+/* host footer button */
+.host-foot{position:absolute;left:0;right:0;bottom:44px;z-index:6;display:flex;justify-content:center}
+.host-btn{
+  border:none;cursor:pointer;font-family:"Noto Sans SC",sans-serif;font-weight:900;
+  font-size:14.5px;letter-spacing:.16em;
+  color:#FFF5E8;padding:12px 46px;border-radius:26px;
+  background:linear-gradient(135deg,#223150,#17233B);
+  box-shadow:0 10px 26px rgba(23,35,59,.36),inset 0 1px 0 rgba(255,255,255,.2);
+  transition:transform .12s;
+}
+.host-btn:active{transform:translateY(1px)}
+
+/* =========================================================
+   Phone 2 · 落地页
+   ========================================================= */
+.landing-screen{
+  display:flex;flex-direction:column;color:#2B2A3A;
+  background:linear-gradient(180deg,#FFF9EF 0%,#F7F1E6 54%,#EEF5EF 100%);
+}
+.landing-screen::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(23,35,59,.05) 1px, transparent 1px),linear-gradient(90deg, rgba(23,35,59,.05) 1px, transparent 1px);
+  background-size:24px 24px;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.75),transparent 46%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.75),transparent 46%);
+}
+.landing-screen::after{
+  content:"";position:absolute;right:0;top:0;width:172px;height:172px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 80% 20%,rgba(255,122,74,.26),rgba(255,122,74,0) 68%);
+}
+.landing-screen > *{position:relative;z-index:2}
+
+.landing-head{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:10px 18px 7px}
+.lh-brand{display:flex;align-items:center;gap:7px;font-size:19px;font-weight:900;letter-spacing:.05em;color:#17233B}
+.lh-brand .mark{width:18px;height:18px;border-radius:6px;background:linear-gradient(135deg,#FF7A4A,#ED4824);box-shadow:0 3px 7px rgba(237,72,36,.3);position:relative}
+.lh-brand .mark::after{content:"";position:absolute;inset:5px;border-radius:2px;background:#FFF8EE}
+.lh-note{font-size:9.5px;font-weight:800;letter-spacing:.02em;color:#AD4A2B;background:rgba(255,255,255,.74);border:1px solid #FFD0BA;padding:4px 9px;border-radius:20px;white-space:nowrap}
+
+.landing-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:8px;padding:3px 15px 4px}
+.lp-card{
+  flex:0 0 auto;border-radius:15px;padding:10px 12px;
+  background:rgba(255,253,248,.9);border:1px solid rgba(226,214,198,.92);
+  box-shadow:0 5px 12px rgba(80,65,45,.07);
+}
+.lp-kicker{display:flex;align-items:center;gap:5px;margin:0;font-size:8.5px;font-weight:800;letter-spacing:.15em;color:#BF4A28}
+.lp-kicker::before{content:"";width:10px;height:2px;border-radius:2px;background:#FF5A36}
+.lp-title{margin:4px 0 0;font-size:15px;font-weight:900;line-height:1.3;letter-spacing:.01em;color:#17233B}
+.lp-title b{font-family:"JetBrains Mono",monospace;color:#FF5A36;font-size:14.5px;letter-spacing:-.03em}
+.lp-desc{margin:3px 0 0;font-size:9.5px;line-height:1.55;color:#736B7D}
+.lp-steps{display:flex;gap:5px;margin-top:7px}
+.lp-steps span{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:4px;height:25px;border-radius:8px;
+  background:#FFF3EA;border:1px solid #FFD8C5;font-size:8.5px;font-weight:800;color:#98492D;white-space:nowrap;
+}
+.lp-steps b{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:#E84B24}
+.lp-sec-head{display:flex;justify-content:space-between;align-items:center;margin:0 1px 6px}
+.lp-sec-head h3{margin:0;display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:900;letter-spacing:.03em;color:#17233B}
+.lp-sec-head h3::before{content:"";width:3px;height:11px;border-radius:2px;background:#FF5A36}
+.lp-sec-head > span{font-size:9px;font-weight:700;color:#8F8497;white-space:nowrap}
+.lp-sec-head > span b{font-family:"JetBrains Mono",monospace;font-weight:800;color:#17233B}
+.lp-sec-head > span.cur-tag{color:var(--rink,#8F8497);font-weight:800}
+
+.rating-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rate-card{padding:7px 8px 7px 9px;border-radius:11px;background:#FCF8F1;border:1.5px solid #EDE3D4;transition:border-color .2s,background .2s}
+.rate-card.is-current{border-color:var(--r1);background:var(--rsoft);box-shadow:0 3px 8px var(--rglow)}
+.rc-top{display:flex;align-items:center;gap:5px}
+.rc-grade{
+  flex:0 0 auto;width:20px;height:20px;border-radius:6px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(150deg,var(--r1),var(--r2));color:#fff;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:800;
+}
+.rc-name{font-size:12px;font-weight:900;letter-spacing:.02em;color:#2A2A3B;white-space:nowrap}
+.rc-now{margin-left:auto;font-size:7.5px;font-weight:800;color:#fff;background:var(--r2);padding:1px 4px;border-radius:6px;line-height:1.4}
+.rc-range{margin:4px 0 0;font-family:"JetBrains Mono","Noto Sans SC",sans-serif;font-size:10.5px;font-weight:700;color:var(--rink)}
+.rc-desc{margin:1px 0 0;font-size:8.5px;line-height:1.3;color:#887D90}
+
+.trend-card{padding-bottom:8px}
+.trend-box{
+  height:78px;border-radius:11px;background:linear-gradient(180deg,#FFFDF8,#F8F2E8);
+  border:1px solid #EDE3D4;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
+}
+.trend-empty{font-size:9.5px;letter-spacing:.02em;color:#A89CAC}
+.trend-svg{display:block;width:100%;height:100%}
+.trend-cap{display:flex;justify-content:space-between;margin:4px 2px 0;font-size:8px;font-weight:600;color:#9B8FA2;letter-spacing:.02em}
+
+.tips-card .lp-sec-head{margin-bottom:5px}
+.tips-list{display:flex;flex-direction:column;gap:5px}
+.tip-row{display:flex;align-items:flex-start;gap:6px;font-size:9.5px;line-height:1.45;color:#655E71}
+.tip-row b{
+  flex:0 0 auto;width:16px;height:16px;margin-top:1px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:#E5F6EE;color:#14805C;font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:800;
+}
+
+.landing-bar{
+  flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 20px 14px;
+  background:linear-gradient(180deg,rgba(255,249,239,0) 0%,rgba(255,249,239,.94) 42%);
+}
+.again-btn{
+  border:none;cursor:pointer;font-family:"Noto Sans SC",sans-serif;font-weight:900;
+  font-size:14px;letter-spacing:.14em;color:#FFF9F0;padding:13px 46px;border-radius:26px;
+  background:linear-gradient(135deg,#FF6B42,#ED4824);
+  box-shadow:0 10px 20px rgba(237,72,36,.28),inset 0 1px 0 rgba(255,255,255,.45);
+  transition:transform .12s;
+}
+.again-btn:active{transform:translateY(1px)}
+.disclaimer{margin:0;font-size:9px;letter-spacing:.04em;color:#A093A4}
+
+.device.flash{animation:flashRing 1.1s ease}
+@keyframes flashRing{
+  0%{box-shadow:0 0 0 0 rgba(255,122,74,.75),0 40px 90px rgba(0,0,0,.62)}
+  100%{box-shadow:0 0 0 24px rgba(255,122,74,0),0 40px 90px rgba(0,0,0,.62)}
+}
+
+/* ---------- How-to strip ---------- */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1080px;margin:50px auto 0}
+.how-item{border:1px solid rgba(255,170,125,.16);border-radius:14px;padding:18px 20px;background:linear-gradient(180deg,rgba(255,180,140,.06),rgba(255,180,140,.015))}
+.how-item .no{font-family:"JetBrains Mono","Noto Sans SC",monospace;font-size:25px;line-height:1;color:#ff9a6c}
+.how-item h4{margin:7px 0 6px;font-size:15px;letter-spacing:.1em;color:#fff2e6;font-weight:900}
+.how-item p{margin:0;font-size:12.5px;line-height:1.85;color:rgba(255,240,228,.58)}
+.footnote{margin:30px auto 0;text-align:center;font-size:11.5px;letter-spacing:.08em;color:rgba(255,240,228,.34)}
+
+/* ---------- Motion ---------- */
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes numPop{0%{transform:scale(.7);opacity:.4}60%{transform:scale(1.18)}100%{transform:scale(1);opacity:1}}
+@keyframes sgShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@keyframes hintPulse{0%,100%{box-shadow:0 0 0 3px rgba(255,90,54,.12),0 2px 0 #E2D7C6}50%{box-shadow:0 0 0 5px rgba(255,90,54,.22),0 2px 0 #E2D7C6}}
+@keyframes gradePop{0%{transform:scale(.72) rotate(-6deg);opacity:0}65%{transform:scale(1.07) rotate(2deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes riseIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes cardPop{0%{transform:translateX(-50%) scale(.985)}60%{transform:translateX(-50%) scale(1.012)}100%{transform:translateX(-50%) scale(1)}}
+
+@media (max-width:430px){
+  body{padding:34px 8px 40px}
+  .hero h1{font-size:44px}
+  .device{zoom:.86}
+  .phone-cap{margin-top:8px}
+}
+</style>
+</head>
+<body>
+<div class="bg-glyph" aria-hidden="true">25</div>
+
+<main class="stage">
+  <header class="hero">
+    <p class="eyebrow">抖音兴趣卡 · 高保真交互原型</p>
+    <h1>舒尔特方格</h1>
+    <p class="sub">按 1 → 25 依次点击 · 记录用时 · 四档速度评级</p>
+  </header>
+
+  <section class="phones">
+    <!-- ================= Phone 1 · 卡面 ================= -->
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>卡面 · Feed 信息流</div>
+      <div class="device" id="cardDevice">
+        <div class="screen feed-screen">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span class="sb-right"><span>5G</span><span class="bar"></span></span>
+          </div>
+
+          <div class="host-head">
+            <div class="host-title"><span class="avatar">25</span>舒尔特方格</div>
+            <div class="host-more">不感兴趣</div>
+          </div>
+
+          <div class="card-widget" id="cardWidget" data-state="init" role="group" aria-label="舒尔特方格能力小测试"></div>
+
+          <div class="host-foot">
+            <button class="host-btn" id="hostBtn" type="button">去测一测</button>
+          </div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <p class="phone-cap">Widget 343 × 436 · 5×5 方格 · 按 1→25 计时</p>
+    </div>
+
+    <!-- ================= Phone 2 · 落地页 ================= -->
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>落地页 · 评级与成绩</div>
+      <div class="device" id="landingDevice">
+        <div class="screen landing-screen" id="landingScreen">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span class="sb-right"><span>5G</span><span class="bar"></span></span>
+          </div>
+          <div class="landing-head">
+            <span class="lh-brand"><i class="mark"></i>舒尔特方格</span>
+            <span class="lh-note">5×5 · 专注力小测</span>
+          </div>
+
+          <div class="landing-body" id="landingBody">
+            <section class="lp-card intro-card">
+              <p class="lp-kicker">玩法简介</p>
+              <h2 class="lp-title">在 25 个数字里，按顺序找到 <b>1 → 25</b></h2>
+              <p class="lp-desc">经典视觉搜索小练习。每局数字随机排列，按 1 到 25 依次点击，记录用时与失误；结果仅作趣味自测，不是专业评估。</p>
+              <div class="lp-steps">
+                <span><b>1</b>点开始测试</span>
+                <span><b>2</b>按 1→25 点击</span>
+                <span><b>3</b>看用时评级</span>
+              </div>
+            </section>
+
+            <section class="lp-card rating-card">
+              <div class="lp-sec-head"><h3>速度评级</h3><span id="currentTag">本次：暂无成绩</span></div>
+              <div class="rating-grid" id="ratingGrid"></div>
+            </section>
+
+            <section class="lp-card trend-card">
+              <div class="lp-sec-head"><h3>最近 5 次成绩</h3><span>最佳 <b id="bestInHead">--</b></span></div>
+              <div class="trend-box" id="trendWrap"></div>
+              <div class="trend-cap"><span>早 → 近</span><span>单位：秒 · 越高越快</span></div>
+            </section>
+
+            <section class="lp-card tips-card">
+              <div class="lp-sec-head"><h3>训练小建议</h3><span>每天 3 次就够</span></div>
+              <div class="tips-list">
+                <div class="tip-row"><b>1</b><span>每天测 3 次、一次 1 分钟，当作专注力热身。</span></div>
+                <div class="tip-row"><b>2</b><span>先求准再求快：少点错，比抢零点几秒更有用。</span></div>
+                <div class="tip-row"><b>3</b><span>眼睛盯住方格中心，用余光扫下一个数字。</span></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="landing-bar">
+            <button class="again-btn" id="againBtn" type="button">再测一次</button>
+            <p class="disclaimer">测试结果仅供娱乐参考，非专业评估。</p>
+          </div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <p class="phone-cap">落地页 375 × 812 · 评级标准 · 最近成绩 · 训练建议</p>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="how-item">
+      <span class="no">01</span>
+      <h4>按序点击</h4>
+      <p>5×5 方格随机排列 1–25。点「开始测试」后计时开始，按顺序点数字：点对格子点亮，点错抖一下并记一次失误，不罚时。</p>
+    </div>
+    <div class="how-item">
+      <span class="no">02</span>
+      <h4>四档评级</h4>
+      <p>点完 25 个数字立即结算用时（保留 1 位小数）：≤20.0 秒眼疾手快、20.1–30.0 秒稳中有快、30.1–45.0 秒正常发挥、超过 45 秒慢慢来。</p>
+    </div>
+    <div class="how-item">
+      <span class="no">03</span>
+      <h4>成绩记录</h4>
+      <p>本地记录历史最佳与最近 5 次成绩，落地页画成折线点阵，还给出下一档还差多少秒和 3 条训练小建议，方便反复测。</p>
+    </div>
+  </section>
+
+  <p class="footnote">原型演示 · 测试结果仅供娱乐参考，非专业评估 · 正式上线需接入抖音兴趣卡工程并通过平台审核</p>
+</main>
+
+<script>
+/* =========================================================
+   舒尔特方格 · 原型脚本
+   卡面：初始 → 进行中（5×5 / 1→25 计时）→ 结算（四档评级 + 最佳纪录）
+   落地页：玩法简介 / 评级标准 / 最近 5 次折线 / 训练建议
+   ========================================================= */
+const RATES = [
+  { key: "s", grade: "S", name: "眼疾手快", max: 20.0, range: "≤ 20.0 秒", desc: "眼力快，手也快", copy: "眼睛像装了雷达，数字一出现就被你抓住！" },
+  { key: "a", grade: "A", name: "稳中有快", max: 30.0, range: "20.1–30.0 秒", desc: "节奏稳，准确高", copy: "节奏很稳，再练几次还能更快！" },
+  { key: "b", grade: "B", name: "正常发挥", max: 45.0, range: "30.1–45.0 秒", desc: "稳定走完全程", copy: "稳稳走完 25 个数字，专注力在线！" },
+  { key: "c", grade: "C", name: "慢慢来", max: Infinity, range: "> 45.0 秒", desc: "先求准，再求快", copy: "不着急，先求准再求快，下次一定更快。" }
+];
+const STORE_KEY = "schulte-grid-records-v1";
+const HINT_DELAY = 3200;
+const SAMPLE_GRID = [
+  14, 3, 22, 8, 19,
+  9, 25, 1, 16, 6,
+  20, 11, 13, 5, 24,
+  2, 17, 7, 21, 12,
+  23, 10, 15, 4, 18
+];
+
+function rateFor(time) {
+  for (const r of RATES) if (time <= r.max) return r;
+  return RATES[RATES.length - 1];
+}
+function fmtTime(t) { return Number(t).toFixed(1); }
+function avgPerNumber(t) { return (Number(t) / 25).toFixed(2); }
+
+function loadRecords() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return { best: null, recent: [] };
+    const data = JSON.parse(raw);
+    const cleanItem = x => x && Number.isFinite(x.time) && x.time > 0
+      ? { time: Math.round(x.time * 10) / 10, mistakes: Math.max(0, Math.floor(Number(x.mistakes) || 0)) }
+      : null;
+    let recent = Array.isArray(data && data.recent) ? data.recent.map(cleanItem).filter(Boolean).slice(-5) : [];
+    let best = cleanItem(data && data.best);
+    if (!best && recent.length) {
+      best = recent.reduce((a, b) => (b.time < a.time ? b : a));
+    }
+    return { best, recent };
+  } catch (e) {
+    return { best: null, recent: [] };
+  }
+}
+function saveRecords(rec) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(rec)); } catch (e) {}
+}
+
+const cardWidget = document.getElementById("cardWidget");
+const cardDevice = document.getElementById("cardDevice");
+const landingDevice = document.getElementById("landingDevice");
+const hostBtn = document.getElementById("hostBtn");
+const againBtn = document.getElementById("againBtn");
+const ratingGrid = document.getElementById("ratingGrid");
+const trendWrap = document.getElementById("trendWrap");
+const currentTag = document.getElementById("currentTag");
+const bestInHead = document.getElementById("bestInHead");
+
+let appState = "init";       // init | play | result
+let target = 1;
+let mistakes = 0;
+let startTime = 0;
+let finishTime = 0;
+let rafId = 0;
+let hintTimer = 0;
+let wrongTimer = 0;
+let isFinishing = false;
+let lastResult = null;
+
+function shuffleNumbers() {
+  const a = Array.from({ length: 25 }, (_, i) => i + 1);
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function stopTimers() {
+  if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+  if (hintTimer) { clearTimeout(hintTimer); hintTimer = 0; }
+  if (wrongTimer) { clearTimeout(wrongTimer); wrongTimer = 0; }
+}
+
+/* ---------------- 卡面 · 初始态 ---------------- */
+function renderInit() {
+  stopTimers();
+  appState = "init";
+  isFinishing = false;
+  target = 1;
+  mistakes = 0;
+  cardWidget.dataset.state = "init";
+  delete cardWidget.dataset.rate;
+  cardWidget.setAttribute("aria-label", "舒尔特方格能力小测试：按 1 到 25 依次点击");
+  const rec = loadRecords();
+  const bestLine = rec.best
+    ? `最佳 <b>${fmtTime(rec.best.time)}</b> 秒 · 最近 ${rateFor(rec.recent.length ? rec.recent[rec.recent.length - 1].time : rec.best.time).name}`
+    : "还没有纪录，来测第一次";
+  const pv = SAMPLE_GRID.map(n => {
+    const cls = n <= 3 ? "lit" : n === 4 ? "next" : "";
+    return `<span class="pv-tile ${cls}">${n}</span>`;
+  }).join("");
+  cardWidget.innerHTML = `
+    <div class="w-top">
+      <span class="w-brand"><i class="mark"></i>舒尔特方格</span>
+      <span class="w-pill">5×5 · 25 格</span>
+    </div>
+    <div class="sg-init">
+      <p class="sg-eyebrow">专注力 · 视觉搜索小测</p>
+      <h2 class="sg-title">找到 <b>1</b><i>→</i><b>25</b></h2>
+      <p class="sg-sub">按顺序点数字，越快越稳</p>
+      <div class="sg-preview" aria-hidden="true"><div class="sg-pv-grid">${pv}</div></div>
+      <p class="sg-best">${bestLine}</p>
+      <button class="sg-start" type="button" data-act="start">开始测试</button>
+    </div>
+    <div class="w-foot sg-foot">
+      <span class="sg-foot-hint">随机排列 · 点击计时</span>
+      <button class="w-link" type="button" data-act="land">查看评级标准 →</button>
+    </div>
+  `;
+}
+
+/* ---------------- 卡面 · 进行中 ---------------- */
+function startTest() {
+  stopTimers();
+  appState = "play";
+  isFinishing = false;
+  target = 1;
+  mistakes = 0;
+  startTime = 0;
+  finishTime = 0;
+  cardWidget.dataset.state = "play";
+  delete cardWidget.dataset.rate;
+  cardWidget.setAttribute("aria-label", "舒尔特方格测试进行中：按 1 到 25 依次点击");
+  const order = shuffleNumbers();
+  cardWidget.innerHTML = `
+    <div class="w-top">
+      <span class="w-brand"><i class="mark"></i>舒尔特方格</span>
+      <span class="w-pill sg-timer"><i class="dot"></i><b id="sgTimer">0.0</b><i>s</i></span>
+    </div>
+    <div class="sg-hud">
+      <div class="sg-next-box"><span>下一个数字</span><b id="sgNext">1</b></div>
+      <div class="sg-stats">
+        <span>失误 <b id="sgMistakes">0</b></span>
+        <i class="sep"></i>
+        <span>进度 <b id="sgProgress">0</b>/25</span>
+      </div>
+    </div>
+    <div class="sg-progress"><i id="sgBar"></i></div>
+    <div class="sg-board-wrap">
+      <div class="sg-grid" id="sgGrid">
+        ${order.map(n => `<button type="button" class="sg-tile" data-n="${n}" aria-label="数字 ${n}">${n}</button>`).join("")}
+      </div>
+    </div>
+    <div class="w-foot sg-foot">
+      <span class="sg-foot-hint">点错不罚时，记 1 次失误</span>
+      <button class="w-link" type="button" data-act="land">查看评级标准 →</button>
+    </div>
+  `;
+  // 计时从方格首次出现开始
+  startTime = performance.now();
+  rafId = requestAnimationFrame(tick);
+  armHint();
+}
+
+function tick() {
+  if (appState !== "play") return;
+  const el = document.getElementById("sgTimer");
+  if (el) el.textContent = Math.max(0, (performance.now() - startTime) / 1000).toFixed(1);
+  rafId = requestAnimationFrame(tick);
+}
+
+function armHint() {
+  if (hintTimer) { clearTimeout(hintTimer); hintTimer = 0; }
+  const grid = document.getElementById("sgGrid");
+  if (grid) grid.querySelectorAll(".sg-tile.hint").forEach(t => t.classList.remove("hint"));
+  const wantTarget = target;
+  hintTimer = setTimeout(() => {
+    if (appState !== "play" || target !== wantTarget || isFinishing) return;
+    const t = document.querySelector(`#sgGrid .sg-tile[data-n="${wantTarget}"]`);
+    if (t && !t.classList.contains("lit")) t.classList.add("hint");
+  }, HINT_DELAY);
+}
+
+function updateHud(popTarget) {
+  const nextEl = document.getElementById("sgNext");
+  if (nextEl) {
+    nextEl.textContent = target <= 25 ? String(target) : "✓";
+    if (popTarget) {
+      nextEl.classList.remove("pop");
+      void nextEl.offsetWidth;
+      nextEl.classList.add("pop");
+    }
+  }
+  const misEl = document.getElementById("sgMistakes");
+  if (misEl) misEl.textContent = String(mistakes);
+  const done = Math.max(0, Math.min(25, target - 1));
+  const progEl = document.getElementById("sgProgress");
+  if (progEl) progEl.textContent = String(done);
+  const bar = document.getElementById("sgBar");
+  if (bar) bar.style.width = (done / 25 * 100) + "%";
+}
+
+function onTileClick(n, tile) {
+  if (appState !== "play" || isFinishing) return;
+  if (n === target) {
+    if (hintTimer) { clearTimeout(hintTimer); hintTimer = 0; }
+    tile.classList.remove("hint", "wrong");
+    tile.classList.add("lit");
+    tile.setAttribute("aria-label", `数字 ${n} 已完成`);
+    target++;
+    updateHud(true);
+    if (target > 25) {
+      isFinishing = true;
+      finishTime = performance.now();
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      const timerEl = document.getElementById("sgTimer");
+      if (timerEl) timerEl.textContent = ((finishTime - startTime) / 1000).toFixed(1);
+      const time = Math.max(0.1, Math.round((finishTime - startTime) / 100) / 10);
+      setTimeout(() => {
+        if (appState === "play" && isFinishing) showResult({ time, mistakes });
+      }, 340);
+      return;
+    }
+    armHint();
+  } else {
+    mistakes++;
+    tile.classList.remove("wrong");
+    void tile.offsetWidth;
+    tile.classList.add("wrong");
+    if (wrongTimer) clearTimeout(wrongTimer);
+    wrongTimer = setTimeout(() => tile.classList.remove("wrong"), 340);
+    updateHud(false);
+  }
+}
+
+/* ---------------- 卡面 · 结算态 ---------------- */
+function betterHint(rate, time, mistakes) {
+  const idx = RATES.indexOf(rate);
+  if (idx === 0) {
+    return mistakes === 0
+      ? "已到最高评级 · 零失误太稳了！"
+      : "已到最高评级 · 试试零失误通关";
+  }
+  const better = RATES[idx - 1];
+  const need = Math.max(0.1, Math.round((time - better.max) * 10) / 10);
+  return `再快 <b>${need.toFixed(1)}</b> 秒，进入「${better.name}」`;
+}
+
+function showResult(result) {
+  stopTimers();
+  appState = "result";
+  isFinishing = false;
+  const time = Math.max(0.1, Math.round(Number(result.time) * 10) / 10);
+  const mis = Math.max(0, Math.floor(Number(result.mistakes) || 0));
+  const rate = rateFor(time);
+  const prev = loadRecords();
+  const isNewBest = !prev.best || time < prev.best.time;
+  const best = isNewBest ? { time, mistakes: mis } : prev.best;
+  const recent = [...prev.recent, { time, mistakes: mis }].slice(-5);
+  const saved = { best, recent };
+  saveRecords(saved);
+  lastResult = { time, mistakes: mis, rate };
+
+  cardWidget.dataset.state = "result";
+  cardWidget.dataset.rate = rate.key;
+  cardWidget.setAttribute("aria-label", `测试完成：${rate.name}，用时 ${fmtTime(time)} 秒，失误 ${mis} 次`);
+
+  const ladderOrder = [RATES[3], RATES[2], RATES[1], RATES[0]];
+  const curIdx = ladderOrder.indexOf(rate);
+  const ladderHtml = ladderOrder.map((r, i) => {
+    const cls = i === curIdx ? "cur" : i < curIdx ? "done" : "";
+    return `<span class="rs-node ${cls}"><i>${r.grade}</i>${r.name}</span>`;
+  }).join("");
+
+  cardWidget.innerHTML = `
+    <div class="w-top">
+      <span class="w-brand"><i class="mark"></i>舒尔特方格</span>
+      <span class="w-pill">${isNewBest ? "新纪录！" : "测试完成"}</span>
+    </div>
+    <div class="sg-result">
+      <div class="rs-card rk-${rate.key}">
+        <div class="rs-head">
+          <div class="rs-grade">${rate.grade}</div>
+          <div class="rs-info">
+            <p class="rs-eyebrow">本次评级</p>
+            <h3 class="rs-name">${rate.name}</h3>
+          </div>
+          <span class="rs-record ${isNewBest ? "new" : "plain"}">${isNewBest ? "新纪录！" : "最佳 " + fmtTime(best.time) + "s"}</span>
+        </div>
+        <div class="rs-time"><b>${fmtTime(time)}</b><span>秒</span></div>
+        <p class="rs-copy">${rate.copy}</p>
+        <p class="rs-meta"><span>失误 <b>${mis}</b> 次</span><i></i><span>平均 <b>${avgPerNumber(time)}</b> 秒 / 数字</span></p>
+        <div class="rs-ladder">${ladderHtml}</div>
+        <p class="rs-next">${betterHint(rate, time, mis)}</p>
+      </div>
+      <div class="rs-btns">
+        <button class="sg-start sm" type="button" data-act="restart">再测一次</button>
+        <button class="w-link" type="button" data-act="land">查看评级标准 →</button>
+      </div>
+    </div>
+  `;
+  renderLanding(saved, rate.key);
+}
+
+/* ---------------- 落地页 · 评级 / 折线 / 最佳 ---------------- */
+function renderLanding(records, latestRateKey) {
+  const latestItem = records.recent.length ? records.recent[records.recent.length - 1] : null;
+  const latestRate = latestItem ? rateFor(latestItem.time) : null;
+  const curKey = latestRateKey || (latestRate ? latestRate.key : null);
+
+  ratingGrid.innerHTML = RATES.map(r => `
+    <div class="rate-card rk-${r.key}${r.key === curKey ? " is-current" : ""}">
+      <div class="rc-top">
+        <span class="rc-grade">${r.grade}</span>
+        <span class="rc-name">${r.name}</span>
+        ${r.key === curKey ? '<span class="rc-now">本次</span>' : ""}
+      </div>
+      <p class="rc-range">${r.range}</p>
+      <p class="rc-desc">${r.desc}</p>
+    </div>
+  `).join("");
+
+  if (latestRate) {
+    currentTag.textContent = `本次：${latestRate.name}`;
+    currentTag.className = `cur-tag rk-${latestRate.key}`;
+    currentTag.dataset.rate = latestRate.key;
+  } else {
+    currentTag.textContent = "本次：暂无成绩";
+    currentTag.className = "";
+    delete currentTag.dataset.rate;
+  }
+  bestInHead.textContent = records.best ? fmtTime(records.best.time) + "s" : "--";
+
+  if (!records.recent.length) {
+    trendWrap.innerHTML = '<div class="trend-empty">还没有成绩，先测一次看看</div>';
+    return;
+  }
+  const W = 300, H = 78;
+  const n = records.recent.length;
+  const slots = n === 1 ? [150] : [42, 96, 150, 204, 258].slice(5 - n);
+  const times = records.recent.map(x => x.time);
+  const min = Math.min(...times), max = Math.max(...times);
+  const yFor = t => {
+    if (max === min) return 34;
+    return 16 + ((t - min) / (max - min)) * 38;
+  };
+  const pts = records.recent.map((it, i) => ({ x: slots[i], y: yFor(it.time), time: it.time, last: i === n - 1 }));
+  const line = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+  const area = `${slots[0].toFixed(1)},62 ${line} ${slots[n - 1].toFixed(1)},62`;
+  const dots = pts.map(p => {
+    const fill = p.last ? "#FF5A36" : "#17233B";
+    const r = p.last ? 4.4 : 3.3;
+    return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${fill}" stroke="#FFFDF8" stroke-width="1.6"/>
+      <text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="${p.last ? "#D9461F" : "#3E4560"}">${fmtTime(p.time)}</text>`;
+  }).join("");
+  trendWrap.innerHTML = `
+    <svg class="trend-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="最近 ${n} 次测试用时折线图">
+      <line x1="14" y1="22" x2="286" y2="22" stroke="#E9DFD0" stroke-width="1" stroke-dasharray="3 4"/>
+      <line x1="14" y1="56" x2="286" y2="56" stroke="#E9DFD0" stroke-width="1" stroke-dasharray="3 4"/>
+      <polygon points="${area}" fill="rgba(255,122,74,.10)"/>
+      <polyline points="${line}" fill="none" stroke="#FF6B42" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      ${dots}
+    </svg>
+  `;
+}
+
+/* ---------------- 交互入口 ---------------- */
+function pulse(device) {
+  if (!device) return;
+  device.classList.remove("flash");
+  void device.offsetWidth;
+  device.classList.add("flash");
+  setTimeout(() => device.classList.remove("flash"), 1200);
+}
+function goLanding() { pulse(landingDevice); }
+function startFromLanding() { pulse(cardDevice); startTest(); }
+
+cardWidget.addEventListener("click", e => {
+  const actEl = e.target.closest("[data-act]");
+  if (actEl) {
+    const act = actEl.dataset.act;
+    if (act === "start" || act === "restart") { startTest(); return; }
+    if (act === "land") { goLanding(); return; }
+  }
+  const tile = e.target.closest(".sg-tile");
+  if (tile) onTileClick(Number(tile.dataset.n), tile);
+});
+hostBtn.addEventListener("click", goLanding);
+againBtn.addEventListener("click", startFromLanding);
+
+/* 原型测试钩子（正式官方工程不带这些调试入口） */
+window.schulteRates = RATES;
+window.schulteRateFor = rateFor;
+window.showSchulteResult = showResult;
+window.schulteGame = {
+  getState: () => ({ state: appState, target, mistakes, total: 25, lastResult })
+};
+
+renderInit();
+renderLanding(loadRecords());
+</script>
+</body>
+</html>

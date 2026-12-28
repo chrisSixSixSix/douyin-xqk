@@ -12,7 +12,7 @@
 
 ![License](https://img.shields.io/badge/License-MIT-16a34a?style=flat-square)
 ![Node](https://img.shields.io/badge/Node.js-%E2%89%A5%2022-339933?style=flat-square)
-![Cards](https://img.shields.io/badge/Cards-5-f59e0b?style=flat-square)
+![Cards](https://img.shields.io/badge/Cards-6-f59e0b?style=flat-square)
 ![Categories](https://img.shields.io/badge/Categories-8%20%C3%97%2039-7c3aed?style=flat-square)
 ![Dependencies](https://img.shields.io/badge/Dependencies-0-0ea5e9?style=flat-square)
 
@@ -59,6 +59,12 @@
 <sub>游戏 · 策略经营 · 五子棋人机 / 双人</sub><br><br>
 <a href="cards/gomoku/README.md"><img src="assets/readme/gomoku.gif" alt="落子无悔：卡面 11 路五子棋棋盘，人机三档难度（简单 / 较难 / 地狱）或双人同屏黑白轮流落子，落地页 15 路标准棋盘" width="100%"></a><br>
 <b>点交叉点落子 · 人机三档 / 双人同屏 · 15 路标准棋盘</b>
+</td>
+<td width="50%" align="center">
+<b>06-</b> <strong>舒尔特方格</strong><br>
+<sub>测评 · 能力自测 · 计时挑战</sub><br><br>
+<a href="cards/schulte-grid/README.md"><img src="assets/readme/schulte-grid.gif" alt="舒尔特方格：按 1→25 依次点击 5×5 方格，点错抖动记一次失误，18.4 秒完成评定 S 级眼疾手快，落地页展示四档评级与最近 5 次成绩折线" width="100%"></a><br>
+<b>按序点击 · 计时四档评级 · 最佳纪录与折线</b>
 </td>
 </tr>
 </table>
@@ -117,7 +123,7 @@
 
 **原型 HTML 不能直接上传。** 抖音不支持上传 HTML 或 H5 链接，官方工程内也不能使用 iframe 或 web-view。两个阶段之间用 [`docs/发布教程.md`](docs/发布教程.md) 衔接：建官方工程 → 搬入卡面与落地页 → 校验 → 截图验收 → 封面 → 填资料 → 提审。`node tools/publish-doctor.mjs <slug>` 会把每一步的现成命令打印出来。
 
-当前五张卡都停留在 **原型** 阶段，`official/` 待账号完成实名认证后创建。
+当前收进仓库的卡片都停留在 **原型** 阶段，`official/` 待账号完成实名认证后创建。
 
 <a id="quick-start"></a>
 
@@ -145,7 +151,7 @@ node tools/publish-doctor.mjs today-fortune-stick
 
 ### Step 2：在浏览器里玩原型
 
-- 单卡原型：[今日运势签](cards/today-fortune-stick/prototype/index.html)、[一词一会](cards/word-quiz/prototype/index.html)、[一句一会](cards/jp-daily-phrase/prototype/index.html)、[软糖花园](cards/gummy-garden/prototype/index.html)、[落子无悔](cards/gomoku/prototype/index.html)。
+- 单卡原型：[今日运势签](cards/today-fortune-stick/prototype/index.html)、[一词一会](cards/word-quiz/prototype/index.html)、[一句一会](cards/jp-daily-phrase/prototype/index.html)、[软糖花园](cards/gummy-garden/prototype/index.html)、[落子无悔](cards/gomoku/prototype/index.html)、[舒尔特方格](cards/schulte-grid/prototype/index.html)。
 - 演示参数：「一词一会」「一句一会」支持 `?demo=1` 固定顺序，`?demo=feedback`、`?demo=wrong`、`?demo=summary` 直达对应状态；「软糖花园」支持 `?seed=20261228` 用可复现随机数开局；「落子无悔」支持 `?demo=ai`（人机对弈中局）、`?demo=duel`（双人同屏轮流落子）、`?demo=win`（五连获胜）直达对应状态。方便截图和验收。
 - 原型约定：左侧卡面 343×436（含宿主标题栏与底部按钮），右侧落地页 375×812；只做点击交互，不请求外网资源。
 
@@ -181,6 +187,7 @@ douyin-xqk/
 │  ├─ jp-daily-phrase/          一句一会（结构同上，另含 assets/audio/ 24 段发音 mp3）
 │  ├─ gummy-garden/             软糖花园（结构同上，6×6 / 7×7 三消小游戏原型）
 │  ├─ gomoku/                   落子无悔（结构同上，11 路 / 15 路五子棋人机三档 + 双人同屏原型）
+│  ├─ schulte-grid/             舒尔特方格（结构同上，5×5 方格 1→25 计时 + 四档速度评级原型）
 ├─ assets/readme/               README 演示动图（卡片交互 GIF）
 ├─ templates/card-template/     新卡模板
 ├─ tools/
@@ -383,6 +390,7 @@ node tools/publish-doctor.mjs lucky-color
 - [x] 第三张卡片「一句一会」原型、预览图与演示动图（学习 / 语言学习，24 句分级句库）
 - [x] 第四张卡片「软糖花园」原型、预览图与演示动图（游戏 / 休闲）
 - [x] 第五张卡片「落子无悔」原型、预览图与演示动图（游戏 / 策略经营，五子棋人机三档 + 线下双人同屏）
+- [x] 第六张卡片「舒尔特方格」原型、预览图与演示动图（测评 / 能力自测，5×5 按序点击计时 + 四档速度评级）
 - [ ] 🔥 完成实名后创建官方工程，补齐各卡片 `official/` 源码与封面
 - [ ] 首张卡片上线抖音并回填作品链接
 - [ ] 扩充卡片类型：测评、工具、生活、文化、互动
@@ -441,6 +449,6 @@ node tools/new-card.mjs <slug> "卡片中文名" --category fun/lucky
 ## 📄 许可与声明
 
 - 代码、文档和卡片原型使用 [MIT License](LICENSE)。
-- 卡片图片素材为原创或 AI 生成，字体使用公开 CDN 上的马善政毛笔楷书、思源宋体、Playfair Display、JetBrains Mono、站酷快乐体与 Baloo 2，仅用于对应卡片。
+- 卡片图片素材为原创或 AI 生成，字体使用公开 CDN 上的马善政毛笔楷书、思源宋体、Noto Sans SC、Playfair Display、JetBrains Mono、站酷快乐体与 Baloo 2，仅用于对应卡片。
 - 兴趣卡为学习与娱乐内容，签文、测评、抽签结果等仅供参考，不构成预测、医疗、心理或任何专业建议。
 - 「抖音」「兴趣卡」等名称归其权利人所有，本项目为个人开源作品集，与抖音官方无关。
