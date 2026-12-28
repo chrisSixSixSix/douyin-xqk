@@ -10,7 +10,7 @@
 
 ![License](https://img.shields.io/badge/License-MIT-16a34a?style=flat-square)
 ![Node](https://img.shields.io/badge/Node.js-%E2%89%A5%2022-339933?style=flat-square)
-![Cards](https://img.shields.io/badge/Cards-13-f59e0b?style=flat-square)
+![Cards](https://img.shields.io/badge/Cards-14-f59e0b?style=flat-square)
 ![Dependencies](https://img.shields.io/badge/Dependencies-0-0ea5e9?style=flat-square)
 
 ⭐ *如果它帮你发出了第一张兴趣卡，点个 Star 支持一下。*
@@ -113,7 +113,12 @@
 <a href="cards/packing-list/README.md"><img src="assets/readme/packing-list.gif" alt="打包小抄：卡面点选海边 / 雪山 / 露营 / 城市四趟行程，打包动效后得到 28 件必带清单；落地页按证件、衣物、洗护、电子、药品、其他六组勾选，实时进度与备注，切换行程各自保留勾选并可全部重置" width="100%"></a><br>
 <b>选一趟行程 · 28 件必带清单六组勾选 · 切换行程各自保留</b>
 </td>
-<td width="50%"></td>
+<td width="50%" align="center">
+<b>14-</b> <strong>人类精度测试</strong><br>
+<sub>测评 · 能力自测 · 5 项纯点击直觉精度挑战</sub><br><br>
+<a href="cards/human-precision/README.md"><img src="assets/readme/human-precision.gif" alt="人类精度测试：卡面依次完成徒手画圆、寻找中点、角度直觉、色彩记忆、时间感知 5 项纯点击挑战，逐项显示偏差与评分；落地页生成综合分、段位、五维雷达图、逐项拆解与训练建议，并记录本机个人纪录" width="100%"></a><br>
+<b>5 项直觉挑战 · 逐项给分与偏差 · 综合分 + 五维雷达报告</b>
+</td>
 </tr>
 </table>
 

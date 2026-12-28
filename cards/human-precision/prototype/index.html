@@ -1,0 +1,1469 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>人类精度测试 · 抖音兴趣卡交互原型</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=JetBrains+Mono:wght@500;700;800&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap"/>
+<style>
+/* =========================================================
+   人类精度测试 · 抖音兴趣卡高保真交互原型
+   左侧：Feed 卡面（343×436） 右侧：落地页（375×812）
+   玩法：5 项纯点击直觉精度挑战 → 逐项给分 → 综合精度报告
+   ========================================================= */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(900px 620px at 10% -4%, rgba(232,82,43,.22), transparent 62%),
+    radial-gradient(1000px 720px at 90% 2%, rgba(255,214,170,.08), transparent 60%),
+    radial-gradient(800px 800px at 50% 110%, rgba(120,70,40,.28), transparent 64%),
+    #14110f;
+  color:#f3ede1;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  overflow-x:hidden;
+  padding:52px 24px 56px;
+  -webkit-font-smoothing:antialiased;
+}
+.bg-glyph{
+  position:fixed;right:-64px;top:22px;z-index:0;pointer-events:none;user-select:none;
+  font-family:"JetBrains Mono","Noto Sans SC",monospace;font-weight:800;font-size:470px;line-height:1;
+  color:rgba(232,82,43,.05);
+}
+.stage{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;margin-bottom:42px}
+.eyebrow{margin:0 0 14px;font-size:12px;letter-spacing:.42em;color:#f0a17a;font-weight:700;padding-left:.42em}
+.hero h1{
+  margin:0;font-weight:900;
+  font-size:clamp(52px,6.6vw,80px);line-height:1.08;letter-spacing:.08em;padding-left:.08em;
+  background:linear-gradient(180deg,#FFF9EE 0%,#FFDDBB 46%,#F07C4A 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 28px rgba(232,82,43,.22));
+}
+.hero .sub{margin:16px 0 0;font-size:13.5px;letter-spacing:.10em;color:rgba(243,237,225,.62)}
+
+/* ---------- Phones row ---------- */
+.phones{display:flex;justify-content:center;align-items:flex-start;gap:64px;flex-wrap:wrap}
+.phone-col{display:flex;flex-direction:column;align-items:center}
+.phone-label{display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:12.5px;letter-spacing:.18em;color:#f0b894}
+.phone-label .dot{width:6px;height:6px;border-radius:50%;background:#f07143;box-shadow:0 0 12px #f07143}
+.device{
+  position:relative;padding:10px;border-radius:50px;
+  background:linear-gradient(145deg,#3d352e,#221d19 55%,#0c0908);
+  box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,232,214,.14),inset 0 0 0 4px rgba(0,0,0,.5);
+}
+.device.flash{animation:devFlash .85s ease}
+@keyframes devFlash{
+  0%{box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,232,214,.14),inset 0 0 0 4px rgba(0,0,0,.5)}
+  35%{box-shadow:0 0 0 6px rgba(240,113,67,.6),0 40px 100px rgba(215,84,40,.5),inset 0 0 0 1px rgba(255,232,214,.14),inset 0 0 0 4px rgba(0,0,0,.5)}
+  100%{box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,232,214,.14),inset 0 0 0 4px rgba(0,0,0,.5)}
+}
+.screen{position:relative;width:375px;height:812px;border-radius:40px;overflow:hidden;background:#F5F1E7}
+.notch{
+  position:absolute;top:22px;left:50%;transform:translateX(-50%);
+  width:96px;height:24px;border-radius:14px;background:#0c0a09;z-index:30;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);
+}
+.phone-cap{margin:16px 0 0;font-size:12px;letter-spacing:.06em;color:rgba(243,237,225,.44)}
+
+/* ---------- Status bar ---------- */
+.statusbar{
+  position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;
+  padding:16px 26px 0;font-size:12px;font-weight:700;letter-spacing:.02em;color:#171512;
+}
+.statusbar .sb-right{display:flex;align-items:center;gap:5px;letter-spacing:0}
+.statusbar .bar{display:inline-block;width:16px;height:9px;border-radius:2.5px;border:1px solid currentColor;position:relative;opacity:.85}
+.statusbar .bar::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:9px;background:currentColor;border-radius:1px}
+
+/* =========================================================
+   Phone 1 · Feed 卡面
+   ========================================================= */
+.feed-screen{
+  background:
+    radial-gradient(circle at 87% 17%, #E8522B 0 44px, rgba(232,82,43,.16) 45px 68px, transparent 69px),
+    radial-gradient(circle at 6% 86%, rgba(23,21,18,.07) 0 90px, transparent 91px),
+    linear-gradient(155deg,#F8F4EB 0%,#EFE9DC 55%,#F1E7DB 100%);
+}
+.feed-screen::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-image:linear-gradient(rgba(23,21,18,.055) 1px, transparent 1px),linear-gradient(90deg, rgba(23,21,18,.055) 1px, transparent 1px);
+  background-size:26px 26px;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,.32) 55%,rgba(0,0,0,.75));
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,.32) 55%,rgba(0,0,0,.75));
+}
+.feed-screen::after{
+  content:"◎";position:absolute;right:-18px;top:92px;z-index:1;pointer-events:none;
+  font-family:"JetBrains Mono","Noto Sans SC",monospace;font-size:176px;line-height:1;
+  color:rgba(23,21,18,.045);
+}
+.host-head{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 22px 0}
+.host-title{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:900;letter-spacing:.08em;color:#171512}
+.host-title .avatar{
+  width:26px;height:26px;border-radius:50%;background:#171512;color:#FFF4E4;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:800;line-height:1;
+  box-shadow:0 2px 8px rgba(23,21,18,.26);
+}
+.host-more{
+  font-size:10.5px;letter-spacing:.08em;color:rgba(23,21,18,.56);
+  border:1px solid rgba(23,21,18,.16);padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.42);
+}
+.host-foot{position:absolute;left:0;right:0;bottom:44px;z-index:6;display:flex;justify-content:center}
+.host-btn{
+  border:none;cursor:pointer;font-family:inherit;font-weight:900;
+  font-size:14.5px;letter-spacing:.16em;color:#FFF5E8;padding:13px 46px;border-radius:26px;
+  background:linear-gradient(135deg,#2b2622,#171512);
+  box-shadow:0 10px 26px rgba(23,21,18,.34),inset 0 1px 0 rgba(255,255,255,.18);
+  transition:transform .12s;
+}
+.host-btn:active{transform:translateY(1px)}
+
+/* =========================================================
+   卡面 Widget（343×436）
+   ========================================================= */
+.hp-card{
+  position:absolute;z-index:8;left:50%;top:150px;transform:translateX(-50%);
+  width:343px;height:436px;border-radius:18px;overflow:hidden;
+  display:flex;flex-direction:column;padding:11px 14px 6px;
+  background:linear-gradient(180deg,#FAF7F0 0%,#F3EEE3 100%);
+  box-shadow:0 26px 46px rgba(20,16,10,.24), inset 0 0 0 1.5px rgba(255,255,255,.94), inset 0 0 0 2.5px rgba(23,21,18,.05);
+  color:#171512;
+}
+.hp-top{flex:0 0 auto;height:18px;display:flex;justify-content:space-between;align-items:center}
+.hp-brand{display:flex;align-items:center;gap:5px;font-family:"JetBrains Mono",monospace;font-size:8.5px;font-weight:800;letter-spacing:.13em;color:#171512;white-space:nowrap}
+.hp-brand svg{width:12px;height:12px;flex:0 0 auto}
+.hp-step{
+  font-family:"JetBrains Mono",monospace;font-size:8px;font-weight:700;letter-spacing:.08em;color:#5A5448;
+  background:rgba(255,255,255,.62);border:1px solid #DCD4C4;border-radius:20px;padding:3px 7px;white-space:nowrap;
+}
+.hp-body{flex:1 1 auto;min-height:0;margin-top:5px;display:flex;flex-direction:column}
+.hp-foot{
+  flex:0 0 auto;height:44px;margin-top:2px;display:flex;justify-content:space-between;align-items:center;
+  border-top:1px dashed #DCD4C4;
+}
+.hp-foot-note{font-size:9.5px;letter-spacing:.02em;color:#857E70;white-space:nowrap}
+.hp-link{
+  min-height:44px;display:inline-flex;align-items:center;gap:4px;padding:0 2px 0 10px;
+  background:none;border:none;cursor:pointer;font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:#C4431D;
+}
+
+/* ---------- 通用按钮 ---------- */
+.hp-btn{
+  flex:0 0 auto;width:100%;height:46px;border-radius:23px;border:none;cursor:pointer;
+  font-family:inherit;font-size:14px;font-weight:900;letter-spacing:.12em;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:transform .12s ease, box-shadow .12s;
+}
+.hp-btn:active{transform:translateY(1px)}
+.hp-btn.primary{
+  color:#FFF8F0;background:linear-gradient(135deg,#F0643A 0%,#E44E26 55%,#D0401A 100%);
+  box-shadow:0 10px 20px rgba(214,70,28,.30), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.hp-btn.ghost{color:#171512;background:rgba(255,255,255,.55);border:1.4px solid rgba(23,21,18,.26)}
+.hp-btn:disabled,.hp-btn.disabled{opacity:.42;cursor:default;box-shadow:none}
+.hp-btn:disabled:active,.hp-btn.disabled:active{transform:none}
+
+/* ---------- 开场态 ---------- */
+.hp-intro{height:100%;display:flex;flex-direction:column}
+.hp-title{flex:0 0 auto;text-align:center}
+.hp-title h1{margin:2px 0 0;font-size:31px;line-height:1.12;font-weight:900;letter-spacing:.07em;padding-left:.07em;color:#171512}
+.hp-title p{margin:5px 0 0;font-size:12px;letter-spacing:.1em;color:#7E7768}
+.hp-hero{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:2px 0}
+.hp-hero svg{width:148px;height:148px;display:block}
+.hp-five{flex:0 0 auto;display:flex;justify-content:space-between;gap:2px;margin:0 2px 9px}
+.hp-five-i{display:flex;flex-direction:column;align-items:center;gap:4px;width:58px}
+.hp-five-i .ic{
+  width:32px;height:32px;border-radius:50%;border:1.3px solid rgba(23,21,18,.25);
+  background:rgba(255,255,255,.62);display:flex;align-items:center;justify-content:center;color:#171512;
+}
+.hp-five-i .ic svg{width:18px;height:18px}
+.hp-five-i b{font-size:9.5px;font-weight:700;letter-spacing:.02em;color:#2C2822;white-space:nowrap}
+
+/* ---------- 挑战态 ---------- */
+.hp-round{height:100%;display:flex;flex-direction:column}
+.hp-rhead{flex:0 0 auto;height:24px;display:flex;justify-content:space-between;align-items:center}
+.hp-rname{display:flex;align-items:center;gap:6px;color:#171512}
+.hp-rname .ic{width:18px;height:18px;display:inline-flex;flex:0 0 auto}
+.hp-rname .ic svg{width:18px;height:18px}
+.hp-rname b{font-size:15px;font-weight:900;letter-spacing:.03em}
+.hp-dots{display:flex;gap:3px;align-items:center}
+.hp-dots i{width:11px;height:4px;border-radius:2px;background:#DCD4C4;transition:all .2s}
+.hp-dots i.done{background:#171512}
+.hp-dots i.cur{width:18px;background:#E8522B}
+.hp-instr{flex:0 0 auto;height:35px;display:flex;flex-direction:column;justify-content:center;margin-top:1px}
+.hp-instr .main{margin:0;font-size:12.5px;font-weight:800;letter-spacing:.02em;color:#171512;line-height:1.35;white-space:nowrap}
+.hp-instr .sub{margin:1px 0 0;font-size:10.5px;color:#857E70;line-height:1.3;white-space:nowrap}
+.hp-stage{
+  flex:0 0 auto;position:relative;height:194px;margin-top:4px;border-radius:14px;overflow:hidden;
+  background:radial-gradient(rgba(23,21,18,.10) 1px, transparent 1.2px) 0 0/12px 12px, #EFEADD;
+  box-shadow:inset 0 0 0 1px #DCD4C4;
+  user-select:none;
+}
+.hp-stage > .hp-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hp-stage[data-stage="midpoint"],.hp-stage[data-stage="angle"]{cursor:crosshair}
+.hp-stage[data-stage="circle"] .hp-dial{cursor:crosshair}
+.hp-fb{flex:0 0 auto;height:34px;margin-top:4px;display:flex;align-items:center;justify-content:center}
+.hp-fb.scored{justify-content:space-between}
+.hp-fb-l{display:flex;flex-direction:column;gap:1px;min-width:0}
+.hp-fb-comment{font-size:11.5px;font-weight:900;color:#171512;letter-spacing:.02em;white-space:nowrap}
+.hp-fb-detail{font-size:9.5px;color:#857E70;white-space:nowrap}
+.hp-fb-score{font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;color:#857E70;white-space:nowrap;flex:0 0 auto;margin-left:8px}
+.hp-fb-score b{font-size:21px;font-weight:800;color:#E8522B;letter-spacing:-.02em}
+.hp-fb-hint{font-size:10.5px;color:#857E70;letter-spacing:.02em}
+.hp-round > .hp-btn{margin-top:auto}
+.hp-toast{
+  position:absolute;left:50%;bottom:12px;transform:translate(-50%,6px);
+  padding:5px 12px;border-radius:14px;background:rgba(23,21,18,.86);color:#FFF8EF;
+  font-size:10.5px;font-weight:700;letter-spacing:.04em;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:4;
+}
+.hp-toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 徒手画圆 */
+.hp-dial{position:absolute;left:50%;top:50%;width:186px;height:186px;margin:-93px 0 0 -93px;border-radius:50%}
+.hp-dial .hp-svg{width:100%;height:100%;display:block}
+.hp-dcount{position:absolute;right:10px;top:8px;font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;color:#857E70;letter-spacing:.04em;z-index:3}
+/* 角度直觉 */
+.hp-angle-target{
+  position:absolute;right:10px;top:9px;z-index:3;padding:3px 9px;border-radius:12px;
+  background:rgba(255,253,248,.92);border:1px solid #DCD4C4;
+  font-size:9.5px;font-weight:700;color:#5A5448;letter-spacing:.04em;white-space:nowrap;
+}
+.hp-angle-target b{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:800;color:#E8522B;margin-left:2px}
+/* 色彩记忆 */
+.hp-color{display:flex;flex-direction:column;justify-content:center;padding:0 14px}
+.hp-swatch{
+  position:absolute;inset:10px;border-radius:14px;padding:11px 13px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.2), 0 6px 16px rgba(30,20,10,.12);
+}
+.hp-swatch-tag{font-family:"JetBrains Mono",monospace;font-size:8.5px;font-weight:700;letter-spacing:.2em;opacity:.92}
+.hp-swatch-count{font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1;align-self:flex-end}
+.hp-pick{display:flex;align-items:center;gap:12px}
+.hp-prev{
+  flex:0 0 auto;width:62px;height:62px;border-radius:16px;background:#E4DECF;
+  box-shadow:inset 0 0 0 1.5px rgba(23,21,18,.14), inset 0 0 0 3px rgba(255,255,255,.28);
+  transition:background .15s;
+}
+.hp-pick-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hp-pick-txt b{font-size:13px;font-weight:900;color:#171512;letter-spacing:.02em}
+.hp-pick-txt span{font-size:10.5px;color:#857E70}
+.hp-hue{
+  position:relative;margin-top:16px;height:44px;border-radius:22px;cursor:pointer;
+  background:linear-gradient(90deg,
+    hsl(0,72%,54%) 0%, hsl(30,72%,54%) 8.33%, hsl(60,72%,54%) 16.67%, hsl(90,72%,54%) 25%,
+    hsl(120,72%,54%) 33.33%, hsl(150,72%,54%) 41.67%, hsl(180,72%,54%) 50%, hsl(210,72%,54%) 58.33%,
+    hsl(240,72%,54%) 66.67%, hsl(270,72%,54%) 75%, hsl(300,72%,54%) 83.33%, hsl(330,72%,54%) 91.67%, hsl(360,72%,54%) 100%);
+  box-shadow:inset 0 0 0 1px rgba(23,21,18,.16), 0 4px 10px rgba(23,21,18,.10);
+}
+.hp-hue-mark{
+  position:absolute;top:-6px;width:16px;height:56px;margin-left:-8px;border-radius:9px;
+  border:2.5px solid #171512;pointer-events:none;z-index:2;
+  box-shadow:0 0 0 2px rgba(255,253,248,.92), inset 0 0 0 2px rgba(255,253,248,.92);
+}
+.hp-cpair{display:flex;justify-content:center;gap:14px;width:100%}
+.hp-csw{display:flex;flex-direction:column;align-items:center;gap:6px}
+.hp-csw > div{width:108px;height:104px;border-radius:14px;box-shadow:inset 0 0 0 1.5px rgba(23,21,18,.14), inset 0 0 0 3px rgba(255,255,255,.22)}
+.hp-csw span{font-size:10px;font-weight:700;color:#6F6A5F;letter-spacing:.04em}
+/* 时间感知 */
+.hp-time-ready,.hp-time-scored,.hp-time-run{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.hp-timer-ic{display:inline-flex;color:#171512}
+.hp-timer-ic svg{width:34px;height:34px}
+.hp-time-big{font-family:"JetBrains Mono",monospace;font-size:46px;font-weight:800;line-height:1;letter-spacing:-.03em;color:#171512}
+.hp-time-big i{font-style:normal;font-family:"Noto Sans SC",sans-serif;font-size:12px;font-weight:700;color:#6F6A5F;margin-left:5px;letter-spacing:0}
+.hp-time-ready p,.hp-time-scored p,.hp-time-run p{margin:0;font-size:10.5px;color:#6F6A5F;letter-spacing:.02em}
+.hp-pulse{position:relative;width:112px;height:112px;margin-bottom:2px}
+.hp-pulse i{position:absolute;inset:0;border-radius:50%;border:1.6px solid rgba(232,82,43,.6);animation:hpPulse 2.1s ease-out infinite}
+.hp-pulse i:nth-child(2){animation-delay:.7s}
+.hp-pulse i:nth-child(3){animation-delay:1.4s}
+.hp-pulse span{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#E8522B;box-shadow:0 0 0 5px rgba(232,82,43,.18)}
+@keyframes hpPulse{0%{transform:scale(.22);opacity:.95}100%{transform:scale(1);opacity:0}}
+
+/* ---------- 结算态（卡面） ---------- */
+.hp-res{height:100%;display:flex;flex-direction:column}
+.hp-res-label{font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;letter-spacing:.18em;color:#B8502C;margin:1px 0 0}
+.hp-res-total{display:flex;align-items:baseline;gap:4px;margin-top:1px}
+.hp-res-total b{font-family:"JetBrains Mono",monospace;font-size:56px;font-weight:800;line-height:1;letter-spacing:-.04em;color:#171512}
+.hp-res-total span{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:#857E70}
+.hp-res-total em{
+  margin-left:auto;align-self:center;font-style:normal;font-size:10px;font-weight:900;letter-spacing:.06em;
+  color:#FFF8F0;background:#E8522B;padding:4px 9px;border-radius:12px;white-space:nowrap;
+}
+.hp-res-tier{display:flex;align-items:center;gap:8px;margin-top:6px}
+.hp-tier-pill{
+  flex:0 0 auto;font-size:11px;font-weight:900;letter-spacing:.08em;color:#171512;
+  border:1.4px solid #171512;padding:3px 10px;border-radius:12px;white-space:nowrap;background:rgba(255,255,255,.4);
+}
+.hp-quip{font-size:11px;color:#6F6A5F;line-height:1.3}
+.hp-res-list{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.hp-res-row{display:flex;align-items:center;gap:6px;height:24px}
+.hp-res-ic{width:14px;height:14px;display:inline-flex;flex:0 0 auto;color:#171512}
+.hp-res-ic svg{width:14px;height:14px}
+.hp-res-name{width:58px;flex:0 0 auto;font-size:11.5px;font-weight:700;color:#2C2822;letter-spacing:.02em}
+.hp-res-bar{flex:1;height:5px;border-radius:3px;background:#E5DDCC;overflow:hidden}
+.hp-res-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#F07143,#E8522B)}
+.hp-res-num{width:24px;flex:0 0 auto;text-align:right;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:800;color:#171512}
+.hp-res-hl{margin-top:9px;font-size:10.5px;color:#6F6A5F;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.hp-res-hl b{color:#171512;font-weight:800}
+.hp-res-hl .sep{color:#C9C1B1}
+.hp-res-actions{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.hp-res-actions .ghost{flex:1}
+.hp-res-actions .primary{flex:1.35}
+
+/* =========================================================
+   Phone 2 · 落地页（375×812）
+   ========================================================= */
+.landing-screen{
+  display:flex;flex-direction:column;color:#171512;
+  background:
+    radial-gradient(circle at 90% 8%, rgba(232,82,43,.10) 0 62px, transparent 63px),
+    radial-gradient(circle at 5% 92%, rgba(23,21,18,.05) 0 84px, transparent 85px),
+    linear-gradient(180deg,#F7F3EA 0%,#EFEADF 100%);
+}
+.landing-screen::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(23,21,18,.045) 1px, transparent 1px),linear-gradient(90deg, rgba(23,21,18,.045) 1px, transparent 1px);
+  background-size:26px 26px;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.35) 55%,rgba(0,0,0,.75));
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.35) 55%,rgba(0,0,0,.75));
+}
+.landing-head{position:relative;z-index:2;flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:8px 18px 7px}
+.lh-brand{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:900;letter-spacing:.04em;color:#171512}
+.lh-brand svg{width:17px;height:17px;flex:0 0 auto}
+.lh-note{
+  font-size:9.5px;font-weight:800;letter-spacing:.03em;color:#B14A26;
+  background:rgba(255,253,248,.84);border:1px solid #EBC7B4;padding:4px 9px;border-radius:20px;white-space:nowrap;
+}
+.landing-body{position:relative;z-index:2;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:10px;padding:2px 15px 4px;overflow:hidden}
+
+/* ---------- 落地页 · 说明态 ---------- */
+.lp-hero{
+  flex:0 0 auto;display:flex;align-items:center;gap:4px;padding:11px 10px 10px 13px;
+  border-radius:15px;background:rgba(255,253,248,.92);border:1px solid #E2DACA;
+  box-shadow:0 5px 12px rgba(80,65,45,.07);
+}
+.lp-hero-txt{flex:1;min-width:0}
+.lp-kicker{margin:0;font-family:"JetBrains Mono",monospace;font-size:8px;font-weight:700;letter-spacing:.14em;color:#BF4A28}
+.lp-hero h2{margin:3px 0 0;font-size:21px;font-weight:900;letter-spacing:.05em;line-height:1.15}
+.lp-sub{margin:4px 0 0;font-size:10px;font-weight:700;color:#5A5448;letter-spacing:.02em}
+.lp-desc{margin:4px 0 0;font-size:10px;line-height:1.55;color:#7A7365}
+.lp-hero-art{flex:0 0 auto;width:96px;height:96px}
+.lp-hero-art svg{width:100%;height:100%;display:block}
+.lp-list{flex:0 0 auto;display:flex;flex-direction:column;gap:7px}
+.lp-item{
+  display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:13px;
+  background:rgba(255,253,248,.92);border:1px solid #E2DACA;box-shadow:0 4px 10px rgba(80,65,45,.05);
+}
+.lp-ic{
+  flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:#F2ECDF;border:1px solid #E5DDCC;
+  display:flex;align-items:center;justify-content:center;color:#171512;
+}
+.lp-ic svg{width:20px;height:20px}
+.lp-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.lp-txt b{font-size:12.5px;font-weight:900;letter-spacing:.02em}
+.lp-txt span{font-size:10px;line-height:1.45;color:#7A7365}
+.lp-item em{
+  flex:0 0 auto;font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.04em;color:#B14A26;
+  background:#FBE6DB;border-radius:10px;padding:3px 7px;white-space:nowrap;
+}
+.lp-legend{
+  flex:0 0 auto;padding:8px 11px;border-radius:13px;background:rgba(255,253,248,.72);
+  border:1px dashed #D8D0BE;display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;
+  font-size:9px;color:#6F6A5F;line-height:1.5;
+}
+.lp-legend .lg-h{font-size:9px;font-weight:900;color:#171512;letter-spacing:.08em}
+.lp-legend span{white-space:nowrap}
+.lp-legend span b{font-family:"JetBrains Mono",monospace;font-weight:700;color:#B14A26;margin-right:3px;font-size:8.5px}
+.lp-after{
+  flex:0 0 auto;margin-top:auto;padding:9px 11px 10px;border-radius:13px;
+  background:rgba(255,253,248,.82);border:1px solid #E2DACA;
+}
+.lp-after-h{display:block;font-size:9.5px;font-weight:900;letter-spacing:.06em;color:#171512;margin-bottom:6px}
+.lp-after-row{display:flex;flex-wrap:wrap;gap:5px}
+.lp-after-row span{
+  font-size:9px;font-weight:700;letter-spacing:.02em;color:#8A4A2C;
+  background:#FBF0E6;border:1px solid #F0D9C8;border-radius:10px;padding:4px 8px;white-space:nowrap;
+}
+
+/* ---------- 落地页 · 报告态 ---------- */
+.lp-report{
+  flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:9px;
+  padding:12px 13px 10px;border-radius:16px;overflow:hidden;
+  background:rgba(255,253,248,.94);border:1px solid #E2DACA;box-shadow:0 6px 16px rgba(80,65,45,.08);
+}
+.rp-head{display:flex;justify-content:space-between;align-items:flex-start}
+.rp-head h2{margin:2px 0 0;font-size:18px;font-weight:900;letter-spacing:.04em;line-height:1.15}
+.rp-tier{
+  flex:0 0 auto;font-size:11.5px;font-weight:900;letter-spacing:.08em;color:#FFF8F0;
+  background:linear-gradient(135deg,#F0643A,#D8461E);padding:5px 12px;border-radius:14px;white-space:nowrap;
+  box-shadow:0 4px 10px rgba(214,70,28,.25);
+}
+.rp-score-row{display:flex;align-items:center;gap:12px}
+.rp-total{flex:0 0 auto;display:flex;align-items:baseline;gap:2px}
+.rp-total b{font-family:"JetBrains Mono",monospace;font-size:54px;font-weight:800;line-height:.95;letter-spacing:-.05em;color:#171512}
+.rp-total span{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;color:#857E70}
+.rp-quip{flex:1;min-width:0}
+.rp-quip p{margin:0;font-size:12px;font-weight:800;line-height:1.4;color:#2C2822}
+.rp-best{display:inline-block;margin-top:4px;font-size:9.5px;font-weight:700;color:#857E70;letter-spacing:.02em}
+.rp-best em{font-style:normal;color:#FFF8F0;background:#E8522B;padding:2px 7px;border-radius:9px;margin-right:5px;font-weight:900;font-size:9px;letter-spacing:.06em}
+.rp-radar{flex:0 0 auto;margin:-3px 0}
+.rp-radar svg{display:block;width:100%;height:auto}
+.rp-hl{display:flex;gap:6px}
+.rp-hl span{
+  flex:1;display:flex;align-items:center;gap:5px;padding:5px 8px;border-radius:10px;
+  background:#F4EFE3;border:1px solid #E6DECD;font-size:10px;font-weight:700;color:#2C2822;white-space:nowrap;
+}
+.rp-hl i{font-style:normal;font-size:8.5px;font-weight:900;letter-spacing:.06em;color:#B14A26;background:#FBE6DB;border-radius:8px;padding:2px 5px}
+.rp-hl b{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:800;color:#171512}
+.rp-details{display:flex;flex-direction:column;gap:4px}
+.rp-row{display:flex;align-items:center;gap:6px;height:23px}
+.rp-ic{width:14px;height:14px;display:inline-flex;flex:0 0 auto;color:#171512}
+.rp-ic svg{width:14px;height:14px}
+.rp-name{flex:0 0 auto;width:56px;font-size:11px;font-weight:800;color:#2C2822;letter-spacing:.02em}
+.rp-detail{flex:1;min-width:0;font-size:9.5px;color:#7A7365;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-num{flex:0 0 auto;width:26px;text-align:right;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:800;color:#171512}
+.rp-tip{padding:10px 11px;border-radius:11px;background:#FBF0E6;border:1px solid #F0D9C8}
+.rp-tip b{display:block;font-size:9px;font-weight:900;letter-spacing:.1em;color:#B14A26;margin-bottom:2px}
+.rp-tip p{margin:0;font-size:10px;line-height:1.55;color:#4E493F}
+.rp-foot{display:flex;align-items:center;gap:6px;font-size:9px;color:#857E70;margin-top:auto;padding-top:2px;white-space:nowrap}
+.rp-foot .rchip{font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;color:#5A5448;background:#F2ECDF;border:1px solid #E5DDCC;border-radius:8px;padding:2px 6px}
+.rp-foot .rchip.now{color:#FFF8F0;background:#E8522B;border-color:#E8522B}
+
+/* ---------- 落地页底部操作条 ---------- */
+.landing-bar{
+  position:relative;z-index:2;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:5px;
+  padding:8px 20px 14px;background:linear-gradient(180deg,rgba(247,243,234,0) 0%,rgba(241,236,226,.94) 42%);
+}
+.again-btn{
+  height:46px;border:none;cursor:pointer;font-family:inherit;font-weight:900;
+  font-size:14px;letter-spacing:.14em;color:#FFF9F0;padding:0 46px;border-radius:24px;
+  background:linear-gradient(135deg,#F0643A,#E44E26 55%,#D0401A);
+  box-shadow:0 10px 20px rgba(214,70,28,.28), inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform .12s;
+}
+.again-btn:active{transform:translateY(1px)}
+.disclaimer{margin:0;font-size:9.5px;letter-spacing:.03em;color:#8A8376;text-align:center}
+
+/* ---------- 下方 3 张说明卡 ---------- */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:54px}
+.how-item{
+  padding:20px 20px 18px;border-radius:16px;
+  background:rgba(255,252,246,.045);border:1px solid rgba(255,232,214,.10);
+}
+.how-item .no{font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:800;color:#f07143;letter-spacing:.04em}
+.how-item h4{margin:10px 0 8px;font-size:15.5px;font-weight:900;letter-spacing:.04em;color:#fbf3e6}
+.how-item p{margin:0;font-size:12.5px;line-height:1.72;color:rgba(243,237,225,.64)}
+.footnote{margin:34px 0 0;text-align:center;font-size:11.5px;letter-spacing:.08em;color:rgba(243,237,225,.38)}
+@media (max-width:1040px){.phones{gap:36px}}
+@media (max-width:860px){
+  .phones{flex-direction:column;align-items:center;gap:44px}
+  .how{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="bg-glyph" aria-hidden="true">◎</div>
+
+<main class="stage">
+  <header class="hero">
+    <p class="eyebrow">抖音兴趣卡 · 高保真交互原型</p>
+    <h1>人类精度测试</h1>
+    <p class="sub">5 项直觉挑战 · 徒手画圆 / 寻找中点 / 角度直觉 / 色彩记忆 / 时间感知</p>
+  </header>
+
+  <section class="phones">
+    <!-- ================= Phone 1 · 卡面 ================= -->
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>卡面 · Feed 信息流</div>
+      <div class="device" id="cardDevice">
+        <div class="screen feed-screen">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span class="sb-right"><span>5G</span><span class="bar"></span></span>
+          </div>
+          <div class="host-head">
+            <div class="host-title"><span class="avatar">◎</span>人类精度测试</div>
+            <div class="host-more">不感兴趣</div>
+          </div>
+          <div class="hp-card" id="cardWidget" data-state="intro" role="group" aria-label="人类精度测试：5 项直觉精度挑战"></div>
+          <div class="host-foot">
+            <button class="host-btn" id="hostBtn" type="button">去测一测</button>
+          </div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <p class="phone-cap">Widget 343 × 436 · 5 项直觉挑战 · 逐项给分</p>
+    </div>
+
+    <!-- ================= Phone 2 · 落地页 ================= -->
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>落地页 · 个人精度报告</div>
+      <div class="device" id="landingDevice">
+        <div class="screen landing-screen" id="landingScreen">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span class="sb-right"><span>5G</span><span class="bar"></span></span>
+          </div>
+          <div class="landing-head">
+            <span class="lh-brand" id="lhBrand">人类精度测试</span>
+            <span class="lh-note" id="lhNote">5 项直觉挑战</span>
+          </div>
+          <div class="landing-body" id="landingBody"></div>
+          <div class="landing-bar">
+            <button class="again-btn" id="againBtn" type="button">开始挑战</button>
+            <p class="disclaimer">本测试为趣味直觉挑战，结果仅供娱乐参考，非专业测评。</p>
+          </div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <p class="phone-cap">落地页 375 × 812 · 五维雷达图 · 逐项拆解 · 再测一次</p>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="how-item">
+      <span class="no">01</span>
+      <h4>五项直觉挑战</h4>
+      <p>徒手画圆、寻找中点、角度直觉、色彩记忆、时间感知，一共 5 小关。全程只靠点击：点 8 个点、落一个位置、指一个方向、在色带上选色、卡一次时机。</p>
+    </div>
+    <div class="how-item">
+      <span class="no">02</span>
+      <h4>越准分越高</h4>
+      <p>每项按偏差折算成 0–100 分：点得越圆、落点越靠中点、方向越贴近目标角度、颜色越接近、时间越卡点，分数越高；综合分取 5 项平均，评出五档段位。</p>
+    </div>
+    <div class="how-item">
+      <span class="no">03</span>
+      <h4>个人精度报告</h4>
+      <p>5 项做完生成一张可截图的精度报告：综合分、段位、五维雷达图、逐项偏差拆解和一条训练小建议；本机记录个人纪录与近几次得分。</p>
+    </div>
+  </section>
+
+  <p class="footnote">原型演示 · 趣味直觉挑战，结果仅供娱乐参考，非专业测评 · 正式上线需接入抖音兴趣卡工程并通过平台审核</p>
+</main>
+
+<script>
+/* =========================================================
+   人类精度测试 · 原型脚本
+   卡面：开场 → 5 项挑战（每项 input → scored）→ 综合结算
+   落地页：说明态（5 项玩法 + 段位）↔ 报告态（雷达图 + 拆解 + 建议）
+   全部仅点击交互；素材全部为 CSS / 内联 SVG
+   ========================================================= */
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const mean = (arr) => arr.reduce((a, b) => a + b, 0) / arr.length;
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+const STAGE_W = 315;
+const STAGE_H = 194;
+const COLOR_SHOW_MS = 2000;
+const STORE_KEY = "human-precision-records-v1";
+const LIMB = { vx: 112, vy: 150 };
+
+const ROUNDS = [
+  { id: "circle",   name: "徒手画圆", sense: "空间感",
+    tip: "点之前先在脑子里描一圈，让 8 个点均匀分布，比刻意追求半径更有用。" },
+  { id: "midpoint", name: "寻找中点", sense: "眼力",
+    tip: "别盯着两端看，把线段当成一整块图形，目光直接落在正中间再出手。" },
+  { id: "angle",    name: "角度直觉", sense: "方向感",
+    tip: "把目标角度和 90° 比一比：比直角小多少、大多少，误差会小很多。" },
+  { id: "color",    name: "色彩记忆", sense: "色感",
+    tip: "记颜色时顺手给它起个名字（偏红 / 偏黄 / 偏青），比死记色块更牢。" },
+  { id: "time",     name: "时间感知", sense: "节奏感",
+    tip: "心里默唱一句固定节拍的歌，比数数字更稳。" }
+];
+const ROUND_DESC = {
+  circle: "绕中心点 8 个点，看它们能不能围成一个圆",
+  midpoint: "一条没有刻度的线段，点一下你心里的正中间",
+  angle: "给定角度，凭方向感点出另一条边",
+  color: "记住只显示 2 秒的颜色，再在色带上调回来",
+  time: "不看表，凭感觉按下指定的秒数"
+};
+const ANGLE_TARGETS = [35, 50, 65, 80, 100, 115, 130, 145];
+const HUE_TARGETS = Array.from({ length: 23 }, (_, i) => (i + 1) * 15);
+const TIME_TARGETS = [3, 4, 5, 6];
+
+const TIERS = [
+  { min: 92, name: "人形游标卡尺", quip: "眼睛和手，都像被校准过。" },
+  { min: 84, name: "直觉狙击手",   quip: "凭感觉，也常常正中靶心。" },
+  { min: 74, name: "手感在线",     quip: "多数项目很稳，个别靠猜。" },
+  { min: 62, name: "正常人类",     quip: "有准的时候，也有跑偏的时候。" },
+  { min: 0,  name: "手抖星人",     quip: "别急，多测几次手感会回来。" }
+];
+const COMMENTS = {
+  circle:   [[92, "手稳得像个圆规"], [82, "圆得很有章法"], [70, "差一点就完美闭环"], [55, "大致是个圆"], [0, "这圆有点自由发挥"]],
+  midpoint: [[95, "正中靶心！"], [85, "眼力很准"], [72, "就差一点点"], [55, "稍微偏了一点"], [0, "中点躲起来了"]],
+  angle:    [[95, "角度尺成精了"], [86, "方向感很在线"], [74, "八九不离十"], [58, "差了一截"], [0, "方向有点跑偏"]],
+  color:    [[95, "色感准得像取色器"], [86, "颜色记得很牢"], [74, "有一点点色差"], [58, "色差有点明显"], [0, "这颜色记岔了"]],
+  time:     [[95, "人体节拍器"], [86, "时间感很稳"], [74, "节拍在线"], [58, "时间感有点飘"], [0, "拍子没踩准"]]
+};
+
+const DEMO_RESULT = [
+  { score: 84, detail: "半径波动 4.8% · 间距偏差 16%", comment: "圆得很有章法" },
+  { score: 93, detail: "偏左 3px · 1.0%",              comment: "眼力很准" },
+  { score: 78, detail: "你点了 72.5° · 差 7.5°",        comment: "八九不离十" },
+  { score: 88, detail: "色相差 7°",                     comment: "颜色记得很牢" },
+  { score: 85, detail: "实际 5.18 秒 · 慢了 0.18 秒",    comment: "节拍在线" }
+];
+
+/* ---------- 内联图标 ---------- */
+const ICONS = {
+  logo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M12 1.8v5M12 17.2v5M1.8 12h5M17.2 12h5"/></svg>`,
+  circle: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3.4a8.6 8.6 0 1 0 7.9 5.2"/><path d="M12 8.6v6.8M8.6 12h6.8"/></svg>`,
+  midpoint: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.2 12h17.6M3.2 8v8M20.8 8v8"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/></svg>`,
+  angle: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.2h16.4M4 19.2L17.6 4.6"/><path d="M11 19.2a7.4 7.4 0 0 0-2.2-5.3"/></svg>`,
+  color: `<svg viewBox="0 0 24 24" fill="none" stroke="none"><circle cx="9" cy="9.8" r="5.1" fill="#F0B03C" opacity=".9"/><circle cx="15" cy="9.8" r="5.1" fill="#E8522B" opacity=".82"/><circle cx="12" cy="14.8" r="5.1" fill="#3F8F80" opacity=".82"/></svg>`,
+  time: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.2" r="7.4"/><path d="M12 9.4v4l2.7 1.6M9.6 3h4.8M12 3v2.6"/></svg>`
+};
+
+/* ---------- 斯皮罗图（开场主视觉） ---------- */
+function spiroPathD(R, r, d, turns, steps) {
+  const k = (R + r) / r;
+  let s = "";
+  for (let i = 0; i <= steps; i++) {
+    const t = (i / steps) * Math.PI * 2 * turns;
+    const x = (R + r) * Math.cos(t) - d * Math.cos(k * t);
+    const y = (R + r) * Math.sin(t) - d * Math.sin(k * t);
+    s += (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+  }
+  return s;
+}
+const SPIRO_D = spiroPathD(46, 10, 44, 15, 2600);
+function spiroSVG() {
+  let ticks = "";
+  for (let a = 0; a < 360; a += 5) {
+    const rad = a * Math.PI / 180;
+    const long = a % 30 === 0;
+    const r1 = long ? 104 : 108, r2 = 112;
+    ticks += `<line x1="${(Math.cos(rad) * r1).toFixed(1)}" y1="${(Math.sin(rad) * r1).toFixed(1)}" x2="${(Math.cos(rad) * r2).toFixed(1)}" y2="${(Math.sin(rad) * r2).toFixed(1)}" stroke="#171512" stroke-width="${long ? 1.1 : 0.7}" opacity=".3"/>`;
+  }
+  const plus = [[116, 116], [-116, 116], [116, -116], [-116, -116]]
+    .map(([x, y]) => `<path d="M${x - 5} ${y}h10M${x} ${y - 5}v10" stroke="#171512" stroke-width="1.2" opacity=".4"/>`).join("");
+  const deg = (x, y, txt, anchor) => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="8" font-weight="700" fill="#171512" opacity=".58" font-family="JetBrains Mono, monospace">${txt}</text>`;
+  return `<svg viewBox="-134 -134 268 268" aria-hidden="true">
+    ${ticks}${plus}
+    <path d="${SPIRO_D}" fill="none" stroke="#E8522B" stroke-width="0.82" opacity=".8"/>
+    <path d="M-7 0H7M0 -7V7" stroke="#171512" stroke-width="1.4" opacity=".82"/>
+    <circle cx="0" cy="0" r="1.8" fill="#E8522B"/>
+    ${deg(0, -118, "90°", "middle")}
+    ${deg(0, 126, "270°", "middle")}
+    ${deg(126, 2.8, "0°", "end")}
+    ${deg(-126, 2.8, "180°", "start")}
+  </svg>`;
+}
+
+/* ---------- 颜色工具 ---------- */
+function hslTriplet(h, s = 72, l = 54) {
+  h = ((h % 360) + 360) % 360; s /= 100; l /= 100;
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+  const m = l - c / 2;
+  let r = 0, g = 0, b = 0;
+  if (h < 60) [r, g, b] = [c, x, 0];
+  else if (h < 120) [r, g, b] = [x, c, 0];
+  else if (h < 180) [r, g, b] = [0, c, x];
+  else if (h < 240) [r, g, b] = [0, x, c];
+  else if (h < 300) [r, g, b] = [x, 0, c];
+  else [r, g, b] = [c, 0, x];
+  return [r + m, g + m, b + m];
+}
+function textOn(h) {
+  const [r, g, b] = hslTriplet(h);
+  const lin = (v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+  const L = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  return L > 0.42 ? "#171512" : "#FFF8F0";
+}
+const col = (h) => `hsl(${Number(h).toFixed(1)}, 72%, 54%)`;
+
+/* ---------- 评分 ---------- */
+function scoreCircle(pts) {
+  const n = pts.length;
+  if (!n) return { score: 0, detail: "还没有落点" };
+  const rs = pts.map((p) => Math.hypot(p.x, p.y));
+  const m = mean(rs);
+  if (m < 8) return { score: 0, detail: "点都挤在中心了" };
+  const sd = Math.sqrt(mean(rs.map((r) => (r - m) ** 2)));
+  const errR = sd / m;
+  const angs = pts.map((p) => { const a = Math.atan2(p.y, p.x); return a < 0 ? a + Math.PI * 2 : a; }).sort((a, b) => a - b);
+  const ideal = (Math.PI * 2) / n;
+  let errA = 0;
+  for (let i = 0; i < n; i++) {
+    const nxt = i === n - 1 ? angs[0] + Math.PI * 2 : angs[i + 1];
+    errA += Math.abs((nxt - angs[i]) - ideal) / ideal;
+  }
+  errA /= n;
+  const score = clamp(Math.round(100 - (errR * 180 + errA * 55)), 0, 100);
+  return { score, detail: `半径波动 ${(errR * 100).toFixed(1)}% · 间距偏差 ${Math.round(errA * 100)}%` };
+}
+function scoreMidpoint(clickX, cx, half) {
+  const d = Math.abs(clickX - cx);
+  const rel = d / half;
+  const score = clamp(Math.round(100 - rel * 100 * 3.1), 0, 100);
+  const dir = d < 0.5 ? "" : (clickX < cx ? "偏左" : "偏右");
+  return { score, detail: d < 0.5 ? "正中靶心 · 偏差 0px" : `${dir} ${Math.round(d)}px · ${(rel * 100).toFixed(1)}%` };
+}
+function scoreAngle(picked, target) {
+  const err = Math.abs(picked - target);
+  return { score: clamp(Math.round(100 - err * 2.1), 0, 100), detail: `你点了 ${picked.toFixed(1)}° · 差 ${err.toFixed(1)}°` };
+}
+function scoreHue(picked, target) {
+  let d = Math.abs(picked - target);
+  d = Math.min(d, 360 - d);
+  return { score: clamp(Math.round(100 - d * 1.7), 0, 100), detail: `色相差 ${Math.round(d)}°` };
+}
+function scoreTime(elapsed, target) {
+  const err = Math.abs(elapsed - target);
+  const extra = elapsed > target ? "slow" : "fast";
+  const detail = err < 0.005
+    ? `实际 ${elapsed.toFixed(2)} 秒 · 分毫不差`
+    : `实际 ${elapsed.toFixed(2)} 秒 · ${elapsed > target ? "慢" : "快"}了 ${err.toFixed(2)} 秒`;
+  return { score: clamp(Math.round(100 - err * 28), 0, 100), detail, extra };
+}
+function commentFor(id, score, extra) {
+  const row = (COMMENTS[id] || []).find(([min]) => score >= min);
+  if (!row) return "";
+  if (id === "time" && row[0] === 0) return extra === "slow" ? "慢半拍了" : "抢拍了";
+  return row[1];
+}
+function tierFor(total) {
+  return TIERS.find((t) => total >= t.min) || TIERS[TIERS.length - 1];
+}
+function tipOf(id) {
+  const r = ROUNDS.find((x) => x.id === id);
+  return r ? r.tip : "";
+}
+
+/* ---------- 本地记录 ---------- */
+function readHistory() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return { best: null, recent: [], plays: 0 };
+    const o = JSON.parse(raw);
+    const recent = Array.isArray(o.recent) ? o.recent.filter((r) => r && typeof r.total === "number").slice(-5) : [];
+    const best = typeof o.best === "number" && isFinite(o.best)
+      ? o.best
+      : (recent.length ? Math.max(...recent.map((r) => r.total)) : null);
+    const plays = Number.isFinite(o.plays) ? o.plays : recent.length;
+    return { best, recent, plays };
+  } catch (e) {
+    return { best: null, recent: [], plays: 0 };
+  }
+}
+function writeHistory(h) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(h)); } catch (e) {}
+}
+
+/* ---------- 状态 ---------- */
+const state = {
+  phase: "intro",        // intro | round | result
+  idx: 0,
+  roundPhase: "input",   // input / scored；color: show|pick|scored；time: ready|run|scored
+  scores: ROUNDS.map(() => null),
+  feedback: ROUNDS.map(() => null),
+  points: [],
+  midPick: null,
+  anglePick: null,
+  colorPick: null,
+  timeStart: 0,
+  run: {},
+  final: null,
+  demo: false
+};
+let colorTO = null, colorIV = null, warnTO = null;
+
+function clearTimers() {
+  if (colorTO) { clearTimeout(colorTO); colorTO = null; }
+  if (colorIV) { clearInterval(colorIV); colorIV = null; }
+}
+
+/* =========================================================
+   卡面渲染
+   ========================================================= */
+function topbarHTML() {
+  const step = state.phase === "intro" ? "5 项挑战" : state.phase === "round" ? `${state.idx + 1} / 5` : "REPORT";
+  return `<div class="hp-top"><span class="hp-brand">${ICONS.logo}<span>HUMAN PRECISION LAB</span></span><span class="hp-step">${step}</span></div>`;
+}
+function footHTML(note, label) {
+  return `<div class="hp-foot"><span class="hp-foot-note">${note}</span><button class="hp-link" data-act="land" type="button">${label}</button></div>`;
+}
+
+function genMidpoint() {
+  const cx = 157.5 + (Math.random() * 24 - 12);
+  const halfMax = Math.min(cx - 20, STAGE_W - 20 - cx);
+  const half = halfMax - (6 + Math.random() * 14);
+  return { cx: Math.round(cx * 10) / 10, y: 100, len: Math.round(half * 2) };
+}
+
+function circleStageHTML() {
+  const scored = state.roundPhase === "scored";
+  const pts = state.points;
+  let ticks = "";
+  for (let a = 0; a < 360; a += 5) {
+    const rad = (a * Math.PI) / 180;
+    const long = a % 30 === 0;
+    const r1 = long ? 86 : 91, r2 = 96;
+    ticks += `<line x1="${(Math.cos(rad) * r1).toFixed(1)}" y1="${(Math.sin(rad) * r1).toFixed(1)}" x2="${(Math.cos(rad) * r2).toFixed(1)}" y2="${(Math.sin(rad) * r2).toFixed(1)}" stroke="#171512" stroke-width="${long ? 1.2 : 0.8}" opacity=".32"/>`;
+  }
+  let marks = "", ideal = "";
+  if (scored && pts.length) {
+    const m = mean(pts.map((p) => Math.hypot(p.x, p.y)));
+    ideal = `<circle cx="0" cy="0" r="${m.toFixed(1)}" fill="none" stroke="#171512" stroke-width="1.1" stroke-dasharray="2.5 3.5" opacity=".5"/>`;
+  }
+  if (pts.length) {
+    const linePts = scored ? pts.concat([pts[0]]) : pts;
+    marks += `<polyline points="${linePts.map((p) => p.x.toFixed(1) + "," + p.y.toFixed(1)).join(" ")}" fill="none" stroke="#E8522B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>`;
+    marks += pts.map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.2" fill="#E8522B" stroke="#FBF8F1" stroke-width="1.2"/>`).join("");
+  }
+  return `<div class="hp-stage" data-stage="circle">
+    <div class="hp-dial" data-dial>
+      <svg viewBox="-100 -100 200 200" class="hp-svg">
+        ${ticks}
+        <path d="M-6 0H6M0 -6V6" stroke="#171512" stroke-width="1.1" opacity=".55"/>
+        <circle cx="0" cy="0" r="2" fill="#171512" opacity=".6"/>
+        ${ideal}${marks}
+      </svg>
+    </div>
+    ${scored ? "" : `<span class="hp-dcount">${pts.length}/8</span>`}
+    <span class="hp-toast"></span>
+  </div>`;
+}
+
+function midpointStageHTML() {
+  const m = state.run.midpoint || { cx: 157.5, y: 100, len: 220 };
+  const x1 = m.cx - m.len / 2, x2 = m.cx + m.len / 2, y = m.y;
+  let svg = `<svg viewBox="0 0 315 194" class="hp-svg">
+    <line x1="${x1.toFixed(1)}" y1="${y}" x2="${x2.toFixed(1)}" y2="${y}" stroke="#171512" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="${x1.toFixed(1)}" y1="${y - 12}" x2="${x1.toFixed(1)}" y2="${y + 12}" stroke="#171512" stroke-width="3" stroke-linecap="round"/>
+    <line x1="${x2.toFixed(1)}" y1="${y - 12}" x2="${x2.toFixed(1)}" y2="${y + 12}" stroke="#171512" stroke-width="3" stroke-linecap="round"/>`;
+  if (state.roundPhase === "scored") {
+    svg += `<line x1="${m.cx}" y1="${y - 18}" x2="${m.cx}" y2="${y + 18}" stroke="#171512" stroke-width="1.4" stroke-dasharray="3 3" opacity=".75"/>
+      <text x="${m.cx}" y="${y + 33}" text-anchor="middle" font-size="9" font-weight="700" fill="#171512" opacity=".62">真正的中点</text>
+      <line x1="${state.midPick}" y1="${y - 30}" x2="${state.midPick}" y2="${y + 30}" stroke="#E8522B" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="${state.midPick}" cy="${y - 30}" r="4.2" fill="#E8522B"/>`;
+  }
+  svg += `</svg>`;
+  return `<div class="hp-stage" data-stage="midpoint">${svg}<span class="hp-toast"></span></div>`;
+}
+
+function rayLen(deg) {
+  const rad = (deg * Math.PI) / 180;
+  const dx = Math.cos(rad), dy = -Math.sin(rad);
+  let len = 128;
+  if (dx < -0.01) len = Math.min(len, (LIMB.vx - 12) / Math.abs(dx));
+  if (dx > 0.01) len = Math.min(len, (303 - LIMB.vx) / dx);
+  if (dy < -0.01) len = Math.min(len, (LIMB.vy - 10) / Math.abs(dy));
+  return len;
+}
+function arcPath(r, deg) {
+  const rad = (deg * Math.PI) / 180;
+  return `M ${LIMB.vx + r} ${LIMB.vy} A ${r} ${r} 0 0 0 ${(LIMB.vx + r * Math.cos(rad)).toFixed(1)} ${(LIMB.vy - r * Math.sin(rad)).toFixed(1)}`;
+}
+function angleStageHTML() {
+  const { vx, vy } = LIMB;
+  const target = state.run.angle ? state.run.angle.target : 65;
+  const scored = state.roundPhase === "scored";
+  let ticks = "";
+  for (let d = 0; d <= 180; d += 10) {
+    const rad = (d * Math.PI) / 180;
+    const long = d % 30 === 0;
+    const r1 = long ? 50 : 54, r2 = 59;
+    ticks += `<line x1="${(vx + Math.cos(rad) * r1).toFixed(1)}" y1="${(vy - Math.sin(rad) * r1).toFixed(1)}" x2="${(vx + Math.cos(rad) * r2).toFixed(1)}" y2="${(vy - Math.sin(rad) * r2).toFixed(1)}" stroke="#171512" stroke-width="${long ? 1 : 0.7}" opacity=".28"/>`;
+  }
+  let svg = `<svg viewBox="0 0 315 194" class="hp-svg">${ticks}
+    <line x1="${vx}" y1="${vy}" x2="302" y2="${vy}" stroke="#E8522B" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="${vx}" cy="${vy}" r="3.4" fill="#171512"/>`;
+  if (scored) {
+    const picked = state.anglePick;
+    const tr = (target * Math.PI) / 180, pr = (picked * Math.PI) / 180;
+    const tLen = rayLen(target), pLen = rayLen(picked);
+    svg += `<line x1="${vx}" y1="${vy}" x2="${(vx + Math.cos(tr) * tLen).toFixed(1)}" y2="${(vy - Math.sin(tr) * tLen).toFixed(1)}" stroke="#171512" stroke-width="1.8" stroke-dasharray="5 4" opacity=".7"/>
+      <line x1="${vx}" y1="${vy}" x2="${(vx + Math.cos(pr) * pLen).toFixed(1)}" y2="${(vy - Math.sin(pr) * pLen).toFixed(1)}" stroke="#E8522B" stroke-width="2.4" stroke-linecap="round"/>`;
+    if (target > 1) svg += `<path d="${arcPath(40, target)}" fill="none" stroke="#171512" stroke-width="1.3" stroke-dasharray="3 3" opacity=".65"/>`;
+    if (picked > 1) svg += `<path d="${arcPath(46, picked)}" fill="none" stroke="#E8522B" stroke-width="1.8"/>`;
+  }
+  svg += `</svg>`;
+  return `<div class="hp-stage" data-stage="angle">${svg}
+    <span class="hp-angle-target">目标 <b>${target}°</b></span><span class="hp-toast"></span></div>`;
+}
+
+function colorStageHTML() {
+  const hue = state.run.color ? state.run.color.targetHue : 30;
+  const rp = state.roundPhase;
+  if (rp === "show") {
+    return `<div class="hp-stage" data-stage="color">
+      <div class="hp-swatch" style="background:${col(hue)};color:${textOn(hue)}">
+        <span class="hp-swatch-tag">COLOR MEMORY</span>
+        <span class="hp-swatch-count" id="hpCount">${(COLOR_SHOW_MS / 1000).toFixed(1)}s</span>
+      </div><span class="hp-toast"></span></div>`;
+  }
+  if (rp === "pick") {
+    const p = state.colorPick;
+    const pct = p === null ? 0 : (p / 360) * 100;
+    return `<div class="hp-stage hp-color" data-stage="color">
+      <div class="hp-pick">
+        <div class="hp-prev" style="background:${p === null ? "#E4DECF" : col(p)}"></div>
+        <div class="hp-pick-txt"><b>${p === null ? "在色带上点一下" : "接近了吗？"}</b><span>${p === null ? "调出刚才看到的颜色" : "不满意可以再点一次"}</span></div>
+      </div>
+      <div class="hp-hue" data-hue>
+        ${p !== null ? `<span class="hp-hue-mark" style="left:${pct.toFixed(2)}%"></span>` : ""}
+      </div><span class="hp-toast"></span></div>`;
+  }
+  const p = state.colorPick;
+  return `<div class="hp-stage hp-color" data-stage="color">
+    <div class="hp-cpair">
+      <div class="hp-csw"><div style="background:${col(hue)}"></div><span>刚才的颜色</span></div>
+      <div class="hp-csw"><div style="background:${col(p)}"></div><span>你调的颜色</span></div>
+    </div><span class="hp-toast"></span></div>`;
+}
+
+function timeStageHTML() {
+  const target = state.run.time ? state.run.time.target : 5;
+  const rp = state.roundPhase;
+  if (rp === "ready") {
+    return `<div class="hp-stage" data-stage="time">
+      <div class="hp-time-ready">
+        <span class="hp-timer-ic">${ICONS.time}</span>
+        <div class="hp-time-big">${target.toFixed(2)}<i>秒</i></div>
+        <p>凭感觉，在正好 ${target.toFixed(2)} 秒时点击</p>
+      </div><span class="hp-toast"></span></div>`;
+  }
+  if (rp === "run") {
+    return `<div class="hp-stage" data-stage="time">
+      <div class="hp-time-run">
+        <div class="hp-pulse"><i></i><i></i><i></i><span></span></div>
+        <p>跟着感觉走 · 别看表</p>
+      </div><span class="hp-toast"></span></div>`;
+  }
+  const fb = state.feedback[state.idx] || { detail: "" };
+  const m = /实际 ([\d.]+) 秒/.exec(fb.detail);
+  const actual = m ? m[1] : "--";
+  const tail = fb.detail.replace(/^实际 [\d.]+ 秒 · /, "");
+  return `<div class="hp-stage" data-stage="time">
+    <div class="hp-time-scored">
+      <div class="hp-time-big">${actual}<i>秒</i></div>
+      <p>目标 ${target.toFixed(2)} 秒 · ${tail}</p>
+    </div><span class="hp-toast"></span></div>`;
+}
+
+function instrFor(R) {
+  const id = R.id, rp = state.roundPhase;
+  if (id === "circle") return { main: "绕中心点 8 个点，围成一个圆", sub: rp === "scored" ? "虚线是完美圆，橙线是你点的" : "按同一方向依次点 · 点满 8 个自动结算" };
+  if (id === "midpoint") return { main: rp === "scored" ? "看看你离中点有多远" : "点一下，你认为是线段中点的位置", sub: rp === "scored" ? "虚线是真正的中点" : "线段没有刻度，全凭眼力" };
+  if (id === "angle") {
+    const t = state.run.angle ? state.run.angle.target : 65;
+    return { main: rp === "scored" ? "虚线是目标角度，橙线是你点的" : `以橘色线为基准，点出 ${t}° 的方向`, sub: rp === "scored" ? `目标 ${t}° · 从橘线逆时针往上量` : "点在基准线上方，从橘线逆时针往上数" };
+  }
+  if (id === "color") {
+    if (rp === "show") return { main: "记住这个颜色，2 秒后消失", sub: "记牢它，等会儿在色带上调回来" };
+    if (rp === "pick") return { main: "在色带上点一下，调出刚才的颜色", sub: "选好后点下面的「确认颜色」" };
+    return { main: "看看你俩像不像", sub: "左：刚才的颜色 · 右：你调的颜色" };
+  }
+  const t = state.run.time ? state.run.time.target : 5;
+  if (rp === "ready") return { main: `凭感觉，在正好 ${t.toFixed(2)} 秒时点击`, sub: "不要看表、不要数数，跟着感觉走" };
+  if (rp === "run") return { main: "就是现在——凭感觉点下面的按钮", sub: "别看表，相信你的直觉" };
+  return { main: "时间到，看看差了多少", sub: "越接近目标时间，分数越高" };
+}
+
+function hintFor(R) {
+  const rp = state.roundPhase;
+  if (R.id === "circle") return `已点 ${state.points.length} / 8 点` + (state.points.length ? " · 点错了可以撤销" : "");
+  if (R.id === "midpoint") return "在上方线段区域点一下";
+  if (R.id === "angle") return "橙线 = 你点出的方向";
+  if (R.id === "color") return rp === "show" ? "倒计时结束颜色会自动隐藏" : "在色带上点一下选颜色";
+  if (R.id === "time") return rp === "ready" ? "准备好后点下面的「开始计时」" : "凭感觉，觉得到点了就点下面";
+  return "";
+}
+
+function primaryButtonHTML() {
+  const R = ROUNDS[state.idx], rp = state.roundPhase;
+  if (rp === "scored") {
+    const label = state.idx === ROUNDS.length - 1 ? "生成精度报告 →" : "下一项 →";
+    return `<button class="hp-btn primary" data-act="next" type="button">${label}</button>`;
+  }
+  if (R.id === "circle") {
+    const dis = state.points.length ? "" : " disabled";
+    return `<button class="hp-btn ghost" data-act="undo" type="button"${dis}>撤销上一点</button>`;
+  }
+  if (R.id === "midpoint" || R.id === "angle") {
+    return `<button class="hp-btn ghost" type="button" disabled>点上方区域作答</button>`;
+  }
+  if (R.id === "color") {
+    if (rp === "show") return `<button class="hp-btn ghost" type="button" disabled>记住这个颜色…</button>`;
+    const dis = state.colorPick === null ? " disabled" : "";
+    return `<button class="hp-btn primary" data-act="color-confirm" type="button"${dis}>确认颜色</button>`;
+  }
+  if (R.id === "time") {
+    if (rp === "ready") return `<button class="hp-btn primary" data-act="time-start" type="button">开始计时</button>`;
+    if (rp === "run") return `<button class="hp-btn primary" data-act="time-hit" type="button">就是现在！</button>`;
+  }
+  return "";
+}
+
+function roundBodyHTML() {
+  const R = ROUNDS[state.idx], scored = state.roundPhase === "scored";
+  const ins = instrFor(R);
+  const stage = { circle: circleStageHTML, midpoint: midpointStageHTML, angle: angleStageHTML, color: colorStageHTML, time: timeStageHTML }[R.id]();
+  const fb = scored && state.feedback[state.idx]
+    ? `<div class="hp-fb scored"><div class="hp-fb-l"><span class="hp-fb-comment">${state.feedback[state.idx].comment}</span><span class="hp-fb-detail">${state.feedback[state.idx].detail}</span></div><span class="hp-fb-score"><b>${state.feedback[state.idx].score}</b> 分</span></div>`
+    : `<div class="hp-fb"><span class="hp-fb-hint">${hintFor(R)}</span></div>`;
+  return `<div class="hp-body"><div class="hp-round">
+    <div class="hp-rhead">
+      <div class="hp-rname"><span class="ic">${ICONS[R.id]}</span><b>${R.name}</b></div>
+      <div class="hp-dots">${ROUNDS.map((_, i) => `<i class="${state.scores[i] !== null ? "done" : ""}${i === state.idx ? " cur" : ""}"></i>`).join("")}</div>
+    </div>
+    <div class="hp-instr"><p class="main">${ins.main}</p><p class="sub">${ins.sub}</p></div>
+    ${stage}${fb}${primaryButtonHTML()}
+  </div></div>`;
+}
+
+function resultHTML() {
+  const f = state.final;
+  const same = f.hand.id === f.practice.id;
+  const hl = same
+    ? `<span>五项均衡</span><span class="sep">·</span><span>全部 <b>${f.hand.score}</b> 分</span>`
+    : `<span>拿手 <b>${f.hand.name} ${f.hand.score}</b></span><span class="sep">·</span><span>待练 <b>${f.practice.name} ${f.practice.score}</b></span>`;
+  return `<div class="hp-body"><div class="hp-res">
+    <div class="hp-res-label">综合精度分 · PRECISION SCORE</div>
+    <div class="hp-res-total"><b>${f.total}</b><span>/100</span>${f.isBest ? `<em>新纪录！</em>` : `<em style="background:#171512">个人纪录 ${f.best}</em>`}</div>
+    <div class="hp-res-tier"><span class="hp-tier-pill">${f.tier.name}</span><span class="hp-quip">${f.tier.quip}</span></div>
+    <div class="hp-res-list">${f.items.map((it) => `<div class="hp-res-row"><span class="hp-res-ic">${ICONS[it.id]}</span><span class="hp-res-name">${it.name}</span><span class="hp-res-bar"><i style="width:${clamp(it.score, 0, 100)}%"></i></span><b class="hp-res-num">${it.score}</b></div>`).join("")}</div>
+    <div class="hp-res-hl">${hl}</div>
+    <div class="hp-res-actions">
+      <button class="hp-btn ghost" data-act="again" type="button">再测一次</button>
+      <button class="hp-btn primary" data-act="land" type="button">查看报告 →</button>
+    </div>
+  </div></div>`;
+}
+
+function renderCard() {
+  const w = $("cardWidget");
+  let html = topbarHTML();
+  if (state.phase === "intro") {
+    html += `<div class="hp-body"><div class="hp-intro">
+      <div class="hp-title"><h1>人类精度测试</h1><p>你的直觉，到底有多准？</p></div>
+      <div class="hp-hero">${spiroSVG()}</div>
+      <div class="hp-five">${ROUNDS.map((r) => `<div class="hp-five-i"><span class="ic">${ICONS[r.id]}</span><b>${r.name}</b></div>`).join("")}</div>
+      <button class="hp-btn primary" data-act="start" type="button">开始挑战 <span aria-hidden="true">→</span></button>
+    </div></div>` + footHTML("5 项挑战 · 约 1 分钟", "玩法说明 →");
+  } else if (state.phase === "round") {
+    html += roundBodyHTML() + footHTML(`${ROUNDS[state.idx].name} · 第 ${state.idx + 1} 项`, "查看说明 →");
+  } else {
+    html += resultHTML();
+  }
+  w.innerHTML = html;
+  w.dataset.state = state.phase;
+  if (state.phase === "round" && ROUNDS[state.idx].id === "color" && state.roundPhase === "show" && !state.demo) armColorShow();
+}
+
+/* =========================================================
+   落地页渲染
+   ========================================================= */
+function radarSVG(items) {
+  const W = 315, H = 178, cx = 157.5, cy = 92, R = 62;
+  const angs = items.map((_, i) => -Math.PI / 2 + (i * 2 * Math.PI) / 5);
+  const pt = (i, r) => [cx + r * Math.cos(angs[i]), cy + r * Math.sin(angs[i])];
+  const poly = (rFn) => items.map((_, i) => pt(i, rFn(i)).map((n) => n.toFixed(1)).join(",")).join(" ");
+  let grid = "";
+  [0.25, 0.5, 0.75, 1].forEach((k) => {
+    grid += `<polygon points="${poly(() => R * k)}" fill="none" stroke="#DCD4C4" stroke-width="${k === 1 ? 1.1 : 0.8}"/>`;
+  });
+  items.forEach((_, i) => {
+    const [x, y] = pt(i, R);
+    grid += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#DCD4C4" stroke-width="0.8"/>`;
+  });
+  const valR = (it) => Math.max(0.05, it.score / 100) * R;
+  const vp = items.map((it, i) => pt(i, valR(it)).map((n) => n.toFixed(1)).join(",")).join(" ");
+  let dots = "";
+  items.forEach((it, i) => {
+    const [x, y] = pt(i, valR(it));
+    dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="#FFFDF8" stroke="#E8522B" stroke-width="2"/>`;
+  });
+  let labels = "";
+  items.forEach((it, i) => {
+    const [lx, ly] = pt(i, R + 18);
+    const anchor = Math.abs(lx - cx) < 6 ? "middle" : (lx > cx ? "start" : "end");
+    const dy = ly < cy - R ? -1 : (ly > cy + R ? 7 : 3.2);
+    labels += `<text x="${lx.toFixed(1)}" y="${(ly + dy).toFixed(1)}" text-anchor="${anchor}" font-size="10.5" font-weight="700" fill="#3B372F">${it.name}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${grid}<polygon points="${vp}" fill="rgba(232,82,43,.16)" stroke="#E8522B" stroke-width="2" stroke-linejoin="round"/>${dots}${labels}</svg>`;
+}
+
+function emptyHTML() {
+  return `<section class="lp-hero">
+    <div class="lp-hero-txt">
+      <p class="lp-kicker">HUMAN PRECISION LAB</p>
+      <h2>精度报告</h2>
+      <p class="lp-sub">5 项直觉挑战 · 约 1 分钟 · 只靠点击</p>
+      <p class="lp-desc">做完 5 项小挑战，这里会生成你的专属精度报告：综合分、段位、五维雷达图和逐项拆解。</p>
+    </div>
+    <div class="lp-hero-art">${spiroSVG()}</div>
+  </section>
+  <section class="lp-list">${ROUNDS.map((r) => `<div class="lp-item"><span class="lp-ic">${ICONS[r.id]}</span><div class="lp-txt"><b>${r.name}</b><span>${ROUND_DESC[r.id]}</span></div><em>${r.sense}</em></div>`).join("")}</section>
+  <section class="lp-legend">
+    <b class="lg-h">段位</b>
+    ${TIERS.map((t) => `<span><b>${t.min === 0 ? "<62" : "≥" + t.min}</b>${t.name}</span>`).join("")}
+  </section>
+  <section class="lp-after">
+    <b class="lp-after-h">完成后你会得到</b>
+    <div class="lp-after-row"><span>综合分 + 段位</span><span>五维雷达图</span><span>逐项偏差拆解</span><span>一条训练建议</span></div>
+  </section>`;
+}
+
+function reportHTML(f) {
+  const same = f.hand.id === f.practice.id;
+  const hl = same
+    ? `<span><i>均衡</i>五项都是 ${f.hand.score} 分</span>`
+    : `<span><i>拿手</i>${f.hand.name}<b>${f.hand.score}</b></span><span><i>待练</i>${f.practice.name}<b>${f.practice.score}</b></span>`;
+  const chips = f.recentTotals.map((n, i) => `<span class="rchip${i === f.recentTotals.length - 1 ? " now" : ""}">${n}</span>`).join("");
+  const foot = f.recentTotals.length > 1
+    ? `<span>近 ${f.recentTotals.length} 次</span>${chips}`
+    : `<span>首次报告 · 记录只保存在本机</span>`;
+  return `<div class="lp-report">
+    <div class="rp-head"><div><p class="lp-kicker">PRECISION REPORT</p><h2>我的精度报告</h2></div><span class="rp-tier">${f.tier.name}</span></div>
+    <div class="rp-score-row">
+      <div class="rp-total"><b>${f.total}</b><span>/100</span></div>
+      <div class="rp-quip"><p>${f.tier.quip}</p><span class="rp-best">${f.isBest ? "<em>新纪录！</em>" : ""}个人纪录 ${f.best} 分 · 已测 ${f.runs} 次</span></div>
+    </div>
+    <div class="rp-radar">${radarSVG(f.items)}</div>
+    <div class="rp-hl">${hl}</div>
+    <div class="rp-details">${f.items.map((it) => `<div class="rp-row"><span class="rp-ic">${ICONS[it.id]}</span><span class="rp-name">${it.name}</span><span class="rp-detail">${it.detail}</span><b class="rp-num">${it.score}</b></div>`).join("")}</div>
+    <div class="rp-tip"><b>想更准一点</b><p>${tipOf(f.practice.id)}</p></div>
+    <div class="rp-foot">${foot}</div>
+  </div>`;
+}
+
+function renderLanding() {
+  const body = $("landingBody");
+  const f = state.phase === "result" && state.final ? state.final : null;
+  if (f) {
+    $("lhNote").textContent = f.isBest ? `新纪录 ${f.total}` : `个人纪录 ${f.best}`;
+    $("againBtn").textContent = "再测一次";
+    body.innerHTML = reportHTML(f);
+  } else {
+    const hist = readHistory();
+    $("lhNote").textContent = hist.best === null ? "5 项直觉挑战" : `个人纪录 ${hist.best}`;
+    $("againBtn").textContent = "开始挑战";
+    body.innerHTML = emptyHTML();
+  }
+}
+
+function renderAll() { renderCard(); renderLanding(); }
+
+/* =========================================================
+   流程
+   ========================================================= */
+function prepRound(i) {
+  clearTimers();
+  state.idx = i;
+  state.points = [];
+  state.midPick = null;
+  state.anglePick = null;
+  state.colorPick = null;
+  state.timeStart = 0;
+  const id = ROUNDS[i].id;
+  if (id === "circle") { state.roundPhase = "input"; state.run.circle = {}; }
+  else if (id === "midpoint") { state.roundPhase = "input"; state.run.midpoint = genMidpoint(); }
+  else if (id === "angle") { state.roundPhase = "input"; state.run.angle = { target: pick(ANGLE_TARGETS) }; }
+  else if (id === "color") { state.roundPhase = "show"; state.run.color = { targetHue: pick(HUE_TARGETS) }; }
+  else if (id === "time") { state.roundPhase = "ready"; state.run.time = { target: pick(TIME_TARGETS) }; }
+}
+
+function startRun() {
+  clearTimers();
+  state.demo = false;
+  state.scores = ROUNDS.map(() => null);
+  state.feedback = ROUNDS.map(() => null);
+  state.final = null;
+  state.phase = "round";
+  prepRound(0);
+  renderAll();
+}
+
+function finishRound(id, r) {
+  const i = state.idx;
+  const score = clamp(Math.round(r.score), 0, 100);
+  state.scores[i] = score;
+  state.feedback[i] = { score, detail: r.detail, comment: commentFor(id, score, r.extra) };
+  state.roundPhase = "scored";
+  clearTimers();
+  renderCard();
+}
+
+function nextRound() {
+  if (!(state.phase === "round" && state.roundPhase === "scored")) return;
+  if (state.idx < ROUNDS.length - 1) {
+    prepRound(state.idx + 1);
+    renderCard();
+  } else {
+    finalize();
+  }
+}
+
+function finalize() {
+  clearTimers();
+  const items = ROUNDS.map((r, i) => ({
+    id: r.id, name: r.name, sense: r.sense,
+    score: state.scores[i] === null ? 0 : state.scores[i],
+    detail: state.feedback[i] ? state.feedback[i].detail : ""
+  }));
+  const total = Math.round(items.reduce((a, b) => a + b.score, 0) / items.length);
+  const tier = tierFor(total);
+  const sorted = items.map((_, i) => i).sort((a, b) => items[b].score - items[a].score || a - b);
+  const hand = items[sorted[0]], practice = items[sorted[sorted.length - 1]];
+  const hist = readHistory();
+  let isBest = false, best = hist.best, runs = 0, recentTotals = [];
+  if (state.demo) {
+    isBest = true; best = total; runs = 1; recentTotals = [total];
+  } else {
+    isBest = hist.best === null || total > hist.best;
+    if (isBest) best = total;
+    hist.best = best;
+    hist.recent.push({
+      total, tier: tier.name, at: Date.now(),
+      items: items.map((x) => ({ id: x.id, score: x.score, detail: x.detail }))
+    });
+    if (hist.recent.length > 5) hist.recent = hist.recent.slice(-5);
+    hist.plays = (hist.plays || hist.recent.length - 1) + 1;
+    writeHistory(hist);
+    runs = hist.plays;
+    recentTotals = hist.recent.map((r) => r.total);
+  }
+  state.final = { total, tier, items, hand, practice, isBest, best, runs, recentTotals };
+  state.phase = "result";
+  renderAll();
+}
+
+function armColorShow() {
+  clearTimers();
+  const deadline = Date.now() + COLOR_SHOW_MS;
+  colorIV = setInterval(() => {
+    const el = $("hpCount");
+    if (el) el.textContent = Math.max(0, (deadline - Date.now()) / 1000).toFixed(1) + "s";
+  }, 80);
+  colorTO = setTimeout(() => {
+    if (colorIV) { clearInterval(colorIV); colorIV = null; }
+    colorTO = null;
+    if (state.phase === "round" && ROUNDS[state.idx].id === "color" && state.roundPhase === "show") {
+      state.roundPhase = "pick";
+      renderCard();
+    }
+  }, COLOR_SHOW_MS);
+}
+
+function toast(stageEl, msg) {
+  const t = stageEl.querySelector(".hp-toast");
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.remove("show"); void t.offsetWidth; t.classList.add("show");
+  clearTimeout(warnTO);
+  warnTO = setTimeout(() => t.classList.remove("show"), 1300);
+}
+
+function goLanding() {
+  const dev = $("landingDevice");
+  dev.classList.remove("flash"); void dev.offsetWidth; dev.classList.add("flash");
+  setTimeout(() => dev.classList.remove("flash"), 950);
+}
+function flashCard() {
+  const dev = $("cardDevice");
+  dev.classList.remove("flash"); void dev.offsetWidth; dev.classList.add("flash");
+  setTimeout(() => dev.classList.remove("flash"), 950);
+}
+
+/* =========================================================
+   事件
+   ========================================================= */
+$("cardWidget").addEventListener("click", (e) => {
+  const actEl = e.target.closest("[data-act]");
+  if (actEl) {
+    if (actEl.disabled) return;
+    const act = actEl.dataset.act;
+    if (act === "start" || act === "again") { startRun(); }
+    else if (act === "land") { goLanding(); }
+    else if (act === "next") { nextRound(); }
+    else if (act === "undo") {
+      if (state.phase === "round" && ROUNDS[state.idx].id === "circle" && state.roundPhase === "input" && state.points.length) {
+        state.points.pop(); renderCard();
+      }
+    } else if (act === "color-confirm") {
+      if (state.phase === "round" && ROUNDS[state.idx].id === "color" && state.roundPhase === "pick" && state.colorPick !== null) {
+        finishRound("color", scoreHue(state.colorPick, state.run.color.targetHue));
+      }
+    } else if (act === "time-start") {
+      if (state.phase === "round" && ROUNDS[state.idx].id === "time" && state.roundPhase === "ready") {
+        state.roundPhase = "run"; state.timeStart = performance.now(); renderCard();
+      }
+    } else if (act === "time-hit") {
+      if (state.phase === "round" && ROUNDS[state.idx].id === "time" && state.roundPhase === "run") {
+        const elapsed = (performance.now() - state.timeStart) / 1000;
+        finishRound("time", scoreTime(elapsed, state.run.time.target));
+      }
+    }
+    return;
+  }
+  if (state.phase !== "round") return;
+  const R = ROUNDS[state.idx];
+  if (R.id === "circle" && state.roundPhase === "input") {
+    const dial = e.target.closest("[data-dial]");
+    if (!dial) return;
+    const rect = dial.getBoundingClientRect();
+    const s = 200 / rect.width;
+    const x = (e.clientX - (rect.left + rect.width / 2)) * s;
+    const y = (e.clientY - (rect.top + rect.height / 2)) * s;
+    if (Math.hypot(x, y) > 96) return;
+    state.points.push({ x: +x.toFixed(2), y: +y.toFixed(2) });
+    if (state.points.length >= 8) finishRound("circle", scoreCircle(state.points));
+    else renderCard();
+  } else if (R.id === "midpoint" && state.roundPhase === "input") {
+    const stage = e.target.closest(".hp-stage");
+    if (!stage) return;
+    const rect = stage.getBoundingClientRect();
+    const x = clamp(e.clientX - rect.left, 2, STAGE_W - 2);
+    state.midPick = Math.round(x);
+    finishRound("midpoint", scoreMidpoint(state.midPick, state.run.midpoint.cx, state.run.midpoint.len / 2));
+  } else if (R.id === "angle" && state.roundPhase === "input") {
+    const stage = e.target.closest(".hp-stage");
+    if (!stage) return;
+    const rect = stage.getBoundingClientRect();
+    const px = e.clientX - rect.left, py = e.clientY - rect.top;
+    if (py > LIMB.vy - 3) { toast(stage, "点在橘色基准线上方"); return; }
+    if (px < 4) { toast(stage, "点在基准线上方、偏右一点"); return; }
+    let picked = (Math.atan2(LIMB.vy - py, px - LIMB.vx) * 180) / Math.PI;
+    picked = clamp(picked, 0, 180);
+    state.anglePick = Math.round(picked * 10) / 10;
+    finishRound("angle", scoreAngle(state.anglePick, state.run.angle.target));
+  } else if (R.id === "color" && state.roundPhase === "pick") {
+    const hue = e.target.closest("[data-hue]");
+    if (!hue) return;
+    const rect = hue.getBoundingClientRect();
+    const h = clamp(((e.clientX - rect.left) / rect.width) * 360, 0, 359.9);
+    state.colorPick = Math.round(h * 10) / 10;
+    renderCard();
+  }
+});
+
+$("hostBtn").addEventListener("click", goLanding);
+$("againBtn").addEventListener("click", () => { startRun(); flashCard(); });
+
+/* =========================================================
+   演示参数：?demo=intro | round&id=circle&phase=part|scored | result
+   ========================================================= */
+function demoCirclePoints() {
+  const rs = [72, 78, 70, 76, 71, 77, 73, 75];
+  return rs.map((r, i) => {
+    const a = ((-90 + i * 45 + (i % 2 ? 3 : -2)) * Math.PI) / 180;
+    return { x: +(r * Math.cos(a)).toFixed(1), y: +(r * Math.sin(a)).toFixed(1) };
+  });
+}
+function applyDemoScore(idx, r) {
+  const id = ROUNDS[idx].id;
+  state.scores[idx] = clamp(Math.round(r.score), 0, 100);
+  state.feedback[idx] = { score: state.scores[idx], detail: r.detail, comment: commentFor(id, state.scores[idx], r.extra) };
+  state.roundPhase = "scored";
+}
+function setupDemoRound(idx, phase) {
+  clearTimers();
+  state.demo = true;
+  state.phase = "round";
+  state.scores = ROUNDS.map(() => null);
+  state.feedback = ROUNDS.map(() => null);
+  state.final = null;
+  prepRound(idx);
+  const id = ROUNDS[idx].id;
+  if (id === "circle") {
+    if (phase === "scored") { state.points = demoCirclePoints(); applyDemoScore(idx, scoreCircle(state.points)); }
+    else if (phase === "part") { state.points = demoCirclePoints().slice(0, 5); state.roundPhase = "input"; }
+  } else if (id === "midpoint") {
+    const m = { cx: 160, y: 100, len: 224 }; state.run.midpoint = m;
+    if (phase === "scored") { state.midPick = m.cx - 6; applyDemoScore(idx, scoreMidpoint(state.midPick, m.cx, m.len / 2)); }
+  } else if (id === "angle") {
+    state.run.angle = { target: 65 };
+    if (phase === "scored") { state.anglePick = 71.5; applyDemoScore(idx, scoreAngle(71.5, 65)); }
+  } else if (id === "color") {
+    state.run.color = { targetHue: 30 };
+    if (phase === "scored") { state.colorPick = 38; applyDemoScore(idx, scoreHue(38, 30)); }
+    else if (phase === "pick") { state.roundPhase = "pick"; state.colorPick = 38; }
+    else state.roundPhase = "show";
+  } else if (id === "time") {
+    state.run.time = { target: 5 };
+    if (phase === "scored") applyDemoScore(idx, scoreTime(5.54, 5));
+    else if (phase === "run") { state.roundPhase = "run"; state.timeStart = performance.now() - 1200; }
+    else state.roundPhase = "ready";
+  }
+}
+
+/* =========================================================
+   只读验收 API（仅原型）
+   ========================================================= */
+window.humanPrecision = {
+  meta: {
+    ROUNDS: ROUNDS.map((r) => ({ id: r.id, name: r.name, sense: r.sense, tip: r.tip })),
+    DESCS: ROUND_DESC, TIERS: TIERS.slice(),
+    ANGLE_TARGETS, HUE_TARGETS, TIME_TARGETS,
+    tierFor, commentFor, scoreCircle, scoreMidpoint, scoreAngle, scoreHue, scoreTime, tipOf
+  },
+  card: {
+    state() {
+      const f = state.final;
+      return {
+        phase: state.phase, idx: state.idx,
+        roundId: state.phase === "intro" ? null : ROUNDS[Math.min(state.idx, 4)].id,
+        roundPhase: state.roundPhase, scores: state.scores.slice(),
+        points: state.points.length, midPick: state.midPick, anglePick: state.anglePick, colorPick: state.colorPick,
+        final: f ? { total: f.total, tier: f.tier.name, quip: f.tier.quip, items: f.items, hand: f.hand, practice: f.practice, isBest: f.isBest, best: f.best, runs: f.runs } : null
+      };
+    },
+    round() {
+      if (state.phase !== "round") return null;
+      const id = ROUNDS[state.idx].id;
+      const r = state.run[id];
+      return r ? JSON.parse(JSON.stringify(r)) : null;
+    }
+  },
+  landing: {
+    state() {
+      const f = state.phase === "result" ? state.final : null;
+      if (f) {
+        return {
+          mode: "report", total: f.total, tier: f.tier.name, quip: f.tier.quip, items: f.items,
+          hand: f.hand, practice: f.practice, isBest: f.isBest, best: f.best, runs: f.runs,
+          tip: tipOf(f.practice.id), radar: !!document.querySelector(".rp-radar svg"),
+          rows: document.querySelectorAll(".rp-row").length, button: $("againBtn").textContent,
+          note: $("lhNote").textContent
+        };
+      }
+      return {
+        mode: "empty", best: readHistory().best,
+        items: document.querySelectorAll(".lp-item").length,
+        button: $("againBtn").textContent, note: $("lhNote").textContent
+      };
+    }
+  },
+  history: readHistory,
+  startRun
+};
+
+(function init() {
+  const q = new URLSearchParams(location.search);
+  const d = q.get("demo");
+  if (d === "round") {
+    const idx = ROUNDS.findIndex((r) => r.id === (q.get("id") || "circle"));
+    if (idx >= 0) {
+      setupDemoRound(idx, q.get("phase") || "input");
+      renderAll();
+      return;
+    }
+  }
+  if (d === "result") {
+    state.demo = true;
+    DEMO_RESULT.forEach((r, i) => { state.scores[i] = r.score; state.feedback[i] = { score: r.score, detail: r.detail, comment: r.comment }; });
+    finalize();
+    return;
+  }
+  renderAll();
+})();
+</script>
+</body>
+</html>

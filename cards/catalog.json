@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-28T14:03:37.808Z",
-  "total": 14,
+  "generatedAt": "2026-12-28T20:44:36.824Z",
+  "total": 15,
   "byStatus": {
-    "prototype": 14
+    "prototype": 15
   },
   "byCategory": {
+    "test": 3,
     "game": 4,
     "life": 1,
     "study": 3,
     "fun": 2,
-    "tool": 2,
-    "test": 2
+    "tool": 2
   },
   "categories": [
     {
@@ -31,7 +31,7 @@
     {
       "id": "test",
       "name": "测评",
-      "count": 2
+      "count": 3
     },
     {
       "id": "tool",
@@ -55,6 +55,39 @@
     }
   ],
   "cards": [
+    {
+      "slug": "human-precision",
+      "name": "人类精度测试",
+      "category": "test",
+      "subcategory": "ability",
+      "tags": [
+        "直觉测试",
+        "精度挑战",
+        "手眼协调",
+        "空间感",
+        "趣味测试",
+        "能力自测"
+      ],
+      "description": "5 项纯点击直觉精度挑战：徒手画圆、寻找中点、角度直觉、色彩记忆、时间感知；逐项给分、点出偏差，结算综合分、段位、五维雷达图与训练建议。",
+      "status": "prototype",
+      "version": "0.1.0",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "prototype": "prototype/index.html",
+      "officialProject": null,
+      "douyin": {
+        "projectId": null,
+        "workId": null,
+        "url": null,
+        "publishedAt": null
+      },
+      "disclaimer": "本测试为趣味直觉挑战，结果仅供娱乐参考，非专业测评。",
+      "license": "MIT",
+      "categoryName": "测评",
+      "subcategoryName": "能力自测",
+      "preview": "preview/01-初始态.png",
+      "hasOfficial": false
+    },
     {
       "slug": "cat-house-count",
       "name": "猫屋点兵",
