@@ -39,11 +39,11 @@
 | 卡片 | 分类 | 状态 | 说明 |
 | --- | --- | --- | --- |
 | [今日运势签](cards/today-fortune-stick/) | 娱乐 `fun` / 抽签 `draw` | `prototype` | 12 支签、三档签等。卡面点击签筒摇签，落地页展示签诗、宜忌、幸运色和幸运数字，纯娱乐向 |
-| [单词四选一](cards/word-quiz/) | 学习 `study` / 语言学习 `language` | `prototype` | 10 个高频词，看英文选中文释义（A/B/C/D），即时反馈对错与例句，10 题一组结算；落地页可看完整词表、音标、例句和记忆提示 |
+| [一词一会](cards/word-quiz/) | 学习 `study` / 语言学习 `language` | `prototype` | 10 个高频词，看英文选中文释义（A/B/C/D），即时反馈对错与例句，10 题一组结算；落地页可看完整词表、音标、例句和记忆提示 |
 
 ![今日运势签预览](cards/today-fortune-stick/preview/01-初始态.png)
 
-![单词四选一预览](cards/word-quiz/preview/01-初始态.png)
+![一词一会预览](cards/word-quiz/preview/01-初始态.png)
 
 全部卡片可在画廊中查看：用浏览器打开 `site/index.html`，支持按一级分类筛选。
 
@@ -94,7 +94,7 @@ douyin-xqk/
 │  │  ├─ preview/               效果截图
 │  │  ├─ assets-src/            素材原图
 │  │  └─ official/              官方工程（待建）
-│  ├─ word-quiz/                单词四选一（结构同上）
+│  ├─ word-quiz/                一词一会（结构同上）
 ├─ templates/card-template/     新卡模板
 ├─ tools/
 │  ├─ new-card.mjs              新建卡片
@@ -278,7 +278,7 @@ node tools/publish-doctor.mjs lucky-color
 - [x] 发布教程、开发规范、分类说明、常见问题
 - [x] 发布环境检查和单卡发布清单脚本
 - [x] 第一张卡片「今日运势签」原型与预览图
-- [x] 第二张卡片「单词四选一」原型与预览图（学习 / 语言学习）
+- [x] 第二张卡片「一词一会」原型与预览图（学习 / 语言学习）
 - [ ] 完成实名后创建官方工程，补齐各卡片 `official/` 源码与封面
 - [ ] 首张卡片上线抖音并回填作品链接
 - [ ] 扩充卡片类型：游戏、测评、工具、生活、文化、互动

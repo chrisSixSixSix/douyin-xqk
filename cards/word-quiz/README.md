@@ -1,4 +1,4 @@
-# 单词四选一
+# 一词一会
 
 > 看英文，选中文释义 · 十个高频词，点一点就能记
 
@@ -31,6 +31,7 @@
 - 配色：墨蓝 `#0B1420` / `#0F1A2A` + 暖金 `#F2C879` + 青绿 `#72D6C2`（答对）+ 珊瑚红 `#F07A63`（答错）+ 米纸 `#F3E9D7` + 朱砂 `#B43B2C`。
 - 字体：英文单词用「Playfair Display」，中文用「思源宋体（Noto Serif SC）」，音标用「JetBrains Mono」，加载失败回退系统字体。
 - 卡面槽位：按 343×436 原型制作；官方工程需兼容小档 343×300、中档 370×442、大档 398×481。
+- 卡面布局：题干区占据余高并垂直居中，四个选项（高 47px）贴在 Widget 下部，对应手机屏幕中下方拇指区，方便单手点击。
 - 落地页参考尺寸：375×812。
 - 原型演示参数：在 `prototype/index.html` 后加 `?demo=1` 可固定顺序，`?demo=feedback`、`?demo=wrong`、`?demo=summary` 分别直达对应状态，用于截图和验收。
 - 素材来源：底图由 AI 生成，仅用于本卡；字体来自公开 CDN。
@@ -39,7 +40,7 @@
 
 - [ ] 实名抖音号就绪后 `interest-card-cli create --blank` 建官方工程并 `pull` 到 `official/`
 - [ ] 按 `douyin-interest-card-generate` 规范改写 `opencard/src/` 卡面 + `src/` 落地页
-- [ ] 素材 `transfer-file` 转存；配置 `feed/feed-card.json`（标题「单词」+「四选一」、Button「查看词表」、背景图 `CardBackgroundUrl` + `PrimaryColor`、`BgMusicUrl`）
+- [ ] 素材 `transfer-file` 转存；配置 `feed/feed-card.json`（标题「一词一会」、Button「查看词表」、背景图 `CardBackgroundUrl` + `PrimaryColor`、`BgMusicUrl`）
 - [ ] `push` → `verify --full` → 浏览器三图截图验收 → 审美评分
 - [ ] `cover` 生成 1080×1920 封面
 - [ ] `publish config` 补名称 / 简介 / 图标 / 搜索别名 / 搜索标签

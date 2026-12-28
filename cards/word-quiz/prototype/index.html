@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>单词四选一 · 抖音兴趣卡交互原型</title>
+<title>一词一会 · 抖音兴趣卡交互原型</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Playfair+Display:wght@600;700;800&amp;family=Noto+Serif+SC:wght@400;600;700;900&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"/>
 <style>
 /* =========================================================
-   单词四选一 · 抖音兴趣卡高保真交互原型
+   一词一会 · 抖音兴趣卡高保真交互原型
    左侧：Feed 卡面（343×436） 右侧：落地页（375×812）
    ========================================================= */
 *{box-sizing:border-box}
@@ -104,7 +104,7 @@ body{
 
 /* --- 卡面 Widget 本体 --- */
 .card-widget{
-  position:absolute;z-index:8;left:50%;top:114px;transform:translateX(-50%);
+  position:absolute;z-index:8;left:50%;top:190px;transform:translateX(-50%);
   width:343px;height:436px;border-radius:14px;overflow:hidden;
   display:flex;flex-direction:column;padding:13px 14px 11px;
   border:1px solid rgba(242,200,121,.34);
@@ -131,6 +131,7 @@ body{
 
 /* question block */
 .w-q{flex:0 0 auto;text-align:center;margin-top:7px}
+.card-widget[data-state="question"] .w-q{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center}
 .w-ask{margin:0;font-size:10.5px;letter-spacing:.28em;padding-left:.28em;color:rgba(246,228,194,.54);font-weight:600}
 .w-word{
   margin:4px 0 2px;font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:700;
@@ -146,12 +147,12 @@ body{
 .fb-q .w-word{margin:2px 0 1px}
 
 /* options */
-.w-opts{flex:0 0 auto;display:flex;flex-direction:column;gap:8px;margin-top:13px}
+.w-opts{flex:0 0 auto;display:flex;flex-direction:column;gap:8px;margin-top:auto}
 .opt{
-  display:flex;align-items:center;gap:10px;width:100%;height:43px;padding:0 11px;
-  border-radius:11px;border:1px solid rgba(244,228,196,.14);
+  display:flex;align-items:center;gap:10px;width:100%;height:47px;padding:0 12px;
+  border-radius:12px;border:1px solid rgba(244,228,196,.14);
   background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.035));
-  color:#F1E5CF;font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:.01em;
+  color:#F1E5CF;font-family:inherit;font-size:14px;font-weight:600;letter-spacing:.01em;
   cursor:pointer;text-align:left;
   transition:border-color .16s,background .16s,transform .12s,opacity .2s;
 }
@@ -159,9 +160,9 @@ body{
 .opt:not(:disabled):active{transform:scale(.985)}
 .opt:disabled{cursor:default}
 .opt-key{
-  flex:0 0 auto;width:22px;height:22px;border-radius:7px;
+  flex:0 0 auto;width:24px;height:24px;border-radius:8px;
   display:inline-flex;align-items:center;justify-content:center;
-  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px;font-weight:700;
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;font-weight:700;
   color:#F2C879;background:rgba(242,200,121,.14);box-shadow:inset 0 0 0 1px rgba(242,200,121,.18);
 }
 .opt-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -181,7 +182,7 @@ body{
 
 /* feedback */
 .w-fb{
-  flex:0 0 auto;margin-top:auto;padding:7px 10px 8px;border-radius:10px;
+  flex:0 0 auto;margin-top:8px;padding:7px 10px 8px;border-radius:10px;
   animation:riseIn .28s ease both;
 }
 .w-fb.is-ok{background:rgba(114,214,194,.1);border:1px solid rgba(114,214,194,.28)}
@@ -202,7 +203,7 @@ body{
 }
 
 /* footer */
-.w-foot{flex:0 0 auto;margin-top:auto;display:flex;justify-content:space-between;align-items:center;min-height:32px}
+.w-foot{flex:0 0 auto;margin-top:8px;display:flex;justify-content:space-between;align-items:center;min-height:32px}
 .w-fb + .w-foot{margin-top:6px}
 .w-prog{font-size:11px;letter-spacing:.04em;color:rgba(246,228,194,.56);white-space:nowrap}
 .w-prog b{color:#F2C879;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;font-weight:600}
@@ -435,7 +436,7 @@ body{
 <main class="stage">
   <header class="hero">
     <p class="eyebrow">抖音兴趣卡 · 高保真交互原型</p>
-    <h1>单词四选一</h1>
+    <h1>一词一会</h1>
     <p class="sub">看英文，选中文释义 · 十个高频词，点一点就能记</p>
   </header>
 
@@ -451,11 +452,11 @@ body{
           </div>
 
           <div class="host-head">
-            <div class="host-title"><span class="avatar">词</span>单词四选一</div>
+            <div class="host-title"><span class="avatar">词</span>一词一会</div>
             <div class="host-more">不感兴趣</div>
           </div>
 
-          <div class="card-widget" id="cardWidget" data-state="question" role="button" aria-label="单词四选一答题卡"></div>
+          <div class="card-widget" id="cardWidget" data-state="question" role="button" aria-label="一词一会答题卡"></div>
 
           <div class="host-foot">
             <button class="host-btn" id="hostBtn" type="button">查看词表</button>
@@ -476,7 +477,7 @@ body{
             <span class="sb-right"><span>5G</span><span class="bar"></span></span>
           </div>
           <div class="landing-head">
-            <span class="lh-brand">单词四选一</span>
+            <span class="lh-brand">一词一会</span>
             <span class="lh-note">今日词表 · 10 词</span>
           </div>
 
@@ -667,7 +668,7 @@ function renderCard() {
     cardWidget.dataset.state = "summary";
     cardWidget.setAttribute("aria-label", "本组完成，答对 " + s.correct + " 题");
     cardWidget.innerHTML = `
-      <div class="w-top"><span class="w-brand"><i></i>每日一词</span><span class="w-pill">本组完成</span></div>
+      <div class="w-top"><span class="w-brand"><i></i>一词一会</span><span class="w-pill">本组完成</span></div>
       <div class="w-sum">
         <p class="sum-eyebrow">本组 10 词已练完</p>
         <div class="sum-score"><b>${s.correct}</b><span>/ ${TOTAL}</span></div>
@@ -690,7 +691,7 @@ function renderCard() {
 
   const q = s.questions[s.qi];
   const w = WORDS[q.wordIndex];
-  const top = `<div class="w-top"><span class="w-brand"><i></i>每日一词</span><span class="w-pill">${s.phase === "feedback" ? "已作答" : "第 " + (s.qi + 1) + " / " + TOTAL + " 题"}</span></div>`;
+  const top = `<div class="w-top"><span class="w-brand"><i></i>一词一会</span><span class="w-pill">${s.phase === "feedback" ? "已作答" : "第 " + (s.qi + 1) + " / " + TOTAL + " 题"}</span></div>`;
 
   if (s.phase === "question") {
     cardWidget.dataset.state = "question";
