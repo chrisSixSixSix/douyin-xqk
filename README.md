@@ -43,13 +43,13 @@
 <td width="50%" align="center">
 <b>03-</b> <strong>每日一句日语</strong><br>
 <sub>学习 · 语言学习 · 听音选义</sub><br><br>
-<a href="#jp-daily-phrase"><img src="cards/jp-daily-phrase/preview/01-初始态.png" alt="每日一句日语：听日语日常用语发音，从四个中文选项里选出正确意思" width="100%"></a><br>
+<a href="#jp-daily-phrase"><img src="assets/readme/jp-daily-phrase.gif" alt="每日一句日语：听日语日常用语发音，从四个中文选项里选出正确意思" width="100%"></a><br>
 <b>听音选义 · 即时对错反馈 · 落地页今日句表</b>
 </td>
 <td width="50%" align="center">
 <b>04-</b> <strong>软糖花园</strong><br>
 <sub>游戏 · 休闲 · 可爱三消</sub><br><br>
-<a href="#gummy-garden"><img src="cards/gummy-garden/preview/01-初始态.png" alt="软糖花园：点两颗相邻软糖交换，三颗同款消除得分，12 步挑战 600 分" width="100%"></a><br>
+<a href="#gummy-garden"><img src="assets/readme/gummy-garden.gif" alt="软糖花园：点两颗相邻软糖交换，三颗同款消除得分，12 步挑战 600 分" width="100%"></a><br>
 <b>点选交换 · 连消得分 · 7×7 悠闲花园</b>
 </td>
 </tr>
@@ -137,9 +137,8 @@ node tools/publish-doctor.mjs today-fortune-stick
 
 ### Step 2：在浏览器里玩原型
 
-- 单卡原型：直接打开 [`cards/today-fortune-stick/prototype/index.html`](cards/today-fortune-stick/prototype/index.html) 或 [`cards/word-quiz/prototype/index.html`](cards/word-quiz/prototype/index.html) 或 [`cards/gummy-garden/prototype/index.html`](cards/gummy-garden/prototype/index.html)。
-- 「一词一会」支持演示参数：`?demo=1` 固定题目顺序，`?demo=feedback`、`?demo=wrong`、`?demo=summary` 直达对应状态，方便截图和验收。
-- 「软糖花园」支持演示参数：`?seed=20261228` 使用可复现随机数开局，方便复现截图和验收。
+- 单卡原型：[今日运势签](cards/today-fortune-stick/prototype/index.html)、[一词一会](cards/word-quiz/prototype/index.html)、[每日一句日语](cards/jp-daily-phrase/prototype/index.html)、[软糖花园](cards/gummy-garden/prototype/index.html)。
+- 演示参数：「一词一会」「每日一句日语」支持 `?demo=1` 固定顺序，`?demo=feedback`、`?demo=wrong`、`?demo=summary` 直达对应状态；「软糖花园」支持 `?seed=20261228` 用可复现随机数开局。方便截图和验收。
 - 原型约定：左侧卡面 343×436（含宿主标题栏与底部按钮），右侧落地页 375×812；只做点击交互，不请求外网资源。
 
 ### Step 3：挑一条路线发布
@@ -499,8 +498,8 @@ node tools/publish-doctor.mjs lucky-color
 - [x] 发布环境检查和单卡发布清单脚本
 - [x] 第一张卡片「今日运势签」原型、预览图与演示动图
 - [x] 第二张卡片「一词一会」原型、预览图与演示动图（学习 / 语言学习）
-- [x] 第三张卡片「每日一句日语」原型与预览图（学习 / 语言学习）
-- [x] 第四张卡片「软糖花园」原型与预览图（游戏 / 休闲）
+- [x] 第三张卡片「每日一句日语」原型、预览图与演示动图（学习 / 语言学习）
+- [x] 第四张卡片「软糖花园」原型、预览图与演示动图（游戏 / 休闲）
 - [ ] 🔥 完成实名后创建官方工程，补齐各卡片 `official/` 源码与封面
 - [ ] 首张卡片上线抖音并回填作品链接
 - [ ] 扩充卡片类型：测评、工具、生活、文化、互动
