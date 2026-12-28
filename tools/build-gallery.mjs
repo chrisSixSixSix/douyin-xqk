@@ -236,7 +236,7 @@ function pageHtml(catalog, cards, cats) {
     <div>
       <span class="kicker">DOUYIN INTEREST CARDS</span>
       <h1>抖音兴趣卡 · 作品集</h1>
-      <p>一个仓库收纳多张兴趣卡：每张卡都有可交互原型、效果截图、素材与制作说明，按「一级 + 二级」两级分类整理，并配一份从 0 到上线的发布教程。纯娱乐内容，仅供娱乐参考。</p>
+      <p>一个仓库干两件事：<strong style="color:#e8c479">收录各类抖音兴趣卡</strong>（两级分类 · 可交互原型 · 素材 · 制作说明），以及<strong style="color:#e8c479">让你把看中的卡发到自己的抖音</strong>（完整发布教程 + 逐条命令清单 + 体检脚本）。纯娱乐内容，仅供娱乐参考。</p>
     </div>
     <div class="stats">${stats}</div>
   </header>
