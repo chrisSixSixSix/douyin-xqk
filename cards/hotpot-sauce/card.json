@@ -1,0 +1,29 @@
+{
+  "slug": "hotpot-sauce",
+  "name": "蘸料秘籍",
+  "category": "life",
+  "subcategory": "food",
+  "tags": [
+    "火锅",
+    "蘸料",
+    "配方",
+    "美食",
+    "川渝油碟",
+    "生活"
+  ],
+  "description": "5 大火锅蘸料派系（川渝油碟 / 北方麻酱 / 干碟 / 潮汕沙茶 / 云贵酸辣）：点一个派系，勺子和配料一勺一勺落进碗里，出一份能直接抄的配方比例、一句灵魂评价和适合涮什么；落地页大字配方表支持 2 / 4 人份换算、升级版和避坑小贴士。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "口味因人而异，仅供娱乐参考。",
+  "license": "MIT"
+}

@@ -10,7 +10,7 @@
 
 ![License](https://img.shields.io/badge/License-MIT-16a34a?style=flat-square)
 ![Node](https://img.shields.io/badge/Node.js-%E2%89%A5%2022-339933?style=flat-square)
-![Cards](https://img.shields.io/badge/Cards-11-f59e0b?style=flat-square)
+![Cards](https://img.shields.io/badge/Cards-13-f59e0b?style=flat-square)
 ![Dependencies](https://img.shields.io/badge/Dependencies-0-0ea5e9?style=flat-square)
 
 ⭐ *如果它帮你发出了第一张兴趣卡，点个 Star 支持一下。*
@@ -98,6 +98,20 @@
 <sub>工具 · 随机生成 · 选茶底甜度小料配本命点单卡</sub><br><br>
 <a href="cards/milk-tea-formula/README.md"><img src="assets/readme/milk-tea-formula.gif" alt="本命奶茶：343×436 卡面选茶底 / 甜度 / 温度 / 小料，杯子随选择实时换茶汤色、小料落杯；点「生成我的本命奶茶」得到杯名、好喝指数与点评，落地页同步成一张可截图的本命点单卡与隐藏喝法" width="100%"></a><br>
 <b>选料看杯变 · 生成杯名与好喝指数 · 点单卡 + 隐藏喝法</b>
+</td>
+<td width="50%" align="center">
+<b>12-</b> <strong>蘸料秘籍</strong><br>
+<sub>生活 · 美食 · 5 大派系蘸料配方直接抄</sub><br><br>
+<a href="cards/hotpot-sauce/README.md"><img src="assets/readme/hotpot-sauce.gif" alt="蘸料秘籍：卡面一只空蘸料碗和 5 个派系按钮，点选后勺子和配料一勺一勺落进碗里，出配方比例、灵魂评价与适合涮什么；落地页大字配方表支持 2 / 4 人份换算、升级版和避坑小贴士" width="100%"></a><br>
+<b>点派系一勺勺落碗 · 配方比例直接抄 · 2 / 4 人份换算 + 升级版</b>
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<b>13-</b> <strong>打包小抄</strong><br>
+<sub>工具 · 清单规划 · 选行程领 28 件必带清单</sub><br><br>
+<a href="cards/packing-list/README.md"><img src="assets/readme/packing-list.gif" alt="打包小抄：卡面点选海边 / 雪山 / 露营 / 城市四趟行程，打包动效后得到 28 件必带清单；落地页按证件、衣物、洗护、电子、药品、其他六组勾选，实时进度与备注，切换行程各自保留勾选并可全部重置" width="100%"></a><br>
+<b>选一趟行程 · 28 件必带清单六组勾选 · 切换行程各自保留</b>
 </td>
 <td width="50%"></td>
 </tr>
