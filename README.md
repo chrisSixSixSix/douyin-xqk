@@ -8,11 +8,11 @@
 
 🃏 挑一张卡 → 🧩 在浏览器里玩原型 → 📦 生成官方工程 → 🚀 提审上线
 
-[卡片画廊](#cards) · [快速开始](#quick-start) · [卡片详情](#cards-detail) · [发布到抖音](#publish) · [分类体系](#categories) · [新建卡片](#new-card) · [路线图](#roadmap)
+[卡片画廊](#cards) · [快速开始](#quick-start) · [发布到抖音](#publish) · [分类体系](#categories) · [新建卡片](#new-card) · [路线图](#roadmap)
 
 ![License](https://img.shields.io/badge/License-MIT-16a34a?style=flat-square)
 ![Node](https://img.shields.io/badge/Node.js-%E2%89%A5%2022-339933?style=flat-square)
-![Cards](https://img.shields.io/badge/Cards-4-f59e0b?style=flat-square)
+![Cards](https://img.shields.io/badge/Cards-5-f59e0b?style=flat-square)
 ![Categories](https://img.shields.io/badge/Categories-8%20%C3%97%2039-7c3aed?style=flat-square)
 ![Dependencies](https://img.shields.io/badge/Dependencies-0-0ea5e9?style=flat-square)
 
@@ -29,28 +29,36 @@
 <td width="50%" align="center">
 <b>01-</b> <strong>今日运势签</strong><br>
 <sub>娱乐 · 抽签 · 纯娱乐向</sub><br><br>
-<a href="#today-fortune-stick"><img src="assets/readme/today-fortune-stick.gif" alt="今日运势签：点击签筒摇出今日签，落地页同步展示完整解签" width="100%"></a><br>
+<a href="cards/today-fortune-stick/README.md"><img src="assets/readme/today-fortune-stick.gif" alt="今日运势签：点击签筒摇出今日签，落地页同步展示完整解签" width="100%"></a><br>
 <b>点签筒摇签 · 12 支签 / 三档签等 · 落地页解签</b>
 </td>
 <td width="50%" align="center">
 <b>02-</b> <strong>一词一会</strong><br>
 <sub>学习 · 语言学习 · 高频词四选一</sub><br><br>
-<a href="#word-quiz"><img src="assets/readme/word-quiz.gif" alt="一词一会：看英文单词选中文释义，答错标红并带出例句，答对亮起青绿" width="100%"></a><br>
+<a href="cards/word-quiz/README.md"><img src="assets/readme/word-quiz.gif" alt="一词一会：看英文单词选中文释义，答错标红并带出例句，答对亮起青绿" width="100%"></a><br>
 <b>看词选义 · 即时对错反馈 · 落地页今日词表</b>
 </td>
 </tr>
 <tr>
 <td width="50%" align="center">
-<b>03-</b> <strong>每日一句日语</strong><br>
+<b>03-</b> <strong>一句一会</strong><br>
 <sub>学习 · 语言学习 · 听音选义</sub><br><br>
-<a href="#jp-daily-phrase"><img src="assets/readme/jp-daily-phrase.gif" alt="每日一句日语：听日语日常用语发音，从四个中文选项里选出正确意思" width="100%"></a><br>
-<b>听音选义 · 即时对错反馈 · 落地页今日句表</b>
+<a href="cards/jp-daily-phrase/README.md"><img src="assets/readme/jp-daily-phrase.gif" alt="一句一会：听日语日常用语发音，从贴着卡面底部的四个中文选项里选出正确意思，题目按入门、基础、进阶出题" width="100%"></a><br>
+<b>听音选义 · 入门到进阶 24 句 · 落地页分级句库</b>
 </td>
 <td width="50%" align="center">
 <b>04-</b> <strong>软糖花园</strong><br>
 <sub>游戏 · 休闲 · 可爱三消</sub><br><br>
-<a href="#gummy-garden"><img src="assets/readme/gummy-garden.gif" alt="软糖花园：点两颗相邻软糖交换，三颗同款消除得分，12 步挑战 600 分并评定六档软糖段位" width="100%"></a><br>
+<a href="cards/gummy-garden/README.md"><img src="assets/readme/gummy-garden.gif" alt="软糖花园：点两颗相邻软糖交换，三颗同款消除得分，12 步挑战 600 分并评定六档软糖段位" width="100%"></a><br>
 <b>点选交换 · 连消得分 · 六档软糖段位</b>
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<b>05-</b> <strong>落子无悔</strong><br>
+<sub>游戏 · 策略经营 · 五子棋人机 / 双人</sub><br><br>
+<a href="cards/gomoku/README.md"><img src="assets/readme/gomoku.gif" alt="落子无悔：卡面 11 路五子棋棋盘，人机三档难度（简单 / 较难 / 地狱）或双人同屏黑白轮流落子，落地页 15 路标准棋盘" width="100%"></a><br>
+<b>点交叉点落子 · 人机三档 / 双人同屏 · 15 路标准棋盘</b>
 </td>
 </tr>
 </table>
@@ -109,7 +117,7 @@
 
 **原型 HTML 不能直接上传。** 抖音不支持上传 HTML 或 H5 链接，官方工程内也不能使用 iframe 或 web-view。两个阶段之间用 [`docs/发布教程.md`](docs/发布教程.md) 衔接：建官方工程 → 搬入卡面与落地页 → 校验 → 截图验收 → 封面 → 填资料 → 提审。`node tools/publish-doctor.mjs <slug>` 会把每一步的现成命令打印出来。
 
-当前四张卡都停留在 **原型** 阶段，`official/` 待账号完成实名认证后创建。
+当前五张卡都停留在 **原型** 阶段，`official/` 待账号完成实名认证后创建。
 
 <a id="quick-start"></a>
 
@@ -137,8 +145,8 @@ node tools/publish-doctor.mjs today-fortune-stick
 
 ### Step 2：在浏览器里玩原型
 
-- 单卡原型：[今日运势签](cards/today-fortune-stick/prototype/index.html)、[一词一会](cards/word-quiz/prototype/index.html)、[每日一句日语](cards/jp-daily-phrase/prototype/index.html)、[软糖花园](cards/gummy-garden/prototype/index.html)。
-- 演示参数：「一词一会」「每日一句日语」支持 `?demo=1` 固定顺序，`?demo=feedback`、`?demo=wrong`、`?demo=summary` 直达对应状态；「软糖花园」支持 `?seed=20261228` 用可复现随机数开局。方便截图和验收。
+- 单卡原型：[今日运势签](cards/today-fortune-stick/prototype/index.html)、[一词一会](cards/word-quiz/prototype/index.html)、[一句一会](cards/jp-daily-phrase/prototype/index.html)、[软糖花园](cards/gummy-garden/prototype/index.html)、[落子无悔](cards/gomoku/prototype/index.html)。
+- 演示参数：「一词一会」「一句一会」支持 `?demo=1` 固定顺序，`?demo=feedback`、`?demo=wrong`、`?demo=summary` 直达对应状态；「软糖花园」支持 `?seed=20261228` 用可复现随机数开局；「落子无悔」支持 `?demo=ai`（人机对弈中局）、`?demo=duel`（双人同屏轮流落子）、`?demo=win`（五连获胜）直达对应状态。方便截图和验收。
 - 原型约定：左侧卡面 343×436（含宿主标题栏与底部按钮），右侧落地页 375×812；只做点击交互，不请求外网资源。
 
 ### Step 3：挑一条路线发布
@@ -152,134 +160,6 @@ node tools/publish-doctor.mjs today-fortune-stick
 | `npm run new -- <slug> "<中文名>" --category fun/lucky` | `node tools/new-card.mjs ...` |
 | `npm run gallery` | `node tools/build-gallery.mjs` |
 | `npm run doctor -- [slug]` | `node tools/publish-doctor.mjs [slug]` |
-
-<a id="cards-detail"></a>
-
-## 🎨 已收录卡片
-
-| 卡片 | 分类 | 状态 | 一句话玩法 |
-| --- | --- | --- | --- |
-| [今日运势签](#today-fortune-stick) | 娱乐 `fun` / 抽签 `draw` | `prototype` | 点签筒摇出今日签，落地页看签诗、宜忌、幸运色和幸运数字 |
-| [一词一会](#word-quiz) | 学习 `study` / 语言学习 `language` | `prototype` | 看英文选中文释义，即时判定对错，10 题一组结算 |
-| [每日一句日语](#jp-daily-phrase) | 学习 `study` / 语言学习 `language` | `prototype` | 听日语日常用语发音选中文意思，四选一即时判定，10 句一组结算 |
-| [软糖花园](#gummy-garden) | 游戏 `game` / 休闲 `casual` | `prototype` | 点两颗相邻软糖交换三连消除，12 步挑战 600 分，结算评定青铜到王者六档段位 |
-
-每张卡的目录结构一致：
-
-- `prototype/index.html`：高保真可交互原型，浏览器直接打开
-- `preview/`：效果截图，画廊取文件名排序第一张作为封面
-- `assets-src/`：素材原图
-- `card.json`：元数据
-- `README.md`：玩法、设计要点、待办
-- `official/`：待建，`interest-card-cli pull` 下来的官方工程
-
----
-
-<a id="today-fortune-stick"></a>
-
-### 01 · 今日运势签
-
-> 轻点签筒，摇出今天的小确幸 · 纯娱乐，图个好心情
-
-12 支签、三档签等（上上签 / 上签 / 中上签）。卡面点一下签筒就能摇签，落地页展开完整解签，纯娱乐向。
-
-- **玩法**：卡面点击签筒 → 签筒晃动、签条跳动 → 摇出今日签，展示签等、四字签题、两句签诗和宜忌速览；点「展开解签 →」进入落地页，看完整四句竖排签诗、解签、今日宜忌、幸运色与幸运数字，还能「再抽一支」。
-- **设计**：墨黑 `#1A100D` × 朱砂 `#C8482F` × 鎏金 `#D8B15A` × 宣纸 `#F6EDDB`；标题马善政毛笔楷书，正文思源宋体；卡面 343×436，落地页参考 375×812。
-- **合规**：纯娱乐口径，不宣称预测 / 占卜 / 改运；落地页带「本签文仅供娱乐参考」声明。
-- **信息**：slug `today-fortune-stick` · 版本 `0.1.0` · 标签：抽签、运势、每日一签、国风、娱乐
-
-| 初始态 | 抽签结果 |
-|:---:|:---:|
-| <a href="cards/today-fortune-stick/preview/01-初始态.png"><img src="cards/today-fortune-stick/preview/01-初始态.png" alt="今日运势签初始态：卡面签筒待摇，落地页展示第 01 签喜从天降" width="360"></a> | <a href="cards/today-fortune-stick/preview/02-抽签结果.png"><img src="cards/today-fortune-stick/preview/02-抽签结果.png" alt="今日运势签抽签结果：卡面与落地页同步展示上签顺风顺水" width="360"></a> |
-| 签筒待摇 · 落地页展示第 01 签 | 摇出上签「顺风顺水」· 两屏同步 |
-
-**文件**：[可交互原型](cards/today-fortune-stick/prototype/index.html) · [卡片说明](cards/today-fortune-stick/README.md) · [元数据](cards/today-fortune-stick/card.json) · [预览截图](cards/today-fortune-stick/preview/)
-
----
-
-<a id="word-quiz"></a>
-
-### 02 · 一词一会
-
-> 看英文，选中文释义 · 十个高频词，点一点就能记
-
-10 个高频词，看英文选中文释义（A / B / C / D 四选一），即时反馈对错与例句，10 题一组结算；落地页可看完整词表、音标、例句和记忆提示。
-
-- **玩法**：卡面给出英文单词、音标和词性，A / B / C / D 四个中文释义点一下立即判定：答对亮青绿并更新连对，答错标红并高亮正确答案、同时带出例句；点「下一题 →」继续，10 题一组自动结算（得分 / 正确率 / 最高连对 / 答错词数），可「再来一组」。
-- **落地页**：今日词表收齐本组 10 个单词，显示本组进度、正确数与连对数；点任意词条看音标、释义、例句和记忆提示，答过的词标记「已掌握 / 需复习」。
-- **设计**：墨蓝 `#0B1420` × 暖金 `#F2C879` × 青绿 `#72D6C2`（答对）× 珊瑚红 `#F07A63`（答错）× 米纸 `#F3E9D7`；英文 Playfair Display、中文思源宋体、音标 JetBrains Mono；四个选项（高 47px）贴在下部拇指区。
-- **合规**：兴趣学习 / 语言学习口径，不涉及 K12 学科培训、提分或招生；落地页带「词义为常见词典释义，仅供学习参考」声明。
-- **信息**：slug `word-quiz` · 版本 `0.1.0` · 标签：英语、单词、四选一、语言学习、每日打卡
-
-| 初始态 | 答对反馈 |
-|:---:|:---:|
-| <a href="cards/word-quiz/preview/01-初始态.png"><img src="cards/word-quiz/preview/01-初始态.png" alt="一词一会初始态：看英文单词 cautious 选中文释义，落地页展示今日词表" width="360"></a> | <a href="cards/word-quiz/preview/02-答对反馈.png"><img src="cards/word-quiz/preview/02-答对反馈.png" alt="一词一会答对反馈：选项亮起青绿，连对 1，带出例句" width="360"></a> |
-| 第 1 题 · 看英文选中文释义 | 选项亮青绿 · 连对 1 · 带出例句 |
-
-| 答错提示 | 本组完成 |
-|:---:|:---:|
-| <a href="cards/word-quiz/preview/03-答错提示.png"><img src="cards/word-quiz/preview/03-答错提示.png" alt="一词一会答错提示：错选标红，高亮正确答案 D，并带出例句" width="360"></a> | <a href="cards/word-quiz/preview/04-本组完成.png"><img src="cards/word-quiz/preview/04-本组完成.png" alt="一词一会本组完成：得分 8 / 10，正确率 80%，最高连对 ×3，答错 2 词" width="360"></a> |
-| 标红错选 · 高亮正确答案 D | 本组得分 8 / 10 · 正确率 80% |
-
-**文件**：[可交互原型](cards/word-quiz/prototype/index.html) · [卡片说明](cards/word-quiz/README.md) · [元数据](cards/word-quiz/card.json) · [预览截图](cards/word-quiz/preview/)
-
----
-
-<a id="jp-daily-phrase"></a>
-
-### 03 · 每日一句日语
-
-> 听发音，选中文意思 · 十句日常用语，听一听就会用
-
-10 句常见日语日常用语，听发音后从 A / B / C / D 四个中文意思里选出正确答案，即时反馈对错与用法场景，10 题一组结算；落地页可回听每句发音、看假名读音和罗马音。
-
-- **玩法**：卡面给出日语短句和「听发音」按钮（本地 mp3，播放时音浪条跳动），A / B / C / D 四个中文意思点一下立即判定：答对亮青绿并更新连对，答错标红并高亮正确答案、同时说明使用场景；点「下一题 →」继续（切题自动播放新一句），10 题一组自动结算（得分 / 正确率 / 最高连对 / 答错句数），可「再来一组」。
-- **落地页**：今日句表收齐本组 10 句，显示本组进度、正确数与连对数；点任意句子切到详情卡，看假名读音、罗马音、中文释义和用法提示，点红色喇叭反复听发音；答过的句子标记「已掌握 / 需复习」。
-- **设计**：靛蓝 `#07101C` × 朱红 `#D6533A` × 淡金 `#E9C98F` × 米纸 `#F3EBDC`，答对青绿 `#72D6C2`、答错珊瑚红 `#F07A63`；日文 Noto Serif JP、中文思源宋体、罗马音 JetBrains Mono；日文句子按字数分三档字号，四个选项（高 45px）贴在下部拇指区。
-- **语音**：10 段 mp3（`prototype/assets/audio/01–10.mp3`），edge-tts 微软神经网络语音 `ja-JP-NanamiNeural` 合成，每段约 1.7–2.2 秒。
-- **合规**：兴趣学习 / 语言学习口径，不涉及 K12 学科培训、提分或招生；落地页带「读音与释义为常见生活用语整理，仅供学习参考」声明。
-- **信息**：slug `jp-daily-phrase` · 版本 `0.1.0` · 标签：日语、日常口语、听音选义、四选一、语言学习
-
-| 初始态 | 答对反馈 |
-|:---:|:---:|
-| <a href="cards/jp-daily-phrase/preview/01-初始态.png"><img src="cards/jp-daily-phrase/preview/01-初始态.png" alt="每日一句日语初始态：听发音选中文意思，四个中文选项，落地页展示今日句表" width="360"></a> | <a href="cards/jp-daily-phrase/preview/02-答对反馈.png"><img src="cards/jp-daily-phrase/preview/02-答对反馈.png" alt="每日一句日语答对反馈：选项亮起青绿，连对 1，附用法提示" width="360"></a> |
-| 第 1 题 · 听发音选中文意思 | 选项亮青绿 · 连对 1 · 附用法提示 |
-
-| 答错提示 | 本组完成 |
-|:---:|:---:|
-| <a href="cards/jp-daily-phrase/preview/03-答错提示.png"><img src="cards/jp-daily-phrase/preview/03-答错提示.png" alt="每日一句日语答错提示：错选标红，高亮正确答案 D，并说明使用场景" width="360"></a> | <a href="cards/jp-daily-phrase/preview/04-本组完成.png"><img src="cards/jp-daily-phrase/preview/04-本组完成.png" alt="每日一句日语本组完成：得分 8 / 10，正确率 80%，最高连对 ×3，答错 2 句" width="360"></a> |
-| 标红错选 · 高亮正确答案 D | 本组得分 8 / 10 · 正确率 80% |
-
-**文件**：[可交互原型](cards/jp-daily-phrase/prototype/index.html) · [卡片说明](cards/jp-daily-phrase/README.md) · [元数据](cards/jp-daily-phrase/card.json) · [预览截图](cards/jp-daily-phrase/preview/)
-
----
-
-<a id="gummy-garden"></a>
-
-### 04 · 软糖花园
-
-> 点两颗相邻软糖交换，三个同款就消掉 · 12 步挑战 600 分 · 六档软糖段位
-
-可爱风三消小游戏。卡面是 6×6 软糖棋盘，点两颗相邻软糖交换，凑成三连消除；12 步内挑战 600 分，结算按得分评定青铜到王者的六档软糖段位并记录最佳成绩；落地页是 7×7 不限步数的悠闲花园和五位软糖伙伴。
-
-- **玩法**：卡面点一颗软糖、再点相邻一颗交换，横向或纵向凑成 3 个同款才消除；换不成不扣步数，软糖会晃一晃弹回去。每次有效交换扣 1 步，共 12 步，三连 60 分、四连 120 分、五连及以上 220 分，连锁消除按第 n 次 ×n 累加，600 / 1000 / 1400 分点亮 1 / 2 / 3 颗星；步数用完后结算，可「再玩一局」。
-- **段位与纪录**：青铜 0 / 白银 300 / 黄金 600 / 铂金 900 / 钻石 1200 / 王者 1500 分，每 300 分一档；结算展示段位徽章、六档段位阶梯、当前段进度条与距下一段差值，本地保存最佳成绩，刷新纪录提示「新纪录！」，跨段刷新提示「升段啦！」。
-- **落地页**：7×7 不限步数的悠闲花园，显示得分、最高连消、已消软糖；点五位花园伙伴（草莓糖糖、柠檬噗噗、薄荷凉凉、蓝莓啵啵、蜜桃软软）查看悄悄话，底部「重新开始」重置棋盘。
-- **设计**：奶油白 `#FFFBF4` × 糖霜粉 `#FF9DB9` / `#E2557F` × 薄荷绿 `#DFF3E8` × 莓果紫 `#6A3B52` × 星星黄 `#FFCE5C`；标题与品牌用站酷快乐体，数字用 Baloo 2，正文用 Noto Sans SC；5 颗软糖与园丁小兔为透明底 3D 黏土软糖风贴纸；卡面棋子 47×47、落地页棋子 45×45，棋盘位于 Widget 中下部。
-- **合规**：纯休闲计分玩法，没有押注、筹码、交易、兑换；落地页带「内容仅供娱乐参考」声明。
-- **信息**：slug `gummy-garden` · 版本 `0.1.0` · 标签：三消、休闲、可爱、软糖、小游戏
-
-| 初始态 | 选中软糖 |
-|:---:|:---:|
-| <a href="cards/gummy-garden/preview/01-初始态.png"><img src="cards/gummy-garden/preview/01-初始态.png" alt="软糖花园初始态：卡面 6×6 软糖棋盘，剩余 12 步，目标 600 分，落地页 7×7 悠闲花园" width="360"></a> | <a href="cards/gummy-garden/preview/02-选中态.png"><img src="cards/gummy-garden/preview/02-选中态.png" alt="软糖花园选中态：卡面一颗蓝莓软糖被粉色圆环选中高亮" width="360"></a> |
-| 6×6 棋盘 · 12 步挑战 600 分 | 选中高亮 · 再点相邻软糖交换 |
-
-| 消除得分 | 过关结算 |
-|:---:|:---:|
-| <a href="cards/gummy-garden/preview/03-消除得分.png"><img src="cards/gummy-garden/preview/03-消除得分.png" alt="软糖花园消除得分：三颗草莓软糖消除，飘出 +60，剩余 11 步，得分 60" width="360"></a> | <a href="cards/gummy-garden/preview/04-过关结算.png"><img src="cards/gummy-garden/preview/04-过关结算.png" alt="软糖花园过关结算：王者段位徽章、六档段位阶梯、三颗星、1620 分、最高连消 ×3 与新纪录提示，可再玩一局或去花园逛逛" width="360"></a> |
-| 三连消除 · 飘分 +60 · 剩 11 步 | 过关结算 · 王者段位 · 三星 · 1620 分 |
-
-**文件**：[可交互原型](cards/gummy-garden/prototype/index.html) · [卡片说明](cards/gummy-garden/README.md) · [元数据](cards/gummy-garden/card.json) · [预览截图](cards/gummy-garden/preview/)
 
 <a id="structure"></a>
 
@@ -298,8 +178,9 @@ douyin-xqk/
 │  │  ├─ assets-src/            素材原图
 │  │  └─ official/              官方工程（待建）
 │  ├─ word-quiz/                一词一会（结构同上）
-│  ├─ jp-daily-phrase/          每日一句日语（结构同上，另含 assets/audio/ 发音 mp3）
+│  ├─ jp-daily-phrase/          一句一会（结构同上，另含 assets/audio/ 24 段发音 mp3）
 │  ├─ gummy-garden/             软糖花园（结构同上，6×6 / 7×7 三消小游戏原型）
+│  ├─ gomoku/                   落子无悔（结构同上，11 路 / 15 路五子棋人机三档 + 双人同屏原型）
 ├─ assets/readme/               README 演示动图（卡片交互 GIF）
 ├─ templates/card-template/     新卡模板
 ├─ tools/
@@ -499,8 +380,9 @@ node tools/publish-doctor.mjs lucky-color
 - [x] 发布环境检查和单卡发布清单脚本
 - [x] 第一张卡片「今日运势签」原型、预览图与演示动图
 - [x] 第二张卡片「一词一会」原型、预览图与演示动图（学习 / 语言学习）
-- [x] 第三张卡片「每日一句日语」原型、预览图与演示动图（学习 / 语言学习）
+- [x] 第三张卡片「一句一会」原型、预览图与演示动图（学习 / 语言学习，24 句分级句库）
 - [x] 第四张卡片「软糖花园」原型、预览图与演示动图（游戏 / 休闲）
+- [x] 第五张卡片「落子无悔」原型、预览图与演示动图（游戏 / 策略经营，五子棋人机三档 + 线下双人同屏）
 - [ ] 🔥 完成实名后创建官方工程，补齐各卡片 `official/` 源码与封面
 - [ ] 首张卡片上线抖音并回填作品链接
 - [ ] 扩充卡片类型：测评、工具、生活、文化、互动
@@ -550,7 +432,7 @@ node tools/new-card.mjs <slug> "卡片中文名" --category fun/lucky
 1. 新增卡片先按 [`docs/分类说明.md`](docs/分类说明.md) 选好分类，再用 `node tools/new-card.mjs` 创建。
 2. slug 使用小写英文加连字符，中文名 1–20 字，一张卡一个目录。
 3. `node tools/build-gallery.mjs` 输出无 warning；原型只用本地资源，无外链，无控制台报错，只使用点击交互；文案按卡片类型使用参考声明（娱乐类「仅供娱乐参考」，学习类「仅供学习参考」）。
-4. 在 `preview/` 放好效果截图，在 `assets/readme/<slug>.gif` 补上演示动图，并在本 README 的卡片画廊与「已收录卡片」段落登记。
+4. 在 `preview/` 放好效果截图，在 `assets/readme/<slug>.gif` 补上演示动图，并在本 README 的卡片画廊登记。
 5. 不要提交 `.dycard/`、`.tmp/`、`node_modules/`、token、cookie 或本地配置文件，这些已写入 `.gitignore`。
 6. 修改分类时先改 `categories.json`，同步更新 `docs/分类说明.md` 总览表，再运行 `build-gallery`。已有 id 不要修改。
 
