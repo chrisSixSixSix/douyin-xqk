@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>心情天气 · 抖音兴趣卡交互原型</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700;900&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;family=Playfair+Display:wght@600;700&amp;display=swap"/>
+<style>
+/* =========================================================
+   心情天气 · 抖音兴趣卡高保真交互原型
+   左侧：Feed 卡面（343×436） 右侧：落地页（375×812）
+   玩法：选一种最像今天的天气（晴 / 多云 / 小雨 / 雷阵雨 / 起雾 / 彩虹）
+        卡面生成心情天气卡（天气插画 + 天气名 + 共情文案 + 今天可以做的小事）
+        落地页是大卡 + 3 条可勾选小行动 + 换一种天气 + 声明
+   ========================================================= */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(900px 620px at 8% -6%, rgba(255,196,122,.18), transparent 62%),
+    radial-gradient(920px 660px at 94% 4%, rgba(126,188,230,.16), transparent 60%),
+    radial-gradient(780px 700px at 50% 112%, rgba(226,151,189,.12), transparent 64%),
+    #172135;
+  color:#fff7ec;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  overflow-x:hidden;
+  padding:52px 24px 56px;
+  -webkit-font-smoothing:antialiased;
+}
+body::before,body::after{
+  content:"";position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(2px);
+}
+body::before{width:300px;height:300px;left:-120px;top:120px;background:radial-gradient(circle,rgba(255,255,255,.07),rgba(255,255,255,0) 68%)}
+body::after{width:360px;height:360px;right:-140px;top:42px;background:radial-gradient(circle,rgba(255,205,130,.10),rgba(255,205,130,0) 68%)}
+.stage{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;margin-bottom:40px}
+.eyebrow{margin:0 0 14px;font-size:12px;letter-spacing:.42em;color:#f6c79b;font-weight:700}
+.hero h1{
+  margin:0;font-family:"Noto Serif SC","Songti SC",serif;font-weight:900;
+  font-size:clamp(52px,6.4vw,80px);line-height:1.08;letter-spacing:.12em;padding-left:.12em;
+  background:linear-gradient(180deg,#FFFCF2 0%,#FFE3BC 50%,#F1B58B 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 12px 30px rgba(255,170,110,.2));
+}
+.hero .sub{margin:16px 0 0;font-size:13.5px;letter-spacing:.08em;color:rgba(255,244,232,.64)}
+
+/* ---------- Phones row ---------- */
+.phones{display:flex;justify-content:center;align-items:flex-start;gap:64px;flex-wrap:wrap}
+.phone-col{display:flex;flex-direction:column;align-items:center}
+.phone-label{display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:12.5px;letter-spacing:.16em;color:#f6c49a}
+.phone-label .dot{width:6px;height:6px;border-radius:50%;background:#ffc37a;box-shadow:0 0 12px #ffb469}
+.device{
+  position:relative;padding:10px;border-radius:50px;
+  background:linear-gradient(145deg,#394153,#20263a 55%,#0e121d);
+  box-shadow:0 40px 90px rgba(0,0,0,.58),inset 0 0 0 1px rgba(255,232,208,.14),inset 0 0 0 4px rgba(0,0,0,.48);
+}
+.screen{position:relative;width:375px;height:812px;border-radius:40px;overflow:hidden;background:#FFF6E8}
+.notch{
+  position:absolute;top:22px;left:50%;transform:translateX(-50%);
+  width:96px;height:24px;border-radius:14px;background:#101521;z-index:30;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);
+}
+.phone-cap{margin:16px 0 0;font-size:12px;letter-spacing:.05em;color:rgba(255,244,232,.45)}
+
+/* ---------- Status bar ---------- */
+.statusbar{
+  position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;
+  padding:16px 26px 0;font-size:12px;font-weight:700;letter-spacing:.02em;color:#233247;
+}
+.statusbar .sb-right{display:flex;align-items:center;gap:5px;letter-spacing:0}
+.statusbar .bar{display:inline-block;width:16px;height:9px;border-radius:2.5px;border:1px solid currentColor;position:relative;opacity:.85}
+.statusbar .bar::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:9px;background:currentColor;border-radius:1px}
+
+/* =========================================================
+   Phone 1 · Feed 卡面
+   ========================================================= */
+.feed-screen{
+  --feed-a:#FFF8E9; --feed-b:#F4EAD6; --feed-c:#E5EFF1;
+  --w-main:#6F9FC7; --w-deep:#4C789E; --w-accent:#FFD27D; --w-soft:#E8F1FA; --w-ink:#2C4358;
+  background:
+    radial-gradient(circle at 88% 19%, var(--w-accent) 0 32px, rgba(255,255,255,.26) 33px 52px, transparent 53px),
+    radial-gradient(circle at 6% 83%, rgba(255,255,255,.55) 0 78px, transparent 79px),
+    linear-gradient(158deg, var(--feed-a) 0%, var(--feed-b) 54%, var(--feed-c) 100%);
+  transition:background .35s ease;
+}
+.feed-screen::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-image:radial-gradient(rgba(45,60,85,.11) 1px, transparent 1.2px);
+  background-size:19px 19px;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.75),rgba(0,0,0,.28) 55%,rgba(0,0,0,.65));
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.75),rgba(0,0,0,.28) 55%,rgba(0,0,0,.65));
+}
+.feed-screen::after{
+  content:"";position:absolute;left:0;top:112px;z-index:1;width:104px;height:46px;border-radius:40px;
+  background:rgba(255,255,255,.38);box-shadow:52px -12px 0 -8px rgba(255,255,255,.34), 62px -2px 0 2px rgba(255,255,255,.32);
+  pointer-events:none;opacity:.75;
+}
+.host-head{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 22px 0}
+.host-title{display:flex;align-items:center;gap:9px;font-family:"Noto Serif SC",serif;font-size:17px;font-weight:900;letter-spacing:.1em;color:#223247}
+.host-title .avatar{
+  width:26px;height:26px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--w-main),var(--w-deep));
+  box-shadow:0 3px 8px rgba(40,55,80,.22);
+}
+.host-title .avatar svg{width:17px;height:15px;display:block}
+.host-more{
+  font-size:10.5px;letter-spacing:.08em;color:rgba(35,50,71,.56);
+  border:1px solid rgba(35,50,71,.16);padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.46);
+}
+
+/* --- 卡面 Widget 本体 --- */
+.card-widget{
+  --w-main:#6F9FC7; --w-deep:#4C789E; --w-accent:#FFD27D; --w-soft:#E8F1FA; --w-ink:#2C4358;
+  position:absolute;z-index:8;left:50%;top:190px;transform:translateX(-50%);
+  width:343px;height:436px;border-radius:20px;overflow:hidden;
+  display:flex;flex-direction:column;padding:11px 14px 9px;
+  border:1.5px solid rgba(255,255,255,.93);
+  background:
+    radial-gradient(120% 72% at 100% 0%, rgba(255,255,255,.72) 0%, rgba(255,255,255,0) 58%),
+    radial-gradient(90% 60% at 0% 100%, var(--w-soft) 0%, rgba(255,255,255,0) 64%),
+    linear-gradient(180deg,#FFFDF9 0%,#FFFBF3 72%, var(--w-soft) 100%);
+  box-shadow:0 24px 54px rgba(35,42,70,.26),inset 0 0 0 1px rgba(255,255,255,.65);
+  user-select:none;
+  transition:background .35s ease;
+}
+.card-widget::before{
+  content:"";position:absolute;left:24px;right:24px;top:0;height:3px;border-radius:0 0 4px 4px;
+  background:linear-gradient(90deg,transparent,var(--w-main),var(--w-accent),transparent);
+  z-index:2;
+}
+.card-widget::after{
+  content:"";position:absolute;right:0;top:0;width:124px;height:124px;border-radius:50%;
+  background:radial-gradient(circle at 78% 22%, rgba(255,255,255,.7), rgba(255,255,255,0) 66%);pointer-events:none;
+}
+.card-widget.pop{animation:cardPop .42s ease}
+
+.w-top{position:relative;z-index:2;flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;height:19px}
+.w-brand{display:flex;align-items:center;gap:6px;font-family:"Noto Serif SC",serif;font-size:14.5px;font-weight:900;letter-spacing:.06em;color:#233247}
+.w-brand .mark{
+  position:relative;display:block;width:13px;height:13px;border-radius:4px;
+  background:linear-gradient(135deg,var(--w-main),var(--w-deep));box-shadow:0 2px 5px rgba(45,65,90,.24);
+}
+.w-brand .mark::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#FFFDF8}
+.w-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:9.5px;font-weight:800;letter-spacing:.03em;color:var(--w-deep);
+  border:1px solid rgba(255,255,255,.92);border-radius:20px;padding:3px 9px;background:rgba(255,255,255,.66);
+  white-space:nowrap;
+}
+.w-foot{flex:0 0 auto;margin-top:auto;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.mw-foot{border-top:1px dashed rgba(45,65,90,.14);padding-top:5px}
+.mw-foot-hint{font-size:9.5px;letter-spacing:.02em;color:#8D97A8;white-space:nowrap}
+.w-link{
+  background:none;border:none;cursor:pointer;font-family:inherit;font-size:11px;font-weight:800;letter-spacing:.02em;
+  color:var(--w-deep);padding:6px 2px;white-space:nowrap;
+  text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(60,85,115,.28);
+  transition:filter .15s;
+}
+.w-link:hover{filter:brightness(.82)}
+
+/* ---------- 卡面 · 初始态 ---------- */
+.mw-ask{position:relative;z-index:2;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:1px}
+.mw-kicker{margin:0;font-family:"Playfair Display","Noto Sans SC",serif;font-size:8.5px;font-weight:700;letter-spacing:.13em;color:var(--w-deep);opacity:.9}
+.mw-question{margin:5px 0 0;font-family:"Noto Serif SC","Songti SC",serif;font-size:26px;line-height:1.32;font-weight:900;letter-spacing:.015em;color:#223247;text-align:center}
+.mw-question em{font-style:normal;color:var(--w-deep)}
+.mw-ask-sub{margin:5px 0 0;font-size:10px;letter-spacing:.03em;color:#7E899B}
+.mw-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:11px}
+.mw-opt{
+  display:flex;align-items:center;gap:7px;height:56px;padding:0 9px;border-radius:15px;
+  border:1.5px solid rgba(255,255,255,.95);
+  background:linear-gradient(160deg,#FFFDF9 0%, var(--o-soft,#EEF4FA) 100%);
+  box-shadow:0 4px 10px rgba(50,65,90,.09),inset 0 0 0 1px rgba(255,255,255,.55);
+  cursor:pointer;text-align:left;font-family:inherit;
+  transition:transform .12s ease,box-shadow .15s ease,border-color .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.mw-opt:hover{transform:translateY(-1px);border-color:var(--o-main);box-shadow:0 6px 13px rgba(50,65,90,.14)}
+.mw-opt:active{transform:translateY(0) scale(.98)}
+.mw-opt-ico{flex:0 0 42px;width:42px;height:36px;display:block}
+.mw-opt-ico .w-art{width:100%;height:100%}
+.mw-opt-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.mw-opt-txt b{font-family:"Noto Serif SC",serif;font-size:14.5px;font-weight:900;line-height:1.15;color:var(--o-deep,#3D4E66);letter-spacing:.02em;white-space:nowrap}
+.mw-opt-txt i{font-style:normal;font-size:9px;font-weight:600;color:#808B9D;white-space:nowrap}
+
+/* ---------- 卡面 · 结果态 ---------- */
+.mw-res{position:relative;z-index:2;flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1px 2px 0;animation:mwRise .32s ease both}
+.mw-art-box{
+  position:relative;width:146px;height:112px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.mw-art-box::before{
+  content:"";position:absolute;inset:1px 8px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%, #FFFDF8 0%, var(--w-soft) 58%, rgba(255,255,255,0) 72%);
+}
+.mw-art-box .w-art{position:relative;width:124px;height:104px;animation:mwBob 4.4s ease-in-out infinite}
+.mw-title-row{display:flex;align-items:baseline;gap:8px;margin-top:1px}
+.mw-name{margin:0;font-family:"Noto Serif SC","Songti SC",serif;font-size:32px;font-weight:900;line-height:1.15;letter-spacing:.04em;color:#223247}
+.mw-tag{font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:10px;background:rgba(255,255,255,.74);color:var(--w-deep);border:1px solid rgba(255,255,255,.92);white-space:nowrap}
+.mw-en{margin:1px 0 0;font-family:"Playfair Display",serif;font-size:8.5px;font-weight:700;letter-spacing:.24em;color:var(--w-deep);opacity:.82}
+.mw-empathy{
+  margin:6px 14px 0;min-height:40px;text-align:center;
+  font-family:"Noto Serif SC",serif;font-size:12.5px;line-height:1.6;font-weight:600;color:#3B4860;
+}
+.mw-tiny{
+  width:100%;margin:10px 2px 0;padding:7px 10px 8px;border-radius:13px;min-height:52px;
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  background:rgba(255,255,255,.66);border:1px dashed rgba(45,65,90,.2);
+}
+.mw-tiny-label{font-size:8.5px;font-weight:800;letter-spacing:.12em;color:var(--w-deep)}
+.mw-tiny-text{margin:0;font-size:10.8px;line-height:1.42;font-weight:700;color:#2F3E55}
+
+/* 天气插画 */
+.w-art{display:block;overflow:visible}
+
+/* host footer button */
+.host-foot{position:absolute;left:0;right:0;bottom:44px;z-index:6;display:flex;justify-content:center}
+.host-btn{
+  border:none;cursor:pointer;font-family:"Noto Sans SC",sans-serif;font-weight:900;
+  font-size:14.5px;letter-spacing:.14em;color:#FFF9EF;padding:12px 42px;border-radius:26px;
+  background:linear-gradient(135deg,#2B3F5A,#1C2A40);
+  box-shadow:0 10px 26px rgba(24,36,58,.36),inset 0 1px 0 rgba(255,255,255,.2);
+  transition:transform .12s;
+}
+.host-btn:active{transform:translateY(1px)}
+
+/* =========================================================
+   Phone 2 · 落地页
+   ========================================================= */
+.landing-screen{
+  --land-a:#FFF8E9; --land-b:#FFEFC9; --land-c:#FFF8EA;
+  --w-main:#6F9FC7; --w-deep:#4C789E; --w-accent:#FFD27D; --w-soft:#E8F1FA; --w-ink:#2C4358;
+  display:flex;flex-direction:column;color:#2B3A50;
+  background:linear-gradient(175deg,var(--land-a) 0%,var(--land-b) 46%,var(--land-c) 100%);
+  transition:background .35s ease;
+}
+.landing-screen::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(45,60,85,.08) 1px, transparent 1.2px);
+  background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.68),transparent 46%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.68),transparent 46%);
+}
+.landing-screen::after{
+  content:"";position:absolute;right:0;top:0;width:176px;height:176px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.6),rgba(255,255,255,0) 68%);
+}
+.landing-screen > *{position:relative;z-index:2}
+.landing-head{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:10px 18px 6px}
+.lh-brand{display:flex;align-items:center;gap:7px;font-family:"Noto Serif SC",serif;font-size:19px;font-weight:900;letter-spacing:.06em;color:#223247}
+.lh-brand .mark{position:relative;width:18px;height:18px;border-radius:6px;background:linear-gradient(135deg,var(--w-main),var(--w-deep));box-shadow:0 3px 7px rgba(45,65,90,.22)}
+.lh-brand .mark::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#FFFDF8}
+.lh-note{font-size:9.5px;font-weight:800;letter-spacing:.02em;color:var(--w-deep);background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.92);padding:4px 9px;border-radius:20px;white-space:nowrap}
+
+.landing-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:5px 15px 4px}
+
+/* 心情天气大卡（可截图） */
+.mood-card{
+  position:relative;flex:0 0 auto;border-radius:22px;padding:14px 14px 13px;
+  background:linear-gradient(160deg,rgba(255,253,248,.96) 0%,rgba(255,255,255,.84) 100%);
+  border:1.5px solid rgba(255,255,255,.96);
+  box-shadow:0 12px 26px rgba(60,70,100,.12),inset 0 0 0 1px rgba(255,255,255,.5);
+  overflow:hidden;
+}
+.mood-card::after{
+  content:"";position:absolute;right:0;bottom:0;width:124px;height:124px;border-radius:50%;
+  background:radial-gradient(circle at 78% 78%, var(--w-soft), rgba(255,255,255,0) 70%);pointer-events:none;
+}
+.mood-card.swap{animation:mwSwap .34s ease both}
+.mc-meta{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.mc-kicker{display:inline-flex;align-items:center;gap:4px;font-size:8.5px;font-weight:800;letter-spacing:.12em;color:var(--w-deep)}
+.mc-kicker::before{content:"";width:10px;height:2px;border-radius:2px;background:var(--w-main)}
+.mc-no{font-family:"Playfair Display",serif;font-size:9.5px;font-weight:700;letter-spacing:.12em;color:#8C96A6}
+.mc-main{position:relative;z-index:2;display:flex;align-items:center;gap:8px;margin-top:8px;min-height:116px}
+.mc-copy{flex:1 1 auto;min-width:0}
+.mc-name-row{display:flex;align-items:baseline;gap:7px}
+.mc-name{margin:0;font-family:"Noto Serif SC","Songti SC",serif;font-size:36px;line-height:1.06;font-weight:900;letter-spacing:.03em;color:#223247;white-space:nowrap}
+.mc-alias{font-size:9.5px;font-weight:700;color:var(--w-deep);padding:2px 7px;border-radius:10px;background:var(--w-soft);border:1px solid rgba(255,255,255,.9);white-space:nowrap}
+.mc-en{margin:3px 0 0;font-family:"Playfair Display",serif;font-size:9.5px;letter-spacing:.22em;font-weight:700;color:var(--w-deep);opacity:.86;white-space:nowrap}
+.mc-empathy{margin:5px 0 0;font-family:"Noto Serif SC",serif;font-size:12.5px;line-height:1.55;font-weight:600;color:#3B4860;min-height:39px}
+.mc-art{
+  flex:0 0 108px;width:108px;height:116px;border-radius:20px;padding:4px;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 55%,#FFFDF8 0%,var(--w-soft) 74%);
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:inset 0 1px 4px rgba(70,85,110,.06),0 5px 12px rgba(60,75,100,.08);
+}
+.mc-art .w-art{width:100%;height:100%;animation:mwBob 4.6s ease-in-out infinite}
+.mc-desc{position:relative;z-index:2;margin:8px 0 0;font-size:10.2px;line-height:1.62;color:#687489;min-height:49px}
+.mc-cheer{
+  position:relative;z-index:2;display:flex;align-items:flex-start;gap:5px;
+  margin-top:7px;padding-top:7px;border-top:1px dashed rgba(50,70,95,.15);
+  font-family:"Noto Serif SC",serif;font-size:11px;line-height:1.45;font-weight:700;color:var(--w-deep);min-height:23px;
+}
+.mc-star{color:var(--w-main);font-size:11px;line-height:1.45;flex:0 0 auto}
+
+/* 今天可以做的小事 */
+.mw-actions{
+  flex:0 0 auto;border-radius:18px;padding:11px 12px 10px;
+  background:rgba(255,253,248,.88);border:1px solid rgba(255,255,255,.94);
+  box-shadow:0 8px 20px rgba(60,70,100,.08);
+}
+.ma-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.ma-head h3{margin:0;display:flex;align-items:center;gap:5px;font-family:"Noto Serif SC",serif;font-size:13px;font-weight:900;letter-spacing:.03em;color:#223247}
+.ma-head h3::before{content:"";width:3px;height:12px;border-radius:2px;background:var(--w-main)}
+.ma-progress{font-family:"Playfair Display","Noto Sans SC",serif;font-size:10px;font-weight:700;color:var(--w-deep);background:var(--w-soft);border:1px solid rgba(255,255,255,.9);padding:2px 8px;border-radius:12px;letter-spacing:.04em;white-space:nowrap}
+.ma-list{display:flex;flex-direction:column;gap:6px}
+.act-row{
+  width:100%;min-height:48px;display:flex;align-items:center;gap:9px;padding:6px 10px;
+  border-radius:12px;border:1.5px solid #EEE8DD;background:#FFFDF8;cursor:pointer;text-align:left;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;font-weight:600;line-height:1.4;color:#334057;
+  transition:background .18s ease,border-color .18s ease,color .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.act-row:hover{border-color:var(--w-main)}
+.act-row:active{transform:scale(.992)}
+.act-row .box{
+  flex:0 0 auto;position:relative;width:22px;height:22px;border-radius:50%;
+  border:2px solid #D6DDE7;background:#FFF;transition:background .18s ease,border-color .18s ease;
+}
+.act-row .box::after{
+  content:"";position:absolute;left:6px;top:3px;width:6px;height:10px;
+  border-right:2px solid #FFF;border-bottom:2px solid #FFF;
+  transform:rotate(45deg) scale(0);transition:transform .16s ease;
+}
+.act-row .act-txt{flex:1 1 auto;min-width:0}
+.act-row .act-no{flex:0 0 auto;font-family:"Playfair Display",serif;font-size:11px;font-weight:700;font-style:italic;color:#B0B8C4}
+.act-row.checked{background:var(--w-soft);border-color:var(--w-main)}
+.act-row.checked .box{background:var(--w-main);border-color:var(--w-main)}
+.act-row.checked .box::after{transform:rotate(45deg) scale(1)}
+.act-row.checked .act-txt{color:var(--w-ink);font-weight:700}
+.act-row.checked .act-no{color:var(--w-deep)}
+.act-row.checkPop{animation:checkPop .28s ease}
+.ma-note{margin:6px 1px 0;font-size:9.5px;line-height:1.4;color:#8791A2}
+
+/* 底部操作栏 */
+.landing-bar{
+  flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 20px 13px;
+  background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.34) 46%);
+}
+.cycle-btn{
+  border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:46px;padding:0 32px;border-radius:26px;
+  font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:900;letter-spacing:.12em;color:#FFFDF7;
+  background:linear-gradient(135deg,var(--w-main),var(--w-deep));
+  box-shadow:0 10px 20px rgba(45,60,90,.22),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .12s,filter .15s;
+}
+.cycle-btn:hover{filter:brightness(1.04)}
+.cycle-btn:active{transform:translateY(1px)}
+.cycle-btn svg{width:15px;height:15px;display:block}
+.disclaimer{margin:0;font-size:9px;letter-spacing:.02em;color:#7F8A9C;text-align:center;line-height:1.4}
+
+.device.flash{animation:flashRing 1.1s ease}
+@keyframes flashRing{
+  0%{box-shadow:0 0 0 0 rgba(255,190,120,.78),0 40px 90px rgba(0,0,0,.58)}
+  100%{box-shadow:0 0 0 24px rgba(255,190,120,0),0 40px 90px rgba(0,0,0,.58)}
+}
+
+/* ---------- How-to strip ---------- */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1080px;margin:50px auto 0}
+.how-item{border:1px solid rgba(255,220,180,.16);border-radius:14px;padding:18px 20px;background:linear-gradient(180deg,rgba(255,220,180,.06),rgba(255,220,180,.015))}
+.how-item .no{font-family:"Playfair Display",serif;font-size:25px;line-height:1;color:#ffc692;font-style:italic}
+.how-item h4{margin:7px 0 6px;font-family:"Noto Serif SC",serif;font-size:15px;letter-spacing:.08em;color:#fff4e7;font-weight:900}
+.how-item p{margin:0;font-size:12.5px;line-height:1.85;color:rgba(255,242,230,.6)}
+.footnote{margin:30px auto 0;text-align:center;font-size:11.5px;letter-spacing:.06em;color:rgba(255,242,230,.36)}
+
+/* ---------- Motion ---------- */
+@keyframes mwBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes mwRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes mwSwap{0%{opacity:.35;transform:translateY(7px) scale(.99)}100%{opacity:1;transform:none}}
+@keyframes checkPop{0%{transform:scale(.82)}60%{transform:scale(1.045)}100%{transform:scale(1)}}
+@keyframes cardPop{0%{transform:translateX(-50%) scale(.985)}60%{transform:translateX(-50%) scale(1.012)}100%{transform:translateX(-50%) scale(1)}}
+@media (prefers-reduced-motion:reduce){
+  .w-art,.mw-art-box .w-art,.mc-art .w-art{animation:none !important}
+  .card-widget.pop,.mw-res,.mood-card.swap,.act-row.checkPop,.device.flash{animation:none !important}
+}
+@media (max-width:430px){
+  body{padding:34px 8px 40px}
+  .hero h1{font-size:44px}
+  .device{zoom:.86}
+  .phone-cap{margin-top:8px}
+  .how{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="hero">
+    <p class="eyebrow">抖音兴趣卡 · 高保真交互原型</p>
+    <h1>心情天气</h1>
+    <p class="sub">把今天的心情，说成一场天气 · 6 种天气 · 3 件可以做到的小事</p>
+  </header>
+
+  <section class="phones">
+    <!-- ================= Phone 1 · 卡面 ================= -->
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>卡面 · Feed 信息流</div>
+      <div class="device" id="cardDevice">
+        <div class="screen feed-screen" id="feedScreen">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span class="sb-right"><span>5G</span><span class="bar"></span></span>
+          </div>
+
+          <div class="host-head">
+            <div class="host-title">
+              <span class="avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 18" fill="none"><circle cx="15.5" cy="6.5" r="4" fill="#FFF4D6"/><path d="M4.2 15.2c-.9 0-1.7-.7-1.7-1.6 0-1 .8-1.8 1.8-1.8.2-1.8 1.7-3.1 3.5-3.1 1.1 0 2.1.5 2.7 1.4.5-.4 1.2-.7 2-.7 1.6 0 2.9 1.2 3.1 2.7.1 0 .2 0 .3 0 .9 0 1.6.7 1.6 1.6 0 .8-.7 1.5-1.5 1.5H4.2z" fill="#fff"/></svg>
+              </span>
+              心情天气
+            </div>
+            <div class="host-more">不感兴趣</div>
+          </div>
+
+          <div class="card-widget" id="cardWidget" data-state="idle" role="group" aria-label="心情天气：选择今天的心情天气"></div>
+
+          <div class="host-foot">
+            <button class="host-btn" id="hostBtn" type="button">查看心情卡</button>
+          </div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <p class="phone-cap">Widget 343 × 436 · 6 种天气 · 点选生成心情天气卡</p>
+    </div>
+
+    <!-- ================= Phone 2 · 落地页 ================= -->
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>落地页 · 心情说明书</div>
+      <div class="device" id="landingDevice">
+        <div class="screen landing-screen" id="landingScreen" data-weather="sunny">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span class="sb-right"><span>5G</span><span class="bar"></span></span>
+          </div>
+          <div class="landing-head">
+            <span class="lh-brand"><i class="mark"></i>心情天气</span>
+            <span class="lh-note">今日心晴手账</span>
+          </div>
+
+          <div class="landing-body" id="landingBody">
+            <section class="mood-card" id="moodCard" aria-label="心情天气大卡">
+              <div class="mc-meta">
+                <span class="mc-kicker">今日心情天气卡</span>
+                <span class="mc-no" id="mcNo">NO. 01 / 06</span>
+              </div>
+              <div class="mc-main">
+                <div class="mc-copy">
+                  <div class="mc-name-row">
+                    <h2 class="mc-name" id="mcName">晴</h2>
+                    <span class="mc-alias" id="mcAlias">明朗</span>
+                  </div>
+                  <p class="mc-en" id="mcEn">SUNNY</p>
+                  <p class="mc-empathy" id="mcEmpathy">今天的你，像被阳光晒暖的被子，蓬松又明亮。</p>
+                </div>
+                <div class="mc-art" id="mcArt" aria-hidden="true"></div>
+              </div>
+              <p class="mc-desc" id="mcDesc">心里有光，做什么都带着一点轻快。适合把这份好心情分给身边的人，也适合慢下来，享受一会儿阳光。</p>
+              <div class="mc-cheer"><span class="mc-star">✦</span><span id="mcCheer">愿你今天的光，刚刚好照在自己身上。</span></div>
+            </section>
+
+            <section class="mw-actions" aria-label="今天可以做的小事">
+              <div class="ma-head">
+                <h3>今天可以做的小事</h3>
+                <span class="ma-progress" id="maProgress">0 / 3</span>
+              </div>
+              <div class="ma-list" id="maList"></div>
+              <p class="ma-note" id="maNote">完成一件就打个勾，不想做也没关系。</p>
+            </section>
+          </div>
+
+          <div class="landing-bar">
+            <button class="cycle-btn" id="cycleBtn" type="button" aria-label="换一种天气">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+              换一种天气
+            </button>
+            <p class="disclaimer" id="disclaimer">内容仅供娱乐参考，不构成心理或医疗建议</p>
+          </div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <p class="phone-cap">落地页 375 × 812 · 可截图大卡 · 3 条可勾选小事 · 换天气</p>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="how-item">
+      <span class="no">01</span>
+      <h4>选一种天气</h4>
+      <p>卡面中下方 6 个天气按钮（晴 / 多云 / 小雨 / 雷阵雨 / 起雾 / 彩虹），每个超过 44px，点一下生成对应的心情天气卡。</p>
+    </div>
+    <div class="how-item">
+      <span class="no">02</span>
+      <h4>一张可截图的大卡</h4>
+      <p>落地页是一张完整的心情天气卡：天气插画、天气名、一句共情文案、一段描述和一句鼓励，配色随天气切换。</p>
+    </div>
+    <div class="how-item">
+      <span class="no">03</span>
+      <h4>三件小事与换天气</h4>
+      <p>每种天气配 3 条轻轻松松的小行动，点一下打勾；底部「换一种天气」可随时切换，勾选状态保存在本机。</p>
+    </div>
+  </section>
+
+  <p class="footnote">原型演示 · 内容仅供娱乐参考，不构成心理或医疗建议 · 正式上线需接入抖音兴趣卡工程并通过平台审核</p>
+</main>
+
+<script>
+/* =========================================================
+   心情天气 · 原型脚本
+   6 种天气 × { 天气名、共情文案、描述、3 条小行动、鼓励话、主辅色 }
+   初始态选天气 → 卡面结果态 → 落地页大卡 + 可勾选清单 + 换一种天气
+   ========================================================= */
+const WEATHERS = [
+  {
+    key: "sunny", no: "01", name: "晴", en: "SUNNY", alias: "明朗",
+    main: "#E9A03C", deep: "#BC711D", accent: "#FFD56B", soft: "#FFF0D2", ink: "#5C3916",
+    feed: ["#FFF8EA", "#FFEFCB", "#F7E4C0"],
+    land: ["#FFF8E9", "#FFEFC9", "#FFF8EA"],
+    empathy: "今天的你，像被阳光晒暖的被子，蓬松又明亮。",
+    desc: "心里有光，做什么都带着一点轻快。适合把这份好心情分给身边的人，也适合慢下来，享受一会儿阳光。",
+    actions: ["把窗帘拉开，晒 5 分钟太阳", "给一位朋友发一句真心的夸奖", "把今天最开心的一件小事记下来"],
+    cheer: "愿你今天的光，刚刚好照在自己身上。"
+  },
+  {
+    key: "cloudy", no: "02", name: "多云", en: "CLOUDY", alias: "悠悠",
+    main: "#6F9FC7", deep: "#4C789E", accent: "#FFD27D", soft: "#E8F1FA", ink: "#2C4358",
+    feed: ["#F7FBFF", "#E8F1FA", "#DDE9F4"],
+    land: ["#F7FBFF", "#E6F0FA", "#F4F9FD"],
+    empathy: "今天的你像一朵慢慢走的云，不赶路，也不特别亮。",
+    desc: "心情多云，没有大喜也没有大悲，就是有点懒懒的。这样的天气很适合放空和过渡，给自己一点不用努力的时间。",
+    actions: ["走到窗边，看 1 分钟云", "把今天的待办删掉一条不重要的", "听一首没听过的新歌"],
+    cheer: "不发光也没关系，云本来就有自己的形状。"
+  },
+  {
+    key: "rain", no: "03", name: "小雨", en: "LIGHT RAIN", alias: "潮潮",
+    main: "#5B97BA", deep: "#3A7292", accent: "#BFE4F2", soft: "#E0F0F6", ink: "#274552",
+    feed: ["#F3F9FB", "#DFEEF4", "#C9E0EA"],
+    land: ["#F3F9FB", "#DDECF3", "#F1F8FA"],
+    empathy: "今天的心里下着一点小雨，潮潮的，也有一点安静。",
+    desc: "偶尔的低落像小雨，不需要急着赶走它。给自己一点慢下来的空间，撑好伞，等云慢慢散开。",
+    actions: ["泡一杯热饮，听一首安静的歌", "把房间整理出一小块干净的角落", "写下三件今天还不错的小事"],
+    cheer: "雨会停，你也可以慢慢来。"
+  },
+  {
+    key: "storm", no: "04", name: "雷阵雨", en: "THUNDERSTORM", alias: "轰隆",
+    main: "#5B64A8", deep: "#3D457F", accent: "#FFD25E", soft: "#E5E7F7", ink: "#2A2E55",
+    feed: ["#F2F3FC", "#E1E4F4", "#CDD2E9"],
+    land: ["#F2F3FC", "#DFE2F3", "#EEEFFB"],
+    empathy: "今天的情绪像一场雷阵雨，来得急，声音也大。",
+    desc: "有些烦躁和委屈攒在一起，像乌云压得很低。先别急着讲道理，给自己一点安全的出口，雨下完，空气会清爽很多。",
+    actions: ["找个没人的地方，慢慢深呼吸 5 次", "把想说的话写进备忘录，不急着发出去", "洗把脸，喝半杯凉白开"],
+    cheer: "雷声再响也会过去，你比想象的更稳。"
+  },
+  {
+    key: "fog", no: "05", name: "起雾", en: "FOGGY", alias: "朦胧",
+    main: "#7FA59D", deep: "#587D76", accent: "#F2E7D2", soft: "#E8F0ED", ink: "#2D453F",
+    feed: ["#F6FAF8", "#E7F0EC", "#D5E3DD"],
+    land: ["#F6FAF8", "#E5EFEA", "#F1F7F4"],
+    empathy: "今天的脑子和眼前都有点雾蒙蒙，方向感暂时下线。",
+    desc: "起雾的时候看不清远处，是很正常的。不用逼自己马上想明白，先看清脚边的一小步，雾会慢慢散。",
+    actions: ["列出今天唯一必须做的一件事", "收拾桌面，只留正在用的东西", "早点睡，把问题交给明天的自己"],
+    cheer: "看不清就先走一步，路会一点点清楚。"
+  },
+  {
+    key: "rainbow", no: "06", name: "彩虹", en: "RAINBOW", alias: "惊喜",
+    main: "#D97FA5", deep: "#AF587D", accent: "#FFD06B", soft: "#FCEAF2", ink: "#562B40",
+    feed: ["#FFF8FB", "#FBEAF1", "#F0E5F3"],
+    land: ["#FFF8FB", "#FAE7F0", "#FFF4EA"],
+    empathy: "雨停之后，你看见了一道只属于自己的彩虹。",
+    desc: "经历了一点起伏后，心里反而透出轻松和惊喜。记得接住这样小小的美好，它值得被你收藏。",
+    actions: ["给自己挑一个喜欢的颜色搭配", "和在意的人分享一件小好事", "把此刻的心情拍成一张照片"],
+    cheer: "你走过了自己的小风雨，值得一点甜。"
+  }
+];
+const STORE_KEY = "mood-weather-v1";
+
+function emptyChecked() {
+  const o = {};
+  WEATHERS.forEach(w => { o[w.key] = []; });
+  return o;
+}
+function weatherByKey(key) {
+  return WEATHERS.find(w => w.key === key) || WEATHERS[0];
+}
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    const data = raw ? JSON.parse(raw) : {};
+    const last = WEATHERS.some(w => w.key === data.last) ? data.last : "sunny";
+    const checked = emptyChecked();
+    if (data && data.checked && typeof data.checked === "object") {
+      WEATHERS.forEach(w => {
+        const arr = Array.isArray(data.checked[w.key]) ? data.checked[w.key] : [];
+        checked[w.key] = [...new Set(arr.map(Number).filter(i => Number.isInteger(i) && i >= 0 && i < 3))].sort((a, b) => a - b);
+      });
+    }
+    return { last, checked };
+  } catch (e) {
+    return { last: "sunny", checked: emptyChecked() };
+  }
+}
+function saveStore() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+}
+
+/* ---------------- 天气插画（内联 SVG，无外链素材） ---------------- */
+function weatherArt(key) {
+  const map = {
+    sunny: `
+      <svg class="w-art" viewBox="0 0 120 100" aria-hidden="true">
+        <circle cx="62" cy="48" r="38" fill="#FFDF8E" opacity=".35"/>
+        <circle cx="62" cy="48" r="27" fill="#FFD05E" opacity=".5"/>
+        <g stroke="#F1A13A" stroke-width="4.6" stroke-linecap="round">
+          <line x1="62" y1="7" x2="62" y2="15"/>
+          <line x1="62" y1="81" x2="62" y2="89"/>
+          <line x1="20" y1="48" x2="28" y2="48"/>
+          <line x1="96" y1="48" x2="104" y2="48"/>
+          <line x1="32.5" y1="18.5" x2="38.5" y2="24.5"/>
+          <line x1="85.5" y1="71.5" x2="91.5" y2="77.5"/>
+          <line x1="91.5" y1="18.5" x2="85.5" y2="24.5"/>
+          <line x1="38.5" y1="71.5" x2="32.5" y2="77.5"/>
+        </g>
+        <circle cx="62" cy="48" r="23" fill="#F8B342"/>
+        <circle cx="54" cy="40" r="11" fill="#FFD87B" opacity=".7"/>
+        <path d="M18 82 q0 -10 10 -10 q2 -10 13 -9 q9 -7 18 -1 q11 -1 14 8 q10 0 10 9 q0 7 -9 7 H27 q-9 0 -9 -4 z" fill="#FFFDF7" opacity=".93"/>
+        <path d="M27 83 h63" stroke="#E9D8BC" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+      </svg>`,
+    cloudy: `
+      <svg class="w-art" viewBox="0 0 120 100" aria-hidden="true">
+        <circle cx="80" cy="32" r="26" fill="#FFE6A9" opacity=".35"/>
+        <circle cx="80" cy="32" r="19" fill="#FFD27D" opacity=".95"/>
+        <g fill="#D4E3F2">
+          <ellipse cx="93" cy="46" rx="17" ry="11"/><ellipse cx="76" cy="42" rx="14" ry="11"/><rect x="66" y="44" width="42" height="14" rx="7"/>
+        </g>
+        <g fill="#FFFFFF">
+          <ellipse cx="43" cy="57" rx="25" ry="17"/><ellipse cx="64" cy="46" rx="21" ry="18"/><ellipse cx="82" cy="58" rx="20" ry="14"/><rect x="26" y="56" width="72" height="17" rx="8.5"/>
+        </g>
+        <path d="M34 71 q28 7 58 0" fill="none" stroke="#DCE9F5" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        <circle cx="22" cy="30" r="2.4" fill="#C6D9EC"/><circle cx="102" cy="24" r="1.8" fill="#C6D9EC"/>
+      </svg>`,
+    rain: `
+      <svg class="w-art" viewBox="0 0 120 100" aria-hidden="true">
+        <g fill="#A6CEE2" opacity=".65"><ellipse cx="70" cy="42" rx="22" ry="15"/><ellipse cx="40" cy="48" rx="18" ry="12"/></g>
+        <g fill="#6D9FBE">
+          <ellipse cx="42" cy="47" rx="21" ry="15"/><ellipse cx="64" cy="37" rx="22" ry="17"/><ellipse cx="83" cy="48" rx="19" ry="14"/><rect x="22" y="46" width="78" height="16" rx="8"/>
+        </g>
+        <path d="M32 41 q8 -12 21 -9 q4 -9 17 -6" fill="none" stroke="#A8D3E6" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        <g fill="#5B99BD">
+          <path d="M40 72 q-5 8 0 11.5 q5.5 3 8.5 -1.5 q2.5 -4.5 -2 -10 z"/>
+          <path d="M60 76 q-5 8 0 11.5 q5.5 3 8.5 -1.5 q2.5 -4.5 -2 -10 z"/>
+          <path d="M80 71 q-4.5 7 0 10 q5 2.7 7.7 -1.3 q2.3 -4 -1.9 -8.7 z"/>
+        </g>
+        <ellipse cx="60" cy="94" rx="32" ry="3.6" fill="#9BCBDD" opacity=".55"/>
+        <path d="M66 88 q-4 5 0 7 q4 2 6 -1" fill="none" stroke="#C6E4EF" stroke-width="2" stroke-linecap="round"/>
+      </svg>`,
+    storm: `
+      <svg class="w-art" viewBox="0 0 120 100" aria-hidden="true">
+        <g fill="#505A94" opacity=".55"><ellipse cx="74" cy="38" rx="20" ry="14"/></g>
+        <g fill="#5A629F">
+          <ellipse cx="40" cy="43" rx="21" ry="14"/><ellipse cx="62" cy="33" rx="22" ry="16"/><ellipse cx="82" cy="43" rx="19" ry="13"/><rect x="21" y="42" width="80" height="15" rx="7.5"/>
+        </g>
+        <path d="M30 37 q8 -11 20 -8 q5 -8 16 -6" fill="none" stroke="#8E97CC" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        <path d="M72 52 L57 73 h10 l-4 16 l19 -24 H72 l7 -13 z" fill="#FFD25E" stroke="#FFF0B8" stroke-width="1.2" stroke-linejoin="round"/>
+        <g fill="#4D7FA3">
+          <path d="M34 68 q-4 6.5 0 9.5 q4.5 2.5 7 -1 q2 -3.8 -1.6 -8.2 z"/>
+          <path d="M92 66 q-4 6.5 0 9.5 q4.5 2.5 7 -1 q2 -3.8 -1.6 -8.2 z"/>
+        </g>
+        <circle cx="24" cy="38" r="2.2" fill="#9AA2D2"/><circle cx="102" cy="33" r="1.8" fill="#9AA2D2"/>
+      </svg>`,
+    fog: `
+      <svg class="w-art" viewBox="0 0 120 100" aria-hidden="true">
+        <circle cx="80" cy="32" r="22" fill="#F3E7D2" opacity=".9"/>
+        <circle cx="80" cy="32" r="29" fill="#F3E7D2" opacity=".35"/>
+        <path d="M12 76 q22 -26 46 -8 q18 -22 46 2 v22 H12 z" fill="#8FB0A8" opacity=".55"/>
+        <path d="M12 84 q30 -14 58 -2 q20 -10 38 0 v10 H12 z" fill="#64877F" opacity=".5"/>
+        <g stroke="#FFFFFF" stroke-linecap="round" fill="none">
+          <path d="M18 42 h58" stroke-width="6" opacity=".9"/>
+          <path d="M42 52 h60" stroke-width="7" opacity=".82"/>
+          <path d="M14 63 h66" stroke-width="6" opacity=".88"/>
+          <path d="M50 72 h48" stroke-width="5" opacity=".6"/>
+        </g>
+        <circle cx="25" cy="30" r="2" fill="#A9C3BC"/><circle cx="105" cy="58" r="2.2" fill="#A9C3BC"/>
+      </svg>`,
+    rainbow: `
+      <svg class="w-art" viewBox="0 0 120 100" aria-hidden="true">
+        <g fill="none" stroke-linecap="round">
+          <path d="M20 70 A40 40 0 0 1 100 70" stroke="#EF8A80" stroke-width="5"/>
+          <path d="M25.5 70 A34.5 34.5 0 0 1 94.5 70" stroke="#F6B268" stroke-width="5"/>
+          <path d="M31 70 A29 29 0 0 1 89 70" stroke="#F2D36F" stroke-width="5"/>
+          <path d="M36.5 70 A23.5 23.5 0 0 1 83.5 70" stroke="#8FC9A8" stroke-width="5"/>
+          <path d="M42 70 A18 18 0 0 1 78 70" stroke="#7FB0DA" stroke-width="5"/>
+        </g>
+        <g fill="#FFFFFF">
+          <ellipse cx="28" cy="73" rx="17" ry="10"/><ellipse cx="42" cy="74" rx="13" ry="8"/><rect x="15" y="72" width="38" height="10" rx="5"/>
+          <ellipse cx="92" cy="73" rx="17" ry="10"/><ellipse cx="78" cy="74" rx="13" ry="8"/><rect x="67" y="72" width="38" height="10" rx="5"/>
+        </g>
+        <g fill="#F3C24F">
+          <path d="M60 16 l1.8 5.2 l5.2 1.8 l-5.2 1.8 l-1.8 5.2 l-1.8 -5.2 l-5.2 -1.8 l5.2 -1.8 z" opacity=".9"/>
+          <circle cx="18" cy="42" r="2.2" opacity=".7"/><circle cx="102" cy="38" r="2.6" opacity=".8"/>
+        </g>
+        <path d="M46 88 q14 4 28 0" fill="none" stroke="#E9C5D3" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+      </svg>`
+  };
+  return map[key] || map.sunny;
+}
+
+/* ---------------- 元素缓存与状态 ---------------- */
+const feedScreen = document.getElementById("feedScreen");
+const cardDevice = document.getElementById("cardDevice");
+const landingDevice = document.getElementById("landingDevice");
+const landingScreen = document.getElementById("landingScreen");
+const cardWidget = document.getElementById("cardWidget");
+const hostBtn = document.getElementById("hostBtn");
+const cycleBtn = document.getElementById("cycleBtn");
+const moodCard = document.getElementById("moodCard");
+const mcNo = document.getElementById("mcNo");
+const mcName = document.getElementById("mcName");
+const mcAlias = document.getElementById("mcAlias");
+const mcEn = document.getElementById("mcEn");
+const mcEmpathy = document.getElementById("mcEmpathy");
+const mcArt = document.getElementById("mcArt");
+const mcDesc = document.getElementById("mcDesc");
+const mcCheer = document.getElementById("mcCheer");
+const maList = document.getElementById("maList");
+const maProgress = document.getElementById("maProgress");
+const maNote = document.getElementById("maNote");
+const defaultNote = "完成一件就打个勾，不想做也没关系。";
+
+let store = loadStore();
+let currentKey = store.last;
+let cardState = "idle";
+
+function applyPalette(w) {
+  [feedScreen, cardWidget, landingScreen].forEach(el => {
+    el.dataset.weather = w.key;
+    el.style.setProperty("--w-main", w.main);
+    el.style.setProperty("--w-deep", w.deep);
+    el.style.setProperty("--w-accent", w.accent);
+    el.style.setProperty("--w-soft", w.soft);
+    el.style.setProperty("--w-ink", w.ink);
+  });
+  feedScreen.style.setProperty("--feed-a", w.feed[0]);
+  feedScreen.style.setProperty("--feed-b", w.feed[1]);
+  feedScreen.style.setProperty("--feed-c", w.feed[2]);
+  landingScreen.style.setProperty("--land-a", w.land[0]);
+  landingScreen.style.setProperty("--land-b", w.land[1]);
+  landingScreen.style.setProperty("--land-c", w.land[2]);
+}
+
+/* ---------------- 卡面渲染 ---------------- */
+function renderCardIdle() {
+  cardState = "idle";
+  cardWidget.dataset.state = "idle";
+  cardWidget.setAttribute("aria-label", "心情天气：选择今天的心情天气");
+  const opts = WEATHERS.map(w => `
+    <button class="mw-opt" type="button" data-weather="${w.key}" aria-label="选择天气：${w.name}"
+      style="--o-main:${w.main};--o-deep:${w.deep};--o-soft:${w.soft};--o-accent:${w.accent}">
+      <span class="mw-opt-ico" aria-hidden="true">${weatherArt(w.key)}</span>
+      <span class="mw-opt-txt"><b>${w.name}</b><i>${w.alias}</i></span>
+    </button>`).join("");
+  cardWidget.innerHTML = `
+    <div class="w-top">
+      <span class="w-brand"><i class="mark"></i>心情天气</span>
+      <span class="w-pill">6 种天气</span>
+    </div>
+    <div class="mw-ask">
+      <p class="mw-kicker">TODAY'S MOOD · 今日心情气象台</p>
+      <h2 class="mw-question">今天，你的心情<br/><em>是什么天气？</em></h2>
+      <p class="mw-ask-sub">选一个最像此刻的天气，领一张心情卡</p>
+      <div class="mw-grid" role="group" aria-label="选择今天的天气">${opts}</div>
+    </div>
+    <div class="w-foot mw-foot">
+      <span class="mw-foot-hint">给此刻的心情拍张照</span>
+      <button class="w-link" type="button" data-act="land">查看心情说明书 →</button>
+    </div>
+  `;
+}
+
+function renderCardResult(key) {
+  const w = weatherByKey(key);
+  cardState = "result";
+  cardWidget.dataset.state = "result";
+  cardWidget.dataset.weather = w.key;
+  cardWidget.setAttribute("aria-label", `今日心情天气：${w.name}，${w.empathy}`);
+  cardWidget.innerHTML = `
+    <div class="w-top">
+      <span class="w-brand"><i class="mark"></i>心情天气</span>
+      <span class="w-pill">今日 · ${w.name}</span>
+    </div>
+    <div class="mw-res">
+      <div class="mw-art-box" aria-hidden="true">${weatherArt(w.key)}</div>
+      <div class="mw-title-row">
+        <h2 class="mw-name">${w.name}</h2>
+        <span class="mw-tag">${w.alias}</span>
+      </div>
+      <p class="mw-en">${w.en}</p>
+      <p class="mw-empathy">${w.empathy}</p>
+      <div class="mw-tiny">
+        <span class="mw-tiny-label">今天可以做的小事</span>
+        <p class="mw-tiny-text">${w.actions[0]}</p>
+      </div>
+    </div>
+    <div class="w-foot mw-foot">
+      <span class="mw-foot-hint">今日心情已收好</span>
+      <button class="w-link" type="button" data-act="land">查看心情说明书 →</button>
+    </div>
+  `;
+}
+
+/* ---------------- 落地页渲染 ---------------- */
+function renderLanding(animate) {
+  const w = weatherByKey(currentKey);
+  applyPalette(w);
+  mcNo.textContent = `NO. ${w.no} / 06`;
+  mcName.textContent = w.name;
+  mcAlias.textContent = w.alias;
+  mcEn.textContent = w.en;
+  mcEmpathy.textContent = w.empathy;
+  mcDesc.textContent = w.desc;
+  mcCheer.textContent = w.cheer;
+  mcArt.innerHTML = weatherArt(w.key);
+  moodCard.setAttribute("aria-label", `今日心情天气卡：${w.name}。${w.empathy}`);
+
+  const checked = store.checked[w.key] || [];
+  maList.innerHTML = w.actions.map((text, i) => {
+    const on = checked.includes(i);
+    return `
+      <button class="act-row${on ? " checked" : ""}" type="button" data-action="${i}" aria-pressed="${on}" aria-label="${text}">
+        <span class="box" aria-hidden="true"></span>
+        <span class="act-txt">${text}</span>
+        <span class="act-no" aria-hidden="true">0${i + 1}</span>
+      </button>`;
+  }).join("");
+  maProgress.textContent = `${checked.length} / 3`;
+  maNote.textContent = checked.length === 3 ? "三件小事都完成啦，今天辛苦自己了。" : defaultNote;
+  cycleBtn.setAttribute("aria-label", `换一种天气（当前：${w.name}）`);
+
+  if (animate) {
+    moodCard.classList.remove("swap");
+    void moodCard.offsetWidth;
+    moodCard.classList.add("swap");
+  }
+}
+
+/* ---------------- 交互 ---------------- */
+function popCard() {
+  cardWidget.classList.remove("pop");
+  void cardWidget.offsetWidth;
+  cardWidget.classList.add("pop");
+}
+function pulse(device) {
+  if (!device) return;
+  device.classList.remove("flash");
+  void device.offsetWidth;
+  device.classList.add("flash");
+  setTimeout(() => device.classList.remove("flash"), 1200);
+}
+function selectWeather(key, opts = {}) {
+  const w = weatherByKey(key);
+  currentKey = w.key;
+  store.last = w.key;
+  saveStore();
+  applyPalette(w);
+  renderCardResult(w.key);
+  renderLanding(opts.animate !== false);
+  if (opts.pop !== false) popCard();
+}
+function cycleWeather() {
+  const idx = WEATHERS.findIndex(w => w.key === currentKey);
+  const next = WEATHERS[(idx + 1) % WEATHERS.length];
+  selectWeather(next.key, { animate: true, pop: true });
+}
+function toggleAction(idx) {
+  const w = weatherByKey(currentKey);
+  const arr = store.checked[w.key] || [];
+  const pos = arr.indexOf(idx);
+  if (pos >= 0) arr.splice(pos, 1); else arr.push(idx);
+  arr.sort((a, b) => a - b);
+  store.checked[w.key] = arr;
+  saveStore();
+  renderLanding(false);
+  const row = maList.querySelector(`[data-action="${idx}"]`);
+  if (row) {
+    row.classList.remove("checkPop");
+    void row.offsetWidth;
+    row.classList.add("checkPop");
+  }
+}
+function goLanding() {
+  // 保证落地页与当前天气一致，再高亮落地页
+  renderLanding(false);
+  pulse(landingDevice);
+}
+
+cardWidget.addEventListener("click", e => {
+  const landEl = e.target.closest("[data-act='land']");
+  if (landEl) { goLanding(); return; }
+  const opt = e.target.closest(".mw-opt");
+  if (opt) { selectWeather(opt.dataset.weather, { animate: true, pop: true }); return; }
+});
+hostBtn.addEventListener("click", goLanding);
+cycleBtn.addEventListener("click", cycleWeather);
+maList.addEventListener("click", e => {
+  const row = e.target.closest(".act-row");
+  if (row) toggleAction(Number(row.dataset.action));
+});
+
+/* 原型测试钩子（正式官方工程不带这些调试入口） */
+window.moodWeather = {
+  weathers: WEATHERS,
+  getState: () => ({ cardState, currentKey, checked: [...(store.checked[currentKey] || [])], store: JSON.parse(JSON.stringify(store)) }),
+  selectWeather,
+  cycleWeather,
+  toggleAction,
+  resetCard: renderCardIdle
+};
+
+/* 首次渲染：卡面初始态 + 落地页显示上次/默认天气 */
+applyPalette(weatherByKey(currentKey));
+renderCardIdle();
+renderLanding(false);
+</script>
+</body>
+</html>

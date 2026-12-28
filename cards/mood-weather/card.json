@@ -1,0 +1,22 @@
+{
+  "slug": "mood-weather",
+  "name": "心情天气",
+  "category": "test",
+  "subcategory": "mood",
+  "tags": ["心情天气", "状态心情", "今日心情", "心情手账", "轻共情"],
+  "description": "选一种最像今天的天气（晴 / 多云 / 小雨 / 雷阵雨 / 起雾 / 彩虹），卡面生成今日心情天气卡与一件今天可以做的小事；落地页是一张可截图的心情大卡、3 条可勾选小行动，还能随时换一种天气。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "内容仅供娱乐参考，不构成心理或医疗建议。",
+  "license": "MIT"
+}
