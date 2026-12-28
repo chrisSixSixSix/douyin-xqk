@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>本命奶茶 · 抖音兴趣卡交互原型</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+KuaiLe&amp;family=Noto+Serif+SC:wght@400;600;700;900&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap"/>
+<style>
+/* =========================================================
+   本命奶茶 · 抖音兴趣卡高保真交互原型
+   左侧：Feed 卡面（343×436） 右侧：落地页（375×812）
+   ========================================================= */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(900px 620px at 12% -4%, rgba(204,124,62,.30), transparent 62%),
+    radial-gradient(1000px 720px at 88% 4%, rgba(255,206,140,.12), transparent 60%),
+    radial-gradient(800px 800px at 50% 110%, rgba(64,34,18,.62), transparent 62%),
+    #150c07;
+  color:#f8eedc;
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  overflow-x:hidden;
+  padding:52px 24px 56px;
+  -webkit-font-smoothing:antialiased;
+}
+.bg-glyph{
+  position:fixed;right:-56px;top:26px;z-index:0;pointer-events:none;user-select:none;
+  font-family:"ZCOOL KuaiLe","Ma Shan Zheng","Noto Serif SC",serif;font-weight:400;font-size:560px;line-height:1;
+  color:rgba(255,218,168,.042);
+}
+.stage{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;margin-bottom:42px}
+.eyebrow{margin:0 0 14px;font-size:12px;letter-spacing:.42em;color:#e2b97c;font-weight:600;padding-left:.42em}
+.hero h1{
+  margin:0;font-family:"ZCOOL KuaiLe","Ma Shan Zheng","Noto Serif SC",serif;font-weight:400;
+  font-size:clamp(54px,7vw,86px);line-height:1.12;letter-spacing:.08em;padding-left:.08em;
+  background:linear-gradient(180deg,#fff9ea 0%,#f8dfab 46%,#e2a354 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 8px 28px rgba(206,134,62,.26));
+}
+.hero .sub{margin:16px 0 0;font-size:13.5px;letter-spacing:.14em;color:rgba(248,238,220,.62)}
+
+/* ---------- Phones row ---------- */
+.phones{display:flex;justify-content:center;align-items:flex-start;gap:64px;flex-wrap:wrap}
+.phone-col{display:flex;flex-direction:column;align-items:center}
+.phone-label{
+  display:flex;align-items:center;gap:8px;margin-bottom:16px;
+  font-size:12.5px;letter-spacing:.18em;color:#e6cda4;
+}
+.phone-label .dot{width:6px;height:6px;border-radius:50%;background:#f2b56b;box-shadow:0 0 12px #f2b56b}
+.device{
+  position:relative;padding:10px;border-radius:50px;
+  background:linear-gradient(145deg,#433226,#1e130c 55%,#0a0604);
+  box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(248,232,214,.14),inset 0 0 0 4px rgba(0,0,0,.55);
+}
+.device.flash{animation:landFlash .85s ease}
+@keyframes landFlash{
+  0%{box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(248,232,214,.14),inset 0 0 0 4px rgba(0,0,0,.55)}
+  35%{box-shadow:0 0 0 6px rgba(242,176,96,.6),0 40px 100px rgba(190,116,52,.55),inset 0 0 0 1px rgba(248,232,214,.14),inset 0 0 0 4px rgba(0,0,0,.55)}
+  100%{box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(248,232,214,.14),inset 0 0 0 4px rgba(0,0,0,.55)}
+}
+.screen{position:relative;width:375px;height:812px;border-radius:40px;overflow:hidden;background:#f7ead9}
+.notch{
+  position:absolute;top:22px;left:50%;transform:translateX(-50%);
+  width:96px;height:24px;border-radius:14px;background:#060403;z-index:30;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);
+}
+.phone-cap{margin:16px 0 0;font-size:12px;letter-spacing:.06em;color:rgba(248,238,220,.44)}
+
+/* ---------- Status bar ---------- */
+.statusbar{
+  position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;
+  padding:16px 26px 0;font-size:12px;font-weight:600;letter-spacing:.02em;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color:rgba(74,52,34,.88);flex:none;
+}
+.statusbar .sb-right{display:flex;align-items:center;gap:5px;letter-spacing:0}
+.statusbar .bar{display:inline-block;width:16px;height:9px;border-radius:2.5px;border:1px solid currentColor;position:relative;opacity:.85}
+.statusbar .bar::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:9px;background:currentColor;border-radius:1px}
+
+/* =========================================================
+   Phone 1 · Feed 卡面
+   ========================================================= */
+.feed-screen{background:#f1e1cc url("assets/bg-milk-tea.jpg") center/cover no-repeat}
+.feed-screen::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(255,246,232,.74) 0%,rgba(255,246,232,.24) 20%,rgba(255,246,232,0) 44%,rgba(32,16,7,.46) 100%);
+}
+.host-head{
+  position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;
+  padding:18px 22px 0;
+}
+.host-title{
+  display:flex;align-items:center;gap:9px;
+  font-family:"ZCOOL KuaiLe","Noto Serif SC",serif;font-size:21px;letter-spacing:.06em;color:#3a2414;
+  text-shadow:0 1px 10px rgba(255,255,255,.6);
+}
+.host-title .avatar{
+  width:24px;height:24px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#dd9b5d,#7a431f 76%);
+  box-shadow:0 0 0 1px rgba(255,250,235,.6),0 0 14px rgba(122,67,31,.25);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:"ZCOOL KuaiLe",serif;font-size:12px;color:#fff6e6;
+  text-shadow:none;
+}
+.host-more{
+  font-size:10.5px;letter-spacing:.08em;color:rgba(58,36,20,.62);
+  border:1px solid rgba(58,36,20,.16);padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.42);
+}
+.host-foot{position:absolute;z-index:6;left:0;right:0;bottom:30px;display:flex;justify-content:center}
+.host-btn{
+  height:47px;padding:0 38px;border:none;border-radius:24px;cursor:pointer;
+  font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:15.5px;letter-spacing:.08em;
+  color:#fff7e9;background:linear-gradient(180deg,#b8743a 0%,#8a4b21 60%,#6f3918 100%);
+  box-shadow:0 14px 26px rgba(30,14,5,.42),inset 0 1px 0 rgba(255,255,255,.28);
+}
+.host-btn:active{transform:translateY(1px)}
+
+/* --- 卡面 Widget 本体 --- */
+.card-widget{
+  position:absolute;z-index:8;left:50%;top:186px;transform:translateX(-50%);
+  width:343px;height:436px;border-radius:16px;overflow:hidden;
+  display:flex;flex-direction:column;padding:10px 14px 8px;
+  border:1px solid rgba(143,95,52,.34);
+  background:
+    radial-gradient(120% 70% at 90% 0%, rgba(240,168,96,.20) 0%, rgba(240,168,96,0) 55%),
+    radial-gradient(90% 60% at 0% 100%, rgba(214,128,72,.10) 0%, rgba(214,128,72,0) 60%),
+    linear-gradient(180deg, rgba(255,251,242,.97) 0%, rgba(252,240,222,.98) 100%);
+  box-shadow:0 26px 60px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.6),inset 0 0 50px rgba(255,255,255,.22);
+  user-select:none;
+}
+.card-widget::before{
+  content:"";position:absolute;left:20px;right:20px;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(212,150,80,.8),transparent);
+}
+.card-widget.pop{animation:cardPop .42s ease}
+@keyframes cardPop{0%{transform:translateX(-50%) scale(.975);opacity:.72}100%{transform:translateX(-50%) scale(1);opacity:1}}
+
+.w-top{position:relative;z-index:2;flex:0 0 18px;height:18px;display:flex;justify-content:space-between;align-items:center}
+.w-brand{display:flex;align-items:center;gap:6px;font-family:"ZCOOL KuaiLe","Noto Serif SC",serif;font-size:12.5px;letter-spacing:.1em;color:#7a4c27}
+.w-brand i{display:block;width:6px;height:6px;border-radius:50%;background:#c07a3d;box-shadow:0 0 7px rgba(192,122,61,.65)}
+.w-pill{font-size:9.5px;letter-spacing:.1em;color:#8a5a32;border:1px solid rgba(176,126,78,.42);border-radius:20px;padding:2px 8px;background:rgba(255,255,255,.5);line-height:1.4}
+.w-pill.hot{color:#fff7ea;border-color:transparent;background:linear-gradient(180deg,#c07a3d,#93501f);box-shadow:0 3px 8px rgba(147,80,31,.32)}
+
+.w-body{position:relative;z-index:2;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin-top:4px}
+
+/* ---------- 定制态 ---------- */
+.mix-preview{display:flex;align-items:center;height:104px;flex:none}
+.cup-stage{position:relative;width:104px;height:104px;flex:none}
+.cup-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 8px rgba(110,62,24,.22))}
+.cup-img.cup-swap{animation:cupSwap .34s ease}
+@keyframes cupSwap{0%{opacity:.25;transform:translateY(4px) scale(.95)}100%{opacity:1;transform:none}}
+.topping-drop{
+  position:absolute;left:50%;bottom:9px;width:30px;height:30px;object-fit:contain;z-index:2;pointer-events:none;
+  transform:translateX(-50%);filter:drop-shadow(0 3px 4px rgba(75,37,10,.28));
+}
+.topping-drop.drop{animation:dropIn .55s cubic-bezier(.22,.9,.32,1.2)}
+@keyframes dropIn{
+  0%{opacity:0;transform:translateX(-50%) translateY(-42px) scale(.7) rotate(-14deg)}
+  58%{opacity:1;transform:translateX(-50%) translateY(3px) scale(1.06) rotate(3deg)}
+  100%{transform:translateX(-50%) translateY(0) scale(1) rotate(0)}
+}
+.mix-side{flex:1 1 auto;min-width:0;height:104px;padding-left:4px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.mix-status{display:flex;flex-direction:column;gap:2px}
+.mix-status b{font-size:12.5px;color:#4b2d18;font-weight:700;letter-spacing:.02em;line-height:1.25}
+.mix-status span{font-size:10px;color:#a07c5c;line-height:1.35}
+.random-btn{
+  align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:44px;min-width:128px;padding:0 16px;cursor:pointer;
+  border:1px solid rgba(190,138,84,.62);border-radius:22px;
+  background:linear-gradient(180deg,rgba(255,252,246,.96),rgba(255,243,226,.96));
+  color:#8a4f22;font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:12.5px;letter-spacing:.04em;
+  box-shadow:0 3px 8px rgba(140,84,40,.10),inset 0 1px 0 #fff;transition:transform .12s ease;
+}
+.random-btn:active{transform:scale(.97)}
+.dice{position:relative;flex:none;width:12px;height:12px;border-radius:3px;background:#b56d34}
+.dice::before{content:"";position:absolute;left:2.6px;top:2.6px;width:2.2px;height:2.2px;border-radius:50%;background:#fff7ea;box-shadow:4.6px 4.6px 0 #fff7ea}
+.dice::after{content:"";position:absolute;left:7.2px;top:2.6px;width:2.2px;height:2.2px;border-radius:50%;background:#fff7ea;box-shadow:-4.6px 4.6px 0 #fff7ea}
+
+.mix-rows{display:flex;flex-direction:column;gap:3px;margin-top:4px;flex:none}
+.mix-row{display:flex;align-items:center;gap:5px;height:44px}
+.row-label{flex:0 0 26px;font-family:"Noto Sans SC",sans-serif;font-size:10px;font-weight:700;letter-spacing:.04em;color:#a57d55}
+.chips{flex:1 1 auto;display:flex;gap:4px;min-width:0}
+.chip{
+  flex:1 1 0;min-width:0;height:44px;padding:0 3px;border-radius:22px;cursor:pointer;
+  border:1px solid rgba(190,144,98,.46);background:rgba(255,255,255,.55);color:#6e4828;
+  font-family:"Noto Sans SC","PingFang SC",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap;
+  transition:background .18s,color .18s,border-color .18s,box-shadow .18s,transform .1s;
+}
+.chip:active{transform:scale(.96)}
+.chip.on{
+  background:linear-gradient(180deg,#b96f33 0%,#8c4a20 100%);border-color:rgba(120,60,22,.9);color:#fff8ea;
+  box-shadow:0 5px 12px rgba(133,67,25,.34),inset 0 1px 0 rgba(255,255,255,.28);
+}
+.gen-btn{
+  flex:none;margin-top:auto;width:100%;height:46px;border:none;border-radius:23px;cursor:pointer;
+  font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:14.5px;letter-spacing:.1em;color:#fff8ea;
+  background:linear-gradient(180deg,#c8813f 0%,#a25a27 55%,#85451c 100%);
+  box-shadow:0 10px 20px rgba(126,64,26,.35),inset 0 1px 0 rgba(255,255,255,.3);
+}
+.gen-btn:active{transform:translateY(1px)}
+.w-foot{flex:0 0 44px;height:44px;display:flex;justify-content:space-between;align-items:center}
+.w-foot>span{font-family:"Noto Sans SC",sans-serif;font-size:9.5px;letter-spacing:.03em;color:#ab8b6c}
+.w-link{
+  height:44px;padding:0 0 0 10px;border:none;background:none;cursor:pointer;
+  color:#8a4f22;font-family:"Noto Sans SC",sans-serif;font-size:12px;font-weight:700;letter-spacing:.02em;
+  text-decoration:underline;text-decoration-color:rgba(138,79,34,.4);text-underline-offset:3px;
+}
+
+/* ---------- 结果态 ---------- */
+.res{justify-content:space-between}
+.res-hero{display:flex;align-items:center;gap:6px;padding-top:6px}
+.cup-stage.big{width:148px;height:150px;flex:none}
+.cup-stage.big .topping-drop{width:44px;height:44px;bottom:12px}
+.res-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px}
+.res-score{display:flex;align-items:baseline;gap:3px;font-family:"Noto Sans SC",sans-serif;font-size:10px;letter-spacing:.04em;color:#9a6b3f}
+.res-score b{font-family:"Noto Serif SC",serif;font-weight:900;font-size:20px;line-height:1;color:#c0662a;margin-left:2px}
+.res-score i{font-style:normal;font-size:9.5px;color:#b08c69}
+.res-score em{font-style:normal;margin-left:5px;font-size:9.5px;font-weight:700;color:#8a4f22;background:rgba(214,150,88,.18);padding:2px 6px;border-radius:10px;white-space:nowrap}
+.res-name{margin:0;font-family:"ZCOOL KuaiLe","Noto Serif SC",serif;font-weight:400;font-size:30px;line-height:1.12;color:#472812;letter-spacing:.01em;white-space:nowrap}
+.res-formula{display:flex;flex-direction:column;gap:1px;font-family:"Noto Sans SC",sans-serif;font-size:11px;font-weight:500;line-height:1.5;color:#7d5a3c}
+.res-formula span{white-space:nowrap}
+.res-comment{
+  position:relative;margin:0;padding:9px 11px 9px 24px;border-radius:12px;
+  background:rgba(255,255,255,.55);border:1px dashed rgba(182,134,86,.5);
+  font-size:12.5px;line-height:1.6;color:#5b3b22;font-weight:600;
+}
+.res-comment::before{content:"“";position:absolute;left:8px;top:2px;font-family:"Noto Serif SC",serif;font-size:26px;line-height:1;color:#d3a470}
+.res-tags{display:flex;justify-content:center;gap:6px}
+.res-tags span{font-family:"Noto Sans SC",sans-serif;font-size:10px;font-weight:700;letter-spacing:.03em;color:#8a5c35;background:rgba(255,255,255,.6);border:1px solid rgba(190,146,100,.4);border-radius:12px;padding:4px 9px}
+.res-hint{margin:0;text-align:center;font-family:"Noto Sans SC",sans-serif;font-size:10px;letter-spacing:.04em;color:#ab8b6c}
+.res-actions{display:flex;gap:8px;height:46px;flex:none}
+.w-again{
+  flex:0 0 104px;height:46px;border-radius:23px;cursor:pointer;
+  border:1px solid rgba(176,124,76,.6);background:rgba(255,255,255,.6);color:#7c4a24;
+  font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:13.5px;letter-spacing:.04em;
+}
+.land-btn{
+  flex:1 1 auto;height:46px;border:none;border-radius:23px;cursor:pointer;color:#fff8ea;
+  font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:14px;letter-spacing:.06em;
+  background:linear-gradient(180deg,#c8813f 0%,#a25a27 55%,#85451c 100%);
+  box-shadow:0 10px 20px rgba(126,64,26,.32),inset 0 1px 0 rgba(255,255,255,.3);
+}
+.w-again:active,.land-btn:active{transform:translateY(1px)}
+
+/* =========================================================
+   Phone 2 · 落地页
+   ========================================================= */
+.landing-screen{background:#f6e7d2 url("assets/bg-paper.jpg") center/cover no-repeat;display:flex;flex-direction:column}
+.landing-head{position:relative;z-index:5;flex:none;display:flex;justify-content:space-between;align-items:center;padding:13px 22px 0}
+.lh-brand{display:flex;align-items:center;gap:7px;font-family:"ZCOOL KuaiLe","Noto Serif SC",serif;font-size:21px;letter-spacing:.04em;color:#4a2c16}
+.lh-brand i{display:block;width:7px;height:7px;border-radius:50%;background:#c07a3d;box-shadow:0 0 8px rgba(192,122,61,.6)}
+.lh-note{font-family:"Noto Sans SC",sans-serif;font-size:10px;letter-spacing:.04em;color:#9a7554;background:rgba(255,255,255,.5);border:1px solid rgba(178,136,95,.38);border-radius:12px;padding:3px 8px;white-space:nowrap}
+.landing-body{position:relative;z-index:5;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:10px 16px 0;overflow:hidden}
+
+.l-quick{display:flex;gap:4px;margin-bottom:9px;flex:none}
+.l-quick span{
+  flex:1 1 0;text-align:center;white-space:nowrap;height:28px;line-height:26px;
+  font-family:"Noto Sans SC",sans-serif;font-size:10px;font-weight:700;letter-spacing:.01em;color:#8a5e37;
+  background:rgba(255,255,255,.55);border:1px solid rgba(188,146,102,.36);border-radius:14px;
+}
+
+.ticket{
+  position:relative;flex:none;padding:17px 16px 13px;border-radius:18px;
+  background:linear-gradient(180deg,#fffcf5 0%,#fff7e8 100%);
+  border:1px solid rgba(176,126,74,.4);
+  box-shadow:0 16px 34px rgba(112,62,24,.16),inset 0 0 0 1px rgba(255,255,255,.7);
+  transition:transform .2s ease;
+}
+.ticket.swap{animation:tkSwap .4s ease}
+@keyframes tkSwap{0%{opacity:.45;transform:translateY(5px)}100%{opacity:1;transform:none}}
+.tk-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.tk-title{display:flex;flex-direction:column;gap:1px}
+.tk-title b{font-family:"ZCOOL KuaiLe","Noto Serif SC",serif;font-weight:400;font-size:15.5px;letter-spacing:.08em;line-height:1.2;color:#5a3418}
+.tk-title span{font-family:"Noto Sans SC",sans-serif;font-size:8px;letter-spacing:.26em;color:#bf9a75}
+.tk-tag{font-family:"Noto Sans SC",sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;color:#fff7ea;background:linear-gradient(180deg,#c07a3d,#93501f);padding:4px 10px;border-radius:12px;box-shadow:0 4px 8px rgba(147,80,31,.24);white-space:nowrap}
+.tk-tag.sample{color:#9a6b3f;background:rgba(255,255,255,.7);border:1px dashed rgba(176,126,78,.55);box-shadow:none}
+
+.tk-main{display:flex;align-items:center;gap:2px;padding:2px 0 4px}
+.tk-cup{position:relative;width:148px;height:162px;flex:none}
+.tk-cup .cup{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(110,62,24,.22))}
+.tk-cup .top{position:absolute;left:50%;bottom:12px;width:42px;height:42px;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(0 3px 5px rgba(75,37,10,.26))}
+.tk-info{flex:1 1 auto;min-width:0;padding-left:8px;display:flex;flex-direction:column;gap:5px}
+.tk-name{margin:0;font-family:"ZCOOL KuaiLe","Noto Serif SC",serif;font-weight:400;font-size:29px;line-height:1.15;letter-spacing:.01em;color:#472812;white-space:nowrap}
+.tk-score{display:flex;align-items:baseline;gap:2px;font-family:"Noto Sans SC",sans-serif;font-size:9.5px;letter-spacing:.02em;color:#9a6b3f}
+.tk-score span{flex:none;white-space:nowrap}
+.tk-score b{flex:none;font-family:"Noto Serif SC",serif;font-weight:900;font-size:19px;line-height:1;color:#c0662a;margin-left:2px}
+.tk-score i{flex:none;font-style:normal;font-size:9px;color:#b08c69}
+.tk-score em{flex:none;font-style:normal;margin-left:3px;font-size:9px;font-weight:700;color:#8a4f22;background:rgba(214,150,88,.18);padding:1px 5px;border-radius:10px;white-space:nowrap}
+.tk-recipe{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.tk-recipe li{display:flex;align-items:center;gap:6px;font-family:"Noto Sans SC",sans-serif;font-size:12px;line-height:1.4}
+.tk-recipe .k{flex:0 0 26px;font-size:9.5px;letter-spacing:.04em;color:#b08c69}
+.tk-recipe .v{color:#5a3418;font-weight:700;white-space:nowrap}
+
+.tk-tags{display:flex;gap:6px;margin-top:4px}
+.tk-tags span{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.03em;color:#8a5c35;background:rgba(255,255,255,.7);border:1px solid rgba(190,146,100,.4);border-radius:12px;padding:5px 10px}
+.tk-divider{display:flex;align-items:center;gap:8px;margin:11px 0 9px;color:#c8a273;font-size:9px;line-height:1}
+.tk-divider i{flex:1;height:0;border-top:1px dashed rgba(180,134,88,.55)}
+.tk-comment{margin:0;font-size:13px;line-height:1.7;font-weight:600;color:#56361e}
+.tk-comment::before{content:"“";color:#cf9d68}
+.tk-comment::after{content:"”";color:#cf9d68}
+.tk-hidden{margin-top:9px;display:flex;align-items:flex-start;gap:8px;padding:9px 11px;border-radius:12px;border:1px solid rgba(214,164,108,.45);background:linear-gradient(180deg,rgba(255,238,213,.9),rgba(255,244,226,.85))}
+.tk-hidden .hk{flex:none;margin-top:1px;padding:2px 7px;border-radius:8px;background:#b56d34;color:#fff7ea;font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:11px;line-height:1.4;letter-spacing:.04em}
+.tk-hidden p{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:11.5px;font-weight:500;line-height:1.55;color:#6d4524}
+.tk-foot{display:flex;justify-content:space-between;align-items:center;margin-top:9px;padding-top:7px;border-top:1px solid rgba(190,148,102,.28);font-family:"Noto Sans SC",sans-serif;font-size:9px;letter-spacing:.06em;color:#b39476}
+.tk-foot b{font-weight:700;letter-spacing:.04em;color:#8a5c35}
+
+.landing-note{margin:9px 2px 0;display:flex;align-items:flex-start;gap:6px;font-family:"Noto Sans SC",sans-serif;font-size:10.5px;line-height:1.55;color:#94714f}
+.landing-note span{flex:none;margin-top:1px;padding:1px 5px;border-radius:6px;background:#b98a5c;color:#fff7ea;font-size:9.5px;font-weight:700;line-height:1.5}
+.tips{margin-top:8px;flex:none;padding:9px 11px 10px;border-radius:12px;background:rgba(255,252,245,.66);border:1px solid rgba(196,154,112,.36);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.tips h3{margin:0 0 5px;font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-weight:400;font-size:13px;letter-spacing:.06em;color:#7c4d28}
+.tips ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.tips li{display:flex;align-items:baseline;gap:7px;font-family:"Noto Sans SC",sans-serif;font-size:10.5px;line-height:1.5;color:#7f5e40}
+.tips li b{flex:none;font-weight:700;color:#8a5c35}
+
+.landing-bar{margin-top:auto;flex:none;padding:8px 16px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;position:relative;z-index:5}
+.again-btn{
+  width:100%;height:46px;border:none;border-radius:23px;cursor:pointer;color:#fff8ea;
+  font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:14px;letter-spacing:.12em;
+  background:linear-gradient(180deg,#c8813f 0%,#a25a27 55%,#85451c 100%);
+  box-shadow:0 10px 20px rgba(126,64,26,.32),inset 0 1px 0 rgba(255,255,255,.3);
+}
+.again-btn:active{transform:translateY(1px)}
+.disclaimer{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:9.5px;letter-spacing:.04em;color:#a38567}
+
+/* ---------- How ---------- */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.how-item{padding:20px 20px 18px;border-radius:16px;background:rgba(255,244,228,.045);border:1px solid rgba(255,222,180,.12)}
+.how-item .no{font-family:"Noto Serif SC",serif;font-size:25px;line-height:1;font-weight:700;color:#e3b879}
+.how-item h4{margin:10px 0 6px;font-size:15px;font-weight:700;letter-spacing:.04em;color:#f8ecd8}
+.how-item p{margin:0;font-size:12.5px;line-height:1.75;color:rgba(248,238,220,.58)}
+.footnote{margin:38px 0 0;text-align:center;font-size:11.5px;letter-spacing:.08em;color:rgba(248,238,220,.36)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1040px){.phones{gap:36px}}
+@media (max-width:860px){
+  .phones{flex-direction:column;align-items:center;gap:44px}
+  .how{grid-template-columns:1fr}
+}
+@media (max-width:460px){
+  body{padding:30px 10px 36px}
+  .stage{transform-origin:top center}
+  .phones{transform:scale(.86);transform-origin:top center;margin-bottom:-240px}
+  .hero h1{font-size:48px}
+  .hero .sub{font-size:12px;padding:0 12px;line-height:1.7}
+}
+</style>
+</head>
+<body>
+<div class="bg-glyph" aria-hidden="true">奶</div>
+
+<main class="stage">
+  <header class="hero">
+    <p class="eyebrow">抖音兴趣卡 · 高保真交互原型</p>
+    <h1>本命奶茶</h1>
+    <p class="sub">选茶底、挑甜度、定温度、加小料 · 点一点，配出你的专属本命点单卡</p>
+  </header>
+
+  <section class="phones">
+    <!-- ================= Phone 1 · 卡面 ================= -->
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>卡面 · Feed 信息流</div>
+      <div class="device" id="cardDevice">
+        <div class="screen feed-screen">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span class="sb-right"><span>5G</span><span class="bar"></span></span>
+          </div>
+
+          <div class="host-head">
+            <div class="host-title"><span class="avatar">奶</span>本命奶茶</div>
+            <div class="host-more">不感兴趣</div>
+          </div>
+
+          <div class="card-widget" id="cardWidget" data-state="custom" aria-label="本命奶茶定制卡"></div>
+
+          <div class="host-foot">
+            <button class="host-btn" id="hostBtn" type="button">看点单卡</button>
+          </div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <p class="phone-cap">Widget 343 × 436 · 小档 343 × 300 自动收敛</p>
+    </div>
+
+    <!-- ================= Phone 2 · 落地页 ================= -->
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>落地页 · 本命点单卡</div>
+      <div class="device" id="landingDevice">
+        <div class="screen landing-screen" id="landingScreen">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span class="sb-right"><span>5G</span><span class="bar"></span></span>
+          </div>
+          <div class="landing-head">
+            <span class="lh-brand"><i></i>本命奶茶</span>
+            <span class="lh-note">趣味点单卡 · 320 种搭配</span>
+          </div>
+
+          <div class="landing-body">
+            <div class="l-quick">
+              <span>① 选茶底</span><span>② 挑甜度</span><span>③ 定温度</span><span>④ 加小料</span>
+            </div>
+
+            <article class="ticket" id="ticket">
+              <div class="tk-head">
+                <div class="tk-title"><b>本命点单卡</b><span>BENMING MILK TEA</span></div>
+                <span class="tk-tag sample" id="tkTag">示例点单卡</span>
+              </div>
+              <div class="tk-main">
+                <div class="tk-cup">
+                  <img class="cup" id="tkCup" src="assets/cup-jasmine.png" alt="点单卡奶茶杯" draggable="false">
+                  <img class="top" id="tkTop" src="assets/topping-pearl.png" alt="小料" draggable="false">
+                </div>
+                <div class="tk-info">
+                  <h2 class="tk-name" id="tkName">春日小茉莉</h2>
+                  <div class="tk-score"><span>好喝指数</span><b id="tkScore">96</b><i>/100</i><em id="tkScoreLabel">天选搭配</em></div>
+                  <ul class="tk-recipe" id="tkRecipe"></ul>
+                </div>
+              </div>
+              <div class="tk-tags" id="tkTags"></div>
+              <div class="tk-divider"><i></i><span>✦</span><i></i></div>
+              <p class="tk-comment" id="tkComment"></p>
+              <div class="tk-hidden"><span class="hk">隐藏喝法</span><p id="tkHidden"></p></div>
+              <div class="tk-foot"><span>NO.<b id="tkNo">000</b></span><span>320 种搭配之一</span><span>趣味灵感 · 非门店点单</span></div>
+            </article>
+
+            <p class="landing-note"><span>提示</span>选好后点「生成我的本命奶茶」，没选的项会随机补齐；也可以回到卡面点「随机一杯」，直接交给运气。</p>
+
+            <section class="tips">
+              <h3>点单小贴士</h3>
+              <ul>
+                <li><b>想清爽</b><span>小料只加一种，甜度降一档更显茶香。</span></li>
+                <li><b>换奶底</b><span>燕麦奶、厚乳、海盐奶盖，换一种就是新风味。</span></li>
+                <li><b>再玩玩</b><span>同一杯换个温度或小料，又能得到一张新卡。</span></li>
+              </ul>
+            </section>
+          </div>
+
+          <div class="landing-bar">
+            <button class="again-btn" id="againBtn" type="button">再配一杯</button>
+            <p class="disclaimer">仅为趣味点单灵感，请以门店实际为准。</p>
+          </div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <p class="phone-cap">落地页 375 × 812 · 本命点单卡 / 隐藏喝法 / 再配一杯</p>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="how-item">
+      <span class="no">01</span>
+      <h4>选料看杯变</h4>
+      <p>点茶底、甜度、温度、小料，杯里的茶汤和小料立刻跟着变；没选完也没关系，生成时会帮你随机补齐。</p>
+    </div>
+    <div class="how-item">
+      <span class="no">02</span>
+      <h4>一键出本命</h4>
+      <p>点「生成我的本命奶茶」或「随机一杯」，从 28 个杯名里抽一个专属名字，配上好喝指数和一句点评。</p>
+    </div>
+    <div class="how-item">
+      <span class="no">03</span>
+      <h4>可截图点单卡</h4>
+      <p>落地页把杯名、配方、点评和隐藏喝法收进一张点单卡，随手截图分享；点「再配一杯」随时重来。</p>
+    </div>
+  </section>
+
+  <p class="footnote">原型演示 · 仅为趣味点单灵感，请以门店实际为准 · 正式上线需接入抖音兴趣卡工程并通过平台审核</p>
+</main>
+
+<script>
+/* =========================================================
+   本命奶茶 · 数据
+   4 茶底 × 4 甜度 × 4 温度 × 5 小料 = 320 种组合
+   ========================================================= */
+const BASES = [
+  { id: "jasmine",    name: "茉莉绿茶", cup: "cup-jasmine.png",    soup: "浅奶绿",   flavor: "茉莉花香 · 清雅回甘", note: "花香清雅", hidden: "换燕麦奶更香，花香会更清透。" },
+  { id: "fourseason", name: "四季春",   cup: "cup-fourseason.png", soup: "浅奶金",   flavor: "四季兰香 · 清甜顺口", note: "兰香清甜", hidden: "加一份燕麦奶，茶香会更立体。" },
+  { id: "assam",      name: "阿萨姆",   cup: "cup-assam.png",      soup: "焦糖奶色", flavor: "麦芽焦香 · 醇厚奶润", note: "焦香醇厚", hidden: "换厚乳，奶香会更浓更绵。" },
+  { id: "oolong",     name: "乌龙",     cup: "cup-oolong.png",     soup: "焙茶奶棕", flavor: "焙火焙香 · 回甘悠长", note: "焙香回甘", hidden: "换海盐奶盖，层次会更丰富。" }
+];
+const SWEETS = [
+  { id: "none",  name: "无糖", full: "无糖",   tag: "原味清甜" },
+  { id: "three", name: "三分", full: "三分糖", tag: "三分微甜" },
+  { id: "five",  name: "五分", full: "五分糖", tag: "五分半甜" },
+  { id: "seven", name: "七分", full: "七分糖", tag: "七分香甜" }
+];
+const TEMPS = [
+  { id: "ice",  name: "冰",   full: "冰" },
+  { id: "less", name: "去冰", full: "去冰" },
+  { id: "room", name: "常温", full: "常温" },
+  { id: "hot",  name: "热",   full: "热" }
+];
+const TOPPINGS = [
+  { id: "pearl",   name: "珍珠",   icon: "topping-pearl.png",   tag: "珍珠弹牙" },
+  { id: "coconut", name: "椰果",   icon: "topping-coconut.png", tag: "椰果爽脆" },
+  { id: "taro",    name: "芋圆",   icon: "topping-taro.png",    tag: "芋圆软糯" },
+  { id: "pudding", name: "布丁",   icon: "topping-pudding.png", tag: "布丁滑嫩" },
+  { id: "none",    name: "不加料", icon: "topping-none.png",    tag: "纯粹茶香" }
+];
+
+/* 28 个杯名模板：每个茶底 7 个 */
+const NAME_POOL = {
+  jasmine:    ["春日小茉莉", "茉香初雪", "清露茉白", "绿野茉语", "白月光茉莉", "茉上清风", "小满茉绿"],
+  fourseason: ["四季小春春", "春山浅焙", "金风小春", "四季晴光", "春野金露", "小春满杯", "晴日春芒"],
+  assam:      ["阿萨姆奶糖", "焦糖小阿", "琥珀浓情", "奶香阿萨姆", "暖冬小阿", "焦香厚乳", "午后小阿"],
+  oolong:     ["焙火小乌龙", "岩韵乌龙", "秋日焙茶", "乌小焙", "碳香小乌龙", "暖焙云朵", "乌龙奶雾"]
+};
+
+/* 10 句点评 */
+const QUIPS = [
+  "入口是茶香，回味是奶香，喝完还会想念。",
+  "甜度刚好，小料也乖，这杯值得拍张照。",
+  "茶底够正，喝到杯底还有料。",
+  "冰爽顺滑，下午三点的快乐就靠它了。",
+  "不用纠结了，这杯就是你的今日本命。",
+  "搅一搅更好喝，别让小料在杯底孤单。",
+  "奶香温柔、茶味清醒，很适合慢慢喝。",
+  "刚开始觉得普通，喝到一半发现停不下来。",
+  "这一杯的快乐很纯粹，喝完心情都会变好。",
+  "今日份的小确幸，就交给这一杯吧。"
+];
+
+const CUP_EMPTY = "cup-empty.png";
+const BASE_OFFSET = { jasmine: 2, fourseason: 0, assam: 4, oolong: 1 };
+const KINDS = ["base", "sweet", "temp", "topping"];
+
+function strHash(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+function byId(list, id) { return list.find(x => x.id === id) || null; }
+function ri(n) { return Math.floor(Math.random() * n); }
+
+function nameIndexFor(combo) {
+  const si = SWEETS.findIndex(x => x.id === combo.sweet);
+  const ti = TEMPS.findIndex(x => x.id === combo.temp);
+  const pi = TOPPINGS.findIndex(x => x.id === combo.topping);
+  return ((BASE_OFFSET[combo.base] || 0) + si * 3 + ti * 2 + pi) % 7;
+}
+
+/* 任意合法组合 → 完整结果（杯名 / 好喝指数 / 点评 / 隐藏喝法 / 单号） */
+function buildResult(combo) {
+  const base = byId(BASES, combo.base);
+  const sweet = byId(SWEETS, combo.sweet);
+  const temp = byId(TEMPS, combo.temp);
+  const topping = byId(TOPPINGS, combo.topping);
+  if (!base || !sweet || !temp || !topping) throw new Error("invalid combo: " + JSON.stringify(combo));
+  const key = [combo.base, combo.sweet, combo.temp, combo.topping].join("|");
+  const pool = NAME_POOL[combo.base];
+  const name = pool[nameIndexFor(combo)];
+  const score = 88 + (strHash(key) % 12);
+  const scoreLabel = score >= 97 ? "一口封神" : score >= 94 ? "天选搭配" : score >= 91 ? "很能打" : "日常解馋";
+  const comment = QUIPS[strHash(key + "|q") % QUIPS.length];
+  const ticketNo = String(100 + (strHash(key + "|no") % 900));
+  const tags = [base.note, sweet.tag, topping.tag];
+  return {
+    combo: { base: combo.base, sweet: combo.sweet, temp: combo.temp, topping: combo.topping },
+    base, sweet, temp, topping, name, score, scoreLabel, comment, ticketNo, tags
+  };
+}
+
+/* 拆解用的样例：三分糖 · 茉莉绿茶 · 去冰 · 珍珠 → 春日小茉莉 */
+const SAMPLE = buildResult({ base: "jasmine", sweet: "three", temp: "less", topping: "pearl" });
+
+const session = {
+  mode: "custom",
+  picks: { base: null, sweet: null, temp: null, topping: null },
+  result: null
+};
+let anim = { cup: false, drop: false };
+let lastName = null;  // 上一次出炉的杯名，用于「随机一杯」避免连续撞名
+
+const $ = (id) => document.getElementById(id);
+
+/* =========================================================
+   卡面渲染
+   ========================================================= */
+function chipRow(kind, label, list, cur) {
+  return `<div class="mix-row" data-row="${kind}"><span class="row-label">${label}</span><div class="chips">${
+    list.map(it => {
+      const on = cur === it.id;
+      return `<button class="chip${on ? " on" : ""}" type="button" data-kind="${kind}" data-id="${it.id}" aria-pressed="${on}">${it.name}</button>`;
+    }).join("")
+  }</div></div>`;
+}
+
+function renderCard() {
+  const w = $("cardWidget");
+  if (session.mode === "custom") renderCustom(w); else renderResult(w);
+  w.dataset.state = session.mode;
+}
+
+function renderCustom(w) {
+  const p = session.picks;
+  const base = byId(BASES, p.base);
+  const top = byId(TOPPINGS, p.topping);
+  const count = KINDS.filter(k => p[k]).length;
+  const cupSrc = "assets/" + (base ? base.cup : CUP_EMPTY);
+  let title, sub;
+  if (count === 0) { title = "先选茶底开始"; sub = "点选项，杯子会跟着变"; }
+  else if (count < 4) { title = "已选 " + count + " / 4 项"; sub = "没选的，生成时随机补上"; }
+  else { title = "四步都选好啦"; sub = "点下面按钮，生成你的本命"; }
+  w.innerHTML = `
+    <div class="w-top">
+      <div class="w-brand"><i></i>本命奶茶</div>
+      <span class="w-pill">自选配方</span>
+    </div>
+    <div class="w-body">
+      <div class="mix-preview">
+        <div class="cup-stage">
+          <img class="cup-img${anim.cup ? " cup-swap" : ""}" id="cupImg" src="${cupSrc}" alt="奶茶杯预览" draggable="false">
+          ${top ? `<img class="topping-drop${anim.drop ? " drop" : ""}" id="dropImg" src="assets/${top.icon}" alt="小料 ${top.name}" draggable="false">` : ""}
+        </div>
+        <div class="mix-side">
+          <div class="mix-status"><b id="mixTitle">${title}</b><span id="mixSub">${sub}</span></div>
+          <button class="random-btn" type="button" data-act="random"><i class="dice"></i>随机一杯</button>
+        </div>
+      </div>
+      <div class="mix-rows">
+        ${chipRow("base", "茶底", BASES, p.base)}
+        ${chipRow("sweet", "甜度", SWEETS, p.sweet)}
+        ${chipRow("temp", "温度", TEMPS, p.temp)}
+        ${chipRow("topping", "小料", TOPPINGS, p.topping)}
+      </div>
+      <button class="gen-btn" type="button" data-act="generate">生成我的本命奶茶</button>
+      <div class="w-foot"><span>4 茶底 · 4 甜度 · 4 温度 · 5 小料</span><button class="w-link" type="button" data-act="land">看点单卡 →</button></div>
+    </div>`;
+  anim = { cup: false, drop: false };
+}
+
+function renderResult(w) {
+  const r = session.result;
+  w.innerHTML = `
+    <div class="w-top">
+      <div class="w-brand"><i></i>本命奶茶</div>
+      <span class="w-pill hot">你的本命</span>
+    </div>
+    <div class="w-body res">
+      <div class="res-hero">
+        <div class="cup-stage big">
+          <img class="cup-img${anim.cup ? " cup-swap" : ""}" id="cupImg" src="assets/${r.base.cup}" alt="奶茶杯预览" draggable="false">
+          <img class="topping-drop${anim.drop ? " drop" : ""}" id="dropImg" src="assets/${r.topping.icon}" alt="小料 ${r.topping.name}" draggable="false">
+        </div>
+        <div class="res-info">
+          <div class="res-score"><span>好喝指数</span><b id="resScore">${r.score}</b><i>/100</i><em id="resScoreLabel">${r.scoreLabel}</em></div>
+          <h2 class="res-name" id="resName">${r.name}</h2>
+          <div class="res-formula" id="resFormula"><span>${r.base.name} · ${r.sweet.full}</span><span>${r.temp.full} · ${r.topping.name}</span></div>
+        </div>
+      </div>
+      <p class="res-comment" id="resComment">${r.comment}</p>
+      <div class="res-tags" id="resTags">${r.tags.map(t => `<span>${t}</span>`).join("")}</div>
+      <p class="res-hint">点单卡已同步到右页 · 里面有隐藏喝法</p>
+      <div class="res-actions">
+        <button class="w-again" type="button" data-act="again">再配一杯</button>
+        <button class="land-btn" type="button" data-act="land">看点单卡 →</button>
+      </div>
+    </div>`;
+  anim = { cup: false, drop: false };
+  w.classList.remove("pop"); void w.offsetWidth; w.classList.add("pop");
+}
+
+/* =========================================================
+   落地页渲染
+   ========================================================= */
+function renderLanding() {
+  const r = session.result || SAMPLE;
+  const isSample = !session.result;
+  const tag = $("tkTag");
+  tag.textContent = isSample ? "示例点单卡" : "你的本命";
+  tag.className = "tk-tag" + (isSample ? " sample" : "");
+  $("tkCup").src = "assets/" + r.base.cup;
+  $("tkTop").src = "assets/" + r.topping.icon;
+  $("tkTop").alt = "小料 " + r.topping.name;
+  $("tkName").textContent = r.name;
+  $("tkScore").textContent = r.score;
+  $("tkScoreLabel").textContent = r.scoreLabel;
+  $("tkRecipe").innerHTML =
+    `<li><span class="k">茶底</span><span class="v">${r.base.name}</span></li>` +
+    `<li><span class="k">甜度</span><span class="v">${r.sweet.full}</span></li>` +
+    `<li><span class="k">温度</span><span class="v">${r.temp.full}</span></li>` +
+    `<li><span class="k">小料</span><span class="v">${r.topping.name}</span></li>`;
+  $("tkTags").innerHTML = r.tags.map(t => `<span>${t}</span>`).join("");
+  $("tkComment").textContent = r.comment;
+  $("tkHidden").textContent = r.base.hidden;
+  $("tkNo").textContent = r.ticketNo;
+  const tk = $("ticket");
+  tk.classList.remove("swap"); void tk.offsetWidth; tk.classList.add("swap");
+}
+
+function renderAll() { renderCard(); renderLanding(); }
+
+/* =========================================================
+   交互
+   ========================================================= */
+function pick(kind, id) {
+  if (session.mode !== "custom") return;
+  const before = session.picks[kind];
+  session.picks[kind] = before === id ? null : id;
+  anim.cup = kind === "base" && session.picks.base !== before;
+  anim.drop = kind === "topping" && !!session.picks.topping && session.picks.topping !== before;
+  renderCard();
+}
+
+function generate() {
+  if (session.mode !== "custom") return;
+  const p = session.picks;
+  const combo = {
+    base: p.base || BASES[ri(BASES.length)].id,
+    sweet: p.sweet || SWEETS[ri(SWEETS.length)].id,
+    temp: p.temp || TEMPS[ri(TEMPS.length)].id,
+    topping: p.topping || TOPPINGS[ri(TOPPINGS.length)].id
+  };
+  session.picks = { base: combo.base, sweet: combo.sweet, temp: combo.temp, topping: combo.topping };
+  session.result = buildResult(combo);
+  session.mode = "result";
+  lastName = session.result.name;
+  anim = { cup: true, drop: true };
+  renderAll();
+}
+
+function randomCup() {
+  const avoidName = lastName;
+  let combo = null, res = null;
+  for (let i = 0; i < 14; i++) {
+    combo = {
+      base: BASES[ri(BASES.length)].id,
+      sweet: SWEETS[ri(SWEETS.length)].id,
+      temp: TEMPS[ri(TEMPS.length)].id,
+      topping: TOPPINGS[ri(TOPPINGS.length)].id
+    };
+    res = buildResult(combo);
+    if (res.name !== avoidName) break;
+  }
+  session.picks = { base: combo.base, sweet: combo.sweet, temp: combo.temp, topping: combo.topping };
+  session.result = res;
+  session.mode = "result";
+  lastName = res.name;
+  anim = { cup: true, drop: true };
+  renderAll();
+}
+
+function restart() {
+  session.mode = "custom";
+  session.picks = { base: null, sweet: null, temp: null, topping: null };
+  session.result = null;
+  anim = { cup: false, drop: false };
+  renderAll();
+}
+
+function goLanding() {
+  const dev = $("landingDevice");
+  dev.classList.remove("flash"); void dev.offsetWidth; dev.classList.add("flash");
+  setTimeout(() => dev.classList.remove("flash"), 950);
+}
+
+$("cardWidget").addEventListener("click", (e) => {
+  const chip = e.target.closest("[data-kind]");
+  if (chip) { pick(chip.dataset.kind, chip.dataset.id); return; }
+  const actEl = e.target.closest("[data-act]");
+  if (!actEl) return;
+  const act = actEl.dataset.act;
+  if (act === "generate") generate();
+  else if (act === "random") randomCup();
+  else if (act === "again") restart();
+  else if (act === "land") goLanding();
+});
+$("hostBtn").addEventListener("click", goLanding);
+$("againBtn").addEventListener("click", restart);
+
+/* =========================================================
+   只读验收 API
+   ========================================================= */
+function resultState(r) {
+  return {
+    name: r.name, score: r.score, scoreLabel: r.scoreLabel, comment: r.comment, ticketNo: r.ticketNo,
+    combo: { ...r.combo }, base: r.base.name, sweet: r.sweet.full, temp: r.temp.full, topping: r.topping.name,
+    tags: [...r.tags], hidden: r.base.hidden
+  };
+}
+
+window.milkTea = {
+  card: {
+    state() {
+      const p = session.picks;
+      const base = byId(BASES, p.base);
+      return {
+        mode: session.mode,
+        picks: { ...p },
+        selectedCount: KINDS.filter(k => p[k]).length,
+        cup: "assets/" + (session.mode === "result" ? session.result.base.cup : base ? base.cup : CUP_EMPTY),
+        toppingIcon: p.topping ? "assets/" + byId(TOPPINGS, p.topping).icon : null,
+        result: session.result ? resultState(session.result) : null
+      };
+    }
+  },
+  landing: {
+    state() {
+      const r = session.result || SAMPLE;
+      return {
+        isSample: !session.result,
+        tag: session.result ? "你的本命" : "示例点单卡",
+        ...resultState(r),
+        cup: "assets/" + r.base.cup,
+        toppingIcon: "assets/" + r.topping.icon
+      };
+    }
+  },
+  meta: {
+    BASES, SWEETS, TEMPS, TOPPINGS, NAME_POOL, QUIPS,
+    totalCombos: BASES.length * SWEETS.length * TEMPS.length * TOPPINGS.length,
+    sample: resultState(SAMPLE),
+    buildResult: (combo) => resultState(buildResult(combo)),
+    nameIndexFor
+  }
+};
+
+/* =========================================================
+   演示参数：?demo=pick | part | result | result2
+   ========================================================= */
+(function init() {
+  const d = new URLSearchParams(location.search).get("demo");
+  if (d === "pick") {
+    session.picks = { base: "fourseason", sweet: "five", temp: "ice", topping: "pearl" };
+  } else if (d === "part") {
+    session.picks = { base: "jasmine", sweet: "three", temp: null, topping: null };
+  } else if (d === "result") {
+    const combo = { base: "jasmine", sweet: "three", temp: "less", topping: "pearl" };
+    session.picks = { ...combo };
+    session.result = buildResult(combo);
+    session.mode = "result";
+    lastName = session.result.name;
+  } else if (d === "result2") {
+    const combo = { base: "fourseason", sweet: "five", temp: "ice", topping: "taro" };
+    session.picks = { ...combo };
+    session.result = buildResult(combo);
+    session.mode = "result";
+    lastName = session.result.name;
+  } else if (d === "combo") {
+    const q = new URLSearchParams(location.search);
+    const combo = { base: q.get("base"), sweet: q.get("sweet"), temp: q.get("temp"), topping: q.get("topping") };
+    try {
+      const res = buildResult(combo);
+      session.picks = { ...combo };
+      session.result = res;
+      session.mode = "result";
+      lastName = res.name;
+    } catch (e) { /* 非法参数：保持初始态 */ }
+  }
+  renderAll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "slug": "milk-tea-formula",
+  "name": "本命奶茶",
+  "category": "tool",
+  "subcategory": "generator",
+  "tags": [
+    "奶茶",
+    "本命奶茶",
+    "点单卡",
+    "随机生成",
+    "自定义",
+    "趣味测试"
+  ],
+  "description": "选茶底、甜度、温度和小料，杯子随选择实时变化；点一下生成专属杯名、好喝指数和点评，落地页是一张可截图分享的本命点单卡与隐藏喝法。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "仅为趣味点单灵感，请以门店实际为准。",
+  "license": "MIT"
+}

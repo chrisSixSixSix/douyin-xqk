@@ -10,7 +10,7 @@
 
 ![License](https://img.shields.io/badge/License-MIT-16a34a?style=flat-square)
 ![Node](https://img.shields.io/badge/Node.js-%E2%89%A5%2022-339933?style=flat-square)
-![Cards](https://img.shields.io/badge/Cards-10-f59e0b?style=flat-square)
+![Cards](https://img.shields.io/badge/Cards-11-f59e0b?style=flat-square)
 ![Dependencies](https://img.shields.io/badge/Dependencies-0-0ea5e9?style=flat-square)
 
 ⭐ *如果它帮你发出了第一张兴趣卡，点个 Star 支持一下。*
@@ -91,6 +91,15 @@
 <a href="cards/mood-weather/README.md"><img src="assets/readme/mood-weather.gif" alt="心情天气：卡面点选晴 / 多云 / 小雨 / 雷阵雨 / 起雾 / 彩虹六种天气，生成今日心情天气卡；落地页是一张可截图的大卡与 3 条可勾选小事，底部可换一种天气并同步卡面与配色" width="100%"></a><br>
 <b>选一种天气 · 可截图大卡 + 3 件小事 · 换一种天气</b>
 </td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<b>11-</b> <strong>本命奶茶</strong><br>
+<sub>工具 · 随机生成 · 选茶底甜度小料配本命点单卡</sub><br><br>
+<a href="cards/milk-tea-formula/README.md"><img src="assets/readme/milk-tea-formula.gif" alt="本命奶茶：343×436 卡面选茶底 / 甜度 / 温度 / 小料，杯子随选择实时换茶汤色、小料落杯；点「生成我的本命奶茶」得到杯名、好喝指数与点评，落地页同步成一张可截图的本命点单卡与隐藏喝法" width="100%"></a><br>
+<b>选料看杯变 · 生成杯名与好喝指数 · 点单卡 + 隐藏喝法</b>
+</td>
+<td width="50%"></td>
 </tr>
 </table>
 
