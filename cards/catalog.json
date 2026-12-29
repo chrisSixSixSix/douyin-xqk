@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-28T20:44:36.824Z",
-  "total": 15,
+  "generatedAt": "2026-12-29T05:41:12.675Z",
+  "total": 16,
   "byStatus": {
-    "prototype": 15
+    "prototype": 16
   },
   "byCategory": {
     "test": 3,
+    "study": 4,
     "game": 4,
     "life": 1,
-    "study": 3,
     "fun": 2,
     "tool": 2
   },
@@ -26,7 +26,7 @@
     {
       "id": "study",
       "name": "学习",
-      "count": 3
+      "count": 4
     },
     {
       "id": "test",
@@ -85,6 +85,39 @@
       "license": "MIT",
       "categoryName": "测评",
       "subcategoryName": "能力自测",
+      "preview": "preview/01-初始态.png",
+      "hasOfficial": false
+    },
+    {
+      "slug": "word-quest",
+      "name": "百词闯关",
+      "category": "study",
+      "subcategory": "language",
+      "tags": [
+        "英语",
+        "单词",
+        "四选一",
+        "闯关",
+        "语言学习",
+        "错词本"
+      ],
+      "description": "看中文释义，从 4 个形近英文选项里选出正确单词。10 章 100 关线性闯关，答对答错即时反馈并给例句，自动收进错词本；落地页可看 10 章词表、错词本与通关战报。",
+      "status": "prototype",
+      "version": "0.1.0",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "prototype": "prototype/index.html",
+      "officialProject": null,
+      "douyin": {
+        "projectId": null,
+        "workId": null,
+        "url": null,
+        "publishedAt": null
+      },
+      "disclaimer": "内容仅供学习参考，词义为常见词典释义，非考试大纲。",
+      "license": "MIT",
+      "categoryName": "学习",
+      "subcategoryName": "语言学习",
       "preview": "preview/01-初始态.png",
       "hasOfficial": false
     },

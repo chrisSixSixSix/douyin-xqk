@@ -10,7 +10,7 @@
 
 ![License](https://img.shields.io/badge/License-MIT-16a34a?style=flat-square)
 ![Node](https://img.shields.io/badge/Node.js-%E2%89%A5%2022-339933?style=flat-square)
-![Cards](https://img.shields.io/badge/Cards-14-f59e0b?style=flat-square)
+![Cards](https://img.shields.io/badge/Cards-15-f59e0b?style=flat-square)
 ![Dependencies](https://img.shields.io/badge/Dependencies-0-0ea5e9?style=flat-square)
 
 ⭐ *如果它帮你发出了第一张兴趣卡，点个 Star 支持一下。*
@@ -119,6 +119,15 @@
 <a href="cards/human-precision/README.md"><img src="assets/readme/human-precision.gif" alt="人类精度测试：卡面依次完成徒手画圆、寻找中点、角度直觉、色彩记忆、时间感知 5 项纯点击挑战，逐项显示偏差与评分；落地页生成综合分、段位、五维雷达图、逐项拆解与训练建议，并记录本机个人纪录" width="100%"></a><br>
 <b>5 项直觉挑战 · 逐项给分与偏差 · 综合分 + 五维雷达报告</b>
 </td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<b>15-</b> <strong>百词闯关</strong><br>
+<sub>学习 · 语言学习 · 100 关看中文选英文</sub><br><br>
+<a href="cards/word-quest/README.md"><img src="assets/readme/word-quest.gif" alt="百词闯关：看中文释义「手臂」，从 able、ant、art、arm 四个形近英文选项里选出正确单词；10 章 100 关线性闯关，答对答错即时反馈并给例句，答错自动收进错词本，落地页可看章节词表与通关战报" width="100%"></a><br>
+<b>看中文选英文 · 10 章 100 关 · 错词本 + 通关战报</b>
+</td>
+<td width="50%"></td>
 </tr>
 </table>
 

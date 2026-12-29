@@ -1,0 +1,1289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>百词闯关 · 抖音兴趣卡交互原型</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+KuaiLe&amp;family=JetBrains+Mono:wght@500;700;800&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap"/>
+<style>
+/* =========================================================
+   百词闯关 · 抖音兴趣卡高保真交互原型
+   左侧：Feed 卡面（343×436） 右侧：落地页（375×812）
+   玩法：看中文 · 4 选 1 选英文 · 100 关 10 章 · 错词本与通关战报
+   ========================================================= */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(900px 620px at 10% -4%, rgba(255,212,59,.13), transparent 62%),
+    radial-gradient(1000px 720px at 90% 2%, rgba(76,201,240,.17), transparent 60%),
+    radial-gradient(800px 800px at 50% 110%, rgba(20,111,212,.22), transparent 64%),
+    #071A38;
+  color:#EAF6FF;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  overflow-x:hidden;
+  padding:52px 24px 56px;
+  -webkit-font-smoothing:antialiased;
+}
+.bg-glyph{
+  position:fixed;right:-56px;top:10px;z-index:0;pointer-events:none;user-select:none;
+  font-family:"JetBrains Mono","Noto Sans SC",monospace;font-weight:800;font-size:440px;line-height:1;letter-spacing:-.08em;
+  color:rgba(255,212,59,.045);
+}
+.stage{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;margin-bottom:42px}
+.eyebrow{margin:0 0 14px;font-size:12px;letter-spacing:.42em;color:#8ED6FF;font-weight:700;padding-left:.42em}
+.hero h1{
+  margin:0;font-weight:900;
+  font-size:clamp(52px,6.6vw,80px);line-height:1.08;letter-spacing:.08em;padding-left:.08em;
+  background:linear-gradient(180deg,#FFFFFF 0%,#C9EEFF 46%,#FFD43B 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 28px rgba(20,111,212,.32));
+}
+.hero .sub{margin:16px 0 0;font-size:13.5px;letter-spacing:.10em;color:rgba(234,246,255,.62)}
+
+/* ---------- Phones row ---------- */
+.phones{display:flex;justify-content:center;align-items:flex-start;gap:64px;flex-wrap:wrap}
+.phone-col{display:flex;flex-direction:column;align-items:center}
+.phone-label{display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:12.5px;letter-spacing:.18em;color:#8FD3FF}
+.phone-label .dot{width:6px;height:6px;border-radius:50%;background:#FFD43B;box-shadow:0 0 12px #FFD43B}
+.device{
+  position:relative;padding:10px;border-radius:50px;
+  background:linear-gradient(145deg,#2c4a72,#132B50 55%,#07142B);
+  box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(210,236,255,.16),inset 0 0 0 4px rgba(0,0,0,.5);
+}
+.device.flash{animation:devFlash .85s ease}
+@keyframes devFlash{
+  0%{box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(210,236,255,.16),inset 0 0 0 4px rgba(0,0,0,.5)}
+  35%{box-shadow:0 0 0 6px rgba(255,212,59,.65),0 40px 100px rgba(20,111,212,.5),inset 0 0 0 1px rgba(210,236,255,.16),inset 0 0 0 4px rgba(0,0,0,.5)}
+  100%{box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(210,236,255,.16),inset 0 0 0 4px rgba(0,0,0,.5)}
+}
+.screen{position:relative;width:375px;height:812px;border-radius:40px;overflow:hidden;background:#F2F8FF}
+.notch{
+  position:absolute;top:22px;left:50%;transform:translateX(-50%);
+  width:96px;height:24px;border-radius:14px;background:#081426;z-index:30;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);
+}
+.phone-cap{margin:16px 0 0;font-size:12px;letter-spacing:.06em;color:rgba(234,246,255,.44)}
+
+/* ---------- Status bar ---------- */
+.statusbar{
+  position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;
+  padding:16px 26px 0;font-size:12px;font-weight:700;letter-spacing:.02em;color:#0B1F3D;
+}
+.statusbar.on-blue{color:#fff}
+.statusbar .sb-right{display:flex;align-items:center;gap:5px;letter-spacing:0}
+.statusbar .bar{display:inline-block;width:16px;height:9px;border-radius:2.5px;border:1px solid currentColor;position:relative;opacity:.85}
+.statusbar .bar::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:9px;background:currentColor;border-radius:1px}
+
+/* =========================================================
+   Phone 1 · Feed 卡面
+   ========================================================= */
+.feed-screen{
+  background:
+    radial-gradient(circle at 88% 12%, rgba(255,255,255,.26) 0 54px, rgba(255,255,255,.08) 55px 82px, transparent 83px),
+    radial-gradient(circle at 5% 86%, rgba(255,212,59,.22) 0 96px, transparent 97px),
+    linear-gradient(155deg,#0A62C6 0%,#1D94E9 50%,#5CCBFF 100%);
+}
+.feed-screen::before{
+  content:"Aa";position:absolute;right:-16px;top:82px;z-index:1;pointer-events:none;
+  font-family:"JetBrains Mono","Noto Sans SC",monospace;font-weight:800;font-size:178px;line-height:1;letter-spacing:-.06em;
+  color:rgba(255,255,255,.075);transform:rotate(-8deg);
+}
+.feed-screen::after{
+  content:"词";position:absolute;left:-20px;bottom:64px;z-index:1;pointer-events:none;
+  font-family:"ZCOOL KuaiLe","Noto Sans SC";font-size:160px;line-height:1;
+  color:rgba(6,54,116,.08);transform:rotate(6deg);
+}
+.host-head{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 22px 0}
+.host-title{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:900;letter-spacing:.08em;color:#fff;text-shadow:0 1px 0 rgba(7,48,104,.3)}
+.host-title .avatar{
+  width:26px;height:26px;border-radius:8px;background:#FFD43B;color:#0B2B5B;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:800;line-height:1;
+  box-shadow:0 2px 8px rgba(7,48,104,.3);
+}
+.host-more{
+  font-size:10.5px;letter-spacing:.08em;color:rgba(255,255,255,.82);
+  border:1px solid rgba(255,255,255,.32);padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.14);
+}
+.host-foot{position:absolute;left:0;right:0;bottom:44px;z-index:6;display:flex;justify-content:center}
+.host-btn{
+  border:none;cursor:pointer;font-family:inherit;font-weight:900;
+  font-size:14.5px;letter-spacing:.16em;color:#FFE680;padding:13px 46px;border-radius:26px;
+  background:linear-gradient(135deg,#123C76,#0A244D 60%,#071A38);
+  box-shadow:0 10px 26px rgba(5,28,62,.42),inset 0 1px 0 rgba(255,255,255,.16);
+  transition:transform .12s;
+}
+.host-btn:active{transform:translateY(1px)}
+
+/* =========================================================
+   卡面 Widget（343×436）
+   ========================================================= */
+.wq-card{
+  position:absolute;z-index:8;left:50%;top:150px;transform:translateX(-50%);
+  width:343px;height:436px;border-radius:22px;overflow:hidden;
+  display:flex;flex-direction:column;padding:8px 12px 8px;
+  background:
+    radial-gradient(circle at 102% -8%, rgba(255,255,255,.26) 0 62px, transparent 63px),
+    radial-gradient(circle at -6% 104%, rgba(255,212,59,.16) 0 70px, transparent 71px),
+    linear-gradient(180deg,#36AFF5 0%,#1C90E8 48%,#0F76D6 100%);
+  box-shadow:0 26px 46px rgba(5,28,62,.42), inset 0 0 0 1.5px rgba(255,255,255,.4), inset 0 -2px 0 rgba(4,48,104,.22);
+  color:#fff;
+}
+.wq-top{flex:0 0 auto;height:44px;display:flex;justify-content:space-between;align-items:center}
+.wq-brand{display:flex;align-items:center;gap:7px;font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:17px;letter-spacing:.05em;color:#fff;text-shadow:0 1.5px 0 rgba(7,54,116,.35);white-space:nowrap}
+.wq-logo{
+  width:26px;height:26px;border-radius:8px;background:linear-gradient(180deg,#FFE36E,#FFD43B);color:#0B2B5B;
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:800;line-height:1;
+  box-shadow:0 2px 0 rgba(8,52,108,.35);
+}
+.wq-map{
+  height:44px;min-width:62px;padding:0 0 0 8px;background:none;border:none;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:flex-end;color:#fff;font-family:inherit;
+}
+.wq-map .pill{
+  height:26px;padding:0 9px 0 8px;border-radius:14px;background:rgba(7,50,108,.24);border:1px solid rgba(255,255,255,.36);
+  display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;letter-spacing:.06em;white-space:nowrap;
+}
+.wq-map svg{width:12px;height:12px;display:block}
+.wq-map:active .pill{transform:translateY(1px)}
+.wq-top-tag{
+  font-size:9px;font-weight:800;letter-spacing:.1em;color:rgba(255,255,255,.8);
+  background:rgba(7,50,108,.22);border-radius:12px;padding:4px 9px;white-space:nowrap;
+}
+
+/* ---------- 通用按钮 ---------- */
+.wq-primary{
+  flex:0 0 auto;width:100%;height:46px;border:none;border-radius:14px;cursor:pointer;
+  font-family:inherit;font-size:14.5px;font-weight:900;letter-spacing:.1em;color:#0A2A5A;
+  background:linear-gradient(180deg,#FFE572 0%,#FFD43B 100%);
+  box-shadow:0 4px 0 #D9A400,0 8px 14px rgba(5,48,104,.2);
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  transition:transform .08s ease, box-shadow .08s;
+}
+.wq-primary:active{transform:translateY(2px);box-shadow:0 2px 0 #D9A400}
+.wq-ghost{
+  flex:0 0 auto;width:100%;height:44px;border-radius:13px;cursor:pointer;
+  background:rgba(255,255,255,.14);border:1.3px solid rgba(255,255,255,.46);color:#fff;
+  font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:.08em;
+  display:flex;align-items:center;justify-content:center;
+}
+.wq-ghost:active{transform:translateY(1px)}
+
+/* ---------- 开场态 ---------- */
+.wq-intro{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:2px}
+.wq-intro-pill{
+  height:22px;padding:0 10px;border-radius:12px;background:rgba(7,50,108,.24);border:1px solid rgba(255,255,255,.3);
+  font-size:9.5px;font-weight:700;letter-spacing:.08em;color:#EAF7FF;display:inline-flex;align-items:center;
+}
+.wq-big{display:flex;align-items:baseline;gap:3px;margin-top:5px;line-height:.88}
+.wq-big em{
+  font-style:normal;font-family:"JetBrains Mono","Noto Sans SC",monospace;font-size:62px;font-weight:800;letter-spacing:-.04em;
+  color:#FFD43B;text-shadow:0 5px 0 #0B5FB5,0 10px 18px rgba(5,44,96,.32);
+}
+.wq-big span{font-size:22px;font-weight:900;color:#fff;text-shadow:0 2px 0 rgba(8,58,120,.35)}
+.wq-intro h2{margin:9px 0 0;font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:22px;font-weight:400;letter-spacing:.08em;color:#fff;text-shadow:0 2px 0 rgba(8,58,120,.28)}
+.wq-intro p{margin:5px 0 0;font-size:10.5px;letter-spacing:.03em;color:rgba(255,255,255,.86)}
+.wq-intro-tags{display:flex;gap:6px;margin-top:10px}
+.wq-intro-tags span{
+  height:23px;padding:0 8px;border-radius:8px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.27);
+  font-size:9px;font-weight:700;color:#fff;display:inline-flex;align-items:center;letter-spacing:.02em;white-space:nowrap;
+}
+.wq-intro-foot{flex:0 0 auto;margin-top:auto}
+.wq-intro-note{margin:6px 0 0;height:12px;text-align:center;font-size:9px;letter-spacing:.03em;color:rgba(255,255,255,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- 闯关态 ---------- */
+.wq-hud{flex:0 0 auto;height:22px;display:flex;justify-content:space-between;align-items:center}
+.wq-level{display:flex;align-items:baseline;gap:2px;font-size:13px;font-weight:900;letter-spacing:.03em;color:#fff;white-space:nowrap}
+.wq-level b{font-family:"JetBrains Mono",monospace;font-size:19px;font-weight:800;line-height:1;color:#FFE269;margin:0 1px;text-shadow:0 1.5px 0 rgba(8,58,120,.3)}
+.wq-count{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.86);letter-spacing:.02em;white-space:nowrap}
+.wq-count b{font-size:14px;font-weight:800;color:#fff}
+.wq-prog{position:relative;flex:0 0 auto;height:6px;border-radius:4px;background:rgba(5,48,104,.26);margin-top:5px;overflow:hidden}
+.wq-prog i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#FFE97C,#FFD43B);transition:width .25s ease}
+.wq-prog-ticks{position:absolute;inset:0;display:flex;justify-content:space-around;pointer-events:none}
+.wq-prog-ticks span{width:1px;height:100%;background:rgba(8,54,112,.22)}
+.wq-prompt{
+  position:relative;flex:0 0 auto;height:82px;margin-top:8px;border-radius:16px;background:#fff;color:#0B1F3D;
+  padding:6px 12px 6px;display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:0 4px 0 rgba(8,58,120,.2);
+}
+.wq-prompt::after{content:"";position:absolute;right:-16px;bottom:-22px;width:62px;height:62px;border-radius:50%;background:rgba(29,150,234,.08);pointer-events:none}
+.wq-p-top{height:16px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.wq-tag{font-size:9px;font-weight:700;letter-spacing:.1em;color:#6A94BE;white-space:nowrap}
+.wq-tag.good{color:#0F8C59}
+.wq-tag.bad{color:#D5304D}
+.wq-chip{font-size:9px;font-weight:800;color:#8A5A00;background:#FFF1BC;border-radius:10px;padding:2px 7px;white-space:nowrap;line-height:1.2}
+.wq-chip.muted{color:#6A84A0;background:#EEF5FC}
+.wq-zh{flex:1 1 auto;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;line-height:1;letter-spacing:.08em;padding-left:.08em;color:#0B1F3D;white-space:nowrap;position:relative;z-index:1}
+.wq-sub{height:13px;font-size:9.5px;font-weight:500;color:#6A86A5;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;z-index:1;letter-spacing:.01em}
+.wq-opts{flex:0 0 auto;margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.wq-opt{
+  width:100%;height:44px;border:none;border-radius:13px;background:#fff;color:#0B1F3D;
+  font-family:"Noto Sans SC","Arial Rounded MT Bold",sans-serif;font-size:20px;font-weight:900;letter-spacing:.02em;
+  cursor:pointer;box-shadow:0 3px 0 rgba(6,51,110,.28);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .08s ease, background .15s ease, color .15s ease, opacity .15s ease;
+}
+.wq-opt:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(6,51,110,.28)}
+.wq-opt:disabled{cursor:default}
+.wq-opt.correct{background:#1FC77E;color:#fff;box-shadow:0 3px 0 #0E8E56}
+.wq-opt.wrong{background:#FF5A6E;color:#fff;box-shadow:0 3px 0 #C92C45}
+.wq-opt.dim{opacity:.4;box-shadow:0 3px 0 rgba(6,51,110,.18)}
+.wq-foot{flex:0 0 auto;height:46px;margin-top:auto;display:flex;align-items:center}
+.wq-hint{width:100%;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 4px;font-size:10px;letter-spacing:.02em;color:rgba(255,255,255,.88);white-space:nowrap}
+.wq-hint span:last-child{color:rgba(255,255,255,.62);font-size:9px}
+
+/* ---------- 通关结果态 ---------- */
+.wq-res{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:1px}
+.wq-res-kicker{font-family:"JetBrains Mono",monospace;font-size:8.5px;font-weight:700;letter-spacing:.15em;color:rgba(255,255,255,.72);white-space:nowrap}
+.wq-res-rate{font-family:"JetBrains Mono",monospace;font-size:46px;font-weight:800;line-height:1.05;color:#FFD43B;text-shadow:0 4px 0 #0B5FB5;margin-top:2px;letter-spacing:-.02em}
+.wq-res-rate small{font-size:17px;font-weight:700;color:#fff;margin-left:1px}
+.wq-res-tier{margin-top:4px;height:26px;padding:0 12px;border-radius:14px;background:#0A2A5A;border:1.5px solid #FFE269;color:#FFE269;font-size:11.5px;font-weight:900;letter-spacing:.06em;display:inline-flex;align-items:center}
+.wq-res-quip{margin:6px 0 0;font-size:10px;color:rgba(255,255,255,.88);letter-spacing:.02em;white-space:nowrap}
+.wq-res-stats{display:flex;gap:6px;margin-top:10px;width:100%}
+.wq-res-stat{flex:1;background:rgba(7,50,108,.25);border:1px solid rgba(255,255,255,.22);border-radius:11px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.wq-res-stat b{font-family:"JetBrains Mono",monospace;font-size:16px;font-weight:800;color:#fff;line-height:1.1}
+.wq-res-stat span{font-size:9px;color:rgba(255,255,255,.74);letter-spacing:.03em}
+.wq-res-chaps{margin-top:7px;width:100%;display:flex;flex-direction:column;align-items:center;gap:4px}
+.wq-res-chaps-label{font-size:8px;font-weight:700;letter-spacing:.09em;color:rgba(255,255,255,.72);white-space:nowrap}
+.wq-res-chaps-row{display:flex;gap:4px}
+.wq-res-chaps-row span{width:25px;height:17px;border-radius:6px;background:rgba(255,255,255,.2);font-family:"JetBrains Mono",monospace;font-size:7.5px;font-weight:700;color:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center}
+.wq-res-chaps-row span.ok{background:#1FC77E;color:#fff}
+.wq-res-chaps-row span.mix{background:#FFD43B;color:#0B2B5A}
+.wq-res-actions{margin-top:auto;width:100%;display:flex;flex-direction:column;gap:7px}
+
+/* =========================================================
+   Phone 2 · 落地页（375×812）
+   ========================================================= */
+.landing-screen{
+  display:flex;flex-direction:column;color:#0B1F3D;
+  background:
+    radial-gradient(circle at 92% 4%, rgba(88,190,255,.24) 0 84px, transparent 85px),
+    radial-gradient(circle at 4% 62%, rgba(255,212,59,.16) 0 70px, transparent 71px),
+    linear-gradient(180deg,#F4FAFF 0%,#EDF6FF 55%,#F6FBFF 100%);
+}
+.landing-screen::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-image:radial-gradient(rgba(14,95,190,.09) 1.1px, transparent 1.1px);
+  background-size:16px 16px;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.8),rgba(0,0,0,.25) 55%,rgba(0,0,0,.7));
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.8),rgba(0,0,0,.25) 55%,rgba(0,0,0,.7));
+}
+.landing-head{position:relative;z-index:2;flex:0 0 auto;height:44px;display:flex;justify-content:space-between;align-items:center;padding:10px 20px 4px}
+.lh-brand{display:flex;align-items:center;gap:7px;font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:18px;letter-spacing:.05em;color:#0B1F3D}
+.lh-logo{width:22px;height:22px;border-radius:7px;background:linear-gradient(180deg,#1C8BE0,#0F6ED0);color:#FFD43B;display:inline-flex;align-items:center;justify-content:center;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:800;line-height:1;box-shadow:0 2px 0 rgba(10,61,128,.22)}
+.lh-note{font-size:10px;font-weight:800;color:#146FD4;background:#E3F2FF;border:1px solid #C5E1FA;border-radius:12px;padding:4px 9px;letter-spacing:.04em;white-space:nowrap}
+.landing-body{position:relative;z-index:2;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:8px;padding:4px 16px 4px;overflow:hidden}
+
+/* 进度战报卡 */
+.lq-hero{
+  position:relative;flex:0 0 auto;border-radius:18px;padding:9px 13px 10px;color:#fff;overflow:hidden;
+  background:linear-gradient(135deg,#0E4FA8 0%,#146FD4 58%,#2AA7F0 100%);
+  box-shadow:0 10px 20px rgba(14,79,168,.22),inset 0 1px 0 rgba(255,255,255,.25);
+}
+.lq-hero::after{content:"";position:absolute;right:-26px;top:-34px;width:112px;height:112px;border-radius:50%;background:rgba(255,212,59,.15);pointer-events:none}
+.lq-hero.report{background:linear-gradient(135deg,#0B3E85 0%,#125FB8 55%,#1C8BE0 100%)}
+.lq-hero-top{position:relative;z-index:1;height:20px;display:flex;justify-content:space-between;align-items:center}
+.lq-hero-label{font-size:10px;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.8)}
+.lq-hero-chip{height:20px;padding:0 8px;border-radius:10px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);font-size:9px;font-weight:800;color:#fff;display:inline-flex;align-items:center;letter-spacing:.04em;white-space:nowrap}
+.lq-hero-chip.gold{background:#FFD43B;border-color:#FFD43B;color:#0B2B5B;font-weight:900}
+.lq-hero-main{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-top:2px}
+.lq-big{display:flex;align-items:baseline;gap:4px;white-space:nowrap}
+.lq-big b{font-family:"JetBrains Mono",monospace;font-size:38px;line-height:1;font-weight:800;color:#FFD43B;letter-spacing:-.03em}
+.lq-big span{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.82)}
+.lq-hero.report .lq-big b{font-size:36px}
+.lq-stats{display:flex;gap:11px;padding-bottom:2px}
+.lq-stats div{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.lq-stats b{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:800;line-height:1.1;color:#fff;white-space:nowrap}
+.lq-stats span{font-size:8px;color:rgba(255,255,255,.7);letter-spacing:.02em;white-space:nowrap}
+.lq-hero-bar{position:relative;z-index:1;height:6px;border-radius:4px;background:rgba(5,40,90,.35);margin-top:8px;overflow:hidden}
+.lq-hero-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#FFE97C,#FFD43B)}
+
+/* 章节地图 */
+.lq-sec{flex:0 0 auto;height:20px;display:flex;justify-content:space-between;align-items:center;padding:0 2px}
+.lq-sec b{font-size:12px;font-weight:900;letter-spacing:.04em;color:#0B1F3D}
+.lq-sec span{font-size:9px;color:#6D89A8}
+.lq-grid{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6px 7px}
+.lq-ch{
+  height:50px;border-radius:12px;border:1.4px solid #D4E7FA;background:#fff;cursor:pointer;font-family:inherit;
+  padding:5px 8px 5px;display:flex;flex-wrap:wrap;align-content:center;align-items:center;column-gap:6px;row-gap:2px;
+  position:relative;color:#0B1F3D;text-align:left;box-shadow:0 2px 0 rgba(16,96,180,.08);
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+.lq-ch-no{width:22px;height:22px;border-radius:7px;background:#E8F3FF;color:#146FD4;font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.lq-ch-name{font-size:11px;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
+.lq-ch em{font-family:"JetBrains Mono",monospace;font-style:normal;font-size:8.5px;font-weight:700;color:#6D89A8;white-space:nowrap}
+.lq-ch-bar{flex:0 0 100%;width:100%;height:4px;border-radius:2px;background:#E6F1FB;overflow:hidden;margin-top:1px}
+.lq-ch-bar i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#2EA7F0,#146FD4)}
+.lq-ch.active{border-color:#146FD4;background:#F5FAFF;box-shadow:0 0 0 2px rgba(20,111,212,.13)}
+.lq-ch.active .lq-ch-no{background:#146FD4;color:#fff}
+.lq-ch.done .lq-ch-no{background:#1FC77E;color:#fff}
+
+.lq-cp{flex:0 0 auto;border-radius:14px;background:#fff;border:1.4px solid #D4E7FA;padding:8px 10px 9px;box-shadow:0 2px 0 rgba(16,96,180,.07)}
+.lq-cp-head{height:18px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.lq-cp-head b{font-size:10.5px;font-weight:900;color:#0B1F3D;letter-spacing:.02em}
+.lq-cp-head span{font-size:8.5px;font-weight:600;color:#6D89A8}
+.lq-words{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.lq-word{
+  height:32px;border-radius:8px;background:#F3F8FE;border:1px solid #E3EFFA;
+  display:flex;align-items:center;justify-content:center;padding:0 2px;
+  font-family:"Noto Sans SC",sans-serif;font-size:9.5px;font-weight:800;color:#8CA3BC;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.lq-word.correct{background:#E3F9EF;border-color:#B3EBD4;color:#0F7C51}
+.lq-word.wrong{background:#FFEAED;border-color:#FFC7CF;color:#C42B45}
+
+.lq-wrong{
+  flex:0 0 auto;height:46px;border-radius:14px;border:1.4px solid #D4E7FA;background:#fff;cursor:pointer;font-family:inherit;
+  display:flex;align-items:center;gap:8px;padding:0 10px;text-align:left;color:#0B1F3D;box-shadow:0 2px 0 rgba(16,96,180,.07);
+}
+.lq-wrong-ic{width:26px;height:26px;border-radius:8px;background:#FFF1F3;color:#E03855;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.lq-wrong-ic svg{width:14px;height:14px;display:block}
+.lq-wrong-txt{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
+.lq-wrong-txt b{font-size:11px;font-weight:900;letter-spacing:.02em}
+.lq-wrong-txt em{font-style:normal;font-size:8.5px;color:#6D89A8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lq-wrong-arrow{font-size:9.5px;font-weight:800;color:#146FD4;white-space:nowrap}
+
+/* 错词本浮层 */
+.lq-sheet{position:absolute;left:0;right:0;top:30px;bottom:0;z-index:28;background:linear-gradient(180deg,#F4FAFF 0%,#EDF6FF 55%,#F6FBFF 100%);display:flex;flex-direction:column;padding:6px 16px 0}
+.lq-sheet-top{flex:0 0 auto;height:44px;display:flex;justify-content:space-between;align-items:center}
+.lq-back{height:44px;min-width:64px;padding:0 4px;border:none;background:none;cursor:pointer;font-family:inherit;font-size:12px;font-weight:800;color:#146FD4;display:inline-flex;align-items:center;gap:2px}
+.lq-sheet-title{font-size:15px;font-weight:900;color:#0B1F3D;letter-spacing:.04em}
+.lq-sheet-count{height:22px;padding:0 8px;border-radius:11px;background:#E5F2FF;border:1px solid #C9E3FB;display:inline-flex;align-items:center;font-size:9px;font-weight:800;color:#146FD4;white-space:nowrap}
+.lq-sheet-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:7px;padding-top:4px;overflow:hidden}
+.lq-wi{flex:0 0 auto;border-radius:14px;background:#fff;border:1.4px solid #D4E7FA;padding:8px 12px 9px;box-shadow:0 2px 0 rgba(16,96,180,.06)}
+.lq-wi-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lq-wi-top b{font-family:"Noto Sans SC",sans-serif;font-size:18px;font-weight:900;color:#0B1F3D;letter-spacing:.01em;line-height:1.15}
+.lq-wi-top span{font-family:"JetBrains Mono",monospace;font-size:8.5px;font-weight:700;color:#C42B45;background:#FFEAED;border-radius:8px;padding:3px 6px;white-space:nowrap}
+.lq-wi-zh{font-size:11px;font-weight:900;color:#146FD4;margin-top:1px}
+.lq-wi-ex{font-size:9.5px;line-height:1.5;color:#587391;margin-top:1px}
+.lq-empty{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding-bottom:26px}
+.lq-empty-ic{width:54px;height:54px;border-radius:50%;background:#E3F9EF;color:#0F8C59;border:2px solid #B3EBD4;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;margin-bottom:4px}
+.lq-empty b{font-size:14px;font-weight:900;color:#0B1F3D}
+.lq-empty p{margin:0;font-size:10.5px;line-height:1.7;color:#6D89A8}
+.lq-pager{flex:0 0 auto;height:44px;display:flex;justify-content:space-between;align-items:center;margin-top:1px}
+.lq-pager button{height:44px;padding:0 10px;border:none;background:none;cursor:pointer;font-family:inherit;font-size:11px;font-weight:800;color:#146FD4}
+.lq-pager button:disabled{color:#AFC2D7;cursor:default}
+.lq-pager span{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;color:#587391}
+.lq-sheet-bar{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 0 14px}
+
+/* 落地页底部操作条 */
+.landing-bar{
+  position:relative;z-index:2;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:5px;
+  padding:6px 20px 14px;background:linear-gradient(180deg,rgba(244,250,255,0) 0%,rgba(240,247,255,.95) 42%);
+}
+.again-btn{
+  height:46px;border:none;cursor:pointer;font-family:inherit;font-weight:900;
+  font-size:13.5px;letter-spacing:.1em;color:#0A2A5A;padding:0 38px;border-radius:23px;
+  background:linear-gradient(180deg,#FFE572 0%,#FFD43B 100%);
+  box-shadow:0 4px 0 #D9A400,0 8px 16px rgba(20,111,212,.22);
+  transition:transform .08s;
+}
+.again-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #D9A400}
+.disclaimer{margin:0;font-size:9px;letter-spacing:.03em;color:#7B93AE;text-align:center}
+
+/* ---------- 下方 3 张说明卡 ---------- */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:54px}
+.how-item{
+  padding:20px 20px 18px;border-radius:16px;
+  background:rgba(243,250,255,.05);border:1px solid rgba(158,220,255,.12);
+}
+.how-item .no{font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:800;color:#FFD43B;letter-spacing:.04em}
+.how-item h4{margin:10px 0 8px;font-size:15.5px;font-weight:900;letter-spacing:.04em;color:#F2FAFF}
+.how-item p{margin:0;font-size:12.5px;line-height:1.72;color:rgba(234,246,255,.64)}
+.footnote{margin:34px 0 0;text-align:center;font-size:11.5px;letter-spacing:.08em;color:rgba(234,246,255,.38)}
+@media (max-width:1040px){.phones{gap:36px}}
+@media (max-width:860px){
+  .phones{flex-direction:column;align-items:center;gap:44px}
+  .how{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="bg-glyph" aria-hidden="true">Aa</div>
+
+<main class="stage">
+  <header class="hero">
+    <p class="eyebrow">抖音兴趣卡 · 高保真交互原型</p>
+    <h1>百词闯关</h1>
+    <p class="sub">看中文 · 4 选 1 秒选英文 · 100 关 10 章 · 错词本与通关战报</p>
+  </header>
+
+  <section class="phones">
+    <!-- ================= Phone 1 · 卡面 ================= -->
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>卡面 · Feed 信息流</div>
+      <div class="device" id="cardDevice">
+        <div class="screen feed-screen">
+          <div class="statusbar on-blue">
+            <span>9:41</span>
+            <span class="sb-right"><span>5G</span><span class="bar"></span></span>
+          </div>
+          <div class="host-head">
+            <div class="host-title"><span class="avatar">W</span>百词闯关</div>
+            <div class="host-more">不感兴趣</div>
+          </div>
+          <div class="wq-card" id="cardWidget" data-state="intro" role="group" aria-label="百词闯关：看中文四选一选英文，100 关单词挑战"></div>
+          <div class="host-foot">
+            <button class="host-btn" id="hostBtn" type="button">去闯关</button>
+          </div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <p class="phone-cap">Widget 343 × 436 · 100 关 × 4 选 1 · 即时反馈</p>
+    </div>
+
+    <!-- ================= Phone 2 · 落地页 ================= -->
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>落地页 · 闯关地图</div>
+      <div class="device" id="landingDevice">
+        <div class="screen landing-screen" id="landingScreen">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span class="sb-right"><span>5G</span><span class="bar"></span></span>
+          </div>
+          <div class="landing-head">
+            <span class="lh-brand"><span class="lh-logo">W</span>百词闯关</span>
+            <span class="lh-note" id="lhNote">闯关地图</span>
+          </div>
+          <div class="landing-body" id="landingBody"></div>
+          <div class="landing-bar">
+            <button class="again-btn" id="landingBtn" type="button">回到卡面继续闯关</button>
+            <p class="disclaimer">词义为常见词典释义，仅供学习参考，非考试大纲。</p>
+          </div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <p class="phone-cap">落地页 375 × 812 · 10 章词库 · 错词本 · 进度自动保存</p>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="how-item">
+      <span class="no">01</span>
+      <h4>看中文，秒选英文</h4>
+      <p>每关给一个中文意思，四个英文选项只有一个对。点一下立刻判定：答对亮绿、答错标红并高亮正确答案，同时给出这个单词的例句。</p>
+    </div>
+    <div class="how-item">
+      <span class="no">02</span>
+      <h4>100 关 · 10 章词库</h4>
+      <p>起步、日常、自然、饮食、校园、出行、心情、动作、形容词、进阶词，每章 10 词共 100 关；选项多是同首字母或形近词，专练拼写细节，进度自动保存在本机。</p>
+    </div>
+    <div class="how-item">
+      <span class="no">03</span>
+      <h4>错词本 + 通关战报</h4>
+      <p>答错的词自动收进错词本，落地页可翻看每个词的释义和例句；100 关闯完给出正确率、段位与连对纪录，还能再闯一轮刷新成绩。</p>
+    </div>
+  </section>
+
+  <p class="footnote">原型演示 · 语言学习兴趣卡，词义为常见词典释义，仅供学习参考 · 正式上线需接入抖音兴趣卡工程并通过平台审核</p>
+</main>
+
+<script>
+/* =========================================================
+   百词闯关 · 原型脚本
+   ========================================================= */
+const CHAPTERS = [
+  { id: "ch1",  no: "01", name: "起步词汇",  desc: "A–B 开头的高频基础词" },
+  { id: "ch2",  no: "02", name: "生活日常",  desc: "家里天天见到的物件" },
+  { id: "ch3",  no: "03", name: "自然天地",  desc: "天气、山川与动植物" },
+  { id: "ch4",  no: "04", name: "食物饮品",  desc: "餐桌上的常见吃喝" },
+  { id: "ch5",  no: "05", name: "校园学习",  desc: "教室与书桌上的词" },
+  { id: "ch6",  no: "06", name: "出行地点",  desc: "路上的地点与交通工具" },
+  { id: "ch7",  no: "07", name: "心情性格",  desc: "描述情绪和性子的词" },
+  { id: "ch8",  no: "08", name: "动作动词",  desc: "每天都会做的动作" },
+  { id: "ch9",  no: "09", name: "进阶形容词", desc: "让表达更准确的形容词" },
+  { id: "ch10", no: "10", name: "高频进阶词", desc: "写作和交流里的常用词" }
+];
+
+/* [en, zh, exEn, exZh] */
+const WORDS_RAW = [
+  ["able", "能够", "She is able to swim.", "她会游泳。"],
+  ["ant", "蚂蚁", "An ant is on the leaf.", "一只蚂蚁在叶子上。"],
+  ["arm", "手臂", "He hurt his arm.", "他伤了手臂。"],
+  ["art", "艺术", "I love modern art.", "我喜欢现代艺术。"],
+  ["apple", "苹果", "This apple is sweet.", "这个苹果很甜。"],
+  ["bag", "包", "My bag is heavy.", "我的包很重。"],
+  ["ball", "球", "They play with a ball.", "他们玩球。"],
+  ["bear", "熊", "A bear sleeps in winter.", "熊在冬天睡觉。"],
+  ["bird", "鸟", "A bird sings on the tree.", "一只鸟在树上唱歌。"],
+  ["book", "书", "This book is fun.", "这本书很有趣。"],
+
+  ["bed", "床", "She goes to bed early.", "她很早上床睡觉。"],
+  ["chair", "椅子", "Please sit on the chair.", "请坐在椅子上。"],
+  ["clock", "时钟", "The clock is on the wall.", "时钟在墙上。"],
+  ["cup", "杯子", "A cup of tea, please.", "请来一杯茶。"],
+  ["door", "门", "Please close the door.", "请关上门。"],
+  ["key", "钥匙", "I lost my key.", "我丢了钥匙。"],
+  ["lamp", "台灯", "Turn on the lamp.", "打开台灯。"],
+  ["phone", "手机", "My phone is ringing.", "我的手机响了。"],
+  ["table", "桌子", "Dinner is on the table.", "晚餐在桌上。"],
+  ["window", "窗户", "Open the window, please.", "请打开窗户。"],
+
+  ["cloud", "云", "A white cloud floats by.", "一朵白云飘过。"],
+  ["flower", "花", "The flower smells sweet.", "这朵花很香。"],
+  ["forest", "森林", "We walked in the forest.", "我们在森林里散步。"],
+  ["moon", "月亮", "The moon is bright tonight.", "今晚月亮很亮。"],
+  ["mountain", "山", "They climbed the mountain.", "他们爬上了山。"],
+  ["rain", "雨", "The rain is falling.", "雨在下。"],
+  ["river", "河流", "A boat is on the river.", "一条船在河上。"],
+  ["star", "星星", "I see a bright star.", "我看见一颗亮星。"],
+  ["sun", "太阳", "The sun is rising.", "太阳正在升起。"],
+  ["tree", "树", "A tall tree stands there.", "那里有一棵高树。"],
+
+  ["bread", "面包", "I ate two slices of bread.", "我吃了两片面包。"],
+  ["egg", "鸡蛋", "She boiled an egg.", "她煮了一个鸡蛋。"],
+  ["fish", "鱼", "We had fish for dinner.", "我们晚餐吃了鱼。"],
+  ["milk", "牛奶", "Drink some warm milk.", "喝点温牛奶。"],
+  ["noodle", "面条", "This noodle soup is hot.", "这碗面汤很烫。"],
+  ["orange", "橙子", "Peel the orange for me.", "帮我剥个橙子。"],
+  ["rice", "米饭", "We eat rice every day.", "我们每天吃米饭。"],
+  ["soup", "汤", "The soup tastes good.", "这汤味道不错。"],
+  ["tea", "茶", "Would you like some tea?", "你想喝点茶吗？"],
+  ["water", "水", "Please drink more water.", "请多喝水。"],
+
+  ["answer", "答案", "Write your answer here.", "把你的答案写在这里。"],
+  ["class", "班级", "Our class starts at eight.", "我们班八点上课。"],
+  ["exam", "考试", "The exam is on Friday.", "考试在周五。"],
+  ["lesson", "课程", "This lesson is easy.", "这节课很简单。"],
+  ["library", "图书馆", "She reads in the library.", "她在图书馆看书。"],
+  ["notebook", "笔记本", "Open your notebook, please.", "请打开笔记本。"],
+  ["pencil", "铅笔", "May I borrow your pencil?", "我能借你的铅笔吗？"],
+  ["question", "问题", "That is a good question.", "那是个好问题。"],
+  ["story", "故事", "Tell me a story.", "给我讲个故事。"],
+  ["teacher", "老师", "Our teacher is very kind.", "我们的老师和蔼可亲。"],
+
+  ["airport", "机场", "The airport is far away.", "机场很远。"],
+  ["bridge", "桥", "We crossed the bridge.", "我们过了桥。"],
+  ["bus", "公交车", "The bus arrives at nine.", "公交车九点到。"],
+  ["city", "城市", "This city is lively at night.", "这座城市夜晚很热闹。"],
+  ["hotel", "酒店", "We stayed at a small hotel.", "我们住在一家小旅馆。"],
+  ["map", "地图", "Look at the map first.", "先看地图。"],
+  ["park", "公园", "Let's walk in the park.", "我们去公园散步吧。"],
+  ["road", "道路", "The road is wide and clean.", "这条路又宽又干净。"],
+  ["train", "火车", "The train leaves at noon.", "火车中午出发。"],
+  ["village", "村庄", "Her home is in a quiet village.", "她家在一个安静的村庄里。"],
+
+  ["angry", "生气的", "He is angry about the noise.", "他对噪音很生气。"],
+  ["brave", "勇敢的", "Be brave and try again.", "勇敢一点，再试一次。"],
+  ["curious", "好奇的", "The child is curious about everything.", "那孩子对什么都好奇。"],
+  ["happy", "开心的", "She looks happy today.", "她今天看起来很开心。"],
+  ["kind", "善良的", "It is kind of you to help.", "你愿意帮忙真好。"],
+  ["lazy", "懒惰的", "The lazy cat sleeps all day.", "那只懒猫睡了一整天。"],
+  ["lonely", "孤单的", "He felt lonely on rainy days.", "下雨天他感到孤单。"],
+  ["proud", "自豪的", "I am proud of my team.", "我为我的团队感到自豪。"],
+  ["shy", "害羞的", "The shy girl smiled softly.", "害羞的女孩轻轻笑了。"],
+  ["tired", "疲惫的", "I am tired after the long walk.", "走了很久，我累了。"],
+
+  ["borrow", "借来", "May I borrow this book?", "我可以借这本书吗？"],
+  ["carry", "搬运", "Can you carry this box?", "你能搬这个箱子吗？"],
+  ["choose", "选择", "Choose one color for the wall.", "为墙面选一种颜色。"],
+  ["climb", "攀爬", "They climb the hill at dawn.", "他们在黎明爬山。"],
+  ["draw", "画画", "I like to draw animals.", "我喜欢画动物。"],
+  ["forget", "忘记", "Don't forget your umbrella.", "别忘了你的伞。"],
+  ["invite", "邀请", "We invite you to our party.", "我们邀请你来参加聚会。"],
+  ["listen", "听", "Listen to the music carefully.", "仔细听音乐。"],
+  ["remember", "记得", "I remember your name.", "我记得你的名字。"],
+  ["swim", "游泳", "We swim in the lake in summer.", "夏天我们在湖里游泳。"],
+
+  ["ancient", "古老的", "This is an ancient town.", "这是一座古镇。"],
+  ["careful", "仔细的", "Be careful with the hot pan.", "小心烫锅。"],
+  ["common", "常见的", "That is a common mistake.", "那是个常见的错误。"],
+  ["difficult", "困难的", "This puzzle is difficult.", "这个谜题很难。"],
+  ["famous", "著名的", "The city is famous for its tea.", "这座城市以茶闻名。"],
+  ["gentle", "温柔的", "She has a gentle voice.", "她的声音很温柔。"],
+  ["healthy", "健康的", "Eating fruit keeps us healthy.", "吃水果让我们保持健康。"],
+  ["quiet", "安静的", "The room is quiet at night.", "夜里房间很安静。"],
+  ["simple", "简单的", "The rule is simple to follow.", "这条规则很容易遵守。"],
+  ["useful", "有用的", "A map is useful when you travel.", "旅行时地图很有用。"],
+
+  ["achieve", "实现", "She worked hard to achieve her goal.", "她努力实现自己的目标。"],
+  ["believe", "相信", "I believe you can do it.", "我相信你能做到。"],
+  ["courage", "勇气", "It takes courage to speak up.", "开口表达需要勇气。"],
+  ["describe", "描述", "Can you describe the picture?", "你能描述一下这幅画吗？"],
+  ["explore", "探索", "We love to explore new places.", "我们喜欢探索新地方。"],
+  ["imagine", "想象", "Imagine a house by the sea.", "想象一座海边的房子。"],
+  ["progress", "进步", "You have made great progress.", "你取得了很大的进步。"],
+  ["protect", "保护", "Wear a hat to protect your head.", "戴顶帽子保护头部。"],
+  ["respect", "尊重", "We should respect each other.", "我们应该互相尊重。"],
+  ["succeed", "成功", "Keep trying and you will succeed.", "坚持尝试，你会成功。"]
+];
+
+const BANK = WORDS_RAW.map((w, i) => ({
+  id: i + 1, ch: Math.floor(i / 10), inCh: i % 10,
+  en: w[0], zh: w[1], exEn: w[2], exZh: w[3]
+}));
+
+const TIERS = [
+  { min: 95, name: "词王本王", quip: "100 关几乎不失手，词汇量深不见底。" },
+  { min: 85, name: "词汇达人", quip: "大部分词都稳稳拿下，再刷一遍更牢。" },
+  { min: 70, name: "稳扎稳打", quip: "基础很扎实，错词本里再逛一圈。" },
+  { min: 0,  name: "越战越勇", quip: "别急，错词本就是你接下来的复习清单。" }
+];
+
+const STORE_KEY = "word-quest-records-v1";
+const TOTAL = 100;
+/* 第 3 关「手臂」固定选项顺序，对齐原型演示截图 */
+const OPTION_OVERRIDES = { 3: ["able", "ant", "art", "arm"] };
+const ICON_MAP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.6 6v14L9 18l6 2 5.4-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg>';
+const ICON_BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11.5a2.5 2.5 0 0 1 2.5 2.5v12.5H7a2 2 0 0 1-2-2v-13Z"/><path d="M5 17.5a2 2 0 0 1 2-2h12M8.5 8h6M8.5 11.5h4"/></svg>';
+
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function $(id) { return document.getElementById(id); }
+
+/* ---------- 选项生成：优先同首字母 / 同词尾 / 形近词 ---------- */
+function lev(a, b) {
+  const m = a.length, n = b.length;
+  const d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]);
+  for (let j = 0; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+  }
+  return d[m][n];
+}
+function optionsFor(idx) {
+  const t = BANK[idx];
+  if (OPTION_OVERRIDES[t.id]) return OPTION_OVERRIDES[t.id].slice();
+  const cs = BANK.filter((_, i) => i !== idx).map((w) => {
+    const l = lev(t.en, w.en);
+    const score =
+      (w.en[0] === t.en[0] ? 70 : 0) +
+      (w.en[0] === t.en[0] && w.en[1] === t.en[1] ? 18 : 0) +
+      (w.en[w.en.length - 1] === t.en[t.en.length - 1] ? 20 : 0) -
+      10 * Math.abs(t.en.length - w.en.length) - 8 * l;
+    return { en: w.en, score };
+  }).sort((a, b) => b.score - a.score || a.en.localeCompare(b.en, "en")).slice(0, 3).map((x) => x.en);
+  return [...cs, t.en].sort((a, b) => a.localeCompare(b, "en"));
+}
+const ALL_OPTIONS = BANK.map((_, i) => optionsFor(i));
+
+function tierFor(rate) {
+  return TIERS.find((t) => rate >= t.min) || TIERS[TIERS.length - 1];
+}
+
+/* ---------- 本机记录 ---------- */
+function freshHist() {
+  return { level: 0, attempts: 0, correct: 0, wrong: 0, streak: 0, bestStreak: 0, bestRate: 0, marks: Array(TOTAL).fill(null), wrongIds: [], finished: false };
+}
+function loadHist() {
+  const h = freshHist();
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (!raw || typeof raw !== "object") return h;
+    h.level = clamp(Math.round(Number(raw.level) || 0), 0, TOTAL);
+    h.attempts = Math.max(0, Math.round(Number(raw.attempts) || 0));
+    h.correct = Math.max(0, Math.round(Number(raw.correct) || 0));
+    h.wrong = Math.max(0, Math.round(Number(raw.wrong) || 0));
+    h.streak = Math.max(0, Math.round(Number(raw.streak) || 0));
+    h.bestStreak = Math.max(0, Math.round(Number(raw.bestStreak) || 0));
+    h.bestRate = clamp(Math.round(Number(raw.bestRate) || 0), 0, 100);
+    if (Array.isArray(raw.marks)) raw.marks.slice(0, TOTAL).forEach((v, i) => { if (v === "correct" || v === "wrong") h.marks[i] = v; });
+    if (Array.isArray(raw.wrongIds)) {
+      h.wrongIds = raw.wrongIds.filter((v, i, a) => Number.isInteger(v) && v >= 0 && v < TOTAL && a.indexOf(v) === i);
+    }
+    h.finished = !!raw.finished;
+    return h;
+  } catch (e) { return h; }
+}
+
+const state = {
+  demo: false,
+  screen: "intro",
+  level: 0,
+  picked: null,
+  result: null,
+  hist: freshHist(),
+  selectedChapter: 0,
+  sheet: null,
+  wrongPage: 0
+};
+
+function saveHist() {
+  if (state.demo) return;
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state.hist)); } catch (e) {}
+}
+function defaultChapter() {
+  const lv = state.hist.level >= TOTAL ? TOTAL - 1 : state.hist.level;
+  return clamp(Math.floor(lv / 10), 0, 9);
+}
+function chapterStat(ci) {
+  let done = 0, wrong = 0;
+  for (let i = ci * 10; i < ci * 10 + 10; i++) {
+    if (state.hist.marks[i] === "correct") done++;
+    else if (state.hist.marks[i] === "wrong") wrong++;
+  }
+  return { done, wrong };
+}
+function rateOf(h) {
+  return h.attempts ? Math.round((h.correct / h.attempts) * 100) : 0;
+}
+
+/* ---------- 演示参数 ---------- */
+function setupDemo() {
+  const qs = new URLSearchParams(location.search);
+  const demo = qs.get("demo");
+  if (!demo) return;
+  state.demo = true;
+  const h = freshHist();
+  if (demo === "intro") {
+    state.screen = "intro";
+    state.level = 0;
+  } else if (demo === "play") {
+    const lv = clamp(parseInt(qs.get("level") || "3", 10) || 3, 1, TOTAL);
+    for (let i = 0; i < lv - 1; i++) { h.marks[i] = "correct"; h.attempts++; h.correct++; h.streak++; }
+    h.bestStreak = h.streak;
+    h.level = lv - 1;
+    state.hist = h;
+    state.screen = "play";
+    state.level = lv - 1;
+    state.picked = null;
+    state.result = null;
+    const pk = qs.get("picked");
+    if (pk === "correct" || pk === "wrong") {
+      const t = BANK[state.level];
+      const opt = pk === "correct" ? t.en : ALL_OPTIONS[state.level].find((o) => o !== t.en);
+      chooseOption(opt, true);
+    }
+  } else if (demo === "result") {
+    const wrongs = [12, 20, 35, 42, 58, 64, 71, 76, 85, 89, 94, 98];
+    const set = new Set(wrongs);
+    for (let i = 0; i < TOTAL; i++) {
+      if (set.has(i)) { h.marks[i] = "wrong"; h.wrong++; }
+      else { h.marks[i] = "correct"; h.correct++; }
+      h.attempts++;
+    }
+    h.level = TOTAL;
+    h.finished = true;
+    h.wrongIds = wrongs.slice().reverse();
+    h.bestStreak = 16;
+    h.streak = 0;
+    h.bestRate = Math.round((h.correct / h.attempts) * 100);
+    state.hist = h;
+    state.screen = "result";
+    state.level = TOTAL;
+    state.picked = null;
+    state.result = null;
+  } else if (demo === "wrongbook") {
+    const wrongs = [12, 20, 35, 42, 58];
+    for (let i = 0; i < 60; i++) {
+      if (wrongs.includes(i)) { h.marks[i] = "wrong"; h.wrong++; }
+      else { h.marks[i] = "correct"; h.correct++; }
+      h.attempts++;
+    }
+    h.level = 60; h.streak = 0; h.bestStreak = 11;
+    h.wrongIds = wrongs.slice().reverse();
+    state.hist = h;
+    state.screen = "play";
+    state.level = 60;
+    state.picked = null;
+    state.result = null;
+    state.sheet = "wrongbook";
+  }
+  state.selectedChapter = defaultChapter();
+}
+
+/* ---------- 卡面渲染 ---------- */
+function topbarHTML(withMap) {
+  return `<div class="wq-top">
+    <div class="wq-brand"><span class="wq-logo">W</span><span>百词闯关</span></div>
+    ${withMap
+      ? `<button class="wq-map" data-act="land" type="button" aria-label="进入闯关地图"><span class="pill">${ICON_MAP}地图</span></button>`
+      : `<span class="wq-top-tag">通关纪念</span>`}
+  </div>`;
+}
+
+function introHTML() {
+  const h = state.hist;
+  const done = h.finished || h.level >= TOTAL;
+  const started = h.level > 0 && !done;
+  const btnLabel = done ? "查看通关战报 →" : started ? `继续第 ${h.level + 1} 关 →` : "开始闯关 →";
+  const note = done
+    ? "100 关已全部闯完 · 可查看战报或再闯一轮"
+    : started
+      ? `已闯过 ${h.level}/100 · 错词 ${h.wrong} 个 · 进度自动保存`
+      : "从第 1 关出发 · 进度自动保存";
+  return `${topbarHTML(true)}
+  <div class="wq-intro">
+    <div class="wq-intro-pill">100 关 · 10 章 · 看中文选英文</div>
+    <div class="wq-big"><em>100</em><span>关</span></div>
+    <h2>看中文 · 秒选英文</h2>
+    <p>四个选项只有一个对，点一下立刻知道对错</p>
+    <div class="wq-intro-tags"><span>4 选 1</span><span>即时反馈</span><span>错词本复习</span></div>
+  </div>
+  <div class="wq-intro-foot">
+    <button class="wq-primary" data-act="start" type="button">${btnLabel}</button>
+    <p class="wq-intro-note">${note}</p>
+  </div>`;
+}
+
+function playHTML() {
+  const idx = state.level;
+  const w = BANK[idx];
+  const opts = ALL_OPTIONS[idx];
+  const answered = state.picked !== null;
+  const ok = state.result === "correct";
+  let tag = "中文意思", tagCls = "", chip = "", chipCls = "";
+  if (answered) {
+    tag = ok ? "✓ 答对了" : "✗ 差一点";
+    tagCls = ok ? " good" : " bad";
+    chip = ok ? `连对 ${state.hist.streak}` : "已收进错词本";
+    if (!ok) chipCls = " muted";
+  } else if (state.hist.streak >= 2) {
+    chip = `连对 ${state.hist.streak}`;
+  }
+  const sub = answered ? `${w.en} · ${w.exEn}` : "选出对应的英文单词";
+  const ticks = Array.from({ length: 9 }, () => "<span></span>").join("");
+  const optsHtml = opts.map((o) => {
+    let cls = "", dis = "";
+    if (answered) {
+      dis = " disabled";
+      if (o === w.en) cls = " correct";
+      else if (o === state.picked) cls = " wrong";
+      else cls = " dim";
+    }
+    return `<button class="wq-opt${cls}" data-opt="${o}" type="button"${dis}>${o}</button>`;
+  }).join("");
+  const nextLabel = idx === TOTAL - 1 ? "查看战报 →" : "下一关 →";
+  return `${topbarHTML(true)}
+  <div class="wq-hud">
+    <div class="wq-level">第<b>${idx + 1}</b>关</div>
+    <div class="wq-count"><b>${idx + 1}</b> / 100</div>
+  </div>
+  <div class="wq-prog"><i style="width:${idx + 1}%"></i><div class="wq-prog-ticks">${ticks}</div></div>
+  <div class="wq-prompt">
+    <div class="wq-p-top"><span class="wq-tag${tagCls}">${tag}</span>${chip ? `<span class="wq-chip${chipCls}">${chip}</span>` : ""}</div>
+    <div class="wq-zh">${w.zh}</div>
+    <div class="wq-sub">${sub}</div>
+  </div>
+  <div class="wq-opts">${optsHtml}</div>
+  <div class="wq-foot">${answered
+    ? `<button class="wq-primary" data-act="next" type="button">${nextLabel}</button>`
+    : `<div class="wq-hint"><span>选出正确的英文</span><span>答错自动进错词本</span></div>`}</div>`;
+}
+
+function resultHTML() {
+  const h = state.hist;
+  const rate = rateOf(h);
+  const tier = tierFor(rate);
+  const chPerfect = CHAPTERS.map((_, ci) => {
+    for (let i = ci * 10; i < ci * 10 + 10; i++) if (h.marks[i] === "wrong") return false;
+    return true;
+  });
+  const perfectCount = chPerfect.filter(Boolean).length;
+  return `${topbarHTML(false)}
+  <div class="wq-res">
+    <div class="wq-res-kicker">RUN COMPLETE · 100 / 100</div>
+    <div class="wq-res-rate">${rate}<small>%</small></div>
+    <div class="wq-res-tier">${tier.name}</div>
+    <p class="wq-res-quip">${tier.quip}</p>
+    <div class="wq-res-stats">
+      <div class="wq-res-stat"><b>${h.correct}</b><span>答对</span></div>
+      <div class="wq-res-stat"><b>${h.wrong}</b><span>错词</span></div>
+      <div class="wq-res-stat"><b>${h.bestStreak}</b><span>连对纪录</span></div>
+    </div>
+    <div class="wq-res-chaps">
+      <span class="wq-res-chaps-label">10 章全部闯完 · ${perfectCount} 章全对</span>
+      <div class="wq-res-chaps-row">${CHAPTERS.map((c, ci) => `<span class="${chPerfect[ci] ? "ok" : "mix"}">${c.no}</span>`).join("")}</div>
+    </div>
+    <div class="wq-res-actions">
+      <button class="wq-primary" data-act="land" type="button">查看战报 →</button>
+      <button class="wq-ghost" data-act="again" type="button">再闯一轮</button>
+    </div>
+  </div>`;
+}
+
+function renderCard() {
+  const el = $("cardWidget");
+  el.dataset.state = state.screen;
+  if (state.screen === "intro") el.innerHTML = introHTML();
+  else if (state.screen === "play") el.innerHTML = playHTML();
+  else el.innerHTML = resultHTML();
+}
+
+/* ---------- 落地页渲染 ---------- */
+function landingMode() {
+  return state.screen === "result" || state.hist.finished ? "report" : "map";
+}
+
+function chapterTilesHTML() {
+  return CHAPTERS.map((ch, ci) => {
+    const s = chapterStat(ci);
+    return `<button class="lq-ch${ci === state.selectedChapter ? " active" : ""}${s.done === 10 ? " done" : ""}" data-ch="${ci}" type="button" aria-label="第 ${ci + 1} 章 ${ch.name}">
+      <span class="lq-ch-no">${ch.no}</span><span class="lq-ch-name">${ch.name}</span><em>${s.done}/10</em>
+      <span class="lq-ch-bar"><i style="width:${s.done * 10}%"></i></span>
+    </button>`;
+  }).join("");
+}
+
+function chapterPanelHTML() {
+  const selCh = CHAPTERS[state.selectedChapter];
+  const selStat = chapterStat(state.selectedChapter);
+  const words = BANK.filter((w) => w.ch === state.selectedChapter).map((w) => {
+    const st = state.hist.marks[w.id - 1];
+    const txt = st ? w.en : w.zh;
+    return `<span class="lq-word${st ? " " + st : ""}" title="${w.en} · ${w.zh}">${txt}</span>`;
+  }).join("");
+  return `<div class="lq-cp">
+      <div class="lq-cp-head"><b>第 ${state.selectedChapter + 1} 章 · ${selCh.name}</b><span>${selStat.done}/10 已闯对${selStat.wrong ? ` · ${selStat.wrong} 错` : ""}</span></div>
+      <div class="lq-words">${words}</div>
+    </div>`;
+}
+
+function wrongEntryHTML() {
+  const wrongCount = state.hist.wrongIds.length;
+  return `<button class="lq-wrong" data-act="wrongbook" type="button">
+      <span class="lq-wrong-ic">${ICON_BOOK}</span>
+      <span class="lq-wrong-txt"><b>错词本</b><em>${wrongCount ? `${wrongCount} 个词等你复习` : "答错的词会自动收进来"}</em></span>
+      <span class="lq-wrong-arrow">${wrongCount ? "去复习 →" : "打开 →"}</span>
+    </button>`;
+}
+
+function mapBodyHTML() {
+  const h = state.hist;
+  const cleared = Math.min(h.level, TOTAL);
+  const rate = rateOf(h);
+  return `<div class="lq-hero">
+      <div class="lq-hero-top"><span class="lq-hero-label">闯关进度</span><span class="lq-hero-chip">${cleared >= TOTAL ? "已到终点" : `第 ${cleared + 1} 关`}</span></div>
+      <div class="lq-hero-main">
+        <div class="lq-big"><b>${String(cleared).padStart(2, "0")}</b><span>/ 100</span></div>
+        <div class="lq-stats">
+          <div><b>${rate}%</b><span>答对率</span></div>
+          <div><b>${h.bestStreak}</b><span>连对纪录</span></div>
+          <div><b>${h.wrongIds.length}</b><span>错词</span></div>
+        </div>
+      </div>
+      <div class="lq-hero-bar"><i style="width:${cleared}%"></i></div>
+    </div>
+    <div class="lq-sec"><b>10 章词库</b><span>点章节看本章词表</span></div>
+    <div class="lq-grid">${chapterTilesHTML()}</div>
+    ${chapterPanelHTML()}
+    ${wrongEntryHTML()}`;
+}
+
+function reportBodyHTML() {
+  const h = state.hist;
+  const rate = rateOf(h);
+  const tier = tierFor(rate);
+  return `<div class="lq-hero report">
+      <div class="lq-hero-top"><span class="lq-hero-label">通关战报</span><span class="lq-hero-chip gold">${tier.name}</span></div>
+      <div class="lq-hero-main">
+        <div class="lq-big"><b>${rate}%</b><span>正确率</span></div>
+        <div class="lq-stats">
+          <div><b>${h.correct}</b><span>答对题数</span></div>
+          <div><b>${h.wrong}</b><span>错词</span></div>
+          <div><b>${h.bestStreak}</b><span>连对纪录</span></div>
+        </div>
+      </div>
+      <div class="lq-hero-bar"><i style="width:100%"></i></div>
+    </div>
+    <div class="lq-sec"><b>10 章词库</b><span>点章节看本章词表</span></div>
+    <div class="lq-grid">${chapterTilesHTML()}</div>
+    ${chapterPanelHTML()}
+    ${wrongEntryHTML()}`;
+}
+
+function wrongbookSheetHTML() {
+  const h = state.hist;
+  const list = h.wrongIds.map((i) => BANK[i]);
+  const PAGE = 4;
+  const pages = Math.max(1, Math.ceil(list.length / PAGE));
+  state.wrongPage = clamp(state.wrongPage, 0, pages - 1);
+  let body = "";
+  if (!list.length) {
+    body = `<div class="lq-empty">
+      <div class="lq-empty-ic">✓</div>
+      <b>错词本还是空的</b>
+      <p>答错的词会自动收进来，<br>通关后再回来复习。</p>
+    </div>`;
+  } else {
+    const slice = list.slice(state.wrongPage * PAGE, state.wrongPage * PAGE + PAGE);
+    body = slice.map((w) => `<div class="lq-wi">
+      <div class="lq-wi-top"><b>${w.en}</b><span>第 ${w.id} 关</span></div>
+      <div class="lq-wi-zh">${w.zh}</div>
+      <div class="lq-wi-ex">${w.exEn} ${w.exZh}</div>
+    </div>`).join("");
+    if (pages > 1) {
+      body += `<div class="lq-pager">
+        <button data-page="-1" type="button"${state.wrongPage === 0 ? " disabled" : ""}>‹ 上一页</button>
+        <span>${state.wrongPage + 1} / ${pages}</span>
+        <button data-page="1" type="button"${state.wrongPage >= pages - 1 ? " disabled" : ""}>下一页 ›</button>
+      </div>`;
+    }
+  }
+  return `<div class="lq-sheet" id="wrongbookSheet">
+    <div class="lq-sheet-top">
+      <button class="lq-back" data-sheet-close type="button">‹ 返回</button>
+      <span class="lq-sheet-title">错词本</span>
+      <span class="lq-sheet-count">${list.length} 个词</span>
+    </div>
+    <div class="lq-sheet-body">${body}</div>
+    <div class="lq-sheet-bar">
+      <button class="again-btn" data-sheet-close type="button">返回闯关地图</button>
+      <p class="disclaimer">答错的词会一直留在错词本，直到开启新一轮闯关。</p>
+    </div>
+  </div>`;
+}
+
+function renderLanding() {
+  const mode = landingMode();
+  $("lhNote").textContent = mode === "report" ? "通关战报" : "闯关地图";
+  $("landingBtn").textContent = mode === "report" ? "再闯一轮" : "回到卡面继续闯关";
+  const lb = $("landingBody");
+  lb.innerHTML = mode === "report" ? reportBodyHTML() : mapBodyHTML();
+  const oldSheet = $("wrongbookSheet");
+  if (oldSheet) oldSheet.remove();
+  if (state.sheet === "wrongbook") $("landingScreen").insertAdjacentHTML("beforeend", wrongbookSheetHTML());
+}
+
+function renderAll() {
+  renderCard();
+  renderLanding();
+}
+
+/* ---------- 流程 ---------- */
+function startOrContinue() {
+  const h = state.hist;
+  if (h.finished || h.level >= TOTAL) {
+    h.finished = true;
+    h.level = TOTAL;
+    saveHist();
+    state.screen = "result";
+  } else {
+    state.screen = "play";
+    state.level = h.level;
+    state.picked = null;
+    state.result = null;
+  }
+  renderAll();
+}
+
+function chooseOption(opt, demoCall) {
+  if (state.screen !== "play" || state.picked !== null) return;
+  const idx = state.level;
+  const target = BANK[idx].en;
+  if (!ALL_OPTIONS[idx].includes(opt)) return;
+  const ok = opt === target;
+  state.picked = opt;
+  state.result = ok ? "correct" : "wrong";
+  const h = state.hist;
+  h.marks[idx] = ok ? "correct" : "wrong";
+  h.attempts++;
+  if (ok) {
+    h.correct++;
+    h.streak++;
+    if (h.streak > h.bestStreak) h.bestStreak = h.streak;
+  } else {
+    h.wrong++;
+    h.streak = 0;
+    if (!h.wrongIds.includes(idx)) h.wrongIds.unshift(idx);
+  }
+  if (h.level < idx + 1) h.level = idx + 1;
+  saveHist();
+  renderAll();
+}
+
+function nextLevel() {
+  if (state.screen !== "play" || state.picked === null) return;
+  const h = state.hist;
+  if (state.level >= TOTAL - 1 || h.level >= TOTAL) {
+    h.finished = true;
+    h.level = TOTAL;
+    h.bestRate = Math.max(h.bestRate || 0, rateOf(h));
+    saveHist();
+    state.screen = "result";
+    state.picked = null;
+    state.result = null;
+  } else {
+    state.level = h.level;
+    state.picked = null;
+    state.result = null;
+  }
+  renderAll();
+}
+
+function restartRun() {
+  const keepBest = Math.max(state.hist.bestRate || 0, state.hist.finished ? rateOf(state.hist) : 0);
+  const h = freshHist();
+  h.bestRate = keepBest;
+  state.hist = h;
+  state.screen = "play";
+  state.level = 0;
+  state.picked = null;
+  state.result = null;
+  state.sheet = null;
+  state.wrongPage = 0;
+  state.selectedChapter = 0;
+  saveHist();
+  renderAll();
+}
+
+/* ---------- 验收 API ---------- */
+function cardState() {
+  const h = state.hist;
+  const idx = state.level;
+  const w = state.screen === "play" ? BANK[idx] : null;
+  const rate = rateOf(h);
+  return {
+    screen: state.screen,
+    level: state.screen === "play" ? idx + 1 : state.screen === "result" ? TOTAL : Math.min(h.level + 1, TOTAL),
+    levelIdx: idx,
+    word: w ? { id: w.id, en: w.en, zh: w.zh, ch: w.ch } : null,
+    options: state.screen === "play" ? ALL_OPTIONS[idx].slice() : null,
+    picked: state.picked,
+    result: state.result,
+    progress: state.screen === "play" ? idx + 1 : state.screen === "result" ? TOTAL : Math.min(h.level, TOTAL),
+    history: { level: h.level, attempts: h.attempts, correct: h.correct, wrong: h.wrong, streak: h.streak, bestStreak: h.bestStreak, wrongCount: h.wrongIds.length, finished: h.finished },
+    final: state.screen === "result"
+      ? { rate, tier: tierFor(rate).name, quip: tierFor(rate).quip, correct: h.correct, wrong: h.wrong, bestStreak: h.bestStreak, attempts: h.attempts }
+      : null
+  };
+}
+
+function landingState() {
+  const mode = landingMode();
+  const h = state.hist;
+  const rate = rateOf(h);
+  const chapters = CHAPTERS.map((ch, ci) => {
+    const s = chapterStat(ci);
+    return { index: ci, no: ch.no, name: ch.name, done: s.done, wrong: s.wrong, total: 10 };
+  });
+  const selWords = BANK.filter((w) => w.ch === state.selectedChapter).map((w) => {
+    const st = h.marks[w.id - 1] || null;
+    return { en: w.en, zh: w.zh, status: st, shown: st ? w.en : w.zh };
+  });
+  const list = h.wrongIds.map((i) => BANK[i]);
+  const sheetOpen = state.sheet === "wrongbook";
+  return {
+    mode,
+    sheet: state.sheet,
+    selectedChapter: state.selectedChapter,
+    cleared: mode === "report" ? TOTAL : Math.min(h.level, TOTAL),
+    attempts: h.attempts,
+    correct: h.correct,
+    wrong: h.wrong,
+    bestStreak: h.bestStreak,
+    rate,
+    tier: mode === "report" ? tierFor(rate).name : null,
+    quip: mode === "report" ? tierFor(rate).quip : null,
+    chapters,
+    words: selWords,
+    wrongbook: {
+      count: list.length,
+      page: state.wrongPage,
+      pages: Math.max(1, Math.ceil(list.length / 4)),
+      items: sheetOpen ? list.slice(state.wrongPage * 4, state.wrongPage * 4 + 4).map((w) => w.en) : []
+    },
+    button: $("landingBtn").textContent,
+    note: $("lhNote").textContent
+  };
+}
+
+window.wordQuest = {
+  meta: {
+    CHAPTERS: CHAPTERS.map((c) => ({ ...c })),
+    BANK: BANK.map((w) => ({ ...w })),
+    TIERS: TIERS.map((t) => ({ ...t })),
+    total: TOTAL,
+    optionsFor: (idx) => ALL_OPTIONS[idx].slice(),
+    tierFor
+  },
+  card: {
+    state: cardState,
+    start: startOrContinue,
+    choose: (opt) => chooseOption(opt),
+    next: nextLevel,
+    again: restartRun
+  },
+  landing: {
+    state: landingState,
+    openWrongbook: () => { state.sheet = "wrongbook"; state.wrongPage = 0; renderLanding(); },
+    closeSheet: () => { state.sheet = null; renderLanding(); },
+    selectChapter: (ci) => { state.selectedChapter = clamp(ci, 0, 9); renderLanding(); }
+  },
+  history: () => JSON.parse(JSON.stringify(state.hist)),
+  reset: () => {
+    state.demo = false;
+    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    state.hist = freshHist();
+    state.screen = "intro";
+    state.level = 0;
+    state.picked = null;
+    state.result = null;
+    state.sheet = null;
+    state.wrongPage = 0;
+    state.selectedChapter = 0;
+    renderAll();
+  }
+};
+
+/* ---------- 事件 ---------- */
+function flash(el) {
+  el.classList.remove("flash");
+  void el.offsetWidth;
+  el.classList.add("flash");
+  setTimeout(() => el.classList.remove("flash"), 950);
+}
+function goLanding() { flash($("landingDevice")); }
+function flashCard() { flash($("cardDevice")); }
+
+function bindEvents() {
+  $("cardWidget").addEventListener("click", (e) => {
+    const optBtn = e.target.closest("[data-opt]");
+    if (optBtn) { chooseOption(optBtn.dataset.opt); return; }
+    const actBtn = e.target.closest("[data-act]");
+    if (!actBtn) return;
+    const act = actBtn.dataset.act;
+    if (act === "start") startOrContinue();
+    else if (act === "land") goLanding();
+    else if (act === "next") nextLevel();
+    else if (act === "again") restartRun();
+  });
+
+  $("landingScreen").addEventListener("click", (e) => {
+    const chBtn = e.target.closest("[data-ch]");
+    if (chBtn) { state.selectedChapter = clamp(parseInt(chBtn.dataset.ch, 10) || 0, 0, 9); renderLanding(); return; }
+    const closeBtn = e.target.closest("[data-sheet-close]");
+    if (closeBtn) { state.sheet = null; renderLanding(); return; }
+    const pageBtn = e.target.closest("[data-page]");
+    if (pageBtn) {
+      if (pageBtn.disabled) return;
+      state.wrongPage += parseInt(pageBtn.dataset.page, 10) || 0;
+      renderLanding();
+      return;
+    }
+    const wrongBtn = e.target.closest('[data-act="wrongbook"]');
+    if (wrongBtn) { state.sheet = "wrongbook"; state.wrongPage = 0; renderLanding(); }
+  });
+
+  $("hostBtn").addEventListener("click", goLanding);
+  $("landingBtn").addEventListener("click", () => {
+    if (landingMode() === "report") {
+      restartRun();
+      flashCard();
+    } else {
+      if (state.sheet) { state.sheet = null; renderLanding(); }
+      if (state.screen !== "play") startOrContinue();
+      flashCard();
+    }
+  });
+}
+
+/* ---------- 初始化 ---------- */
+function init() {
+  state.hist = loadHist();
+  state.selectedChapter = defaultChapter();
+  setupDemo();
+  bindEvents();
+  renderAll();
+}
+init();
+</script>
+</body>
+</html>
