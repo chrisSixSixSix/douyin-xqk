@@ -212,8 +212,8 @@ function pageHtml(catalog, cards, cats) {
   .card h3 a { color: #f6ecd7; text-decoration: none; }
   .card h3 a:hover { color: #e8c479; }
   .desc { margin: 0 0 12px; color: #c8b89c; font-size: 13.5px; line-height: 1.7; flex: 1; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-  .tag { padding: 2px 9px; border-radius: 999px; font-size: 12px; color: #cfa964; background: rgba(216,177,90,.1); border: 1px solid rgba(216,177,90,.2); }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 16px; }
+  .tag { padding: 2px 8px; border-radius: 999px; font-size: 11.5px; line-height: 1.5; white-space: nowrap; color: #cfa964; background: rgba(216,177,90,.1); border: 1px solid rgba(216,177,90,.2); }
   .actions { display: flex; flex-wrap: wrap; gap: 8px; }
   .btn { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 999px; font-size: 13px; text-decoration: none; color: #120c09; background: linear-gradient(180deg, #e8c479, #c99a45); font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
   .btn.ghost { color: #d8b15a; background: transparent; border: 1px solid rgba(216,177,90,.35); }

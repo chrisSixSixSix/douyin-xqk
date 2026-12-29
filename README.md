@@ -8,10 +8,11 @@
 
 [卡片画廊](#cards) · [怎么使用](#usage) · [发布](#publish) · [约束](#constraints)
 
-![License](https://img.shields.io/badge/License-MIT-16a34a?style=flat-square)
-![Node](https://img.shields.io/badge/Node.js-%E2%89%A5%2022-339933?style=flat-square)
-![Cards](https://img.shields.io/badge/Cards-15-f59e0b?style=flat-square)
-![Dependencies](https://img.shields.io/badge/Dependencies-0-0ea5e9?style=flat-square)
+[![许可](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-MIT-16a34a?style=flat-square)](LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A5%2022-339933?style=flat-square)](package.json)
+[![卡片](https://img.shields.io/badge/%E5%8D%A1%E7%89%87-16%20%E5%BC%A0-f59e0b?style=flat-square)](#cards)
+[![分类](https://img.shields.io/badge/%E5%88%86%E7%B1%BB-8%20%C3%97%2039-7c3aed?style=flat-square)](categories.json)
+[![依赖](https://img.shields.io/badge/%E4%BE%9D%E8%B5%96-0-0ea5e9?style=flat-square)](package.json)
 
 ⭐ *如果它帮你发出了第一张兴趣卡，点个 Star 支持一下。*
 
@@ -25,13 +26,13 @@
 <tr>
 <td width="50%" align="center">
 <b>01-</b> <strong>今日运势签</strong><br>
-<sub>娱乐 · 抽签 · 纯娱乐向</sub><br><br>
+<sub>娱乐 · 抽签 · 每日一签</sub><br><br>
 <a href="cards/today-fortune-stick/README.md"><img src="assets/readme/today-fortune-stick.gif" alt="今日运势签：点击签筒摇出今日签，落地页同步展示完整解签" width="100%"></a><br>
 <b>点签筒摇签 · 12 支签 / 三档签等 · 落地页解签</b>
 </td>
 <td width="50%" align="center">
 <b>02-</b> <strong>一词一会</strong><br>
-<sub>学习 · 语言学习 · 高频词四选一</sub><br><br>
+<sub>学习 · 语言学习 · 四选一</sub><br><br>
 <a href="cards/word-quiz/README.md"><img src="assets/readme/word-quiz.gif" alt="一词一会：看英文单词选中文释义，答错标红并带出例句，答对亮起青绿" width="100%"></a><br>
 <b>看词选义 · 即时对错反馈 · 落地页今日词表</b>
 </td>
@@ -45,7 +46,7 @@
 </td>
 <td width="50%" align="center">
 <b>04-</b> <strong>软糖花园</strong><br>
-<sub>游戏 · 休闲 · 可爱三消</sub><br><br>
+<sub>游戏 · 休闲 · 三消</sub><br><br>
 <a href="cards/gummy-garden/README.md"><img src="assets/readme/gummy-garden.gif" alt="软糖花园：点两颗相邻软糖交换，三颗同款消除得分，12 步挑战 600 分并评定六档软糖段位" width="100%"></a><br>
 <b>点选交换 · 连消得分 · 六档软糖段位</b>
 </td>
@@ -53,7 +54,7 @@
 <tr>
 <td width="50%" align="center">
 <b>05-</b> <strong>落子无悔</strong><br>
-<sub>游戏 · 策略经营 · 五子棋人机 / 双人</sub><br><br>
+<sub>游戏 · 策略经营 · 五子棋</sub><br><br>
 <a href="cards/gomoku/README.md"><img src="assets/readme/gomoku.gif" alt="落子无悔：卡面 11 路五子棋棋盘，人机三档难度（简单 / 较难 / 地狱）或双人同屏黑白轮流落子，落地页 15 路标准棋盘" width="100%"></a><br>
 <b>点交叉点落子 · 人机三档 / 双人同屏 · 15 路标准棋盘</b>
 </td>
@@ -73,7 +74,7 @@
 </td>
 <td width="50%" align="center">
 <b>08-</b> <strong>一盏茶</strong><br>
-<sub>学习 · 百科知识 · 看线索猜六大茶类</sub><br><br>
+<sub>学习 · 百科知识 · 六大茶类</sub><br><br>
 <a href="cards/tea-atlas/README.md"><img src="assets/readme/tea-atlas.gif" alt="一盏茶：卡面看青瓷茶盏的汤色、叶底、香型、工艺线索，从六大茶类里四选一；答错标红并亮出正确答案，落地页自动翻到对应茶类的图鉴与代表茶" width="100%"></a><br>
 <b>线索四选一 · 8 题一组即时解析 · 六类茶图鉴</b>
 </td>
@@ -81,13 +82,13 @@
 <tr>
 <td width="50%" align="center">
 <b>09-</b> <strong>地鼠出没</strong><br>
-<sub>游戏 · 反应挑战 · 30 秒手速挑战</sub><br><br>
+<sub>游戏 · 反应挑战 · 30 秒挑战</sub><br><br>
 <a href="cards/whack-a-mole/README.md"><img src="assets/readme/whack-a-mole.gif" alt="地鼠出没：343×436 卡面 3×3 地鼠洞，30 秒内冒头就敲、每只 +1 分、敲空不扣分；热身 / 提速 / 冲刺三段越来越快，按得分评四档段位并记录本机最佳" width="100%"></a><br>
 <b>冒头就敲 · 三档节奏越敲越快 · 四档段位与历史最佳</b>
 </td>
 <td width="50%" align="center">
 <b>10-</b> <strong>心情天气</strong><br>
-<sub>测评 · 状态心情 · 把心情说成一场天气</sub><br><br>
+<sub>测评 · 状态心情 · 心情手账</sub><br><br>
 <a href="cards/mood-weather/README.md"><img src="assets/readme/mood-weather.gif" alt="心情天气：卡面点选晴 / 多云 / 小雨 / 雷阵雨 / 起雾 / 彩虹六种天气，生成今日心情天气卡；落地页是一张可截图的大卡与 3 条可勾选小事，底部可换一种天气并同步卡面与配色" width="100%"></a><br>
 <b>选一种天气 · 可截图大卡 + 3 件小事 · 换一种天气</b>
 </td>
@@ -95,13 +96,13 @@
 <tr>
 <td width="50%" align="center">
 <b>11-</b> <strong>本命奶茶</strong><br>
-<sub>工具 · 随机生成 · 选茶底甜度小料配本命点单卡</sub><br><br>
+<sub>工具 · 随机生成 · 点单卡</sub><br><br>
 <a href="cards/milk-tea-formula/README.md"><img src="assets/readme/milk-tea-formula.gif" alt="本命奶茶：343×436 卡面选茶底 / 甜度 / 温度 / 小料，杯子随选择实时换茶汤色、小料落杯；点「生成我的本命奶茶」得到杯名、好喝指数与点评，落地页同步成一张可截图的本命点单卡与隐藏喝法" width="100%"></a><br>
 <b>选料看杯变 · 生成杯名与好喝指数 · 点单卡 + 隐藏喝法</b>
 </td>
 <td width="50%" align="center">
 <b>12-</b> <strong>蘸料秘籍</strong><br>
-<sub>生活 · 美食 · 5 大派系蘸料配方直接抄</sub><br><br>
+<sub>生活 · 美食 · 蘸料配方</sub><br><br>
 <a href="cards/hotpot-sauce/README.md"><img src="assets/readme/hotpot-sauce.gif" alt="蘸料秘籍：卡面一只空蘸料碗和 5 个派系按钮，点选后勺子和配料一勺一勺落进碗里，出配方比例、灵魂评价与适合涮什么；落地页大字配方表支持 2 / 4 人份换算、升级版和避坑小贴士" width="100%"></a><br>
 <b>点派系一勺勺落碗 · 配方比例直接抄 · 2 / 4 人份换算 + 升级版</b>
 </td>
@@ -109,13 +110,13 @@
 <tr>
 <td width="50%" align="center">
 <b>13-</b> <strong>打包小抄</strong><br>
-<sub>工具 · 清单规划 · 选行程领 28 件必带清单</sub><br><br>
+<sub>工具 · 清单规划 · 清单勾选</sub><br><br>
 <a href="cards/packing-list/README.md"><img src="assets/readme/packing-list.gif" alt="打包小抄：卡面点选海边 / 雪山 / 露营 / 城市四趟行程，打包动效后得到 28 件必带清单；落地页按证件、衣物、洗护、电子、药品、其他六组勾选，实时进度与备注，切换行程各自保留勾选并可全部重置" width="100%"></a><br>
 <b>选一趟行程 · 28 件必带清单六组勾选 · 切换行程各自保留</b>
 </td>
 <td width="50%" align="center">
 <b>14-</b> <strong>人类精度测试</strong><br>
-<sub>测评 · 能力自测 · 5 项纯点击直觉精度挑战</sub><br><br>
+<sub>测评 · 能力自测 · 精度挑战</sub><br><br>
 <a href="cards/human-precision/README.md"><img src="assets/readme/human-precision.gif" alt="人类精度测试：卡面依次完成徒手画圆、寻找中点、角度直觉、色彩记忆、时间感知 5 项纯点击挑战，逐项显示偏差与评分；落地页生成综合分、段位、五维雷达图、逐项拆解与训练建议，并记录本机个人纪录" width="100%"></a><br>
 <b>5 项直觉挑战 · 逐项给分与偏差 · 综合分 + 五维雷达报告</b>
 </td>
@@ -123,11 +124,16 @@
 <tr>
 <td width="50%" align="center">
 <b>15-</b> <strong>百词闯关</strong><br>
-<sub>学习 · 语言学习 · 100 关看中文选英文</sub><br><br>
+<sub>学习 · 语言学习 · 单词闯关</sub><br><br>
 <a href="cards/word-quest/README.md"><img src="assets/readme/word-quest.gif" alt="百词闯关：看中文释义「手臂」，从 able、ant、art、arm 四个形近英文选项里选出正确单词；10 章 100 关线性闯关，答对答错即时反馈并给例句，答错自动收进错词本，落地页可看章节词表与通关战报" width="100%"></a><br>
 <b>看中文选英文 · 10 章 100 关 · 错词本 + 通关战报</b>
 </td>
-<td width="50%"></td>
+<td width="50%" align="center">
+<b>16-</b> <strong>猫屋点兵</strong><br>
+<sub>游戏 · 解谜 · 记忆力</sub><br><br>
+<a href="cards/cat-house-count/README.md"><img src="assets/readme/cat-house-count.gif" alt="猫屋点兵：记住屋里原有的小猫，盯紧小猫从左边进屋、从右边出屋，从 2×3 六个数字里选出屋里还剩几只，8 关由简到难" width="100%"></a><br>
+<b>左门进 · 右门出 · 六选一算剩几只 · 8 关由简到难</b>
+</td>
 </tr>
 </table>
 
