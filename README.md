@@ -159,9 +159,9 @@
 </td>
 <td width="50%" align="center">
 <b>20-</b> <strong>末班地铁</strong><br>
-<sub>互动 · 剧情选择 · 多结局</sub><br><br>
-<a href="cards/last-subway/README.md"><img src="assets/readme/last-subway.gif" alt="末班地铁：23:47 末班车卡面完成前 2 次选择，去落地页续完剩下 3 次，五次选择通向 4 个结局并收入结局图鉴" width="100%"></a><br>
-<b>末班车五次选择 · 4 个结局 · 卡面 2 选 + 落地页 3 选</b>
+<sub>互动 · 剧情选择 · 五站夜行，四个治愈结局</sub><br><br>
+<a href="cards/last-subway/README.md"><img src="assets/readme/last-subway.gif" alt="末班地铁：23:47 冲进末班车，卡面完成前 2 次选择，落地页续完剩下 3 次，12 段剧情通向四个带插画的结局，并收入结局图鉴" width="100%"></a><br>
+<b>末班车 5 次选择 · 12 段剧情 + 4 张结局插画 · 结局图鉴</b>
 </td>
 </tr>
 <tr>
