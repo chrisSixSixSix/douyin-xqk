@@ -172,10 +172,10 @@
 <b>抽四项属性 · 5 个人生路口 · 6 个结局图鉴</b>
 </td>
 <td width="50%" align="center">
-<b>22-</b> <strong>找不同</strong><br>
-<sub>游戏 · 解谜 · 眼力挑战</sub><br><br>
-<a href="cards/spot-difference/README.md"><img src="assets/readme/spot-difference.gif" alt="找不同：城市清晨、海边假日、山间露营三幅场景，左右两图各藏五处不同，点对圈出红圈并计时，落地页记录每关最快成绩" width="100%"></a><br>
-<b>三幅场景各藏 5 处不同 · 点哪边都算 · 最佳用时榜</b>
+<b>22-</b> <strong>火眼金睛</strong><br>
+<sub>游戏 · 解谜 · 找不同眼力挑战</sub><br><br>
+<a href="cards/spot-difference/README.md"><img src="assets/readme/spot-difference.gif" alt="火眼金睛：6 幅手绘小场景（春日小屋、海边灯塔、城市清晨、山间露营、夜市小摊、雪夜小屋），左右两图藏 3–5 处不同，点哪边都算，点错罚时 3 秒、提示罚时 5 秒，六关总用时评定六档段位，落地页显示各关纪录与选关重玩" width="100%"></a><br>
+<b>6 幅场景 24 处不同 · 点哪边都算 · 六档段位</b>
 </td>
 </tr>
 <tr>

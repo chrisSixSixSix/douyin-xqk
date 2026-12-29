@@ -1,19 +1,20 @@
 {
   "slug": "spot-difference",
-  "name": "找不同",
+  "name": "火眼金睛",
   "category": "game",
   "subcategory": "puzzle",
   "tags": [
     "找不同",
-    "眼力测试",
+    "眼力挑战",
     "观察力",
-    "休闲闯关"
+    "休闲闯关",
+    "段位"
   ],
-  "description": "城市清晨、海边假日、山间露营 3 幅场景，每幅左右两图藏 5 处不同，点哪边都算，点错罚时 3 秒，记录每关最快成绩。",
+  "description": "6 幅原创矢量小场景（春日小屋、海边灯塔、城市清晨、山间露营、夜市小摊、雪夜小屋），左右两图藏 3–5 处不同，点哪边都算；点错罚时 3 秒、提示罚时 5 秒，六关总用时评定六档段位。",
   "status": "prototype",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "createdAt": "2026-12-29",
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "prototype": "prototype/index.html",
   "officialProject": null,
   "douyin": {
@@ -22,6 +23,6 @@
     "url": null,
     "publishedAt": null
   },
-  "disclaimer": "插画由表情符号拼贴而成，仅供娱乐参考。",
+  "disclaimer": "插画为原创矢量绘制，仅供娱乐参考。",
   "license": "MIT"
 }
