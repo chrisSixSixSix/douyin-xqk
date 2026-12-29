@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T08:31:41.606Z",
+  "generatedAt": "2026-12-29T17:32:07.226Z",
   "total": 27,
   "byStatus": {
     "prototype": 27
@@ -220,14 +220,15 @@
       "tags": [
         "人生模拟",
         "剧情选择",
-        "结局收集",
-        "文字冒险"
+        "重开模拟器",
+        "多结局",
+        "图鉴收集"
       ],
-      "description": "抽颜值 / 智力 / 体质 / 家境四项属性，从六岁到五十五岁做 5 次二选一，最终按属性与轨迹生成人生报告，6 个结局收入图鉴。",
+      "description": "抽颜值 / 智力 / 体质 / 家境四项属性，得到一个天赋称号；从六岁到五十五岁走过 5 个人生路口，每次二选一实时改写属性，结算 6 种结局之一并生成一屏人生报告，结局自动收入图鉴。",
       "status": "prototype",
       "version": "0.1.0",
       "createdAt": "2026-12-29",
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2026-12-30",
       "prototype": "prototype/index.html",
       "officialProject": null,
       "douyin": {

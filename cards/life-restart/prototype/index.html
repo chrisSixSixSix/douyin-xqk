@@ -8,125 +8,184 @@
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{
-  min-height:100vh;padding:48px 24px 44px;overflow-x:hidden;
+  min-height:100vh;padding:44px 24px 36px;overflow-x:hidden;
   background:
-    radial-gradient(900px 620px at 12% -4%, var(--glow1, rgba(216,177,90,.22)), transparent 62%),
-    radial-gradient(1000px 720px at 88% 4%, var(--glow2, rgba(200,72,47,.14)), transparent 60%),
-    var(--bg, #120e0b);
-  color:var(--ink, #f2e7d3);
-  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+    radial-gradient(900px 620px at 12% -4%, rgba(120,86,200,.34), transparent 62%),
+    radial-gradient(1000px 720px at 88% 4%, rgba(230,168,88,.16), transparent 60%),
+    #0f0c1c;
+  color:#f2ecf8;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   -webkit-font-smoothing:antialiased;
 }
 .stage{position:relative;z-index:1;max-width:1120px;margin:0 auto}
 .bg-glyph{position:fixed;right:-60px;top:10px;z-index:0;pointer-events:none;user-select:none;
-  font-family:"STKaiti","KaiTi","Ma Shan Zheng",serif;font-size:520px;line-height:1;color:var(--glyph, rgba(242,200,121,.045))}
-.hero{text-align:center;margin-bottom:34px}
-.eyebrow{margin:0 0 12px;font-size:12px;letter-spacing:.4em;color:var(--accent,#d9b06b);font-weight:600}
+  font-family:"STKaiti","KaiTi","Noto Serif SC",serif;font-size:520px;line-height:1;color:rgba(240,196,119,.05)}
+.hero{text-align:center;margin-bottom:30px}
+.eyebrow{margin:0 0 12px;font-size:12px;letter-spacing:.4em;color:#d9b06b;font-weight:600}
 .hero h1{margin:0;font-family:"STKaiti","KaiTi","Noto Serif SC",serif;font-weight:700;
   font-size:clamp(52px,7vw,82px);line-height:1.06;letter-spacing:.04em;
-  background:linear-gradient(180deg,var(--h1a,#fff5dc) 0%,var(--accent,#f4d391) 48%,var(--h1b,#d29a48) 100%);
+  background:linear-gradient(180deg,#fff5dc 0%,#f4d391 48%,#d29a48 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 26px rgba(0,0,0,.25))}
-.hero .sub{margin:14px 0 0;font-size:13.5px;letter-spacing:.18em;color:var(--muted, rgba(242,230,208,.6))}
+.hero .sub{margin:14px 0 0;font-size:13.5px;letter-spacing:.18em;color:rgba(242,230,208,.6)}
 .phones{display:flex;justify-content:center;align-items:flex-start;gap:64px;flex-wrap:wrap}
 .phone-col{display:flex;flex-direction:column;align-items:center}
-.phone-label{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:12.5px;letter-spacing:.18em;color:var(--muted, #d9c49a)}
-.phone-label .dot{width:6px;height:6px;border-radius:50%;background:var(--accent,#f0c070);box-shadow:0 0 12px var(--accent,#f0c070)}
+.phone-label{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:12.5px;letter-spacing:.18em;color:#d9c49a}
+.phone-label .dot{width:6px;height:6px;border-radius:50%;background:#f0c070;box-shadow:0 0 12px #f0c070}
 .device{position:relative;padding:10px;border-radius:50px;
   background:linear-gradient(145deg,#33302c,#181512 55%,#080706);
   box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,236,200,.13),inset 0 0 0 4px rgba(0,0,0,.55)}
 .device.flash{animation:devFlash 1.05s ease-out}
-@keyframes devFlash{0%{box-shadow:0 0 0 0 var(--accent,#f2c879);box-shadow:0 0 0 0 rgba(242,200,121,.75),0 40px 90px rgba(0,0,0,.62)}36%{box-shadow:0 0 0 10px rgba(242,200,121,.26),0 0 64px 20px rgba(242,200,121,.34),0 40px 90px rgba(0,0,0,.62)}100%{box-shadow:0 0 0 0 rgba(242,200,121,0),0 40px 90px rgba(0,0,0,.62)}}
+@keyframes devFlash{0%{box-shadow:0 0 0 0 rgba(242,200,121,.75),0 40px 90px rgba(0,0,0,.62)}36%{box-shadow:0 0 0 10px rgba(242,200,121,.26),0 0 64px 20px rgba(242,200,121,.34),0 40px 90px rgba(0,0,0,.62)}100%{box-shadow:0 0 0 0 rgba(242,200,121,0),0 40px 90px rgba(0,0,0,.62)}}
 .screen{position:relative;width:375px;height:812px;border-radius:40px;overflow:hidden;background:#101010}
 .notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:24px;border-radius:14px;background:#050404;z-index:30;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
-.phone-cap{margin:14px 0 0;font-size:12px;letter-spacing:.05em;color:var(--muted, rgba(242,230,208,.42))}
+.phone-cap{margin:14px 0 0;font-size:12px;letter-spacing:.05em;color:rgba(242,230,208,.42)}
 .statusbar{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 26px 0;font-size:12px;font-weight:600;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:rgba(255,246,228,.88)}
 .statusbar.dark{color:#3a2c1f}
 .statusbar .sb-right{display:flex;align-items:center;gap:5px}
 .statusbar .bar{display:inline-block;width:16px;height:9px;border-radius:2.5px;border:1px solid currentColor;position:relative;opacity:.85}
 .statusbar .bar::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:9px;background:currentColor;border-radius:1px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1060px;margin:36px auto 0}
-.feat{padding:18px 20px 20px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
-.feat b{display:block;font-family:Georgia,serif;font-size:19px;color:var(--accent,#e8c479);margin-bottom:4px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1060px;margin:32px auto 0}
+.feat{padding:17px 20px 19px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
+.feat b{display:block;font-family:Georgia,serif;font-size:19px;color:#e8c479;margin-bottom:4px}
 .feat h4{margin:0 0 6px;font-size:15px;letter-spacing:.04em}
-.feat p{margin:0;font-size:12.5px;line-height:1.75;color:var(--muted, rgba(242,230,208,.62))}
-.foot{text-align:center;margin-top:26px;font-size:11.5px;color:var(--muted, rgba(242,230,208,.36));letter-spacing:.04em}
+.feat p{margin:0;font-size:12.5px;line-height:1.75;color:rgba(242,230,208,.62)}
+.foot{text-align:center;margin-top:22px;font-size:11.5px;color:rgba(242,230,208,.36);letter-spacing:.04em}
 @media (max-width:900px){.phones{gap:36px}.features{grid-template-columns:1fr}}
 
-:root{--bg:#0f0c1c;--glow1:rgba(120,86,200,.34);--glow2:rgba(230,168,88,.16);--accent:#f0c477;--ink:#f2ecf8;--muted:rgba(228,218,236,.58);--h1a:#fff4e9;--h1b:#c6935c;--glyph:rgba(240,196,119,.05)}
-.feed-screen{background:radial-gradient(420px 320px at 20% 4%,#3d2a69,#1b1433 62%,#0e0a1c)}
-.landing-screen{background:linear-gradient(180deg,#fcf8ef 0%,#f4ecdc 55%,#e9dfce 100%);color:#3a3026;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
-.feed-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 0;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.hide{display:none!important}
+
+/* ---------- Feed / card ---------- */
+.feed-screen{background:radial-gradient(420px 320px at 20% 4%,#3d2a69,#1b1433 62%,#0e0a1c);display:flex;flex-direction:column}
+.feed-top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px 0;flex:none}
 .feed-top .who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#f4eefb}
 .feed-top .avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(145deg,#d9c0f5,#7a58bb);display:grid;place-items:center;font-size:13px;color:#261545}
 .feed-top .pill{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.13);color:rgba(245,236,252,.8);font-size:11px}
-.card-widget{position:relative;width:343px;height:436px;margin:12px auto 0;border-radius:20px;overflow:hidden;background:linear-gradient(175deg,#241a44 0%,#191133 56%,#120d26 100%);color:#f2ebf7;box-shadow:0 18px 40px rgba(8,3,24,.6),inset 0 0 0 1px rgba(240,196,119,.18);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;display:flex;flex-direction:column;user-select:none}
-.wg-wheel{position:absolute;right:-70px;top:-70px;width:210px;height:210px;border-radius:50%;border:1px solid rgba(240,196,119,.22);pointer-events:none}
+.card-widget{position:relative;width:343px;height:436px;margin:12px auto 0;flex:none;border-radius:20px;overflow:hidden;background:linear-gradient(175deg,#241a44 0%,#191133 56%,#120d26 100%);color:#f2ebf7;box-shadow:0 18px 40px rgba(8,3,24,.6),inset 0 0 0 1px rgba(240,196,119,.18);display:flex;flex-direction:column;user-select:none}
+.card-widget::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(180px 140px at 78% 8%,rgba(240,196,119,.14),transparent 70%),radial-gradient(1.2px 1.2px at 18% 22%,rgba(255,244,220,.55),transparent 100%),radial-gradient(1px 1px at 72% 38%,rgba(255,244,220,.4),transparent 100%),radial-gradient(1.4px 1.4px at 38% 76%,rgba(255,244,220,.3),transparent 100%)}
+.wg-wheel{position:absolute;right:0;top:-74px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(240,196,119,.22);pointer-events:none}
 .wg-wheel::before{content:"";position:absolute;inset:24px;border-radius:50%;border:1px dashed rgba(240,196,119,.25)}
-.wg-wheel::after{content:"";position:absolute;inset:62px;border-radius:50%;border:1px solid rgba(240,196,119,.18)}
-.wg-head{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:13px 16px 0}
+.wg-wheel::after{content:"";position:absolute;inset:64px;border-radius:50%;border:1px solid rgba(240,196,119,.18)}
+.wg-wheel i{position:absolute;inset:94px;border-radius:50%;background:rgba(240,196,119,.2);box-shadow:0 0 18px rgba(240,196,119,.35)}
+.wg-head{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:4px 14px 0 16px;min-height:48px;flex:none}
 .wg-title{font-size:13.5px;font-weight:700;letter-spacing:.06em;color:#f3ce8b;display:flex;align-items:center;gap:7px}
 .wg-title i{width:8px;height:8px;border-radius:50%;background:#f0b76a;box-shadow:0 0 10px #f0b76a;display:inline-block}
-.wg-chip{font-size:10.5px;padding:3px 9px;border-radius:999px;background:rgba(240,196,119,.15);color:#f2cb8f;font-weight:700}
-.pane{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;padding:12px 16px 12px}
-.pane.hide{display:none}
-.start-title{font-family:"STKaiti","KaiTi","Noto Serif SC",serif;font-size:25px;line-height:1.4;color:#fbf2e4;text-align:center;margin:12px 0 4px}
-.start-sub{text-align:center;font-size:11.5px;color:#b7a8cd;line-height:1.7;margin-bottom:14px}
+.wg-land{height:44px;display:flex;align-items:center;background:none;border:0;padding:0 0 0 8px;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent}
+.wg-land span{padding:5px 10px;border-radius:999px;background:rgba(240,196,119,.15);border:1px solid rgba(240,196,119,.22);color:#f2cb8f;font-size:11px;font-weight:700;white-space:nowrap}
+.wg-land:active span{transform:scale(.97)}
+.wg-chip{font-size:10.5px;padding:5px 10px;border-radius:999px;background:rgba(240,196,119,.15);color:#f2cb8f;font-weight:700;white-space:nowrap}
+.pane{position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;padding:4px 16px 14px}
+/* start */
+.start-title{font-family:"STKaiti","KaiTi","Noto Serif SC",serif;font-size:25px;font-weight:700;line-height:1.34;color:#fbf2e4;text-align:center;margin:4px 0 3px;letter-spacing:.03em}
+.start-sub{text-align:center;font-size:11.5px;color:#b7a8cd;line-height:1.6;margin:0 0 9px}
 .attr-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.attr{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(240,196,119,.12);font-size:12px;color:#d7cce6}
-.attr b{font-family:Georgia,serif;font-size:22px;color:#f4cb8d;line-height:1}
+.attr{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(240,196,119,.12);font-size:12px;color:#d7cce6;min-height:46px}
+.attr .lab{display:flex;align-items:center;gap:7px}
+.attr .lab::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ac,#f0c477);box-shadow:0 0 8px var(--ac,#f0c477)}
+.attr b{font-family:Georgia,"Times New Roman",serif;font-size:22px;color:#f4cb8d;line-height:1}
 .attr.unknown b{color:#7d6f9c;font-size:17px}
-.roll-btn{margin-top:auto;height:48px;border-radius:14px;border:0;background:linear-gradient(180deg,#f0c477,#d18c3f);color:#24170a;font-size:15px;font-weight:800;cursor:pointer;letter-spacing:.04em;box-shadow:0 8px 18px rgba(209,140,63,.3)}
+.attr.revealed b{animation:attrPop .42s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes attrPop{0%{transform:scale(.55);opacity:.2}100%{transform:scale(1);opacity:1}}
+.talent-box{margin-top:9px;min-height:52px;padding:8px 12px;border-radius:13px;background:rgba(240,196,119,.1);border:1px solid rgba(240,196,119,.25);text-align:center;font-size:11.5px;color:#e9d7bb;line-height:1.5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.talent-box b{color:#f6cc88;font-size:13.5px;letter-spacing:.04em}
+.talent-box span{font-size:10.5px;color:#c2b2d8}
+.wg-actions{margin-top:auto;display:flex;gap:9px}
+.rolled-actions{display:flex;gap:9px;width:100%}
+.roll-btn{flex:1;height:48px;border-radius:14px;border:0;background:linear-gradient(180deg,#f0c477,#d18c3f);color:#24170a;font-size:15px;font-weight:800;cursor:pointer;letter-spacing:.04em;box-shadow:0 8px 18px rgba(209,140,63,.3);font-family:inherit;-webkit-tap-highlight-color:transparent}
 .roll-btn:active{transform:scale(.985)}
-.roll-tip{text-align:center;font-size:10.5px;color:#9f90b8;margin-top:8px}
-.talent-box{margin-top:12px;padding:10px 12px;border-radius:13px;background:rgba(240,196,119,.1);border:1px solid rgba(240,196,119,.25);text-align:center;font-size:12px;color:#e9d7bb;line-height:1.6}
-.talent-box b{color:#f6cc88;font-size:14px}
+.ghost-btn{flex:none;width:106px;height:46px;border-radius:14px;border:1px solid rgba(240,196,119,.34);background:rgba(240,196,119,.08);color:#e8c793;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.ghost-btn:active{transform:scale(.985)}
 /* play */
-.play-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#b6a6cf}
+.play-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#b6a6cf;padding-top:2px}
+.play-top b{font-family:Georgia,serif;font-size:13px;color:#f3c57d;letter-spacing:.04em}
+.dots{display:flex;gap:5px;margin-top:7px}
+.dots i{flex:1;height:4px;border-radius:999px;background:rgba(255,255,255,.13);display:block}
+.dots i.on{background:linear-gradient(90deg,#f0c477,#d18c3f)}
+.dots i.now{background:#f0c477;box-shadow:0 0 10px rgba(240,196,119,.5)}
 .attr-strip{display:flex;gap:6px;margin-top:8px}
-.attr-strip span{flex:1;text-align:center;padding:5px 0;border-radius:9px;background:rgba(255,255,255,.06);font-size:10.5px;color:#cfc2e2}
-.attr-strip span b{display:block;font-family:Georgia,serif;font-size:15px;color:#f1c47e;line-height:1.2}
-.stage-text{flex:1;display:flex;align-items:center;font-family:"Noto Serif SC","Songti SC",serif;font-size:16.5px;line-height:1.85;color:#f6efe8;padding:12px 2px}
-.stage-text em{font-style:normal;color:#f3c57d}
-.choices{display:flex;flex-direction:column;gap:9px}
-.choice{min-height:52px;border-radius:14px;border:1px solid rgba(240,196,119,.26);background:rgba(255,255,255,.055);color:#f4ebdf;font-size:13.5px;line-height:1.45;padding:10px 13px;text-align:left;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.choice small{font-size:10px;color:#f0c477;flex:none}
-.choice:active{transform:scale(.985)}
+.attr-strip span{flex:1;text-align:center;padding:4px 0 5px;border-radius:9px;background:rgba(255,255,255,.06);font-size:10px;color:#cfc2e2;line-height:1.2}
+.attr-strip span b{display:block;font-family:Georgia,serif;font-size:15px;color:#f1c47e;line-height:1.25}
+.stage-text{flex:1;display:flex;flex-direction:column;justify-content:center;padding:8px 2px;min-height:0}
+.stage-text .kicker{font-size:10px;letter-spacing:.18em;color:#a995c5;margin-bottom:5px}
+.stage-text p{margin:0;font-family:"Noto Serif SC","Songti SC",serif;font-size:15.5px;line-height:1.72;color:#f6efe8;font-weight:500}
+.choices{display:flex;flex-direction:column;gap:8px;flex:none}
+.choice{min-height:54px;border-radius:14px;border:1px solid rgba(240,196,119,.26);background:rgba(255,255,255,.055);color:#f4ebdf;padding:7px 12px;text-align:left;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:space-between;gap:8px;-webkit-tap-highlight-color:transparent}
+.choice:active{transform:scale(.985);background:rgba(240,196,119,.12)}
+.choice-t{font-size:13px;line-height:1.4}
+.choice-eff{flex:none;display:flex;flex-direction:column;gap:2px;align-items:flex-end}
+.choice-eff span{font-size:9.5px;line-height:1.2;color:#f0c477;background:rgba(240,196,119,.1);padding:2px 5px;border-radius:5px;white-space:nowrap}
 /* result */
-.res-box{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
-.res-seal{width:68px;height:68px;border-radius:50%;border:2px solid #f0c477;color:#f4cb8d;display:grid;place-items:center;font-family:"STKaiti","KaiTi",serif;font-size:30px;font-weight:700;transform:rotate(-8deg);margin-bottom:4px}
-.res-name{font-family:"STKaiti","KaiTi",serif;font-size:36px;font-weight:700;color:#f7d79b;letter-spacing:.08em}
-.res-line{font-family:"Noto Serif SC","Songti SC",serif;font-size:14.5px;line-height:1.75;color:#e8deef;max-width:270px}
-.res-attrs{display:flex;gap:8px;margin-top:6px}
-.res-attrs span{font-size:10.5px;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.07);color:#d5c7e8}
-.res-link{margin-top:auto;height:46px;border-radius:14px;border:0;background:linear-gradient(180deg,#f0c477,#d18c3f);color:#24170a;font-size:14px;font-weight:800;cursor:pointer;width:100%}
-/* landing */
-.lg-head{padding:42px 22px 0;display:flex;justify-content:space-between;align-items:center}
-.lg-head h2{margin:0;font-family:"STKaiti","KaiTi",serif;font-size:25px;color:#4b3b2a;letter-spacing:.05em}
-.lg-head .chip{font-size:11px;padding:4px 10px;border-radius:999px;background:#efe4d2;color:#8a6a37;font-weight:700}
-.lg-body{padding:12px 18px 0;height:710px;overflow-y:auto;scrollbar-width:none}
-.lg-body::-webkit-scrollbar{display:none}
-.lg-card{border-radius:16px;background:#fffdf8;border:1px solid rgba(150,120,80,.16);box-shadow:0 8px 20px rgba(110,85,50,.07);padding:14px 15px;margin-bottom:11px}
-.lg-ending{text-align:center}
-.lg-ending .seal{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:50%;border:2px solid #c9953c;color:#a9782c;font-family:"STKaiti","KaiTi",serif;font-size:24px;transform:rotate(-8deg);margin-bottom:6px}
-.lg-ending .name{font-family:"STKaiti","KaiTi",serif;font-size:30px;font-weight:700;color:#4b3b2a}
-.lg-ending .line{font-size:12.5px;color:#7d6a52;line-height:1.75;margin-top:6px}
-.lg-ending .detail{font-size:12px;color:#6f5e49;line-height:1.8;margin-top:8px;text-align:left;background:#f9f3e7;border-radius:10px;padding:9px 11px}
-.bars{margin-top:4px}
-.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:11.5px;color:#66543d}
-.bar-row span{width:32px}
-.bar-row .bar{flex:1;height:8px;border-radius:999px;background:#eee3d1;overflow:hidden}
-.bar-row .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#e0b467,#b98237)}
-.bar-row b{width:24px;text-align:right;font-family:Georgia,serif;color:#8f6627}
-.path{list-style:none;margin:0;padding:0}
-.path li{display:flex;gap:8px;font-size:11.5px;line-height:1.65;color:#5f4e39;padding:6px 0;border-bottom:1px dashed rgba(150,120,80,.2)}
-.path li:last-child{border-bottom:0}
-.path li b{color:#a9782c;font-family:Georgia,serif;font-size:11px;width:30px;flex:none}
-.end-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
-.end-slot{border-radius:11px;border:1px dashed rgba(150,120,80,.28);padding:8px 4px;text-align:center;font-family:"STKaiti","KaiTi",serif;font-size:14px;color:#b3a38c;background:#fbf7ee}
-.end-slot.got{border-style:solid;border-color:#c9953c;color:#8b6222;background:#fbf1dd}
-.lg-again{width:100%;height:44px;border-radius:13px;border:1px solid #c9953c;background:#fff8ea;color:#8b6222;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:2px}
-.lg-note{font-size:10.5px;color:#97886f;text-align:center;margin:10px 0}
+#paneResult{justify-content:space-between}
+.res-box{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding-top:2px}
+.res-seal{width:62px;height:62px;border-radius:50%;border:2px solid #f0c477;color:#f4cb8d;display:grid;place-items:center;font-family:"STKaiti","KaiTi",serif;font-size:28px;font-weight:700;transform:rotate(-8deg);box-shadow:0 0 26px rgba(240,196,119,.16);background:rgba(240,196,119,.05)}
+.res-name{font-family:"STKaiti","KaiTi",serif;font-size:33px;font-weight:700;color:#f7d79b;letter-spacing:.08em;line-height:1.2}
+.res-line{font-family:"Noto Serif SC","Songti SC",serif;font-size:13px;line-height:1.65;color:#e8deef;max-width:270px}
+.res-talent{font-size:10px;padding:3px 9px;border-radius:999px;background:rgba(240,196,119,.12);color:#f0c477;border:1px solid rgba(240,196,119,.2)}
+.res-attrs{display:flex;gap:6px;margin-top:1px;flex-wrap:wrap;justify-content:center}
+.res-attrs span{font-size:10px;padding:4px 7px;border-radius:999px;background:rgba(255,255,255,.07);color:#d5c7e8}
+.res-link{margin-top:8px;height:46px;border-radius:14px;border:0;background:linear-gradient(180deg,#f0c477,#d18c3f);color:#24170a;font-size:14px;font-weight:800;cursor:pointer;width:100%;font-family:inherit;box-shadow:0 8px 18px rgba(209,140,63,.24);flex:none}
+.res-link:active{transform:scale(.985)}
 
+/* ---------- Landing ---------- */
+.landing-screen{background:linear-gradient(180deg,#fcf8ef 0%,#f4ecdc 58%,#ebe1cf 100%);color:#3a3026;display:flex;flex-direction:column;overflow:hidden;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.landing-screen::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.38;background-image:radial-gradient(rgba(160,125,70,.16) .7px,transparent .7px);background-size:12px 12px}
+.lg-head{position:relative;z-index:2;padding:15px 20px 4px;display:flex;justify-content:space-between;align-items:center;flex:none}
+.lg-head h2{margin:0;font-family:"STKaiti","KaiTi",serif;font-size:25px;font-weight:700;color:#4b3b2a;letter-spacing:.05em;line-height:1.2}
+.lg-head .chip{font-size:10.5px;padding:4px 10px;border-radius:999px;background:#efe4d2;color:#8a6a37;font-weight:700;white-space:nowrap}
+.lg-body{position:relative;z-index:2;flex:1;min-height:0;padding:4px 16px 0;display:flex;flex-direction:column;overflow:hidden}
+.lg-body.center{justify-content:center;padding-bottom:12px}
+#lReport{display:flex;flex-direction:column;gap:8px}
+.lg-card{border-radius:15px;background:#fffdf8;border:1px solid rgba(150,120,80,.16);box-shadow:0 6px 16px rgba(110,85,50,.06);padding:10px 13px}
+.lg-card h4{margin:0 0 5px;font-size:12.5px;color:#57432d;letter-spacing:.02em;display:flex;justify-content:space-between;align-items:center}
+.lg-card h4 small{font-size:9.5px;font-weight:500;color:#a08e74;letter-spacing:0}
+.lg-ending{padding:11px 13px}
+.ending-head{display:flex;align-items:center;gap:10px;text-align:left}
+.ending-head .seal{width:44px;height:44px;flex:none;border-radius:50%;border:1.8px solid #c9953c;color:#a9782c;display:grid;place-items:center;font-family:"STKaiti","KaiTi",serif;font-size:20px;font-weight:700;transform:rotate(-7deg);background:#fbf3e3}
+.ending-head .name{font-family:"STKaiti","KaiTi",serif;font-size:23px;font-weight:700;color:#4b3b2a;line-height:1.2}
+.ending-head .line{font-size:11px;color:#7d6a52;line-height:1.5;margin-top:2px}
+.lg-ending .detail{font-size:10.8px;color:#6f5e49;line-height:1.62;margin-top:7px;text-align:left;background:#f9f3e7;border-radius:9px;padding:6px 9px}
+.lg-intro p{margin:0;font-size:11.5px;color:#7c6a54;line-height:1.75}
+.lg-intro .steps{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.lg-intro .steps span{font-size:11px;color:#6b5944;display:flex;gap:6px;align-items:baseline}
+.lg-intro .steps b{color:#a9782c;font-family:Georgia,serif;font-size:11px}
+.bars{display:flex;flex-direction:column;gap:5px}
+.bar-row{display:flex;align-items:center;gap:8px;font-size:11px;color:#66543d;height:15px}
+.bar-row span{width:30px;flex:none}
+.bar-row .bar{flex:1;height:7px;border-radius:999px;background:#eee3d1;overflow:hidden}
+.bar-row .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#e0b467,#b98237)}
+.bar-row b{width:22px;text-align:right;font-family:Georgia,serif;color:#8f6627;font-size:12px;flex:none}
+.path{list-style:none;margin:0;padding:0}
+.path li{display:flex;align-items:center;gap:7px;font-size:10.8px;line-height:1.35;color:#5f4e39;padding:4px 0;border-bottom:1px dashed rgba(150,120,80,.2)}
+.path li:last-child{border-bottom:0;padding-bottom:0}
+.path li b{color:#a9782c;font-family:Georgia,serif;font-size:10.5px;width:28px;flex:none}
+.path li span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.path li em{font-style:normal;font-size:9.5px;color:#aa8c5c;flex:none;white-space:nowrap}
+.lg-collect{padding:9px 13px 10px}
+.lg-hints{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;margin-top:4px}
+.lg-hints div{display:flex;justify-content:space-between;gap:4px;font-size:10.3px;color:#6b5944;line-height:1.5;border-bottom:1px dashed rgba(150,120,80,.16);padding-bottom:3px}
+.lg-hints div b{color:#8b6222;font-weight:700;white-space:nowrap}
+.lg-hints div span{color:#9d8a6f;white-space:nowrap}
+.lg-talents{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+.lg-talents div{border:1px solid rgba(150,120,80,.16);border-radius:9px;background:#fbf7ee;padding:5px 8px;line-height:1.35}
+.lg-talents b{display:block;font-size:11px;color:#7a5a2c;font-weight:700}
+.lg-talents span{font-size:9.5px;color:#97866e}
+.road{display:flex;align-items:flex-start;justify-content:space-between;position:relative;margin-top:9px;padding:0 2px}
+.road::before{content:"";position:absolute;left:16px;right:16px;top:7px;height:2px;background:#eadcc6;z-index:0}
+.road-node{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;width:46px}
+.road-node i{width:16px;height:16px;border-radius:50%;background:#fbf7ee;border:2px solid #d8c5a6;display:block;box-sizing:border-box}
+.road-node.done i{background:#c9953c;border-color:#c9953c}
+.road-node.now i{background:#fff8ea;border-color:#a9782c;box-shadow:0 0 0 4px rgba(201,149,60,.18)}
+.road-node span{font-size:10px;color:#7d6a52;line-height:1.2}
+.road-node.done span{color:#8b6222;font-weight:700}
+.road-node.now span{color:#5f4e39;font-weight:700}
+.end-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.end-slot{min-height:40px;border-radius:10px;border:1px dashed rgba(150,120,80,.28);padding:4px 2px;text-align:center;font-family:"STKaiti","KaiTi",serif;font-size:12.5px;line-height:1.25;color:#b3a38c;background:#fbf7ee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.end-slot small{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:8.5px;color:#bfae96;font-weight:500;letter-spacing:.04em}
+.end-slot.got{border-style:solid;border-color:#c9953c;color:#8b6222;background:#fbf1dd}
+.end-slot.got small{color:#a3834d}
+.lg-foot{position:relative;z-index:2;flex:none;padding:8px 16px 4px;text-align:center}
+.lg-again{width:100%;height:46px;border-radius:13px;border:1px solid #c9953c;background:#fff8ea;color:#8b6222;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;letter-spacing:.04em}
+.lg-again:active{transform:scale(.99);background:#fbf0da}
+.lg-note{font-size:9.5px;color:#97886f;text-align:center;margin:5px 0 0;line-height:1.2}
 </style>
 </head>
 <body>
@@ -135,7 +194,7 @@ body{
   <header class="hero">
     <p class="eyebrow">DOUYIN INTEREST CARD · LIFE RESTART</p>
     <h1>人生重开模拟器</h1>
-    <p class="sub">抽一次属性 · 做五次选择 · 看看这一世会走到哪个结局</p>
+    <p class="sub">抽一次属性 · 走五个路口 · 看看这一世会走到哪个结局</p>
   </header>
   <section class="phones">
     <div class="phone-col">
@@ -144,185 +203,587 @@ body{
         <div class="screen feed-screen">
           <div class="notch"></div>
           <div class="statusbar"><span>9:41</span><span class="sb-right">5G <span class="bar"></span></span></div>
-          
-<div class="feed-top"><span class="who"><span class="avatar">生</span>人生重开模拟器</span><span class="pill">剧情选择</span></div>
-<div class="card-widget" id="cardWidget" data-view="start">
-  <div class="wg-wheel"></div>
-  <div class="wg-head"><span class="wg-title"><i></i>人生重开模拟器</span><span class="wg-chip" id="wgChip">准备投胎</span></div>
-  <div class="pane" id="paneStart">
-    <div class="start-title">这一世，<br>你想怎么过？</div>
-    <div class="start-sub">先抽一组属性，再走过五个人生路口。</div>
-    <div class="attr-grid" id="attrGrid">
-      <div class="attr unknown" data-k="yan"><span>颜值</span><b>?</b></div>
-      <div class="attr unknown" data-k="zhi"><span>智力</span><b>?</b></div>
-      <div class="attr unknown" data-k="ti"><span>体质</span><b>?</b></div>
-      <div class="attr unknown" data-k="jia"><span>家境</span><b>?</b></div>
-    </div>
-    <div class="talent-box" id="talentBox">点击下方按钮，看看这一世的起点。</div>
-    <button class="roll-btn" id="rollBtn" type="button">重开这一生</button>
-  </div>
-  <div class="pane hide" id="panePlay">
-    <div class="play-top"><span id="stageLabel">六岁</span><span id="stageStep">第 1 / 5 次选择</span></div>
-    <div class="attr-strip" id="attrStrip"></div>
-    <div class="stage-text" id="stageText"></div>
-    <div class="choices" id="stageChoices"></div>
-  </div>
-  <div class="pane hide" id="paneResult">
-    <div class="res-box">
-      <div class="res-seal" id="resSeal">智</div>
-      <div class="res-name" id="resName">学神之路</div>
-      <div class="res-line" id="resLine"></div>
-      <div class="res-attrs" id="resAttrs"></div>
-    </div>
-    <button class="res-link" id="resLink" type="button">看人生报告 →</button>
-  </div>
-</div>
+          <div class="feed-top"><span class="who"><span class="avatar">生</span>人生重开模拟器</span><span class="pill">互动 · 剧情</span></div>
+          <div class="card-widget" id="cardWidget" data-view="intro">
+            <div class="wg-wheel"><i></i></div>
+            <div class="wg-head">
+              <span class="wg-title"><i></i>人生重开模拟器</span>
+              <button class="wg-land" id="wgLand" data-act="land" type="button"><span id="wgLandTxt">图鉴 0/6 ›</span></button>
+              <span class="wg-chip hide" id="wgChip">结局</span>
+            </div>
+
+            <div class="pane" id="paneStart">
+              <div class="start-title">这一世，<br>你想怎么过？</div>
+              <div class="start-sub">先抽一组属性，再走过五个人生路口。</div>
+              <div class="attr-grid" id="attrGrid">
+                <div class="attr unknown" data-k="yan"><span class="lab">颜值</span><b>?</b></div>
+                <div class="attr unknown" data-k="zhi"><span class="lab">智力</span><b>?</b></div>
+                <div class="attr unknown" data-k="ti"><span class="lab">体质</span><b>?</b></div>
+                <div class="attr unknown" data-k="jia"><span class="lab">家境</span><b>?</b></div>
+              </div>
+              <div class="talent-box" id="talentBox"><span>点击下方按钮，看看这一世的起点。</span></div>
+              <div class="wg-actions">
+                <button class="roll-btn" id="rollBtn" data-act="roll" type="button">重开这一生</button>
+                <div class="rolled-actions hide" id="rolledActions">
+                  <button class="ghost-btn" id="reRollBtn" data-act="reroll" type="button">再抽一次</button>
+                  <button class="roll-btn" id="startBtn" data-act="start" type="button">开始这一生 →</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="pane hide" id="panePlay">
+              <div class="play-top"><b id="stageLabel">六岁</b><span id="stageStep">第 1 / 5 个路口</span></div>
+              <div class="dots" id="stageDots"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="attr-strip" id="attrStrip"></div>
+              <div class="stage-text">
+                <div class="kicker" id="stageKicker">人生路口 · 六岁</div>
+                <p id="stageText"></p>
+              </div>
+              <div class="choices" id="stageChoices"></div>
+            </div>
+
+            <div class="pane hide" id="paneResult">
+              <div class="res-box">
+                <div class="res-seal" id="resSeal">智</div>
+                <div class="res-name" id="resName">学神之路</div>
+                <div class="res-line" id="resLine"></div>
+                <div class="res-talent" id="resTalent"></div>
+                <div class="res-attrs" id="resAttrs"></div>
+              </div>
+              <button class="res-link" id="resLink" data-act="land" type="button">看人生报告 →</button>
+            </div>
+          </div>
         </div>
       </div>
-      <p class="phone-cap">Widget 343 × 436 · 重开抽属性，五次选择走完一生</p>
+      <p class="phone-cap">Widget 343 × 436 · 重开抽属性，五个路口走完一生</p>
     </div>
+
     <div class="phone-col">
-      <div class="phone-label"><span class="dot"></span>落地页 · 玩法与记录</div>
+      <div class="phone-label"><span class="dot"></span>落地页 · 人生报告与图鉴</div>
       <div class="device" id="landingDevice">
         <div class="screen landing-screen" id="landingScreen">
           <div class="notch"></div>
           <div class="statusbar dark"><span>9:41</span><span class="sb-right">5G <span class="bar"></span></span></div>
-          
-<div class="lg-head"><h2>人生报告</h2><span class="chip" id="lChip">等待重开</span></div>
-<div class="lg-body">
-  <div id="lReport"></div>
-  <div class="lg-card">
-    <h4 style="margin:0 0 4px;font-size:13px;color:#57432d">结局图鉴 · <span id="lEndCnt">0</span> / 6</h4>
-    <div class="end-grid" id="endGrid"></div>
-  </div>
-  <button class="lg-again" id="againBtn" type="button">再活一次</button>
-  <p class="lg-note">内容纯属虚构，仅供娱乐参考。</p>
-</div>
+          <div class="lg-head"><h2>人生报告</h2><span class="chip" id="lChip">等待重开</span></div>
+          <div class="lg-body" id="landingBody">
+            <div id="lReport"></div>
+            <div class="lg-card lg-collect" id="collectCard">
+              <h4>结局图鉴 <small id="lEndRuns">已重开 0 次</small></h4>
+              <div class="end-grid" id="endGrid"></div>
+            </div>
+          </div>
+          <div class="lg-foot">
+            <button class="lg-again" id="againBtn" data-act="again" type="button">再活一次</button>
+            <p class="lg-note">内容纯属虚构，仅供娱乐参考。</p>
+          </div>
         </div>
       </div>
-      <p class="phone-cap">落地页 375 × 812 · 人生报告 / 属性 / 轨迹 / 结局图鉴</p>
+      <p class="phone-cap">落地页 375 × 812 · 一屏看完全部报告 / 属性 / 轨迹 / 图鉴</p>
     </div>
   </section>
+
   <section class="features">
-      <div class="feat"><b>01</b><h4>重开抽属性</h4><p>颜值、智力、体质、家境四项随机 2–8 点，开局就有一个最突出的天赋。</p></div>
-      <div class="feat"><b>02</b><h4>五次选择</h4><p>六岁、十五岁、二十二岁、三十五岁、五十五岁，每次二选一，属性与轨迹实时变化。</p></div>
-      <div class="feat"><b>03</b><h4>六个结局</h4><p>学神之路、万众瞩目、康健到老、富甲一方、浪迹天涯、人间清醒，结局存进人生图鉴。</p></div></section>
+    <div class="feat"><b>01</b><h4>重开抽属性</h4><p>颜值、智力、体质、家境四项随机 2–8 点，起点不同，擅长的方向也不同。</p></div>
+    <div class="feat"><b>02</b><h4>五个人生路口</h4><p>六岁、十五岁、二十二岁、三十五岁、五十五岁，每次二选一，选项实时改写属性。</p></div>
+    <div class="feat"><b>03</b><h4>六个结局图鉴</h4><p>学神之路、万众瞩目、康健到老、富甲一方、浪迹天涯、人间清醒，结局自动收入本机图鉴。</p></div>
+  </section>
   <p class="foot">原型演示 · 内容纯属虚构，仅供娱乐参考 · 正式上线需接入抖音兴趣卡工程</p>
 </div>
-<script>
 
+<script>
 (function(){
-  var STAGES=[{"age":6,"text":"六岁，家里给你报了兴趣班。小小的你，更想做什么？","choices":[{"t":"去学画画，把世界画下来","eff":{"yan":3,"zhi":1},"tag":"画笔"},{"t":"去操场疯跑，追一只蜻蜓","eff":{"ti":4},"tag":"操场"}]},{"age":15,"text":"十五岁，学校要分文理科。你站在分班表前，选了——","choices":[{"t":"理科竞赛班，和难题较劲","eff":{"zhi":4,"ti":-1},"tag":"竞赛班"},{"t":"文科社团，写诗也办报","eff":{"yan":2,"zhi":2},"tag":"文学社"}]},{"age":22,"text":"二十二岁，毕业季。城市的录用通知和远方的车票同时摆在桌上。","choices":[{"t":"留在大城市打拼","eff":{"jia":3,"zhi":2},"tag":"大城市"},{"t":"买一张去远方的车票","eff":{"ti":2,"yan":2},"tag":"远方","travel":1}]},{"age":35,"text":"三十五岁，生活慢慢稳定下来。接下来的日子，你想怎么过？","choices":[{"t":"拿出积蓄，创业拼一把","eff":{"jia":4,"zhi":1},"tag":"创业"},{"t":"陪家人养花种菜，按时吃饭","eff":{"ti":3,"yan":2},"tag":"小院"}]},{"age":55,"text":"五十五岁，回望半生。你希望别人怎么形容你？","choices":[{"t":"一直在学习新东西的人","eff":{"zhi":3,"yan":1},"tag":"学习"},{"t":"把世界走遍的人","eff":{"ti":3,"yan":2},"tag":"世界","travel":1}]}];
-  var ENDINGS={"scholar":{"name":"学神之路","line":"你把好奇心读成了一生的功课，走到哪里都带着问题。","detail":"你未必赢过所有人，但总能在新的领域找到乐趣。书桌、实验室和图书馆，都记得你的名字。","seal":"智"},"star":{"name":"万众瞩目","line":"你走过的地方，总有人回头看一眼。","detail":"你把热爱活成了光。台上的灯光、台下的掌声，都只是你认真生活时的回声。","seal":"颜"},"healthy":{"name":"康健到老","line":"身体是革命的本钱，你把它攒成了一大笔。","detail":"你跑过很多路，见过很多清晨。到老还能一口气爬上台阶，是岁月给你的最好礼物。","seal":"健"},"rich":{"name":"富甲一方","line":"你抓住了时代的风口，也守住了自己的底线。","detail":"从一间小办公室开始，你把一个念头做成了事业；账本之外，仍记得给生活留白。","seal":"财"},"wanderer":{"name":"浪迹天涯","line":"你没攒下多少行李，却装回了一整个世界的风。","detail":"你追过海上的日落，也错过过末班车。地图上的每一个折痕，都是你活过的证明。","seal":"行"},"ordinary":{"name":"人间清醒","line":"没有惊天动地，但每一天都算数。","detail":"你按时吃饭，认真工作，偶尔发呆。别人眼里的普通，是你自己过得踏实的一生。","seal":"平"}};
-  var END_ORDER=["scholar","star","healthy","rich","wanderer","ordinary"];
-  var KEY='life-restart.v1';
-  function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'{}');if(!Array.isArray(v.endings))v.endings=[];return v;}catch(e){return {endings:[]};}}
-  var state=load();
-  var attrs={yan:0,zhi:0,ti:0,jia:0},base=null,rolled=false,step=0,path=[],ending=null,view='start';
-  var params=new URLSearchParams(location.search);
-  var demo=params.get('demo');
-  function roll(){function r(){return 2+Math.floor(Math.random()*7);}attrs={yan:r(),zhi:r(),ti:r(),jia:r()};}
-  function copy(o){return JSON.parse(JSON.stringify(o));}
-  function talent(){
-    var ks={yan:'人群焦点',zhi:'小机灵鬼',ti:'运动健将',jia:'小镇锦鲤'};
-    var best='yan';Object.keys(attrs).forEach(function(k){if(attrs[k]>attrs[best])best=k;});
-    return {title:ks[best],key:best};
+  var KEY = 'life-restart.v1';
+  var THRESHOLD = 12;
+  var TRAVEL_TARGET = 2;
+
+  var ATTRS = [
+    {key:'yan', name:'颜值', short:'颜', color:'#f4a3c0'},
+    {key:'zhi', name:'智力', short:'智', color:'#8fb8ff'},
+    {key:'ti',  name:'体质', short:'体', color:'#8fe0b0'},
+    {key:'jia', name:'家境', short:'家', color:'#f0c477'}
+  ];
+
+  var STAGES = [
+    {age:6, label:'六岁', kicker:'兴趣班', text:'六岁，家里给你报了兴趣班。小小的你，更想做什么？', choices:[
+      {t:'去学画画，把世界画下来', short:'去学画画', tag:'画笔', eff:{yan:3, zhi:1}},
+      {t:'去操场疯跑，追一只蜻蜓', short:'去操场疯跑', tag:'操场', eff:{ti:4}}
+    ]},
+    {age:15, label:'十五岁', kicker:'分班表', text:'十五岁，学校要分文理科。你站在分班表前，选了——', choices:[
+      {t:'理科竞赛班，和难题较劲', short:'理科竞赛班', tag:'竞赛班', eff:{zhi:4, ti:-1}},
+      {t:'文科社团，写诗也办报', short:'文科社团', tag:'文学社', eff:{yan:2, zhi:2}}
+    ]},
+    {age:22, label:'二十二岁', kicker:'毕业季', text:'二十二岁，毕业季。城市的录用通知和远方的车票同时摆在桌上。', choices:[
+      {t:'留在大城市打拼', short:'留在大城市', tag:'大城市', eff:{jia:3, zhi:2}},
+      {t:'买一张去远方的车票', short:'去远方', tag:'远方', eff:{ti:2, yan:2}, travel:true}
+    ]},
+    {age:35, label:'三十五岁', kicker:'稳定之后', text:'三十五岁，生活慢慢稳定下来。接下来的日子，你想怎么过？', choices:[
+      {t:'拿出积蓄，创业拼一把', short:'创业拼一把', tag:'创业', eff:{jia:4, zhi:1}},
+      {t:'陪家人养花种菜，按时吃饭', short:'陪家人种菜', tag:'小院', eff:{ti:3, yan:2}}
+    ]},
+    {age:55, label:'五十五岁', kicker:'回望半生', text:'五十五岁，回望半生。你希望别人怎么形容你？', choices:[
+      {t:'一直在学习新东西的人', short:'一直在学习', tag:'学习', eff:{zhi:3, yan:1}},
+      {t:'把世界走遍的人', short:'把世界走遍', tag:'世界', eff:{ti:3, yan:2}, travel:true}
+    ]}
+  ];
+
+  var END_ORDER = ['scholar','star','healthy','rich','wanderer','ordinary'];
+  var ENDINGS = {
+    scholar:{name:'学神之路', seal:'智', line:'你把好奇心读成了一生的功课，走到哪里都带着问题。', detail:'你未必赢过所有人，但总能在新的领域找到乐趣。书桌、实验室和图书馆，都记得你的名字。', hint:'智力 ≥ 12'},
+    star:{name:'万众瞩目', seal:'颜', line:'你走过的地方，总有人回头看一眼。', detail:'你把热爱活成了光。台上的灯光、台下的掌声，都只是你认真生活时的回声。', hint:'颜值 ≥ 12'},
+    healthy:{name:'康健到老', seal:'健', line:'身体是革命的本钱，你把它攒成了一大笔。', detail:'你跑过很多路，见过很多清晨。到老还能一口气爬上台阶，是岁月给你的礼物。', hint:'体质 ≥ 12'},
+    rich:{name:'富甲一方', seal:'财', line:'你抓住了时代的风口，也守住了自己的底线。', detail:'从一间小办公室开始，你把一个念头做成了事业；账本之外，仍记得给生活留白。', hint:'家境 ≥ 12'},
+    wanderer:{name:'浪迹天涯', seal:'行', line:'你没攒下多少行李，却装回了一整个世界的风。', detail:'你追过海上的日落，也错过末班车。地图上的每一个折痕，都是你活过的证明。', hint:'两次选择远方'},
+    ordinary:{name:'人间清醒', seal:'平', line:'没有惊天动地，但每一天都算数。', detail:'你按时吃饭，认真工作，偶尔发呆。别人眼里的普通，是你自己过得踏实的一生。', hint:'四项都未到 12'}
+  };
+
+  var TALENTS = {
+    yan:{title:'人群焦点', desc:'走到哪里都容易被记住'},
+    zhi:{title:'小机灵鬼', desc:'脑子转得快，点子也多'},
+    ti:{title:'运动健将', desc:'精力充沛，恢复得也快'},
+    jia:{title:'小镇锦鲤', desc:'起点从容，遇事有底气'}
+  };
+
+  /* demo 预置：base 属性 + 5 个选项下标，实时推演出属性与轨迹 */
+  var DEMO_PRESETS = {
+    scholar: {base:{yan:4,zhi:7,ti:5,jia:3}, picks:[0,0,0,0,0]},
+    star:    {base:{yan:7,zhi:4,ti:5,jia:4}, picks:[0,1,1,1,0]},
+    healthy: {base:{yan:4,zhi:4,ti:7,jia:4}, picks:[1,0,1,1,0]},
+    rich:    {base:{yan:2,zhi:2,ti:2,jia:8}, picks:[1,0,0,0,1]},
+    wanderer:{base:{yan:3,zhi:4,ti:5,jia:3}, picks:[1,1,1,1,1]},
+    ordinary:{base:{yan:2,zhi:2,ti:2,jia:2}, picks:[0,1,0,1,0]}
+  };
+
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function blankAttrs(){ return {yan:0,zhi:0,ti:0,jia:0}; }
+  function clamp(n,min,max){ return Math.max(min, Math.min(max, n)); }
+
+  function talentFor(a){
+    var keys = ['yan','zhi','ti','jia'];
+    var best = keys[0];
+    for(var i=1;i<keys.length;i++){ if(a[keys[i]] > a[best]) best = keys[i]; }
+    return {key:best, title:TALENTS[best].title, desc:TALENTS[best].desc};
   }
-  function decideEnding(){
-    var travel=path.filter(function(c){return c.travel;}).length;
-    if(travel>=2)return 'wanderer';
-    var best='zhi',max=0;
-    ['zhi','yan','ti','jia'].forEach(function(k){if(attrs[k]>max){max=attrs[k];best=k;}});
-    if(max>=12)return {zhi:'scholar',yan:'star',ti:'healthy',jia:'rich'}[best];
+  function endingFor(a, path){
+    var travel = (path||[]).filter(function(p){ return p && p.travel; }).length;
+    if(travel >= TRAVEL_TARGET) return 'wanderer';
+    var pref = ['zhi','yan','ti','jia'];
+    var best = pref[0];
+    for(var i=1;i<pref.length;i++){ if(a[pref[i]] > a[best]) best = pref[i]; }
+    if(a[best] >= THRESHOLD){
+      return {zhi:'scholar', yan:'star', ti:'healthy', jia:'rich'}[best];
+    }
     return 'ordinary';
   }
-  function renderAttrs(el){
-    el.querySelectorAll('.attr').forEach(function(d){
-      var k=d.dataset.k;if(rolled||demo){d.classList.remove('unknown');d.querySelector('b').textContent=attrs[k];}
+  function effectChips(eff){
+    var out = [];
+    ATTRS.forEach(function(a){
+      if(eff && eff[a.key]) out.push((eff[a.key] > 0 ? '+' : '') + eff[a.key] + ' ' + a.short);
     });
+    return out;
   }
-  function render(){
-    document.getElementById('paneStart').classList.toggle('hide',view!=='start');
-    document.getElementById('panePlay').classList.toggle('hide',view!=='play');
-    document.getElementById('paneResult').classList.toggle('hide',view!=='result');
-    document.getElementById('cardWidget').dataset.view=view;
-    if(view==='start'){
-      document.getElementById('wgChip').textContent=rolled?'天赋已定':'准备投胎';
-      renderAttrs(document.getElementById('attrGrid'));
-      if(rolled){var t=talent();document.getElementById('talentBox').innerHTML='这一世的起点：<b>'+t.title+'</b>（'+t.key.toUpperCase()+' 最高）<br>点击下方按钮，开始这一生。';document.getElementById('rollBtn').textContent='开始这一生 →';}
-      else{document.getElementById('talentBox').textContent='点击下方按钮，看看这一世的起点。';document.getElementById('rollBtn').textContent='重开这一生';}
-    }
-    if(view==='play'){
-      var st=STAGES[step];
-      document.getElementById('wgChip').textContent='第 '+(step+1)+' / 5 次选择';
-      document.getElementById('stageLabel').textContent=st.age+' 岁';
-      document.getElementById('stageStep').textContent='第 '+(step+1)+' / 5 次选择';
-      document.getElementById('attrStrip').innerHTML='<span>颜值<b>'+attrs.yan+'</b></span><span>智力<b>'+attrs.zhi+'</b></span><span>体质<b>'+attrs.ti+'</b></span><span>家境<b>'+attrs.jia+'</b></span>';
-      document.getElementById('stageText').textContent=st.text;
-      var box=document.getElementById('stageChoices');box.innerHTML='';
-      st.choices.forEach(function(c){
-        var b=document.createElement('button');b.type='button';b.className='choice';
-        b.innerHTML='<span>'+c.t+'</span>';
-        b.addEventListener('click',function(){choose(c);});box.appendChild(b);
-      });
-    }
-    if(view==='result'){
-      var e=ENDINGS[ending];
-      document.getElementById('wgChip').textContent='结局 · '+e.name;
-      document.getElementById('resSeal').textContent=e.seal;
-      document.getElementById('resName').textContent=e.name;
-      document.getElementById('resLine').textContent=e.line;
-      document.getElementById('resAttrs').innerHTML='<span>颜值 '+attrs.yan+'</span><span>智力 '+attrs.zhi+'</span><span>体质 '+attrs.ti+'</span><span>家境 '+attrs.jia+'</span>';
-    }
-    renderLanding();
+  function applyChoice(a, path, stepIndex, choiceIndex){
+    var st = STAGES[stepIndex], c = st.choices[choiceIndex];
+    if(!c) throw new Error('bad choice index');
+    Object.keys(c.eff || {}).forEach(function(k){ a[k] += c.eff[k]; });
+    path.push({age:st.age, label:st.label, t:c.t, short:c.short, tag:c.tag, eff:clone(c.eff||{}), travel:!!c.travel});
+    return c;
   }
-  function choose(c){
-    path.push({t:c.t,tag:c.tag,age:STAGES[step].age});
-    Object.keys(c.eff||{}).forEach(function(k){attrs[k]+=c.eff[k];});
+  function simulate(base, picks){
+    var a = {yan:base.yan, zhi:base.zhi, ti:base.ti, jia:base.jia};
+    var path = [];
+    for(var i=0;i<STAGES.length;i++){
+      applyChoice(a, path, i, picks[i]);
+    }
+    return {attrs:a, path:path, ending:endingFor(a, path)};
+  }
+  function rollAttrs(){
+    return {
+      yan: 2 + Math.floor(Math.random()*7),
+      zhi: 2 + Math.floor(Math.random()*7),
+      ti:  2 + Math.floor(Math.random()*7),
+      jia: 2 + Math.floor(Math.random()*7)
+    };
+  }
+
+  function loadStore(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      var v = raw ? JSON.parse(raw) : {};
+      var ends = Array.isArray(v.endings) ? v.endings.filter(function(x){ return !!ENDINGS[x]; }) : [];
+      ends = ends.filter(function(x,i){ return ends.indexOf(x) === i; });
+      var runs = Number.isFinite(v.runs) ? Math.max(0, Math.floor(v.runs)) : 0;
+      return {endings: ends, runs: runs};
+    }catch(e){ return {endings:[], runs:0}; }
+  }
+  function saveStore(text){
+    try{ localStorage.setItem(text); }catch(e){}
+  }
+  function saveStoreObj(s){
+    try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){}
+  }
+
+  var params = new URLSearchParams(location.search);
+  var demo = params.get('demo');
+  var store = loadStore();
+  var demoCollection = [];
+  var demoRuns = 0;
+
+  var view = 'start';        // start | play | result
+  var rolled = false;
+  var attrs = blankAttrs();
+  var step = 0;
+  var path = [];
+  var ending = null;
+
+  function collection(){
+    var src = demo ? demoCollection : store.endings;
+    return src.filter(function(x){ return !!ENDINGS[x]; });
+  }
+  function runs(){
+    return demo ? demoRuns : store.runs;
+  }
+
+  function signalLanding(){
+    var dev = document.getElementById('landingDevice');
+    dev.classList.remove('flash');
+    void dev.offsetWidth;
+    dev.classList.add('flash');
+  }
+  function signalCard(){
+    var dev = document.getElementById('cardDevice');
+    dev.classList.remove('flash');
+    void dev.offsetWidth;
+    dev.classList.add('flash');
+  }
+
+  function roll(attrsOverride){
+    if(attrsOverride && typeof attrsOverride === 'object'){
+      var src = attrsOverride;
+      attrs = {
+        yan: clamp(Math.round(+src.yan), 1, 30),
+        zhi: clamp(Math.round(+src.zhi), 1, 30),
+        ti:  clamp(Math.round(+src.ti), 1, 30),
+        jia: clamp(Math.round(+src.jia), 1, 30)
+      };
+    }else{
+      attrs = rollAttrs();
+    }
+    rolled = true;
+    view = 'start';
+    step = 0;
+    path = [];
+    ending = null;
+    render();
+  }
+  function start(){
+    if(!rolled) return;
+    view = 'play';
+    step = 0;
+    path = [];
+    ending = null;
+    render();
+  }
+  function choose(index){
+    if(view !== 'play') return;
+    var c = STAGES[step].choices[index];
+    if(!c) return;
+    applyChoice(attrs, path, step, index);
     step++;
-    if(step>=STAGES.length){
-      ending=decideEnding();view='result';
-      if(state.endings.indexOf(ending)<0){state.endings.push(ending);try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+    if(step >= STAGES.length){
+      ending = endingFor(attrs, path);
+      view = 'result';
+      if(!demo){
+        if(store.endings.indexOf(ending) < 0) store.endings.push(ending);
+        store.runs += 1;
+        saveStoreObj(store);
+      }else{
+        demoRuns += 1;
+        if(demoCollection.indexOf(ending) < 0) demoCollection.push(ending);
+      }
     }
     render();
   }
-  function renderLanding(){
-    var cnt=state.endings.length;
-    document.getElementById('lEndCnt').textContent=cnt;
-    document.getElementById('lChip').textContent=view==='result'?'已生成报告':(view==='play'?'进行中 · '+STAGES[step].age+' 岁':'等待重开');
-    var rep=document.getElementById('lReport');
-    if(view==='result'&&ending){
-      var e=ENDINGS[ending];
-      rep.innerHTML='<div class="lg-card lg-ending"><div class="seal">'+e.seal+'</div><div class="name">'+e.name+'</div><div class="line">'+e.line+'</div><div class="detail">'+e.detail+'</div></div>'+
-        '<div class="lg-card"><h4 style="margin:0 0 8px;font-size:13px;color:#57432d">这一世的属性</h4><div class="bars">'+
-        [['颜值',attrs.yan],['智力',attrs.zhi],['体质',attrs.ti],['家境',attrs.jia]].map(function(x){return '<div class="bar-row"><span>'+x[0]+'</span><div class="bar"><i style="width:'+Math.min(100,Math.round(x[1]/16*100))+'%"></i></div><b>'+x[1]+'</b></div>';}).join('')+
-        '</div></div>'+
-        '<div class="lg-card"><h4 style="margin:0 0 4px;font-size:13px;color:#57432d">人生轨迹</h4><ul class="path">'+path.map(function(p,i){return '<li><b>'+p.age+'岁</b><span>'+p.t+'</span></li>';}).join('')+'</ul></div>';
-    } else if(view==='play'){
-      rep.innerHTML='<div class="lg-card"><h4 style="margin:0 0 8px;font-size:13px;color:#57432d">这一世正在继续</h4><div class="bars">'+
-        [['颜值',attrs.yan],['智力',attrs.zhi],['体质',attrs.ti],['家境',attrs.jia]].map(function(x){return '<div class="bar-row"><span>'+x[0]+'</span><div class="bar"><i style="width:'+Math.min(100,Math.round(x[1]/16*100))+'%"></i></div><b>'+x[1]+'</b></div>';}).join('')+
-        '</div><p style="margin:8px 0 0;font-size:11.5px;color:#84725b;line-height:1.7">完成 5 次选择后，这里会生成你的完整人生报告与结局卡。</p></div>';
-    } else {
-      rep.innerHTML='<div class="lg-card"><div style="font-size:12.5px;color:#7c6a54;line-height:1.8">在左边卡面点击「重开这一生」，抽一组属性，再做五次选择。<br>每一世都会在报告里留下属性、轨迹和一个结局。</div></div>';
+  function again(){
+    view = 'start';
+    rolled = false;
+    attrs = blankAttrs();
+    step = 0;
+    path = [];
+    ending = null;
+    render();
+  }
+
+  function renderAttrsStart(){
+    var grid = document.getElementById('attrGrid');
+    grid.querySelectorAll('.attr').forEach(function(d, i){
+      var k = d.dataset.k;
+      var ac = ATTRS.filter(function(x){ return x.key === k; })[0].color;
+      d.style.setProperty('--ac', ac);
+      var b = d.querySelector('b');
+      if(rolled){
+        d.classList.remove('unknown');
+        d.classList.add('revealed');
+        b.style.animationDelay = (i * 60) + 'ms';
+        b.textContent = attrs[k];
+      }else{
+        d.classList.add('unknown');
+        d.classList.remove('revealed');
+        b.style.animationDelay = '';
+        b.textContent = '?';
+      }
+    });
+  }
+  function renderAttrsStrip(){
+    document.getElementById('attrStrip').innerHTML = ATTRS.map(function(a){
+      return '<span>'+a.name+'<b>'+attrs[a.key]+'</b></span>';
+    }).join('');
+  }
+  function renderBars(){
+    return '<div class="bars">' + ATTRS.map(function(a){
+      var val = attrs[a.key];
+      var w = clamp(Math.round(val / 16 * 100), 0, 100);
+      return '<div class="bar-row"><span>'+a.name+'</span><div class="bar"><i style="width:'+w+'%"></i></div><b>'+val+'</b></div>';
+    }).join('') + '</div>';
+  }
+
+  function render(){
+    var card = document.getElementById('cardWidget');
+    card.dataset.view = view === 'start' ? (rolled ? 'rolled' : 'intro') : view;
+    document.getElementById('paneStart').classList.toggle('hide', view !== 'start');
+    document.getElementById('panePlay').classList.toggle('hide', view !== 'play');
+    document.getElementById('paneResult').classList.toggle('hide', view !== 'result');
+
+    // land entry: exactly one visible per state
+    document.getElementById('wgLand').classList.toggle('hide', view === 'result');
+    document.getElementById('wgChip').classList.toggle('hide', view !== 'result');
+    document.getElementById('wgLandTxt').textContent = '图鉴 ' + collection().length + '/6 ›';
+
+    if(view === 'start'){
+      renderAttrsStart();
+      var tb = document.getElementById('talentBox');
+      if(rolled){
+        var t = talentFor(attrs);
+        tb.innerHTML = '<b>天赋 · '+t.title+'</b><span>'+t.desc+'</span>';
+        document.getElementById('rollBtn').classList.add('hide');
+        document.getElementById('rolledActions').classList.remove('hide');
+      }else{
+        tb.innerHTML = '<span>点击下方按钮，看看这一世的起点。</span>';
+        document.getElementById('rollBtn').classList.remove('hide');
+        document.getElementById('rolledActions').classList.add('hide');
+      }
     }
-    document.getElementById('endGrid').innerHTML=END_ORDER.map(function(id){var got=state.endings.indexOf(id)>=0;return '<div class="end-slot'+(got?' got':'')+'">'+(got?ENDINGS[id].name:'？？？')+'</div>';}).join('');
+
+    if(view === 'play'){
+      var st = STAGES[step];
+      document.getElementById('stageLabel').textContent = st.label;
+      document.getElementById('stageStep').textContent = '第 ' + (step + 1) + ' / ' + STAGES.length + ' 个路口';
+      document.getElementById('stageKicker').textContent = '人生路口 · ' + st.label + ' · ' + st.kicker;
+      document.getElementById('stageText').textContent = st.text;
+      document.getElementById('stageDots').innerHTML = STAGES.map(function(_, i){
+        return '<i class="' + (i < step ? 'on' : (i === step ? 'now' : '')) + '"></i>';
+      }).join('');
+      renderAttrsStrip();
+      var box = document.getElementById('stageChoices');
+      box.innerHTML = st.choices.map(function(c, i){
+        var chips = effectChips(c.eff);
+        if(c.travel) chips.push('远方 +1');
+        return '<button class="choice" type="button" data-choice="'+i+'">'+
+          '<span class="choice-t">'+c.t+'</span>'+
+          '<span class="choice-eff">'+chips.map(function(x){ return '<span>'+x+'</span>'; }).join('')+'</span>'+
+        '</button>';
+      }).join('');
+    }
+
+    if(view === 'result' && ending){
+      var e = ENDINGS[ending];
+      var t2 = talentFor(attrs);
+      document.getElementById('wgChip').textContent = '结局 · ' + e.name;
+      document.getElementById('resSeal').textContent = e.seal;
+      document.getElementById('resName').textContent = e.name;
+      document.getElementById('resLine').textContent = e.line;
+      document.getElementById('resTalent').textContent = '天赋 · ' + t2.title;
+      document.getElementById('resAttrs').innerHTML = ATTRS.map(function(a){
+        return '<span>'+a.name+' '+attrs[a.key]+'</span>';
+      }).join('');
+    }
+
+    renderLanding();
   }
-  document.getElementById('rollBtn').addEventListener('click',function(){
-    if(!rolled){roll();rolled=true;render();return;}
-    view='play';step=0;path=[];render();
+
+  function renderLanding(){
+    var col = collection();
+    document.getElementById('lEndRuns').textContent = '已重开 ' + runs() + ' 次';
+    document.getElementById('lChip').textContent = view === 'result' ? '已生成报告' : (view === 'play' ? ('进行中 · ' + STAGES[step].label) : (rolled ? '起点已定' : '等待重开'));
+    var rep = document.getElementById('lReport');
+    var hintsCard = '<div class="lg-card"><h4>结局线索 <small>6 种走向</small></h4><div class="lg-hints">'+
+      END_ORDER.map(function(id){ var e = ENDINGS[id]; return '<div><b>'+e.name+'</b><span>'+e.hint+'</span></div>'; }).join('')+
+      '</div></div>';
+    var talentsCard = '<div class="lg-card"><h4>四种天赋称号 <small>看四项里的突出项</small></h4><div class="lg-talents">'+
+      ['yan','zhi','ti','jia'].map(function(k){ return '<div><b>'+TALENTS[k].title+'</b><span>'+TALENTS[k].desc+'</span></div>'; }).join('')+
+      '</div></div>';
+
+    if(view === 'result' && ending){
+      var e = ENDINGS[ending];
+      var t = talentFor(attrs);
+      rep.innerHTML =
+        '<div class="lg-card lg-ending">'+
+          '<div class="ending-head"><div class="seal">'+e.seal+'</div><div><div class="name">'+e.name+'</div><div class="line">'+e.line+'</div></div></div>'+
+          '<div class="detail">'+e.detail+'</div>'+
+        '</div>'+
+        '<div class="lg-card"><h4>这一世的属性 <small>天赋 · '+t.title+'</small></h4>'+renderBars()+'</div>'+
+        '<div class="lg-card"><h4>人生轨迹 <small>5 个路口</small></h4><ul class="path">'+
+          path.map(function(p){
+            var chips = effectChips(p.eff);
+            if(p.travel) chips.push('远方+1');
+            return '<li><b>'+p.age+'岁</b><span>'+p.t+'</span><em>'+chips.join(' ')+'</em></li>';
+          }).join('')+
+        '</ul></div>';
+    }else if(view === 'play'){
+      var done = path.map(function(p){
+        return '<div class="bar-row"><span style="width:auto;flex:none;color:#a9782c;font-family:Georgia,serif">'+p.age+'岁</span><span style="width:auto;flex:1;color:#5f4e39;font-size:10.8px">'+p.short+'</span></div>';
+      }).join('');
+      rep.innerHTML =
+        '<div class="lg-card"><h4>这一世正在继续 <small>'+STAGES[step].label+' · 第 '+(step+1)+' / '+STAGES.length+' 个路口</small></h4>'+
+          renderBars()+
+          (done ? '<div style="margin-top:6px;border-top:1px dashed rgba(150,120,80,.2);padding-top:5px">'+done+'</div>' : '')+
+          '<p style="margin:6px 0 0;font-size:10.5px;color:#84725b;line-height:1.6">走完 5 个路口后，这里会生成完整人生报告与结局卡。</p>'+
+        '</div>'+
+        '<div class="lg-card"><h4>人生路线 <small>5 个路口</small></h4><div class="road">'+
+          STAGES.map(function(st, i){
+            var cls = i < step ? 'done' : (i === step ? 'now' : '');
+            return '<div class="road-node '+cls+'"><i></i><span>'+st.label+'</span></div>';
+          }).join('')+
+        '</div></div>'+hintsCard;
+    }else if(rolled){
+      var tt = talentFor(attrs);
+      var tAttr = ATTRS.filter(function(a){ return a.key === tt.key; })[0];
+      rep.innerHTML =
+        '<div class="lg-card"><h4>起点已定 <small>点击左侧「开始这一生」出发</small></h4>'+
+          '<div class="ending-head" style="margin-bottom:7px"><div class="seal" style="font-size:15px">'+tAttr.short+'</div><div><div class="name" style="font-size:20px">天赋 · '+tt.title+'</div><div class="line">'+tt.desc+'</div></div></div>'+
+          renderBars()+
+        '</div>'+hintsCard;
+    }else{
+      rep.innerHTML =
+        '<div class="lg-card lg-intro"><h4>重开一次人生 <small>纯点击 · 约 20 秒</small></h4>'+
+          '<p>抽一组属性，从六岁走到五十五岁，在 5 个人生路口做选择，看看这一世会通向哪里。</p>'+
+          '<div class="steps">'+
+            '<span><b>01</b>重开抽四项属性，得到一个天赋称号</span>'+
+            '<span><b>02</b>走过 5 个人生路口，每次二选一</span>'+
+            '<span><b>03</b>生成人生报告，把结局收进图鉴</span>'+
+          '</div>'+
+        '</div>'+talentsCard+hintsCard;
+    }
+
+    document.getElementById('endGrid').innerHTML = END_ORDER.map(function(id){
+      var got = col.indexOf(id) >= 0;
+      return '<div class="end-slot'+(got?' got':'')+'">'+(got ? ENDINGS[id].name + '<small>已达成</small>' : '？？？<small>未解锁</small>')+'</div>';
+    }).join('');
+  }
+
+  // events
+  document.getElementById('rollBtn').addEventListener('click', function(){ roll(); });
+  document.getElementById('reRollBtn').addEventListener('click', function(){ roll(); });
+  document.getElementById('startBtn').addEventListener('click', function(){ start(); });
+  document.getElementById('stageChoices').addEventListener('click', function(ev){
+    var btn = ev.target.closest('[data-choice]');
+    if(!btn) return;
+    choose(parseInt(btn.dataset.choice, 10));
   });
-  document.getElementById('resLink').addEventListener('click',function(){document.getElementById('landingDevice').classList.add('flash');document.getElementById('landingDevice').scrollIntoView({behavior:'smooth',block:'center'});});
-  document.getElementById('againBtn').addEventListener('click',function(){rolled=false;attrs={yan:0,zhi:0,ti:0,jia:0};view='start';ending=null;path=[];step=0;render();document.getElementById('cardDevice').classList.add('flash');document.getElementById('cardDevice').scrollIntoView({behavior:'smooth',block:'center'});});
-  if(demo==='result'){
-    attrs={yan:7,zhi:10,ti:5,jia:4};rolled=true;step=5;
-    path=[{t:STAGES[0].choices[0].t,age:6},{t:STAGES[1].choices[0].t,age:15},{t:STAGES[2].choices[0].t,age:22},{t:STAGES[3].choices[0].t,age:35},{t:STAGES[4].choices[0].t,age:55}];
-    ending='scholar';view='result';if(state.endings.indexOf('scholar')<0)state.endings.push('scholar');if(state.endings.indexOf('wanderer')<0)state.endings.push('wanderer');
-  } else if(demo==='play'){
-    attrs={yan:7,zhi:8,ti:6,jia:5};rolled=true;step=1;path=[{t:STAGES[0].choices[1].t,age:6}];view='play';
-  } else if(demo==='rolled'){
-    attrs={yan:6,zhi:8,ti:5,jia:4};rolled=true;view='start';
+  document.getElementById('wgLand').addEventListener('click', signalLanding);
+  document.getElementById('resLink').addEventListener('click', signalLanding);
+  document.getElementById('againBtn').addEventListener('click', function(){ again(); signalCard(); });
+
+  // demo states (never write localStorage)
+  if(demo){
+    if(demo === 'rolled'){
+      attrs = {yan:6, zhi:8, ti:5, jia:4};
+      rolled = true; view = 'start';
+    }else if(demo === 'play'){
+      var base = {yan:6, zhi:8, ti:5, jia:4};
+      var picks = [0,1,0,1,0];
+      var reqStep = parseInt(params.get('step') || '2', 10);
+      if(!Number.isFinite(reqStep)) reqStep = 2;
+      reqStep = clamp(reqStep, 0, STAGES.length - 1);
+      attrs = {yan:base.yan, zhi:base.zhi, ti:base.ti, jia:base.jia};
+      path = [];
+      for(var i=0;i<reqStep;i++){ applyChoice(attrs, path, i, picks[i]); }
+      rolled = true; view = 'play'; step = reqStep; ending = null;
+    }else if(demo === 'result'){
+      var want = params.get('ending') || 'scholar';
+      if(!DEMO_PRESETS[want]) want = 'scholar';
+      var sim = simulate(DEMO_PRESETS[want].base, DEMO_PRESETS[want].picks);
+      attrs = sim.attrs; path = sim.path; ending = endingFor(attrs, path);
+      rolled = true; view = 'result'; step = STAGES.length;
+      demoCollection = ['scholar','wanderer','rich'];
+      demoRuns = 3;
+      if(demoCollection.indexOf(ending) < 0) demoCollection.push(ending);
+    }else{
+      // demo=intro or unknown
+      view = 'start'; rolled = false;
+    }
   }
+
   render();
+
+  window.lifeRestart = {
+    meta: {
+      ATTRS: clone(ATTRS),
+      STAGES: clone(STAGES),
+      ENDINGS: clone(ENDINGS),
+      END_ORDER: END_ORDER.slice(),
+      TALENTS: clone(TALENTS),
+      THRESHOLD: THRESHOLD,
+      TRAVEL_TARGET: TRAVEL_TARGET,
+      DEMO_PRESETS: clone(DEMO_PRESETS),
+      talentFor: function(a){ return clone(talentFor(a)); },
+      endingFor: function(a, p){ return endingFor(a, p); },
+      simulate: function(base, picks){ return clone(simulate(base, picks)); }
+    },
+    card: {
+      state: function(){
+        return {
+          view: view,
+          screen: view === 'start' ? (rolled ? 'rolled' : 'intro') : view,
+          rolled: rolled,
+          attrs: clone(attrs),
+          talent: rolled ? talentFor(attrs) : null,
+          step: step,
+          age: step < STAGES.length ? STAGES[step].age : null,
+          path: clone(path),
+          ending: ending,
+          endingInfo: ending ? clone(ENDINGS[ending]) : null,
+          collection: collection().slice(),
+          runs: runs(),
+          demo: demo || null
+        };
+      },
+      roll: function(override){ roll(override); },
+      start: start,
+      choose: choose,
+      again: again
+    },
+    landing: {
+      state: function(){
+        return {
+          chip: document.getElementById('lChip').textContent,
+          reportText: document.getElementById('lReport').innerText,
+          collectionText: document.getElementById('endGrid').innerText,
+          count: collection().length,
+          runs: runs(),
+          scrollOverflow: document.getElementById('landingBody').scrollHeight > document.getElementById('landingBody').clientHeight + 1,
+          screenOverflow: document.getElementById('landingScreen').scrollHeight > document.getElementById('landingScreen').clientHeight + 1
+        };
+      }
+    },
+    history: function(){ return {endings: collection().slice(), runs: runs()}; },
+    reset: function(){
+      store = {endings:[], runs:0};
+      if(!demo){ try{ localStorage.removeItem(KEY); }catch(e){} }
+      demoCollection = [];
+      demoRuns = 0;
+      again();
+    }
+  };
 })();
 </script>
 </body>

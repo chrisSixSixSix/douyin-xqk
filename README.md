@@ -10,7 +10,7 @@
 
 [![许可](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-MIT-16a34a?style=flat-square)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A5%2022-339933?style=flat-square)](package.json)
-[![卡片](https://img.shields.io/badge/%E5%8D%A1%E7%89%87-16%20%E5%BC%A0-f59e0b?style=flat-square)](#cards)
+[![卡片](https://img.shields.io/badge/%E5%8D%A1%E7%89%87-27%20%E5%BC%A0-f59e0b?style=flat-square)](#cards)
 [![分类](https://img.shields.io/badge/%E5%88%86%E7%B1%BB-8%20%C3%97%2039-7c3aed?style=flat-square)](categories.json)
 [![依赖](https://img.shields.io/badge/%E4%BE%9D%E8%B5%96-0-0ea5e9?style=flat-square)](package.json)
 
@@ -167,9 +167,9 @@
 <tr>
 <td width="50%" align="center">
 <b>21-</b> <strong>人生重开模拟器</strong><br>
-<sub>互动 · 剧情选择 · 人生选择</sub><br><br>
-<a href="cards/life-restart/README.md"><img src="assets/readme/life-restart.gif" alt="人生重开模拟器：重开抽取颜值智力体质家境四项属性，从六岁到五十五岁做五次二选一，生成人生报告与六个可收集结局" width="100%"></a><br>
-<b>抽四项属性 · 5 个人生路口 · 6 个结局与人生报告</b>
+<sub>互动 · 剧情选择 · 重开抽属性，走 5 个人生路口</sub><br><br>
+<a href="cards/life-restart/README.md"><img src="assets/readme/life-restart.gif" alt="人生重开模拟器：重开抽取颜值智力体质家境四项属性并得到天赋称号，从六岁到五十五岁走过五次二选一，选项实时改写属性，生成带属性条、五条轨迹与图鉴的人生报告，六种结局可收集" width="100%"></a><br>
+<b>抽四项属性 · 5 个人生路口 · 6 个结局图鉴</b>
 </td>
 <td width="50%" align="center">
 <b>22-</b> <strong>找不同</strong><br>
