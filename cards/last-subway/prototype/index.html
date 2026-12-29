@@ -10,113 +10,136 @@ html,body{margin:0;padding:0}
 body{
   min-height:100vh;padding:48px 24px 44px;overflow-x:hidden;
   background:
-    radial-gradient(900px 620px at 12% -4%, var(--glow1, rgba(216,177,90,.22)), transparent 62%),
-    radial-gradient(1000px 720px at 88% 4%, var(--glow2, rgba(200,72,47,.14)), transparent 60%),
-    var(--bg, #120e0b);
+    radial-gradient(900px 620px at 12% -4%, rgba(64,110,170,.28), transparent 62%),
+    radial-gradient(1000px 720px at 88% 4%, rgba(240,183,106,.14), transparent 60%),
+    var(--bg, #0b1018);
   color:var(--ink, #f2e7d3);
   font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
   -webkit-font-smoothing:antialiased;
 }
 .stage{position:relative;z-index:1;max-width:1120px;margin:0 auto}
 .bg-glyph{position:fixed;right:-60px;top:10px;z-index:0;pointer-events:none;user-select:none;
-  font-family:"STKaiti","KaiTi","Ma Shan Zheng",serif;font-size:520px;line-height:1;color:var(--glyph, rgba(242,200,121,.045))}
+  font-family:"STKaiti","KaiTi","Ma Shan Zheng",serif;font-size:520px;line-height:1;color:rgba(240,183,106,.045)}
 .hero{text-align:center;margin-bottom:34px}
-.eyebrow{margin:0 0 12px;font-size:12px;letter-spacing:.4em;color:var(--accent,#d9b06b);font-weight:600}
+.eyebrow{margin:0 0 12px;font-size:12px;letter-spacing:.4em;color:#d9b06b;font-weight:600}
 .hero h1{margin:0;font-family:"STKaiti","KaiTi","Noto Serif SC",serif;font-weight:700;
   font-size:clamp(52px,7vw,82px);line-height:1.06;letter-spacing:.04em;
-  background:linear-gradient(180deg,var(--h1a,#fff5dc) 0%,var(--accent,#f4d391) 48%,var(--h1b,#d29a48) 100%);
+  background:linear-gradient(180deg,#fff6e4 0%,#f4d391 48%,#c78f4a 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 26px rgba(0,0,0,.25))}
-.hero .sub{margin:14px 0 0;font-size:13.5px;letter-spacing:.18em;color:var(--muted, rgba(242,230,208,.6))}
+.hero .sub{margin:14px 0 0;font-size:13.5px;letter-spacing:.18em;color:rgba(242,230,208,.6)}
 .phones{display:flex;justify-content:center;align-items:flex-start;gap:64px;flex-wrap:wrap}
 .phone-col{display:flex;flex-direction:column;align-items:center}
-.phone-label{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:12.5px;letter-spacing:.18em;color:var(--muted, #d9c49a)}
-.phone-label .dot{width:6px;height:6px;border-radius:50%;background:var(--accent,#f0c070);box-shadow:0 0 12px var(--accent,#f0c070)}
+.phone-label{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:12.5px;letter-spacing:.18em;color:#d9c49a}
+.phone-label .dot{width:6px;height:6px;border-radius:50%;background:#f0c070;box-shadow:0 0 12px #f0c070}
 .device{position:relative;padding:10px;border-radius:50px;
   background:linear-gradient(145deg,#33302c,#181512 55%,#080706);
   box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,236,200,.13),inset 0 0 0 4px rgba(0,0,0,.55)}
 .device.flash{animation:devFlash 1.05s ease-out}
-@keyframes devFlash{0%{box-shadow:0 0 0 0 var(--accent,#f2c879);box-shadow:0 0 0 0 rgba(242,200,121,.75),0 40px 90px rgba(0,0,0,.62)}36%{box-shadow:0 0 0 10px rgba(242,200,121,.26),0 0 64px 20px rgba(242,200,121,.34),0 40px 90px rgba(0,0,0,.62)}100%{box-shadow:0 0 0 0 rgba(242,200,121,0),0 40px 90px rgba(0,0,0,.62)}}
+@keyframes devFlash{0%{box-shadow:0 0 0 0 rgba(242,200,121,.75),0 40px 90px rgba(0,0,0,.62)}36%{box-shadow:0 0 0 10px rgba(242,200,121,.26),0 0 64px 20px rgba(242,200,121,.34),0 40px 90px rgba(0,0,0,.62)}100%{box-shadow:0 0 0 0 rgba(242,200,121,0),0 40px 90px rgba(0,0,0,.62)}}
 .screen{position:relative;width:375px;height:812px;border-radius:40px;overflow:hidden;background:#101010}
 .notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:24px;border-radius:14px;background:#050404;z-index:30;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
-.phone-cap{margin:14px 0 0;font-size:12px;letter-spacing:.05em;color:var(--muted, rgba(242,230,208,.42))}
+.phone-cap{margin:14px 0 0;font-size:12px;letter-spacing:.05em;color:rgba(242,230,208,.42)}
 .statusbar{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 26px 0;font-size:12px;font-weight:600;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:rgba(255,246,228,.88)}
-.statusbar.dark{color:#3a2c1f}
+.statusbar.dark{color:#d9d2c2}
 .statusbar .sb-right{display:flex;align-items:center;gap:5px}
 .statusbar .bar{display:inline-block;width:16px;height:9px;border-radius:2.5px;border:1px solid currentColor;position:relative;opacity:.85}
 .statusbar .bar::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:9px;background:currentColor;border-radius:1px}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1060px;margin:36px auto 0}
 .feat{padding:18px 20px 20px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
-.feat b{display:block;font-family:Georgia,serif;font-size:19px;color:var(--accent,#e8c479);margin-bottom:4px}
+.feat b{display:block;font-family:Georgia,serif;font-size:19px;color:#e8c479;margin-bottom:4px}
 .feat h4{margin:0 0 6px;font-size:15px;letter-spacing:.04em}
-.feat p{margin:0;font-size:12.5px;line-height:1.75;color:var(--muted, rgba(242,230,208,.62))}
-.foot{text-align:center;margin-top:26px;font-size:11.5px;color:var(--muted, rgba(242,230,208,.36));letter-spacing:.04em}
+.feat p{margin:0;font-size:12.5px;line-height:1.75;color:rgba(242,230,208,.62)}
+.foot{text-align:center;margin-top:26px;font-size:11.5px;color:rgba(242,230,208,.36);letter-spacing:.04em}
 @media (max-width:900px){.phones{gap:36px}.features{grid-template-columns:1fr}}
 
-:root{--bg:#0b1018;--glow1:rgba(42,84,128,.36);--glow2:rgba(230,163,76,.14);--accent:#f0b76a;--ink:#f2eadb;--muted:rgba(235,224,204,.56);--h1a:#fff6e4;--h1b:#c78f4a;--glyph:rgba(240,183,106,.05)}
-.feed-screen{background:radial-gradient(420px 320px at 80% 0,rgba(49,78,116,.55),transparent 60%),linear-gradient(180deg,#0e1726,#070b12)}
-.landing-screen{background:linear-gradient(180deg,#0d1726 0%,#101e31 52%,#0b1320 100%);color:#f2eadb;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}.landing-screen .statusbar.dark{color:#d9d2c2}
+/* ---------- 卡面（Feed 343×436） ---------- */
+.feed-screen{background:#070b12}
 .feed-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 0;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
 .feed-top .who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#eef3fa}
 .feed-top .avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(145deg,#3c5f86,#182b44);display:grid;place-items:center;font-size:13px;color:#f5c477}
 .feed-top .pill{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);color:rgba(235,232,224,.74);font-size:11px}
-.card-widget{position:relative;width:343px;height:436px;margin:12px auto 0;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#132238 0%,#0d1727 58%,#0a1220 100%);color:#f1e8d8;box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 0 0 1px rgba(240,190,120,.14);font-family:"Noto Serif SC","Songti SC","SimSun",serif;display:flex;flex-direction:column;user-select:none}
-.wg-sky{position:absolute;inset:0;pointer-events:none;background:
-  radial-gradient(1.5px 1.5px at 18% 16%,rgba(255,235,190,.6),transparent 100%),
-  radial-gradient(1.5px 1.5px at 74% 10%,rgba(255,235,190,.45),transparent 100%),
-  linear-gradient(90deg,transparent 0 14%,rgba(240,183,106,.16) 14% 15%,transparent 15% 84%,rgba(240,183,106,.12) 84% 85%,transparent 85%),
-  radial-gradient(200px 120px at 50% 100%,rgba(240,183,106,.12),transparent 70%)}
+.card-widget{position:relative;width:343px;height:436px;margin:12px auto 0;border-radius:20px;overflow:hidden;
+  background:#0d1626 url("assets/bg-carriage.jpg") center 30%/cover no-repeat;color:#f1e8d8;
+  box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 0 0 1px rgba(240,190,120,.16);
+  font-family:"Noto Serif SC","Songti SC","SimSun",serif;display:flex;flex-direction:column;user-select:none}
+.card-widget::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,11,20,.86) 0%,rgba(6,11,20,.52) 24%,rgba(6,11,20,.66) 58%,rgba(6,11,20,.95) 100%)}
 .wg-head{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:13px 16px 0}
 .wg-title{font-size:14px;font-weight:700;letter-spacing:.08em;color:#f2c27b;display:flex;align-items:center;gap:7px;font-family:"Noto Sans SC",sans-serif}
 .wg-title i{width:8px;height:8px;border-radius:50%;background:#f0a04a;box-shadow:0 0 10px #f0a04a;display:inline-block}
-.wg-chip{font-size:10.5px;padding:3px 9px;border-radius:999px;background:rgba(240,183,106,.14);color:#f0c47f;font-weight:600;font-family:"Noto Sans SC",sans-serif}
+.wg-chip{font-size:10.5px;padding:3px 9px;border-radius:999px;background:rgba(240,183,106,.16);color:#f4cd8a;font-weight:600;font-family:"Noto Sans SC",sans-serif}
 .wg-progress{position:relative;z-index:2;display:flex;gap:5px;justify-content:center;margin-top:10px}
-.wg-progress i{width:22px;height:3px;border-radius:999px;background:rgba(255,255,255,.14);display:inline-block}
-.wg-progress i.done{background:#f0b76a}
-.story-wrap{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;padding:10px 18px 12px}
-.story-kicker{font-size:10.5px;letter-spacing:.16em;color:#93a8c1;font-family:"Noto Sans SC",sans-serif;margin-bottom:6px}
-.story-text{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:16px;line-height:1.82;color:#efe6d4;letter-spacing:.01em;flex:1;display:flex;align-items:center;min-height:128px}
+.wg-progress i{width:22px;height:3px;border-radius:999px;background:rgba(255,255,255,.16);display:inline-block}
+.wg-progress i.done{background:#f0b76a;box-shadow:0 0 8px rgba(240,183,106,.5)}
+.story-wrap{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;padding:10px 18px 12px;min-height:0}
+.story-kicker{font-size:10.5px;letter-spacing:.16em;color:#9db2cb;font-family:"Noto Sans SC",sans-serif;margin-bottom:6px}
+.story-text{font-size:15.5px;line-height:1.85;color:#f1e8d6;letter-spacing:.01em;flex:1;display:flex;align-items:center;min-height:118px}
 .story-text b{color:#f3c57d;font-weight:600}
-.choice-list{display:flex;flex-direction:column;gap:9px;margin-top:8px}
-.choice{min-height:54px;border-radius:14px;border:1px solid rgba(240,183,106,.28);background:rgba(255,255,255,.055);color:#f4ead9;font-family:"Noto Sans SC","PingFang SC",sans-serif;font-size:14px;line-height:1.45;padding:10px 14px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:9px;transition:all .16s}
-.choice:hover{background:rgba(240,183,106,.12)}
+.choice-list{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.choice{min-height:52px;border-radius:14px;border:1px solid rgba(240,183,106,.30);background:rgba(10,18,32,.68);color:#f4ead9;font-family:"Noto Sans SC","PingFang SC",sans-serif;font-size:13.5px;line-height:1.45;padding:9px 13px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:9px;transition:all .16s}
+.choice:hover{background:rgba(240,183,106,.16)}
 .choice:active{transform:scale(.985)}
-.choice .k{font-family:Georgia,serif;font-size:12px;color:#f0b76a;border:1px solid rgba(240,183,106,.4);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;flex:none}
+.choice .k{font-family:Georgia,serif;font-size:12px;color:#f0b76a;border:1px solid rgba(240,183,106,.42);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;flex:none}
 .continue-box{margin-top:auto;display:none;flex-direction:column;gap:8px}
 .card-widget[data-mode="continue"] .continue-box{display:flex}
 .card-widget[data-mode="continue"] .choice-list{display:none}
-.continue-tip{text-align:center;font-size:12px;color:#93a8c1;line-height:1.6;font-family:"Noto Sans SC",sans-serif}
+.card-widget[data-mode="done"] .continue-box{display:none}
+.card-widget[data-mode="done"] .choice-list{display:none}
+.continue-tip{text-align:center;font-size:12px;color:#9db2cb;line-height:1.65;font-family:"Noto Sans SC",sans-serif}
 .continue-btn{height:48px;border-radius:14px;border:0;background:linear-gradient(180deg,#f0b76a,#d18d3e);color:#25190c;font-size:14.5px;font-weight:800;font-family:"Noto Sans SC",sans-serif;cursor:pointer;letter-spacing:.04em;box-shadow:0 8px 18px rgba(209,141,62,.28)}
 .continue-btn:active{transform:scale(.985)}
+.done-strip{display:none;margin-top:auto;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:14px;border:1px dashed rgba(240,183,106,.45);color:#f1c983;font-family:"Noto Sans SC",sans-serif;font-size:12.5px;letter-spacing:.06em;background:rgba(240,183,106,.08)}
+.card-widget[data-mode="done"] .done-strip{display:flex}
 .wg-foot{position:relative;z-index:2;display:flex;justify-content:space-between;font-size:10px;color:#8ea2ba;padding:0 16px 12px;font-family:"Noto Sans SC",sans-serif}
-/* landing */
-.lg-head{padding:42px 22px 0;display:flex;justify-content:space-between;align-items:center}
-.lg-head h2{margin:0;font-family:"STKaiti","KaiTi","Noto Serif SC",serif;font-size:26px;color:#f3c47c;letter-spacing:.06em}
-.lg-head .chip{font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(240,183,106,.14);color:#f0c47f;font-weight:700}
-.lg-body{padding:12px 18px 0;height:710px;overflow-y:auto;scrollbar-width:none}
-.lg-body::-webkit-scrollbar{display:none}
-.lg-card{border-radius:16px;background:rgba(255,255,255,.045);border:1px solid rgba(240,183,106,.16);padding:14px 15px;margin-bottom:11px}
-.lg-card .kicker{font-size:10.5px;letter-spacing:.16em;color:#8ea4bf;margin-bottom:6px}
-.lg-card .txt{font-family:"Noto Serif SC","Songti SC",serif;font-size:15px;line-height:1.8;color:#eee4d2}
-.lg-choices{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.lg-choice{min-height:46px;border-radius:12px;border:1px solid rgba(240,183,106,.26);background:rgba(240,183,106,.07);color:#f2e6d2;font-family:"Noto Sans SC",sans-serif;font-size:13px;padding:9px 12px;text-align:left;cursor:pointer;line-height:1.45}
-.lg-choice:active{transform:scale(.985)}
-.ending-hero{text-align:center;padding:6px 0 4px}
-.ending-seal{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;border:2px solid #f0b76a;color:#f3c47c;font-family:"STKaiti","KaiTi",serif;font-size:17px;line-height:1.1;transform:rotate(-8deg);margin-bottom:8px}
-.ending-name{font-family:"STKaiti","KaiTi",serif;font-size:32px;font-weight:700;color:#f7d394;letter-spacing:.08em}
-.ending-text{font-family:"Noto Serif SC","Songti SC",serif;font-size:15px;line-height:1.9;color:#eee4d2;margin-top:10px;text-align:left}
-.path-list{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-.path-list li{font-size:10.5px;padding:3px 8px;border-radius:999px;background:rgba(240,183,106,.1);color:#dcb67b;font-family:"Noto Sans SC",sans-serif}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.end-slot{border-radius:12px;border:1px dashed rgba(240,183,106,.25);padding:10px 8px;text-align:center;font-family:"STKaiti","KaiTi",serif;font-size:17px;color:#75869b;background:rgba(255,255,255,.025)}
-.end-slot.got{border-style:solid;border-color:rgba(240,183,106,.5);color:#f3c47c;background:rgba(240,183,106,.09)}
-.end-slot small{display:block;font-family:"Noto Sans SC",sans-serif;font-size:9.5px;color:#7f92a8;margin-top:2px}
-.restart-btn{width:100%;height:46px;border-radius:13px;border:0;background:linear-gradient(180deg,#f0b76a,#d18d3e);color:#25190c;font-size:13.5px;font-weight:800;font-family:"Noto Sans SC",sans-serif;cursor:pointer;margin-top:4px}
-.lg-note{font-size:10.5px;color:#7d8fa5;text-align:center;margin:10px 0}
 
+/* ---------- 落地页（375×812） ---------- */
+.landing-screen{display:flex;flex-direction:column;background:linear-gradient(180deg,#0c1728 0%,#0e1c30 46%,#0a1320 100%);color:#f2eadb;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.landing-screen::before{content:"";position:absolute;left:0;top:0;right:0;height:300px;background:url("assets/bg-carriage.jpg") center 22%/cover no-repeat;opacity:.2;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 55%,transparent 100%)}
+.lg-head{position:relative;z-index:2;padding:38px 20px 0;display:flex;justify-content:space-between;align-items:center}
+.lg-head h2{margin:0;font-family:"STKaiti","KaiTi","Noto Serif SC",serif;font-size:26px;color:#f3c47c;letter-spacing:.06em}
+.lg-head .chip{font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(240,183,106,.15);color:#f0c47f;font-weight:700}
+.lg-body{position:relative;z-index:2;flex:1;min-height:0;padding:12px 16px 0;overflow-y:auto;scrollbar-width:none}
+.lg-body::-webkit-scrollbar{display:none}
+.lg-card{border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(240,183,106,.16);padding:14px 15px;margin-bottom:11px}
+.lg-card .kicker{font-size:10.5px;letter-spacing:.16em;color:#8ea4bf;margin-bottom:6px}
+.lg-card .txt{font-family:"Noto Serif SC","Songti SC",serif;font-size:15px;line-height:1.85;color:#eee4d2}
+.lg-choices{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.lg-choice{min-height:48px;border-radius:12px;border:1px solid rgba(240,183,106,.26);background:rgba(240,183,106,.08);color:#f2e6d2;font-family:"Noto Sans SC",sans-serif;font-size:13px;padding:9px 12px;text-align:left;cursor:pointer;line-height:1.45}
+.lg-choice:active{transform:scale(.985)}
+.lg-choice .k{color:#e2b267;font-family:Georgia,serif;margin-right:6px}
+.lg-path{margin:0 0 11px;padding:0 4px;font-size:10.5px;line-height:1.7;color:#8ea4bf}
+.lg-path b{color:#cbb07d;font-weight:600}
+
+/* 结局卡 */
+.end-card{border-radius:18px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(240,183,106,.24);margin-bottom:10px;box-shadow:0 14px 30px rgba(0,0,0,.35);animation:rise .28s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.end-media{position:relative;height:148px;overflow:hidden}
+.end-media img{width:100%;height:100%;object-fit:cover;display:block}
+.end-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,24,.02) 0%,rgba(8,14,24,.72) 100%)}
+.end-seal{position:absolute;left:12px;bottom:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:2px solid #f4c87e;color:#f8d79b;display:grid;place-items:center;font-family:"STKaiti","KaiTi",serif;font-size:13px;line-height:1.05;background:rgba(10,16,28,.55);transform:rotate(-6deg)}
+.end-name{position:absolute;left:66px;bottom:12px;z-index:2;font-family:"STKaiti","KaiTi",serif;font-size:25px;font-weight:700;color:#f8d596;letter-spacing:.06em;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.end-body{padding:12px 14px 14px}
+.end-summary{margin:0 0 8px;font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;color:#f5d08c;line-height:1.6}
+.end-text{margin:0;font-family:"Noto Serif SC",serif;font-size:13.5px;line-height:1.9;color:#e9dfcd}
+.end-quote{margin:10px 0 0;padding-left:10px;border-left:2px solid rgba(240,183,106,.5);font-family:"Noto Serif SC",serif;font-size:12.5px;line-height:1.7;color:#c7b490}
+.end-path-label{margin:12px 0 0;font-size:10.5px;letter-spacing:.14em;color:#8ea4bf}
+.path-list{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:5px}
+.path-list li{font-size:10px;padding:3px 7px;border-radius:999px;background:rgba(240,183,106,.1);color:#d9b57b;font-family:"Noto Sans SC",sans-serif}
+.restart-btn{width:100%;height:48px;border-radius:14px;border:0;background:linear-gradient(180deg,#f0b76a,#d18d3e);color:#25190c;font-size:14px;font-weight:800;font-family:"Noto Sans SC",sans-serif;cursor:pointer;margin:2px 0 4px}
+
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.end-slot{border-radius:12px;border:1px dashed rgba(240,183,106,.25);padding:10px 8px;text-align:center;color:#75869b;background:rgba(255,255,255,.025)}
+.end-slot b{display:block;font-family:"STKaiti","KaiTi",serif;font-size:18px;font-weight:400}
+.end-slot small{display:block;font-family:"Noto Sans SC",sans-serif;font-size:9.5px;color:#7f92a8;margin-top:2px;letter-spacing:.06em}
+.end-slot.got{border-style:solid;border-color:rgba(240,183,106,.5);background:rgba(240,183,106,.09)}
+.end-slot.got b{color:#f3c47c}
+.end-slot.got small{color:#d2b98f}
+.lg-note{font-size:10.5px;color:#7d8fa5;text-align:center;margin:10px 0 14px}
 </style>
 </head>
 <body>
-<div class="bg-glyph">末</div>
+<div class="bg-glyph">夜</div>
 <div class="stage">
   <header class="hero">
     <p class="eyebrow">DOUYIN INTEREST CARD · THE LAST SUBWAY</p>
@@ -130,128 +153,217 @@ body{
         <div class="screen feed-screen">
           <div class="notch"></div>
           <div class="statusbar"><span>9:41</span><span class="sb-right">5G <span class="bar"></span></span></div>
-          
-<div class="feed-top"><span class="who"><span class="avatar">夜</span>末班地铁</span><span class="pill">剧情选择</span></div>
-<div class="card-widget" id="cardWidget" data-mode="story">
-  <div class="wg-sky"></div>
-  <div class="wg-head"><span class="wg-title"><i></i>末班地铁</span><span class="wg-chip" id="wgChip">23:47 · 末班车</span></div>
-  <div class="wg-progress" id="wgProg"></div>
-  <div class="story-wrap">
-    <div class="story-kicker" id="sKicker">第 1 次选择 / 共 5 次</div>
-    <div class="story-text" id="sText"></div>
-    <div class="choice-list" id="sChoices"></div>
-    <div class="continue-box">
-      <div class="continue-tip">故事还没到站。<br>落地页还有 3 次选择，等你选完这一夜。</div>
-      <button class="continue-btn" id="continueBtn" type="button">去落地页继续 →</button>
-    </div>
-  </div>
-  <div class="wg-foot"><span>都市微悬疑 · 治愈结局</span><span>4 个结局可收集</span></div>
-</div>
+          <div class="feed-top"><span class="who"><span class="avatar">夜</span>末班地铁</span><span class="pill">剧情选择</span></div>
+          <div class="card-widget" id="cardWidget" data-mode="story">
+            <div class="wg-head"><span class="wg-title"><i></i>末班地铁</span><span class="wg-chip" id="wgChip">23:47 · 末班车</span></div>
+            <div class="wg-progress" id="wgProg"></div>
+            <div class="story-wrap">
+              <div class="story-kicker" id="sKicker">第 1 次选择 / 共 5 次</div>
+              <div class="story-text" id="sText"></div>
+              <div class="choice-list" id="sChoices"></div>
+              <div class="continue-box">
+                <div class="continue-tip">故事还没到站。<br>落地页还有 3 次选择，等你选完这一夜。</div>
+                <button class="continue-btn" id="continueBtn" type="button">去落地页继续 →</button>
+              </div>
+              <div class="done-strip"><span>✓ 已抵达结局 · 收入结局图鉴</span></div>
+            </div>
+            <div class="wg-foot"><span>都市微悬疑 · 治愈结局</span><span>4 个结局可收集</span></div>
+          </div>
         </div>
       </div>
       <p class="phone-cap">Widget 343 × 436 · 卡面完成前 2 次选择，再去落地页续写</p>
     </div>
     <div class="phone-col">
-      <div class="phone-label"><span class="dot"></span>落地页 · 玩法与记录</div>
+      <div class="phone-label"><span class="dot"></span>落地页 · 续写与图鉴</div>
       <div class="device" id="landingDevice">
         <div class="screen landing-screen" id="landingScreen">
           <div class="notch"></div>
           <div class="statusbar dark"><span>9:41</span><span class="sb-right">5G <span class="bar"></span></span></div>
-          
-<div class="lg-head"><h2>末班地铁</h2><span class="chip" id="lChip">第 1 站</span></div>
-<div class="lg-body">
-  <div id="lStage"></div>
-  <div class="lg-card">
-    <div class="kicker" style="font-size:11px;letter-spacing:.12em;color:#93a8c1;margin-bottom:8px">结局图鉴 · <span id="lEndCount">0</span> / 4</div>
-    <div class="gallery" id="gallery"></div>
-  </div>
-  <p class="lg-note">剧情纯属虚构，仅供娱乐参考。</p>
-</div>
+          <div class="lg-head"><h2>末班地铁</h2><span class="chip" id="lChip">候车中</span></div>
+          <div class="lg-body">
+            <div id="lStage"></div>
+            <div class="lg-card">
+              <div class="kicker" style="font-size:11px;letter-spacing:.12em;color:#93a8c1;margin-bottom:8px">结局图鉴 · <span id="lEndCount">0</span> / 4</div>
+              <div class="gallery" id="gallery"></div>
+            </div>
+            <p class="lg-note">剧情纯属虚构，仅供娱乐参考。</p>
+          </div>
         </div>
       </div>
       <p class="phone-cap">落地页 375 × 812 · 后 3 次选择 / 结局卡 / 结局图鉴</p>
     </div>
   </section>
   <section class="features">
-      <div class="feat"><b>01</b><h4>五次选择</h4><p>卡面完成前 2 次选择，落地页承接后 3 次选择；每个选项都收进你的选择路径。</p></div>
-      <div class="feat"><b>02</b><h4>四个结局</h4><p>回到从前、下一站天亮、有人等你、同路人，四条支线都可走通，结局可收集。</p></div>
-      <div class="feat"><b>03</b><h4>结局图鉴</h4><p>读过的结局存入本机图鉴，结局卡附一句总结与路径回顾，可截图留作今晚的车票。</p></div></section>
+    <div class="feat"><b>01</b><h4>五次选择</h4><p>卡面完成前 2 次选择，落地页承接后 3 次选择；每个选项都收进你的选择路径。</p></div>
+    <div class="feat"><b>02</b><h4>四个结局</h4><p>回到从前、下一站天亮、有人等你、同路人，四条支线都可走通，结局可收集。</p></div>
+    <div class="feat"><b>03</b><h4>结局图鉴</h4><p>读过的结局存入本机图鉴，结局卡附一句总结与一句图，可截图留作今晚的车票。</p></div>
+  </section>
   <p class="foot">原型演示 · 剧情纯属虚构，仅供娱乐参考 · 正式上线需接入抖音兴趣卡工程</p>
 </div>
 <script>
-
 (function(){
-  var STORY={"n1":{"text":"23:47，你冲进末班地铁。车门在身后合上，车厢里只剩你和一位抱着旧收音机的老人。广播沙沙响：本次列车，开往……","choices":[{"t":"坐到老人对面，问问他怀里的收音机","next":"n2a","tag":"靠近"},{"t":"走进下一节车厢，找个靠窗的位置","next":"n2b","tag":"独处"}]},"n2a":{"text":"老人把耳机分你一半：「它只收得到十年前的电台。」沙沙声里，传来一首很慢的旧歌，和一句「下一站，回忆里」。","choices":[{"t":"戴上耳机，把这首歌听完","next":"n3a","tag":"倾听"},{"t":"问他：您要在哪一站下车？","next":"n3b","tag":"追问"}]},"n2b":{"text":"隔壁座位上，一个穿校服的女孩正低头写一张永远写不完的明信片。她抬起头，小声问：「能帮我看看，这几个字写对了吗？」","choices":[{"t":"接过明信片，认真看一看","next":"n3a","tag":"接过"},{"t":"望向黑漆漆的车窗，没有说话","next":"n3b","tag":"沉默"}]},"n3a":{"text":"车厢灯闪了一下。车窗外浮起一条旧街：梧桐、路灯、还没打烊的小卖部。站牌上写着「梧桐路」，可这一站，很多年前就停运了。","choices":[{"t":"按下开门键，下去看看","next":"n4a","tag":"下车"},{"t":"留在座位上，隔着玻璃看","next":"n4b","tag":"观望"}]},"n3b":{"text":"列车驶过一座废弃站台，站牌上的字被雨水晕开。广播忽然报出一个你很熟悉的名字——那是你很久没回去的地方。","choices":[{"t":"沿着车厢往前走，看看前面是什么","next":"n4a","tag":"向前"},{"t":"回到原位坐下，假装没听见","next":"n4b","tag":"回避"}]},"n4a":{"text":"广播换了声音，很轻：「乘客们，请收好你们的回忆，列车即将开往下一站。」老人从口袋里摸出一张旧车票，递到你面前。","choices":[{"t":"接过那张印着旧日期的车票","next":"n5a","tag":"收下","ticket":1},{"t":"把车票轻轻推回去，摇摇头","next":"n5b","tag":"归还"}]},"n4b":{"text":"灯光一盏一盏暗下去，只剩车轮压过铁轨的声音。窗外偶尔掠过一两点灯火，像谁家还没睡的窗。","choices":[{"t":"闭上眼睛，听车轮声","next":"n5a","tag":"闭眼"},{"t":"数着站名，保持清醒","next":"n5b","tag":"清醒"}]},"n5a":{"text":"列车缓缓停下。门外不是站台，而是一片暖黄的灯光。有人朝车厢里望了一眼，像是在等一个晚归的人。","choices":[{"t":"起身走下车","end":"follow","tag":"下车"},{"t":"留在车上，再坐一站","end":"dawn","tag":"再坐一站"}]},"n5b":{"text":"列车入站，报站声终于清晰起来：「终点站，到了。请带好随身物品，也别忘了带走今晚的心情。」","choices":[{"t":"起身下车，看看站台上是谁","end":"warm","tag":"下车"},{"t":"回头叫上老人和女孩，一起走","end":"companion","tag":"结伴"}]}};
-  var ENDINGS={"follow":{"name":"回到从前","seal":"旧站台","text":"你踏下车门，站台还是十年前的梧桐路。母亲站在路灯下，手里拎着刚买的橘子，像从未走远。你终于赶上了那顿没吃完的晚饭。"},"dawn":{"name":"下一站天亮","seal":"黎明","text":"你没有下车。列车穿过夜色，收音机里放起早间新闻，车窗外的天一点点亮起来。终点站的名字，叫「明天」。"},"warm":{"name":"有人等你","seal":"灯火","text":"你走下车，站台上站着等你回家的人。对方接过你的包，说：怎么才到，饭都热第三遍了。原来末班车，也开向团圆。"},"companion":{"name":"同路人","seal":"同行","text":"老人和女孩也下了车。三个人在空荡荡的站台上面面相觑，忽然都笑了。原来末班车上的人，都错过了各自的站——那就结伴往有光的地方走。"}};
-  var END_ORDER=["follow","dawn","warm","companion"];
-  var KEY='last-subway.v1';
-  function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'{}');if(!Array.isArray(v.endings))v.endings=[];return v;}catch(e){return {endings:[]};}}
-  var state=load();
-  var node='n1',path=[],phase='card',qr=null;
-  var params=new URLSearchParams(location.search);
-  var demo=params.get('demo');
-  function goto(next){node=next;render();}
+  var STORY = {
+    "n1": {"text":"23:47，你冲进末班地铁。车门在身后缓缓合上，整节车厢只剩你和一位抱着旧收音机的老人。头顶的灯闪了一下，广播沙沙响着：本次列车，开往……","choices":[{"t":"坐到老人对面，问问他怀里的收音机","next":"n2a"},{"t":"走进下一节车厢，找个靠窗的位置","next":"n2b"}]},
+    "n2a": {"text":"老人把耳机分你一半：「它只收得到十年前的电台。」沙沙的电流声里，传来一首很慢的旧歌，和一句轻轻的「下一站，回忆里」。他闭着眼，手指轻轻打着拍子。","choices":[{"t":"戴上耳机，把这首歌听完","next":"n3a"},{"t":"轻声问他：您要在哪一站下车？","next":"n3c"}]},
+    "n2b": {"text":"隔壁座位上，穿校服的女孩正低头写一张永远写不完的明信片。她抬起头，把卡片往你这边挪了挪，小声问：「能帮我看看，这几个字写对了吗？」她的铅笔已经很短了。","choices":[{"t":"接过明信片，认真看一看","next":"n3a"},{"t":"望向黑漆漆的车窗，没有说话","next":"n3b"}]},
+    "n3a": {"text":"车厢灯闪了一下。车窗外浮起一条旧街：梧桐、路灯、还没打烊的小卖部。站牌上清清楚楚写着「梧桐路」——可这一站，很多年前就停运了。玻璃上倒映着你的脸。","choices":[{"t":"按下开门键，下去看看","next":"n4a"},{"t":"留在座位上，隔着玻璃看","next":"n4b"}]},
+    "n3b": {"text":"列车驶过一座废弃站台，站牌上的字被雨水晕开。广播忽然报出一个你很熟悉的名字——那是你很久没有回去的地方，连路灯的样子都快忘了。车厢里安静得能听见自己的心跳。","choices":[{"t":"沿着车厢往前走，看看前面是什么","next":"n4c"},{"t":"回到原位坐下，假装没听见","next":"n4b"}]},
+    "n3c": {"text":"老人摇摇头：「我也不知道，它到哪儿，我就到哪儿。」你低头看手机，屏幕上的时间停在 23:47；再抬头时，窗外的站名一个也不认识了。","choices":[{"t":"起身走到车厢连接处，看看车头方向","next":"n4c"},{"t":"回到座位上，抱紧扶手","next":"n4b"}]},
+    "n4a": {"text":"车门真的开了。月台落满梧桐叶，长椅上放着一只旧藤箱，像有人刚刚起身离开。远处传来很轻的报站声：「梧桐路，到了。」风从出口灌进来，带着桂花的甜味。","choices":[{"t":"拎起藤箱，朝出口走去","next":"n5b"},{"t":"站在门口，迟迟没有迈出去","next":"n5a"}]},
+    "n4b": {"text":"灯光一盏一盏暗下去，只剩车轮压过铁轨的声音。窗外偶尔掠过一两点灯火，像谁家还没睡的窗。你靠着椅背，忽然有点困了。车窗上蒙起一层薄薄的雾。","choices":[{"t":"闭上眼睛，听车轮声","next":"n5a"},{"t":"数着站名，保持清醒","next":"n5b"}]},
+    "n4c": {"text":"你穿过一节又一节车厢。每一位乘客都安静地坐着，脚边放着没寄出的信、旧相册和一束有点蔫的花，像是在等一个迟迟未归的人。你放轻了脚步，怕惊动谁。","choices":[{"t":"坐到他们中间，听他们说起各自的故事","next":"n5a"},{"t":"继续往前走，推开最前面那扇门","next":"n5c"}]},
+    "n5a": {"text":"车不知什么时候慢了下来。夜风里远远有一点暖黄的灯光，越来越近，像有人特意留了一盏灯，在等一个晚归的人。风里带着饭菜的香气。","choices":[{"t":"朝那盏灯走过去","end":"warm"},{"t":"留在车上，看列车继续往前","end":"dawn"}]},
+    "n5b": {"text":"脚下的地面不知不觉变成了梧桐路。路灯下，一块旧站牌被照得发亮，上面的三个字，你在心里写过千万遍。你站了很久，才敢往前迈一步。","choices":[{"t":"朝旧站牌走去","end":"follow"},{"t":"回头叫上老人和女孩，一起走","end":"companion"}]},
+    "n5c": {"text":"门后不是驾驶室，而是一节亮着灯的空车厢。小桌上摆着一碗还冒着热气的面，暖黄的灯光落在椅子上，像谁特意为晚归的人留的。","choices":[{"t":"端起面吃完，推门下车","end":"warm"},{"t":"把面放下，坐回窗边等天亮","end":"dawn"}]}
+  };
+  var ENDINGS = {
+    "follow": {"name":"回到从前","seal":"旧站台","summary":"你终于赶上了那顿没吃完的晚饭。","text":"你踏下车门，站台还是十年前的梧桐路。母亲站在路灯下，手里拎着刚买的橘子，像从未走远。她回头看见你，笑着朝你招了招手。路灯把影子拉得很长，和记忆里一模一样。","quote":"旧街一直都在，等你回来。","img":"assets/ending-follow.jpg"},
+    "dawn": {"name":"下一站天亮","seal":"黎明","summary":"终点站的名字，叫「明天」。","text":"你没有下车。列车穿过茫茫夜色，收音机里放起早间新闻，车窗外的天一点点亮起来。你忽然觉得，那些没赶上的事、没说出口的话，都还来得及。你伸了个懒腰，笑了。","quote":"天黑到尽头，就是天亮。","img":"assets/ending-dawn.jpg"},
+    "warm": {"name":"有人等你","seal":"灯火","summary":"原来末班车，也开向团圆。","text":"你走下车，站台上站着等你回家的人。对方接过你的包，轻声说：怎么才到，饭都热第三遍了。客厅的灯还亮着，锅里的汤还冒着热气。你忽然觉得，这一路的晚点都值得。","quote":"末班车再晚，也有一盏灯为你留着。","img":"assets/ending-warm.jpg"},
+    "companion": {"name":"同路人","seal":"同行","summary":"错过末班车的人，也可以结伴同行。","text":"老人和女孩也下了车。三个人在空荡荡的站台上面面相觑，忽然都笑了。原来末班车上的人，都错过了各自的站——那就结伴往有光的地方走。远处的天空，已经透出一点点亮。","quote":"一个人走夜路，不如一起等天亮。","img":"assets/ending-companion.jpg"}
+  };
+  var END_ORDER = ["follow","dawn","warm","companion"];
+  var KEY = "last-subway.v1";
+  function load(){ try{ var v=JSON.parse(localStorage.getItem(KEY)||"{}"); if(!Array.isArray(v.endings)) v.endings=[]; return v; }catch(e){ return {endings:[]}; } }
+  var state = load();
+  var node = "n1", path = [], phase = "card", qr = null;
+  var params = new URLSearchParams(location.search);
+  var demo = params.get("demo");
+
+  function saveEnding(id){ if(state.endings.indexOf(id)<0){ state.endings.push(id); try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} } }
+
   function choose(c){
     path.push(c.t);
-    if(c.end){phase='ending';qr=c.end;saveEnding(c.end);}
-    else{node=c.next;if(phase==='card'&&path.length>=2){phase='continue';}}
+    if(c.end){ phase = "ending"; qr = c.end; saveEnding(c.end); }
+    else { node = c.next; if(phase === "card" && path.length >= 2) phase = "continue"; }
     render();
   }
-  function saveEnding(id){if(state.endings.indexOf(id)<0){state.endings.push(id);try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}}
+
   function renderCard(){
-    var card=document.getElementById('cardWidget');
-    if(phase==='continue'||phase==='ending'||phase==='landing'){
-      card.dataset.mode='continue';
-      document.getElementById('sKicker').textContent='前 2 次选择已完成';
-      document.getElementById('sText').innerHTML='车门依旧向前，<b>故事未完</b>。接下来的 3 次选择，会在落地页里等你。';
-      var prog='';for(var i=0;i<5;i++)prog+='<i class="'+(i<2?'done':'')+'"></i>';
-      document.getElementById('wgProg').innerHTML=prog;
-      document.getElementById('sChoices').innerHTML='';
-      document.getElementById('wgChip').textContent=phase==='ending'?'已到站 · '+ENDINGS[qr].name:'故事未完';
+    var card = document.getElementById("cardWidget");
+    var prog = document.getElementById("wgProg");
+    if(phase === "ending"){
+      var e = ENDINGS[qr];
+      card.dataset.mode = "done";
+      document.getElementById("sKicker").textContent = "结局 · " + e.seal;
+      document.getElementById("sText").innerHTML = '<span>这一夜的车，停在了<b>「' + e.name + '」</b>。</span>';
+      prog.innerHTML = '<i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i>';
+      document.getElementById("sChoices").innerHTML = "";
+      document.getElementById("wgChip").textContent = "已到站";
       return;
     }
-    card.dataset.mode='story';
-    var n=STORY[node];var step=path.length;
-    document.getElementById('sKicker').textContent='第 '+(step+1)+' 次选择 / 共 5 次';
-    document.getElementById('sText').textContent=n.text;
-    var prog='';for(var i=0;i<5;i++)prog+='<i class="'+(i<step?'done':'')+'"></i>';
-    document.getElementById('wgProg').innerHTML=prog;
-    var box=document.getElementById('sChoices');box.innerHTML='';
-    n.choices.forEach(function(c,i){
-      var b=document.createElement('button');b.type='button';b.className='choice';
-      b.innerHTML='<span class="k">'+(i===0?'A':'B')+'</span><span>'+c.t+'</span>';
-      b.addEventListener('click',function(){choose(c);});
+    if(phase === "continue" || phase === "landing"){
+      card.dataset.mode = "continue";
+      document.getElementById("sKicker").textContent = "前 2 次选择已完成";
+      document.getElementById("sText").innerHTML = '<span>车门依旧向前，<b>故事未完</b>。剩下的 3 次选择，会在落地页里等你。</span>';
+      prog.innerHTML = '<i class="done"></i><i class="done"></i><i></i><i></i><i></i>';
+      document.getElementById("sChoices").innerHTML = "";
+      document.getElementById("wgChip").textContent = "故事未完";
+      return;
+    }
+    card.dataset.mode = "story";
+    var n = STORY[node], step = path.length;
+    document.getElementById("sKicker").textContent = "第 " + (step + 1) + " 次选择 / 共 5 次";
+    document.getElementById("sText").textContent = n.text;
+    var html = "";
+    for(var i = 0; i < 5; i++) html += '<i class="' + (i < step ? "done" : "") + '"></i>';
+    prog.innerHTML = html;
+    var box = document.getElementById("sChoices"); box.innerHTML = "";
+    n.choices.forEach(function(c, i){
+      var b = document.createElement("button"); b.type = "button"; b.className = "choice";
+      b.innerHTML = '<span class="k">' + (i === 0 ? "A" : "B") + '</span><span>' + c.t + '</span>';
+      b.addEventListener("click", function(){ choose(c); });
       box.appendChild(b);
     });
   }
+
   function renderLanding(){
-    var stage=document.getElementById('lStage');
-    var cnt=state.endings.length;
-    document.getElementById('lEndCount').textContent=cnt;
-    document.getElementById('lChip').textContent=phase==='ending'?'到达结局':(phase==='landing'||phase==='continue'?'继续前行':'等待上车');
-    if(phase==='ending'){
-      var e=ENDINGS[qr];
-      document.getElementById('lChip').textContent='结局 · '+e.name;
-      stage.innerHTML='<div class="lg-card"><div class="ending-hero"><div class="ending-seal">'+e.seal+'</div><div class="ending-name">'+e.name+'</div></div><div class="ending-text">'+e.text+'</div><ul class="path-list">'+path.map(function(p){return '<li>'+p+'</li>';}).join('')+'</ul></div><button class="restart-btn" id="restartBtn" type="button">重新上车</button>';
-      document.getElementById('restartBtn').addEventListener('click',reset);
-    } else if(phase==='landing'){
-      var n=STORY[node];var step=path.length;
-      stage.innerHTML='<div class="lg-card"><div class="kicker">第 '+(step+1)+' 次选择 / 共 5 次</div><div class="txt">'+n.text+'</div><div class="lg-choices">'+n.choices.map(function(c,i){return '<button class="lg-choice" data-i="'+i+'" type="button">'+(i===0?'A · ':'B · ')+c.t+'</button>';}).join('')+'</div></div>';
-      Array.from(stage.querySelectorAll('.lg-choice')).forEach(function(b){b.addEventListener('click',function(){choose(n.choices[parseInt(b.dataset.i,10)]);});});
+    var stage = document.getElementById("lStage");
+    var chip = document.getElementById("lChip");
+    document.getElementById("lEndCount").textContent = state.endings.length;
+    if(phase === "ending"){
+      var e = ENDINGS[qr];
+      chip.textContent = "结局 · " + e.name;
+      stage.innerHTML =
+        '<div class="end-card">' +
+          '<div class="end-media"><img src="' + e.img + '" alt="' + e.name + ' 结局插画"><span class="end-seal">' + e.seal + '</span><span class="end-name">' + e.name + '</span></div>' +
+          '<div class="end-body">' +
+            '<p class="end-summary">' + e.summary + '</p>' +
+            '<p class="end-text">' + e.text + '</p>' +
+            '<p class="end-quote">「' + e.quote + '」</p>' +
+            '<div class="end-path-label">你走过的选择 · ' + path.length + ' 步</div>' +
+            '<ul class="path-list">' + path.map(function(p){ return '<li>' + p + '</li>'; }).join("") + '</ul>' +
+          '</div>' +
+        '</div>' +
+        '<button class="restart-btn" id="restartBtn" type="button">重新上车</button>';
+      document.getElementById("restartBtn").addEventListener("click", reset);
+    } else if(phase === "landing"){
+      var n = STORY[node], step = path.length;
+      chip.textContent = "第 " + (step + 1) + " 次选择";
+      stage.innerHTML =
+        '<div class="lg-card"><div class="kicker">第 ' + (step + 1) + ' 次选择 / 共 5 次</div>' +
+        '<div class="txt">' + n.text + '</div>' +
+        '<div class="lg-choices">' +
+        n.choices.map(function(c, i){ return '<button class="lg-choice" data-i="' + i + '" type="button"><span class="k">' + (i === 0 ? "A" : "B") + '</span>' + c.t + '</button>'; }).join("") +
+        '</div></div>' +
+        '<p class="lg-path">已走过 <b>' + path.length + '</b> 步：' + path.join(" → ") + '</p>';
+      Array.prototype.forEach.call(stage.querySelectorAll(".lg-choice"), function(b){
+        b.addEventListener("click", function(){ choose(n.choices[parseInt(b.dataset.i, 10)]); });
+      });
     } else {
-      stage.innerHTML='<div class="lg-card"><div class="kicker">候车中</div><div class="txt" style="color:#a8b7ca">先在左边卡面完成前 2 次选择，再点「去落地页继续」。<br>列车即将进站，愿你赶上想去的结局。</div></div>';
+      chip.textContent = "候车中";
+      stage.innerHTML = '<div class="lg-card"><div class="kicker">候车中</div><div class="txt" style="color:#a8b7ca">先在左边卡面完成前 2 次选择，再点「去落地页继续」。<br>列车即将进站，愿你赶上想去的结局。</div></div>';
     }
-    var g=document.getElementById('gallery');
-    g.innerHTML=END_ORDER.map(function(id){var got=state.endings.indexOf(id)>=0;return '<div class="end-slot'+(got?' got':'')+'">'+(got?ENDINGS[id].name:'？？？')+'<small>'+(got?ENDINGS[id].seal:'尚未抵达')+'</small></div>';}).join('');
+    document.getElementById("gallery").innerHTML = END_ORDER.map(function(id){
+      var got = state.endings.indexOf(id) >= 0;
+      return '<div class="end-slot' + (got ? " got" : "") + '"><b>' + (got ? ENDINGS[id].name : "？？？") + '</b><small>' + (got ? ENDINGS[id].seal : "尚未抵达") + '</small></div>';
+    }).join("");
   }
-  function render(){renderCard();renderLanding();}
-  function reset(){node='n1';path=[];phase='card';qr=null;render();document.getElementById('cardDevice').classList.add('flash');document.getElementById('cardDevice').scrollIntoView({behavior:'smooth',block:'center'});}
-  document.getElementById('continueBtn').addEventListener('click',function(){phase='landing';renderCard();renderLanding();document.getElementById('landingDevice').classList.add('flash');document.getElementById('landingDevice').scrollIntoView({behavior:'smooth',block:'center'});});
-  // demo hooks for screenshots
-  if(demo==='node3'){node='n3a';path=[STORY.n1.choices[0].t,STORY.n2a.choices[0].t];phase='landing';}
-  if(demo==='ending'){phase='ending';qr=params.get('id')&&ENDINGS[params.get('id')]?params.get('id'):'warm';if(!state.endings.length){state.endings=['follow','warm'];}path=['坐到老人对面，问问他怀里的收音机','戴上耳机，把这首歌听完','按下开门键，下去看看','接过那张印着旧日期的车票','起身走下车'];if(END_ORDER.indexOf(qr)>=0&&state.endings.indexOf(qr)<0)saveEnding(qr);}
+
+  function render(){ renderCard(); renderLanding(); }
+
+  function flash(el){
+    el.classList.remove("flash");
+    void el.offsetWidth;
+    el.classList.add("flash");
+    try{ el.scrollIntoView({ behavior: "smooth", block: "center" }); }catch(e){}
+  }
+  function reset(){
+    node = "n1"; path = []; phase = "card"; qr = null;
+    render();
+    flash(document.getElementById("cardDevice"));
+  }
+
+  document.getElementById("continueBtn").addEventListener("click", function(){
+    if(phase !== "continue") return;
+    phase = "landing";
+    renderCard(); renderLanding();
+    flash(document.getElementById("landingDevice"));
+  });
+
+  /* ---- 演示态（截图 / 预览用，不影响正常游玩） ---- */
+  if(demo === "card2"){
+    path = [STORY.n1.choices[0].t]; node = "n2a"; phase = "card";
+  }
+  if(demo === "continue" || demo === "landing"){
+    path = [STORY.n1.choices[0].t, STORY.n2a.choices[0].t]; node = "n3a";
+    phase = demo === "continue" ? "continue" : "landing";
+  }
+  if(demo === "ending"){
+    var did = params.get("id"); if(!ENDINGS[did]) did = "warm";
+    var DP = {
+      follow: [["n1",0],["n2a",0],["n3a",0],["n4a",0],["n5b",0]],
+      companion: [["n1",0],["n2a",0],["n3a",0],["n4a",0],["n5b",1]],
+      warm: [["n1",0],["n2a",0],["n3a",0],["n4a",1],["n5a",0]],
+      dawn: [["n1",0],["n2a",0],["n3a",0],["n4a",1],["n5a",1]]
+    };
+    phase = "ending"; qr = did;
+    path = DP[did].map(function(x){ return STORY[x[0]].choices[x[1]].t; });
+    var preset = ["follow", "warm"]; if(preset.indexOf(did) < 0) preset.push(did);
+    state.endings = END_ORDER.filter(function(x){ return preset.indexOf(x) >= 0; });
+  }
+
   render();
-  if(demo==='node3'){renderCard();}
 })();
 </script>
 </body>
