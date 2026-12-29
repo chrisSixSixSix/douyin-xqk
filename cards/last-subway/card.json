@@ -1,0 +1,27 @@
+{
+  "slug": "last-subway",
+  "name": "末班地铁",
+  "category": "interactive",
+  "subcategory": "story",
+  "tags": [
+    "悬疑剧情",
+    "多结局",
+    "互动故事",
+    "都市"
+  ],
+  "description": "23:47 的末班地铁上，卡面完成前 2 次选择后去落地页续完剩下 3 次，共 5 次选择通向 4 个结局并收入结局图鉴。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "剧情纯属虚构，仅供娱乐参考。",
+  "license": "MIT"
+}

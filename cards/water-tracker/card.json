@@ -1,0 +1,27 @@
+{
+  "slug": "water-tracker",
+  "name": "今日八杯水",
+  "category": "life",
+  "subcategory": "habit",
+  "tags": [
+    "喝水打卡",
+    "习惯养成",
+    "日常记录",
+    "轻健康"
+  ],
+  "description": "按一天 8 杯水点击杯子打卡，每点一杯水位上涨；落地页汇总今日进度、最近 7 天记录与连续达标天数。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "内容仅供日常习惯记录与娱乐参考，不构成医疗或健康建议。",
+  "license": "MIT"
+}

@@ -1,14 +1,16 @@
 {
-  "generatedAt": "2026-12-29T07:18:41.504Z",
-  "total": 16,
+  "generatedAt": "2026-12-29T08:31:41.606Z",
+  "total": 27,
   "byStatus": {
-    "prototype": 16
+    "prototype": 27
   },
   "byCategory": {
-    "test": 3,
+    "culture": 2,
+    "game": 9,
+    "test": 4,
+    "interactive": 2,
+    "life": 2,
     "study": 4,
-    "game": 4,
-    "life": 1,
     "fun": 2,
     "tool": 2
   },
@@ -21,7 +23,7 @@
     {
       "id": "game",
       "name": "游戏",
-      "count": 4
+      "count": 9
     },
     {
       "id": "study",
@@ -31,7 +33,7 @@
     {
       "id": "test",
       "name": "测评",
-      "count": 3
+      "count": 4
     },
     {
       "id": "tool",
@@ -41,20 +43,82 @@
     {
       "id": "life",
       "name": "生活",
-      "count": 1
+      "count": 2
     },
     {
       "id": "culture",
       "name": "文化",
-      "count": 0
+      "count": 2
     },
     {
       "id": "interactive",
       "name": "互动",
-      "count": 0
+      "count": 2
     }
   ],
   "cards": [
+    {
+      "slug": "feihua",
+      "name": "飞花令",
+      "category": "culture",
+      "subcategory": "poetry",
+      "tags": [
+        "飞花令",
+        "古诗词",
+        "诗词接龙",
+        "四选一"
+      ],
+      "description": "选一个令字（月/花/风/雪/春），每轮 5 句名诗上句四选一接下句，答对即把诗笺收入对应令字册，五令字共 40 句公版古诗。",
+      "status": "prototype",
+      "version": "0.1.0",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "prototype": "prototype/index.html",
+      "officialProject": null,
+      "douyin": {
+        "projectId": null,
+        "workId": null,
+        "url": null,
+        "publishedAt": null
+      },
+      "disclaimer": "内容仅供古诗词学习与娱乐参考。",
+      "license": "MIT",
+      "categoryName": "文化",
+      "subcategoryName": "诗词",
+      "preview": "preview/01-选令字初始态.png",
+      "hasOfficial": false
+    },
+    {
+      "slug": "huarongdao",
+      "name": "三国华容道",
+      "category": "game",
+      "subcategory": "puzzle",
+      "tags": [
+        "华容道",
+        "三国",
+        "滑块解谜",
+        "烧脑益智"
+      ],
+      "description": "4×5 三国华容道滑块棋盘，点选武将再按方向箭头移动，把 2×2 的曹操移到底部出口；含小试牛刀、步步为营、横刀立马三关。",
+      "status": "prototype",
+      "version": "0.1.0",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "prototype": "prototype/index.html",
+      "officialProject": null,
+      "douyin": {
+        "projectId": null,
+        "workId": null,
+        "url": null,
+        "publishedAt": null
+      },
+      "disclaimer": "关卡为经典华容道摆法，仅供娱乐参考。",
+      "license": "MIT",
+      "categoryName": "游戏",
+      "subcategoryName": "解谜",
+      "preview": "preview/01-初始态.png",
+      "hasOfficial": false
+    },
     {
       "slug": "human-precision",
       "name": "人类精度测试",
@@ -87,6 +151,254 @@
       "hasOfficial": false
     },
     {
+      "slug": "insert-needle",
+      "name": "见缝插针",
+      "category": "game",
+      "subcategory": "reaction",
+      "tags": [
+        "见缝插针",
+        "反应挑战",
+        "手眼协调",
+        "休闲小游戏"
+      ],
+      "description": "点击从正下方发射针，扎进旋转圆盘的空隙得分，扎到旧针即结束；每扎一根圆盘转得更快，按根数评六档段位。",
+      "status": "prototype",
+      "version": "0.1.0",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "prototype": "prototype/index.html",
+      "officialProject": null,
+      "douyin": {
+        "projectId": null,
+        "workId": null,
+        "url": null,
+        "publishedAt": null
+      },
+      "disclaimer": "单局成绩保存在本机，仅供娱乐参考。",
+      "license": "MIT",
+      "categoryName": "游戏",
+      "subcategoryName": "反应挑战",
+      "preview": "preview/01-初始态.png",
+      "hasOfficial": false
+    },
+    {
+      "slug": "last-subway",
+      "name": "末班地铁",
+      "category": "interactive",
+      "subcategory": "story",
+      "tags": [
+        "悬疑剧情",
+        "多结局",
+        "互动故事",
+        "都市"
+      ],
+      "description": "23:47 的末班地铁上，卡面完成前 2 次选择后去落地页续完剩下 3 次，共 5 次选择通向 4 个结局并收入结局图鉴。",
+      "status": "prototype",
+      "version": "0.1.0",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "prototype": "prototype/index.html",
+      "officialProject": null,
+      "douyin": {
+        "projectId": null,
+        "workId": null,
+        "url": null,
+        "publishedAt": null
+      },
+      "disclaimer": "剧情纯属虚构，仅供娱乐参考。",
+      "license": "MIT",
+      "categoryName": "互动",
+      "subcategoryName": "剧情选择",
+      "preview": "preview/01-初始态.png",
+      "hasOfficial": false
+    },
+    {
+      "slug": "life-restart",
+      "name": "人生重开模拟器",
+      "category": "interactive",
+      "subcategory": "story",
+      "tags": [
+        "人生模拟",
+        "剧情选择",
+        "结局收集",
+        "文字冒险"
+      ],
+      "description": "抽颜值 / 智力 / 体质 / 家境四项属性，从六岁到五十五岁做 5 次二选一，最终按属性与轨迹生成人生报告，6 个结局收入图鉴。",
+      "status": "prototype",
+      "version": "0.1.0",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "prototype": "prototype/index.html",
+      "officialProject": null,
+      "douyin": {
+        "projectId": null,
+        "workId": null,
+        "url": null,
+        "publishedAt": null
+      },
+      "disclaimer": "内容纯属虚构，仅供娱乐参考。",
+      "license": "MIT",
+      "categoryName": "互动",
+      "subcategoryName": "剧情选择",
+      "preview": "preview/01-初始态.png",
+      "hasOfficial": false
+    },
+    {
+      "slug": "reaction-time",
+      "name": "反应力挑战",
+      "category": "test",
+      "subcategory": "ability",
+      "tags": [
+        "反应力测试",
+        "手速挑战",
+        "能力测评",
+        "变绿点击"
+      ],
+      "description": "等待屏幕由红变绿后立刻点击，变绿到点击的间隔即反应时间；抢跑本轮重测，5 轮取平均毫秒数并评六档段位与五轮柱状明细。",
+      "status": "prototype",
+      "version": "0.1.0",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "prototype": "prototype/index.html",
+      "officialProject": null,
+      "douyin": {
+        "projectId": null,
+        "workId": null,
+        "url": null,
+        "publishedAt": null
+      },
+      "disclaimer": "反应时间受设备、网络与状态影响，仅供娱乐与自我对比。",
+      "license": "MIT",
+      "categoryName": "测评",
+      "subcategoryName": "能力自测",
+      "preview": "preview/01-初始态.png",
+      "hasOfficial": false
+    },
+    {
+      "slug": "solar-terms",
+      "name": "二十四节气",
+      "category": "culture",
+      "subcategory": "folk",
+      "tags": [
+        "二十四节气",
+        "传统文化",
+        "节气科普",
+        "古诗词"
+      ],
+      "description": "24 节气圆盘按四季排布，点任意节气看日期、三候、习俗食俗与应季诗句；落地页同步生成节气手账并倒计时下一个节气。",
+      "status": "prototype",
+      "version": "0.1.0",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "prototype": "prototype/index.html",
+      "officialProject": null,
+      "douyin": {
+        "projectId": null,
+        "workId": null,
+        "url": null,
+        "publishedAt": null
+      },
+      "disclaimer": "内容仅供传统文化科普与娱乐参考。",
+      "license": "MIT",
+      "categoryName": "文化",
+      "subcategoryName": "民俗节气",
+      "preview": "preview/01-初始态.png",
+      "hasOfficial": false
+    },
+    {
+      "slug": "spot-difference",
+      "name": "找不同",
+      "category": "game",
+      "subcategory": "puzzle",
+      "tags": [
+        "找不同",
+        "眼力测试",
+        "观察力",
+        "休闲闯关"
+      ],
+      "description": "城市清晨、海边假日、山间露营 3 幅场景，每幅左右两图藏 5 处不同，点哪边都算，点错罚时 3 秒，记录每关最快成绩。",
+      "status": "prototype",
+      "version": "0.1.0",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "prototype": "prototype/index.html",
+      "officialProject": null,
+      "douyin": {
+        "projectId": null,
+        "workId": null,
+        "url": null,
+        "publishedAt": null
+      },
+      "disclaimer": "插画由表情符号拼贴而成，仅供娱乐参考。",
+      "license": "MIT",
+      "categoryName": "游戏",
+      "subcategoryName": "解谜",
+      "preview": "preview/01-初始态.png",
+      "hasOfficial": false
+    },
+    {
+      "slug": "stack-house",
+      "name": "叠房子",
+      "category": "game",
+      "subcategory": "casual",
+      "tags": [
+        "叠房子",
+        "手眼协调",
+        "休闲闯关",
+        "段位挑战"
+      ],
+      "description": "看准摆动的砖块点击落层，只保留重叠部分，越叠越窄；误差 3 像素内触发完美，按层数评六档段位并记录最高层数。",
+      "status": "prototype",
+      "version": "0.1.0",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "prototype": "prototype/index.html",
+      "officialProject": null,
+      "douyin": {
+        "projectId": null,
+        "workId": null,
+        "url": null,
+        "publishedAt": null
+      },
+      "disclaimer": "单局成绩保存在本机，仅供娱乐参考。",
+      "license": "MIT",
+      "categoryName": "游戏",
+      "subcategoryName": "休闲",
+      "preview": "preview/01-初始态.png",
+      "hasOfficial": false
+    },
+    {
+      "slug": "water-tracker",
+      "name": "今日八杯水",
+      "category": "life",
+      "subcategory": "habit",
+      "tags": [
+        "喝水打卡",
+        "习惯养成",
+        "日常记录",
+        "轻健康"
+      ],
+      "description": "按一天 8 杯水点击杯子打卡，每点一杯水位上涨；落地页汇总今日进度、最近 7 天记录与连续达标天数。",
+      "status": "prototype",
+      "version": "0.1.0",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "prototype": "prototype/index.html",
+      "officialProject": null,
+      "douyin": {
+        "projectId": null,
+        "workId": null,
+        "url": null,
+        "publishedAt": null
+      },
+      "disclaimer": "内容仅供日常习惯记录与娱乐参考，不构成医疗或健康建议。",
+      "license": "MIT",
+      "categoryName": "生活",
+      "subcategoryName": "习惯打卡",
+      "preview": "preview/01-初始态.png",
+      "hasOfficial": false
+    },
+    {
       "slug": "word-quest",
       "name": "百词闯关",
       "category": "study",
@@ -114,6 +426,37 @@
       "license": "MIT",
       "categoryName": "学习",
       "subcategoryName": "语言学习",
+      "preview": "preview/01-初始态.png",
+      "hasOfficial": false
+    },
+    {
+      "slug": "xiangqi-endgame",
+      "name": "象棋残局挑战",
+      "category": "game",
+      "subcategory": "puzzle",
+      "tags": [
+        "象棋",
+        "残局闯关",
+        "棋类益智",
+        "一步杀"
+      ],
+      "description": "铁门栓、马后炮、卧槽马、兵临城下四局红先一步杀残局，点红子再点落点走棋，走错自动退回，每局附棋理拆解。",
+      "status": "prototype",
+      "version": "0.1.0",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "prototype": "prototype/index.html",
+      "officialProject": null,
+      "douyin": {
+        "projectId": null,
+        "workId": null,
+        "url": null,
+        "publishedAt": null
+      },
+      "disclaimer": "残局为教学简化摆法，仅供娱乐参考。",
+      "license": "MIT",
+      "categoryName": "游戏",
+      "subcategoryName": "解谜",
       "preview": "preview/01-初始态.png",
       "hasOfficial": false
     },

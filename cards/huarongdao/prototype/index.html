@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>三国华容道 · 抖音兴趣卡交互原型</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;padding:48px 24px 44px;overflow-x:hidden;
+  background:
+    radial-gradient(900px 620px at 12% -4%, var(--glow1, rgba(216,177,90,.22)), transparent 62%),
+    radial-gradient(1000px 720px at 88% 4%, var(--glow2, rgba(200,72,47,.14)), transparent 60%),
+    var(--bg, #120e0b);
+  color:var(--ink, #f2e7d3);
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  -webkit-font-smoothing:antialiased;
+}
+.stage{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+.bg-glyph{position:fixed;right:-60px;top:10px;z-index:0;pointer-events:none;user-select:none;
+  font-family:"STKaiti","KaiTi","Ma Shan Zheng",serif;font-size:520px;line-height:1;color:var(--glyph, rgba(242,200,121,.045))}
+.hero{text-align:center;margin-bottom:34px}
+.eyebrow{margin:0 0 12px;font-size:12px;letter-spacing:.4em;color:var(--accent,#d9b06b);font-weight:600}
+.hero h1{margin:0;font-family:"STKaiti","KaiTi","Noto Serif SC",serif;font-weight:700;
+  font-size:clamp(52px,7vw,82px);line-height:1.06;letter-spacing:.04em;
+  background:linear-gradient(180deg,var(--h1a,#fff5dc) 0%,var(--accent,#f4d391) 48%,var(--h1b,#d29a48) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 26px rgba(0,0,0,.25))}
+.hero .sub{margin:14px 0 0;font-size:13.5px;letter-spacing:.18em;color:var(--muted, rgba(242,230,208,.6))}
+.phones{display:flex;justify-content:center;align-items:flex-start;gap:64px;flex-wrap:wrap}
+.phone-col{display:flex;flex-direction:column;align-items:center}
+.phone-label{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:12.5px;letter-spacing:.18em;color:var(--muted, #d9c49a)}
+.phone-label .dot{width:6px;height:6px;border-radius:50%;background:var(--accent,#f0c070);box-shadow:0 0 12px var(--accent,#f0c070)}
+.device{position:relative;padding:10px;border-radius:50px;
+  background:linear-gradient(145deg,#33302c,#181512 55%,#080706);
+  box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,236,200,.13),inset 0 0 0 4px rgba(0,0,0,.55)}
+.device.flash{animation:devFlash 1.05s ease-out}
+@keyframes devFlash{0%{box-shadow:0 0 0 0 var(--accent,#f2c879);box-shadow:0 0 0 0 rgba(242,200,121,.75),0 40px 90px rgba(0,0,0,.62)}36%{box-shadow:0 0 0 10px rgba(242,200,121,.26),0 0 64px 20px rgba(242,200,121,.34),0 40px 90px rgba(0,0,0,.62)}100%{box-shadow:0 0 0 0 rgba(242,200,121,0),0 40px 90px rgba(0,0,0,.62)}}
+.screen{position:relative;width:375px;height:812px;border-radius:40px;overflow:hidden;background:#101010}
+.notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:24px;border-radius:14px;background:#050404;z-index:30;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.phone-cap{margin:14px 0 0;font-size:12px;letter-spacing:.05em;color:var(--muted, rgba(242,230,208,.42))}
+.statusbar{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 26px 0;font-size:12px;font-weight:600;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:rgba(255,246,228,.88)}
+.statusbar.dark{color:#3a2c1f}
+.statusbar .sb-right{display:flex;align-items:center;gap:5px}
+.statusbar .bar{display:inline-block;width:16px;height:9px;border-radius:2.5px;border:1px solid currentColor;position:relative;opacity:.85}
+.statusbar .bar::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:9px;background:currentColor;border-radius:1px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1060px;margin:36px auto 0}
+.feat{padding:18px 20px 20px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
+.feat b{display:block;font-family:Georgia,serif;font-size:19px;color:var(--accent,#e8c479);margin-bottom:4px}
+.feat h4{margin:0 0 6px;font-size:15px;letter-spacing:.04em}
+.feat p{margin:0;font-size:12.5px;line-height:1.75;color:var(--muted, rgba(242,230,208,.62))}
+.foot{text-align:center;margin-top:26px;font-size:11.5px;color:var(--muted, rgba(242,230,208,.36));letter-spacing:.04em}
+@media (max-width:900px){.phones{gap:36px}.features{grid-template-columns:1fr}}
+
+:root{--bg:#101a18;--glow1:rgba(206,162,88,.2);--glow2:rgba(78,140,124,.18);--accent:#e5bd7b;--ink:#f2ecdc;--muted:rgba(232,228,208,.6);--h1a:#fff6df;--h1b:#cf9646;--glyph:rgba(229,189,123,.05)}
+.feed-screen{background:linear-gradient(180deg,#243c36 0%,#3f5c4f 48%,#8a6b43 100%)}
+.landing-screen{background:linear-gradient(180deg,#fbf6ea 0%,#f0e8d6 100%);color:#332b1e;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.feed-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 0;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.feed-top .who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#f6efdd}
+.feed-top .avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(145deg,#f0d199,#c18a45);display:grid;place-items:center;font-size:13px;color:#3a250c}
+.feed-top .pill{padding:4px 10px;border-radius:999px;background:rgba(255,247,230,.88);color:#5d4522;font-size:11px;font-weight:700}
+.card-widget{position:relative;width:343px;height:436px;margin:12px auto 0;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#f5e8cb 0%,#ecd9b4 100%);color:#3a2b17;box-shadow:0 18px 40px rgba(6,14,12,.55),inset 0 0 0 1px rgba(255,246,225,.65);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;user-select:none}
+.wg-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px 0}
+.wg-head b{font-family:"STKaiti","KaiTi",serif;font-size:17px;color:#4a2c10;letter-spacing:.05em}
+.wg-head span{font-size:10.5px;padding:3px 8px;border-radius:999px;background:#6e4a22;color:#ffe9c4;font-weight:700}
+.wg-sub{display:flex;justify-content:space-between;padding:3px 15px 0;font-size:10.5px;color:#7d5d39}
+.wg-sub b{font-family:Georgia,serif;color:#8f3c1f;font-size:12.5px}
+.board-wrap{position:relative;width:256px;height:316px;margin:7px auto 0;border-radius:12px;background:linear-gradient(160deg,#5b3d22,#3a2513);padding:8px;box-shadow:inset 0 0 0 2px rgba(227,185,116,.4),0 6px 14px rgba(50,30,10,.35)}
+.board-inner{position:relative;width:240px;height:300px;border-radius:6px;background:linear-gradient(180deg,#e6cfa5,#d6b98a);overflow:visible}
+.exit{position:absolute;left:60px;bottom:-1px;width:120px;height:10px;border-radius:2px 2px 5px 5px;background:linear-gradient(90deg,#c8963e,#ffe2a2,#c8963e);box-shadow:0 0 10px rgba(255,206,120,.6);z-index:1}
+.exit::after{content:"出口";position:absolute;left:50%;top:-17px;transform:translateX(-50%);font-family:"STKaiti","KaiTi",serif;font-size:11px;letter-spacing:.2em;color:#8a5a24;white-space:nowrap;opacity:.8}
+.piece{position:absolute;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"STKaiti","KaiTi","Songti SC",serif;font-weight:700;line-height:1.05;cursor:pointer;transition:left .12s ease,top .12s ease,box-shadow .15s;z-index:4;box-shadow:0 3px 0 rgba(50,30,10,.35),inset 0 1px 0 rgba(255,255,255,.35);letter-spacing:.08em}
+.piece .cn{font-size:22px}
+.piece .zi{font-size:9.5px;opacity:.6;margin-top:2px;font-family:"Noto Sans SC",sans-serif;font-weight:600;letter-spacing:0}
+.piece.cao{background:linear-gradient(160deg,#c6442e,#962b1c);color:#ffe6b8;box-shadow:0 3px 0 #62170c,inset 0 1px 0 rgba(255,220,170,.4)}
+.piece.cao .cn{font-size:27px}
+.piece.guan{background:linear-gradient(160deg,#3f7a63,#2a5a48);color:#f3ecd4;box-shadow:0 3px 0 #17382c,inset 0 1px 0 rgba(220,240,225,.32)}
+.piece.gen{background:linear-gradient(160deg,#5b7392,#3f5570);color:#f4ebd6;box-shadow:0 3px 0 #253549,inset 0 1px 0 rgba(220,235,250,.3)}
+.piece.zu{background:linear-gradient(160deg,#b58f58,#8e6a3a);color:#fff3dc;box-shadow:0 3px 0 #553b1c,inset 0 1px 0 rgba(255,240,210,.3)}
+.piece.zu .cn{font-size:20px}
+.piece.sel{box-shadow:0 0 0 2.5px #ffd479,0 0 14px rgba(255,205,105,.85),0 3px 0 rgba(50,30,10,.35);z-index:7}
+.arrow{position:absolute;width:26px;height:26px;border-radius:50%;border:0;background:linear-gradient(180deg,#ffe2a1,#e8a748);color:#4a2c08;font-size:11px;font-weight:900;display:grid;place-items:center;cursor:pointer;z-index:10;box-shadow:0 3px 7px rgba(40,20,0,.45),0 0 0 2px rgba(255,246,218,.6);padding:0;line-height:1}
+.arrow:active{transform:scale(.9)}
+.wg-foot{position:absolute;left:0;right:0;bottom:9px;display:flex;justify-content:center;gap:10px;align-items:center;padding:0 14px}
+.mini-btn{height:34px;padding:0 13px;border-radius:10px;border:1px solid #d2b27e;background:#fff8e8;color:#6a4a20;font-size:11.5px;font-weight:700;font-family:inherit;cursor:pointer}
+.mini-btn.primary{background:linear-gradient(180deg,#f1ca86,#d79a4c);border:0;color:#3b2308}
+.win{position:absolute;inset:0;background:rgba(18,28,24,.8);display:none;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;color:#fff4dd;z-index:20}
+.win.show{display:flex}
+.win .wt{font-family:"STKaiti","KaiTi",serif;font-size:38px;color:#ffd98f;font-weight:700;letter-spacing:.08em}
+.win .wn{font-family:"STKaiti","KaiTi",serif;font-size:20px;color:#ffe9c2;margin:4px 0 8px}
+.win .wd{font-size:12px;line-height:1.8;color:#e9dec6;background:rgba(255,255,255,.08);border-radius:11px;padding:9px 12px;margin-bottom:4px}
+.win button{width:100%;height:44px;border-radius:13px;border:0;background:linear-gradient(180deg,#f1ca86,#d7994a);color:#3b2308;font-size:13.5px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:9px}
+.win button.ghost{background:rgba(255,255,255,.14);color:#fff3df;font-weight:600;margin-top:6px}
+/* landing */
+.lg-head{padding:42px 22px 0;display:flex;justify-content:space-between;align-items:center}
+.lg-head h2{margin:0;font-family:"STKaiti","KaiTi",serif;font-size:25px;color:#3f2c14;letter-spacing:.05em}
+.lg-head .chip{font-size:11px;padding:4px 10px;border-radius:999px;background:#efe0c2;color:#85561f;font-weight:700}
+.lg-body{padding:12px 18px 0;height:716px;overflow-y:auto;scrollbar-width:none}
+.lg-body::-webkit-scrollbar{display:none}
+.lg-card{border-radius:16px;background:#fffdf7;border:1px solid rgba(150,125,85,.2);box-shadow:0 8px 20px rgba(90,70,40,.07);padding:13px 14px;margin-bottom:10px}
+.lg-card h4{margin:0 0 8px;font-size:13px;color:#52391a}
+.lv{display:flex;gap:10px;align-items:flex-start;padding:9px 8px;border-radius:12px;cursor:pointer;border:1px solid transparent}
+.lv + .lv{margin-top:5px}
+.lv.active{background:#fff4df;border-color:#ecc17e}
+.lv .icon{width:40px;height:40px;border-radius:11px;flex:none;display:grid;place-items:center;font-family:"STKaiti","KaiTi",serif;font-size:19px;font-weight:700;background:#ead8b8;color:#7a4a18}
+.lv.done .icon{background:#3f7a63;color:#fff2d6}
+.lv .info{flex:1}
+.lv .info b{font-family:"STKaiti","KaiTi",serif;font-size:16px;color:#3d2911;letter-spacing:.03em}
+.lv .info .tag{font-size:10px;color:#9a672c;margin-left:5px}
+.lv .info p{margin:2px 0 0;font-size:11px;line-height:1.65;color:#74614a}
+.lv .best{font-size:10px;text-align:right;color:#907b5f;flex:none;line-height:1.5}
+.lv .best b{display:block;font-family:Georgia,serif;font-size:15px;color:#a36120}
+.lv .best i{font-style:normal;display:block;font-size:9.5px;margin-top:2px}
+.lv.done .best i{color:#2f7259;font-weight:700}
+.rules{margin:0;padding-left:16px;font-size:11.5px;line-height:1.85;color:#6b5b46}
+.lg-reset{width:100%;height:42px;border-radius:12px;border:1px solid #d9b781;background:#fff7e7;color:#84531a;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:2px}
+.lg-note{font-size:10.5px;color:#9c8d75;text-align:center;margin:9px 0}
+
+</style>
+</head>
+<body>
+<div class="bg-glyph">三</div>
+<div class="stage">
+  <header class="hero">
+    <p class="eyebrow">DOUYIN INTEREST CARD · HUARONGDAO</p>
+    <h1>三国华容道</h1>
+    <p class="sub">4 × 5 滑块棋盘 · 点将再按箭头 · 把曹操送出华容道</p>
+  </header>
+  <section class="phones">
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>卡面 · Feed 信息流</div>
+      <div class="device" id="cardDevice">
+        <div class="screen feed-screen">
+          <div class="notch"></div>
+          <div class="statusbar"><span>9:41</span><span class="sb-right">5G <span class="bar"></span></span></div>
+          
+<div class="feed-top"><span class="who"><span class="avatar">道</span>三国华容道</span><span class="pill">滑块解谜</span></div>
+<div class="card-widget" id="cardWidget">
+  <div class="wg-head"><b id="lvName">小试牛刀</b><span id="lvDiff">入门</span></div>
+  <div class="wg-sub"><span>把「曹操」移到棋盘最下方出口</span><span>步数 <b id="stepVal">0</b></span></div>
+  <div class="board-wrap">
+    <div class="board-inner" id="boardInner"><div class="exit"></div></div>
+  </div>
+  <div class="wg-foot">
+    <button class="mini-btn" id="resetBtn" type="button">重置本关</button>
+    <button class="mini-btn primary" id="hintBtn" type="button">给点提示</button>
+  </div>
+  <div class="win" id="winBox">
+    <div class="wt">出关！</div>
+    <div class="wn" id="winName">小试牛刀</div>
+    <div class="wd" id="winDesc"></div>
+    <button type="button" id="winNext">下一关 →</button>
+    <button type="button" class="ghost" id="winLanding">看三关进度与步数 →</button>
+  </div>
+</div>
+        </div>
+      </div>
+      <p class="phone-cap">Widget 343 × 436 · 点选武将移动，三关可选</p>
+    </div>
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>落地页 · 玩法与记录</div>
+      <div class="device" id="landingDevice">
+        <div class="screen landing-screen" id="landingScreen">
+          <div class="notch"></div>
+          <div class="statusbar dark"><span>9:41</span><span class="sb-right">5G <span class="bar"></span></span></div>
+          
+<div class="lg-head"><h2>华容道谱</h2><span class="chip" id="lChip">已过关 0 / 3</span></div>
+<div class="lg-body">
+  <div class="lg-card">
+    <h4>三关关卡 · <span id="lProg" style="font-weight:400;color:#8f7e66;font-size:11px">已过关 0 / 3</span></h4>
+    <div id="lvList"></div>
+  </div>
+  <div class="lg-card">
+    <h4>怎么玩</h4>
+    <ul class="rules">
+      <li>棋盘 4 列 × 5 行，只有最下方中间两格是出口。</li>
+      <li>点一下棋子选中它，再按它四周出现的方向箭头移动一格。</li>
+      <li>把 2×2 的红色「曹操」移到最下方出口即过关。</li>
+      <li>每关的最少步数保存在本机；卡住可重置本关或点提示。</li>
+    </ul>
+  </div>
+  <p class="lg-note">关卡为经典华容道摆法，仅供娱乐参考。</p>
+</div>
+        </div>
+      </div>
+      <p class="phone-cap">落地页 375 × 812 · 三关进度 / 最少步数 / 规则说明</p>
+    </div>
+  </section>
+  <section class="features">
+      <div class="feat"><b>01</b><h4>三关递进</h4><p>小试牛刀（1 步）、步步为营（5 步）、横刀立马（经典 81 步），从入门到烧脑。</p></div>
+      <div class="feat"><b>02</b><h4>点选 + 箭头</h4><p>点一下棋子选中，再按棋子四周的方向箭头移动一格；不拖不滑，单手也能玩。</p></div>
+      <div class="feat"><b>03</b><h4>步数记录</h4><p>每关记录本机最少步数，出关自动保存；随时可以重置关卡或换一局。</p></div></section>
+  <p class="foot">原型演示 · 关卡为经典华容道摆法，仅供娱乐参考 · 正式上线需接入抖音兴趣卡工程</p>
+</div>
+<script>
+
+(function(){
+  var LEVELS=[{"id":"l1","name":"小试牛刀","diff":"入门","desc":"只差最后一步：点亮曹操，按下方向箭头送他出关。","best":1,"pieces":[{"id":"cao","name":"曹操","w":2,"h":2,"x":1,"y":2,"cls":"cao"},{"id":"guan","name":"关羽","w":2,"h":1,"x":1,"y":0,"cls":"guan"},{"id":"zhang","name":"张飞","w":1,"h":2,"x":0,"y":0,"cls":"gen"},{"id":"zhao","name":"赵云","w":1,"h":2,"x":3,"y":0,"cls":"gen"},{"id":"ma","name":"马超","w":1,"h":2,"x":0,"y":2,"cls":"gen"},{"id":"huang","name":"黄忠","w":1,"h":2,"x":3,"y":2,"cls":"gen"},{"id":"p1","name":"卒","w":1,"h":1,"x":1,"y":1,"cls":"zu"},{"id":"p2","name":"卒","w":1,"h":1,"x":2,"y":1,"cls":"zu"},{"id":"p3","name":"卒","w":1,"h":1,"x":0,"y":4,"cls":"zu"},{"id":"p4","name":"卒","w":1,"h":1,"x":3,"y":4,"cls":"zu"}]},{"id":"l2","name":"步步为营","diff":"进阶 · 5 步","desc":"先挪关羽，再让张飞、马超往上让位，小卒向左，曹操便能下沉出关。","best":5,"pieces":[{"id":"cao","name":"曹操","w":2,"h":2,"x":1,"y":2,"cls":"cao"},{"id":"guan","name":"关羽","w":2,"h":1,"x":0,"y":0,"cls":"guan"},{"id":"zhang","name":"张飞","w":1,"h":2,"x":0,"y":1,"cls":"gen"},{"id":"zhao","name":"赵云","w":1,"h":2,"x":3,"y":0,"cls":"gen"},{"id":"ma","name":"马超","w":1,"h":2,"x":0,"y":3,"cls":"gen"},{"id":"huang","name":"黄忠","w":1,"h":2,"x":3,"y":2,"cls":"gen"},{"id":"p1","name":"卒","w":1,"h":1,"x":1,"y":1,"cls":"zu"},{"id":"p2","name":"卒","w":1,"h":1,"x":2,"y":1,"cls":"zu"},{"id":"p3","name":"卒","w":1,"h":1,"x":1,"y":4,"cls":"zu"},{"id":"p4","name":"卒","w":1,"h":1,"x":3,"y":4,"cls":"zu"}]},{"id":"l3","name":"横刀立马","diff":"经典 · 81 步","desc":"华容道最经典的一局，关羽横刀拦路，四个小卒把住底角。","best":81,"pieces":[{"id":"cao","name":"曹操","w":2,"h":2,"x":1,"y":0,"cls":"cao"},{"id":"guan","name":"关羽","w":2,"h":1,"x":1,"y":2,"cls":"guan"},{"id":"zhang","name":"张飞","w":1,"h":2,"x":0,"y":0,"cls":"gen"},{"id":"zhao","name":"赵云","w":1,"h":2,"x":3,"y":0,"cls":"gen"},{"id":"ma","name":"马超","w":1,"h":2,"x":0,"y":2,"cls":"gen"},{"id":"huang","name":"黄忠","w":1,"h":2,"x":3,"y":2,"cls":"gen"},{"id":"p1","name":"卒","w":1,"h":1,"x":1,"y":3,"cls":"zu"},{"id":"p2","name":"卒","w":1,"h":1,"x":2,"y":3,"cls":"zu"},{"id":"p3","name":"卒","w":1,"h":1,"x":0,"y":4,"cls":"zu"},{"id":"p4","name":"卒","w":1,"h":1,"x":3,"y":4,"cls":"zu"}]}];
+  var KEY='huarongdao.v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'{}');if(!v.solved)v.solved={};return v;}catch(e){return {solved:{}};}}
+  var store=load();
+  var params=new URLSearchParams(location.search);
+  var demo=params.get('demo');
+  var li=parseInt(params.get('level')||'0',10)||0;
+  var CELL=60,boardInner=document.getElementById('boardInner');
+  var lv=LEVELS[li],pieces=[],selected=null,steps=0,locked=false;
+  function build(){
+    pieces=lv.pieces.map(function(p){return {id:p.id,name:p.name,w:p.w,h:p.h,x:p.x,y:p.y,cls:p.cls};});
+    selected=null;steps=0;locked=false;
+  }
+  function grid(skipId){
+    var g=[];for(var y=0;y<5;y++){g.push([null,null,null,null]);}
+    pieces.forEach(function(p){for(var yy=p.y;yy<p.y+p.h;yy++)for(var xx=p.x;xx<p.x+p.w;xx++){if(yy>=0&&yy<5&&xx>=0&&xx<4)g[yy][xx]=p.id;}});
+    return g;
+  }
+  function canMove(p,dx,dy){
+    var g=grid();
+    for(var yy=p.y;yy<p.y+p.h;yy++)for(var xx=p.x;xx<p.x+p.w;xx++){
+      var nx=xx+dx,ny=yy+dy;
+      if(nx<0||nx>=4||ny<0||ny>=5)return false;
+      var occ=g[ny][nx];
+      if(occ&&occ!==p.id)return false;
+    }
+    return true;
+  }
+  function render(){
+    // keep exit element, clear pieces & arrows
+    Array.prototype.slice.call(boardInner.querySelectorAll('.piece,.arrow')).forEach(function(el){el.remove();});
+    pieces.forEach(function(p){
+      var el=document.createElement('div');el.className='piece '+p.cls+(selected&&selected.id===p.id?' sel':'');
+      el.style.left=(p.x*CELL+2)+'px';el.style.top=(p.y*CELL+2)+'px';el.style.width=(p.w*CELL-4)+'px';el.style.height=(p.h*CELL-4)+'px';
+      el.innerHTML='<span class="cn">'+p.name+'</span>'+(p.cls==='zu'?'':'<span class="zi">'+p.w+'×'+p.h+'</span>');
+      el.addEventListener('click',function(e){e.stopPropagation();select(p);});
+      boardInner.appendChild(el);
+    });
+    if(selected){
+      [[1,0,'▶'],[0,1,'▼'],[-1,0,'◀'],[0,-1,'▲']].forEach(function(d){
+        var dx=d[0],dy=d[1];if(!canMove(selected,dx,dy))return;
+        var b=document.createElement('button');b.type='button';b.className='arrow';b.textContent=d[2];
+        var cx=(selected.x*CELL+selected.w*CELL/2)+dx*(selected.w*CELL/2+12);
+        var cy=(selected.y*CELL+selected.h*CELL/2)+dy*(selected.h*CELL/2+12);
+        b.style.left=(cx-13)+'px';b.style.top=(cy-13)+'px';
+        b.addEventListener('click',function(e){e.stopPropagation();doMove(selected,dx,dy);});
+        boardInner.appendChild(b);
+      });
+    }
+  }
+  function select(p){
+    if(locked)return;
+    selected=(selected&&selected.id===p.id)?null:p;
+    render();
+  }
+  function doMove(p,dx,dy){
+    if(locked||!p||!canMove(p,dx,dy))return;
+    p.x+=dx;p.y+=dy;steps++;
+    document.getElementById('stepVal').textContent=steps;
+    selected=null;
+    render();
+    if(p.id==='cao'&&p.x===1&&p.y===3){finish();}
+  }
+  function finish(){
+    locked=true;
+    var rec=store.solved[lv.id];
+    var isBest=!rec||steps<rec.steps;
+    if(isBest)store.solved[lv.id]={steps:steps};
+    try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}
+    document.getElementById('winName').textContent=lv.name+' · 曹操出关';
+    document.getElementById('winDesc').textContent='本关用了 '+steps+' 步'+(isBest?'，刷新本关最少步数！':'，本关最少 '+rec.steps+' 步')+'。'+(lv.id==='l3'?'不愧是经典横刀立马！':'继续下一关试试。');
+    document.getElementById('winNext').textContent=li<LEVELS.length-1?'下一关：'+LEVELS[li+1].name+' →':'三关全部通关 · 看成绩 →';
+    document.getElementById('winBox').classList.add('show');
+    renderLanding();
+  }
+  function loadLevel(i){
+    li=(i>=0&&i<LEVELS.length)?i:li;lv=LEVELS[li];
+    build();
+    document.getElementById('lvName').textContent=lv.name;
+    document.getElementById('lvDiff').textContent=lv.diff;
+    document.getElementById('stepVal').textContent='0';
+    document.getElementById('winBox').classList.remove('show');
+    render();renderLanding();
+  }
+  function renderLanding(){
+    var solvedCount=0;
+    document.getElementById('lvList').innerHTML=LEVELS.map(function(l,i){
+      var rec=store.solved[l.id];if(rec)solvedCount++;
+      var icon=rec?'过':(i===0?'壹':i===1?'贰':'叁');
+      return '<div class="lv'+(rec?' done':'')+(i===li?' active':'')+'" data-i="'+i+'"><div class="icon">'+icon+'</div><div class="info"><b>'+l.name+'</b><span class="tag">'+l.diff+'</span><p>'+l.desc+'</p></div><div class="best">最少步数<b>'+(rec?rec.steps:l.best)+'</b><i>'+(rec?'已过关':'参考 '+l.best+' 步')+'</i></div></div>';
+    }).join('');
+    document.getElementById('lChip').textContent='已过关 '+solvedCount+' / 3';
+    document.getElementById('lProg').textContent='已过关 '+solvedCount+' / 3';
+    document.querySelectorAll('#lvList .lv').forEach(function(el){el.addEventListener('click',function(){
+      loadLevel(parseInt(el.dataset.i,10));
+      var d=document.getElementById('cardDevice');d.classList.add('flash');setTimeout(function(){d.classList.remove('flash');},1100);d.scrollIntoView({behavior:'smooth',block:'center'});
+    });});
+  }
+  document.getElementById('resetBtn').addEventListener('click',function(){build();document.getElementById('stepVal').textContent='0';document.getElementById('winBox').classList.remove('show');render();});
+  document.getElementById('hintBtn').addEventListener('click',function(){
+    var t=lv.id==='l1'?'点亮红色曹操，按它下面的 ▼ 箭头，一步出关。':lv.id==='l2'?'先把关羽向右挪一格，再依次把张飞、马超往上顶，小卒向左，最后曹操向下。':'先给关羽让出横向空间，再把小卒和四员大将轮换腾挪，一步步把曹操送到底部出口。';
+    var d=document.getElementById('winDesc');d.textContent=t;
+  });
+  document.getElementById('winNext').addEventListener('click',function(){
+    if(li<LEVELS.length-1){loadLevel(li+1);}else{var d=document.getElementById('landingDevice');d.classList.add('flash');setTimeout(function(){d.classList.remove('flash');},1100);d.scrollIntoView({behavior:'smooth',block:'center'});}
+  });
+  document.getElementById('winLanding').addEventListener('click',function(){var d=document.getElementById('landingDevice');d.classList.add('flash');setTimeout(function(){d.classList.remove('flash');},1100);d.scrollIntoView({behavior:'smooth',block:'center'});});
+  loadLevel(li);
+  window.__hrd={move:function(id,dx,dy){var p=pieces.filter(function(x){return x.id===id;})[0];if(p){selected=p;doMove(p,dx,dy);}},select:function(id){var p=pieces.filter(function(x){return x.id===id;})[0];if(p){selected=p;render();}},loadLevel:loadLevel,reset:function(){build();document.getElementById('stepVal').textContent='0';render();}};
+  if(demo==='select'){selected=pieces.filter(function(p){return p.id==='cao';})[0];render();}
+  if(demo==='win'){
+    // simulate solved current level
+    var c=pieces.filter(function(p){return p.id==='cao';})[0];
+    if(lv.id==='l2'){steps=5;}else if(lv.id==='l1'){steps=1;}else{steps=24;}
+    if(c){c.x=1;c.y=3;}locked=true;render();
+    store.solved[lv.id]={steps:steps};try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}
+    document.getElementById('winName').textContent=lv.name+' · 曹操出关';
+    document.getElementById('winDesc').textContent='本关用了 '+steps+' 步，刷新本关最少步数！';
+    document.getElementById('winNext').textContent=li<LEVELS.length-1?'下一关：'+LEVELS[li+1].name+' →':'三关全部通关 · 看成绩 →';
+    document.getElementById('winBox').classList.add('show');renderLanding();
+  }
+})();
+</script>
+</body>
+</html>

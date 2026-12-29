@@ -1,0 +1,27 @@
+{
+  "slug": "stack-house",
+  "name": "叠房子",
+  "category": "game",
+  "subcategory": "casual",
+  "tags": [
+    "叠房子",
+    "手眼协调",
+    "休闲闯关",
+    "段位挑战"
+  ],
+  "description": "看准摆动的砖块点击落层，只保留重叠部分，越叠越窄；误差 3 像素内触发完美，按层数评六档段位并记录最高层数。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "单局成绩保存在本机，仅供娱乐参考。",
+  "license": "MIT"
+}

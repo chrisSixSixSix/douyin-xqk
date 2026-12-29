@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>反应力挑战 · 抖音兴趣卡交互原型</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;padding:48px 24px 44px;overflow-x:hidden;
+  background:
+    radial-gradient(900px 620px at 12% -4%, var(--glow1, rgba(216,177,90,.22)), transparent 62%),
+    radial-gradient(1000px 720px at 88% 4%, var(--glow2, rgba(200,72,47,.14)), transparent 60%),
+    var(--bg, #120e0b);
+  color:var(--ink, #f2e7d3);
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  -webkit-font-smoothing:antialiased;
+}
+.stage{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+.bg-glyph{position:fixed;right:-60px;top:10px;z-index:0;pointer-events:none;user-select:none;
+  font-family:"STKaiti","KaiTi","Ma Shan Zheng",serif;font-size:520px;line-height:1;color:var(--glyph, rgba(242,200,121,.045))}
+.hero{text-align:center;margin-bottom:34px}
+.eyebrow{margin:0 0 12px;font-size:12px;letter-spacing:.4em;color:var(--accent,#d9b06b);font-weight:600}
+.hero h1{margin:0;font-family:"STKaiti","KaiTi","Noto Serif SC",serif;font-weight:700;
+  font-size:clamp(52px,7vw,82px);line-height:1.06;letter-spacing:.04em;
+  background:linear-gradient(180deg,var(--h1a,#fff5dc) 0%,var(--accent,#f4d391) 48%,var(--h1b,#d29a48) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 26px rgba(0,0,0,.25))}
+.hero .sub{margin:14px 0 0;font-size:13.5px;letter-spacing:.18em;color:var(--muted, rgba(242,230,208,.6))}
+.phones{display:flex;justify-content:center;align-items:flex-start;gap:64px;flex-wrap:wrap}
+.phone-col{display:flex;flex-direction:column;align-items:center}
+.phone-label{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:12.5px;letter-spacing:.18em;color:var(--muted, #d9c49a)}
+.phone-label .dot{width:6px;height:6px;border-radius:50%;background:var(--accent,#f0c070);box-shadow:0 0 12px var(--accent,#f0c070)}
+.device{position:relative;padding:10px;border-radius:50px;
+  background:linear-gradient(145deg,#33302c,#181512 55%,#080706);
+  box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,236,200,.13),inset 0 0 0 4px rgba(0,0,0,.55)}
+.device.flash{animation:devFlash 1.05s ease-out}
+@keyframes devFlash{0%{box-shadow:0 0 0 0 var(--accent,#f2c879);box-shadow:0 0 0 0 rgba(242,200,121,.75),0 40px 90px rgba(0,0,0,.62)}36%{box-shadow:0 0 0 10px rgba(242,200,121,.26),0 0 64px 20px rgba(242,200,121,.34),0 40px 90px rgba(0,0,0,.62)}100%{box-shadow:0 0 0 0 rgba(242,200,121,0),0 40px 90px rgba(0,0,0,.62)}}
+.screen{position:relative;width:375px;height:812px;border-radius:40px;overflow:hidden;background:#101010}
+.notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:24px;border-radius:14px;background:#050404;z-index:30;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.phone-cap{margin:14px 0 0;font-size:12px;letter-spacing:.05em;color:var(--muted, rgba(242,230,208,.42))}
+.statusbar{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 26px 0;font-size:12px;font-weight:600;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:rgba(255,246,228,.88)}
+.statusbar.dark{color:#3a2c1f}
+.statusbar .sb-right{display:flex;align-items:center;gap:5px}
+.statusbar .bar{display:inline-block;width:16px;height:9px;border-radius:2.5px;border:1px solid currentColor;position:relative;opacity:.85}
+.statusbar .bar::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:9px;background:currentColor;border-radius:1px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1060px;margin:36px auto 0}
+.feat{padding:18px 20px 20px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
+.feat b{display:block;font-family:Georgia,serif;font-size:19px;color:var(--accent,#e8c479);margin-bottom:4px}
+.feat h4{margin:0 0 6px;font-size:15px;letter-spacing:.04em}
+.feat p{margin:0;font-size:12.5px;line-height:1.75;color:var(--muted, rgba(242,230,208,.62))}
+.foot{text-align:center;margin-top:26px;font-size:11.5px;color:var(--muted, rgba(242,230,208,.36));letter-spacing:.04em}
+@media (max-width:900px){.phones{gap:36px}.features{grid-template-columns:1fr}}
+
+:root{--bg:#0f1b1a;--glow1:rgba(255,198,90,.18);--glow2:rgba(84,196,146,.2);--accent:#ffd27d;--ink:#f4f1e4;--muted:rgba(236,232,214,.6);--h1a:#fff8e6;--h1b:#dfa44d;--glyph:rgba(255,210,125,.05)}
+.feed-screen{background:linear-gradient(180deg,#2f4b58 0%,#4c6f78 52%,#8a7b55 100%)}
+.landing-screen{background:linear-gradient(180deg,#fbf8ee 0%,#f0ebd9 100%);color:#332d22;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.feed-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 0;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.feed-top .who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#f7f2df}
+.feed-top .avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(145deg,#ffe29d,#f0a951);display:grid;place-items:center;font-size:13px;color:#4a2f0b}
+.feed-top .pill{padding:4px 10px;border-radius:999px;background:rgba(255,250,236,.9);color:#48605a;font-size:11px;font-weight:700}
+.card-widget{position:relative;width:343px;height:436px;margin:12px auto 0;border-radius:20px;overflow:hidden;background:#f4efe1;box-shadow:0 18px 40px rgba(8,20,20,.5),inset 0 0 0 1px rgba(255,255,255,.5);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;user-select:none}
+.rt-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:52px 24px 26px;transition:background .12s linear;cursor:pointer;color:#fffaf0}
+.rt-stage[data-state="ready"]{background:linear-gradient(180deg,#33546b 0%,#223c4f 100%)}
+.rt-stage[data-state="waiting"]{background:linear-gradient(180deg,#c2492f 0%,#983118 100%)}
+.rt-stage[data-state="go"]{background:linear-gradient(180deg,#2fb977 0%,#1d8f5d 100%)}
+.rt-stage[data-state="round"]{background:linear-gradient(180deg,#2d4d63 0%,#1d3648 100%)}
+.rt-stage[data-state="false"]{background:linear-gradient(180deg,#c0583d 0%,#8f2f1b 100%)}
+.rt-stage[data-state="result"]{background:linear-gradient(180deg,#2b4c5f 0%,#18313f 100%)}
+.rt-top{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:rgba(255,250,238,.82);z-index:6;pointer-events:none}
+.rt-dots{display:flex;gap:5px}
+.rt-dots i{width:18px;height:6px;border-radius:99px;background:rgba(255,255,255,.25);display:block}
+.rt-dots i.done{background:#ffd27d}
+.rt-dots i.cur{background:#fff;box-shadow:0 0 8px rgba(255,255,255,.8)}
+.rt-panel{display:none;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%}
+.rt-panel.on{display:flex}
+.rt-big-icon{font-size:46px;line-height:1;margin-bottom:10px}
+.rt-h{font-family:"STKaiti","KaiTi",serif;font-size:30px;font-weight:700;letter-spacing:.05em;color:#fff8e8;line-height:1.25}
+.rt-p{font-size:12.5px;line-height:1.75;color:rgba(255,246,232,.8);margin:8px 0 0;max-width:250px}
+.rt-btn{margin-top:16px;min-width:172px;height:48px;border-radius:15px;border:0;background:linear-gradient(180deg,#ffe19a,#f0aa4d);color:#3d2807;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;padding:0 20px;box-shadow:0 8px 18px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.5)}
+.rt-btn:active{transform:scale(.97)}
+.rt-btn.ghost{background:rgba(255,255,255,.16);color:#fff6e6;box-shadow:none;margin-top:9px;height:42px;font-weight:700;font-size:13px}
+.rt-wait-ring{width:84px;height:84px;border-radius:50%;border:3px dashed rgba(255,225,170,.55);display:grid;place-items:center;font-size:30px;margin-bottom:12px;animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rt-go-icon{font-size:52px;line-height:1;margin-bottom:4px;animation:pulseGo .45s ease-in-out infinite alternate}
+@keyframes pulseGo{to{transform:scale(1.12)}}
+.rt-ms{font-family:Georgia,serif;font-size:74px;line-height:1;color:#ffe3a3;font-weight:700;letter-spacing:-.02em}
+.rt-ms small{font-family:"Noto Sans SC",sans-serif;font-size:17px;color:rgba(255,244,224,.7);margin-left:4px;font-weight:600}
+.rt-sub{font-size:12px;color:rgba(255,244,224,.75);margin-top:8px;line-height:1.7}
+.rt-result-avg{font-family:Georgia,serif;font-size:64px;line-height:1;color:#ffe3a3;font-weight:700;margin-top:4px}
+.rt-result-avg small{font-family:"Noto Sans SC",sans-serif;font-size:15px;color:rgba(255,244,224,.7);margin-left:4px}
+.rt-result-rank{font-family:"STKaiti","KaiTi",serif;font-size:23px;font-weight:700;color:#ffd68c;margin:6px 0 2px;letter-spacing:.06em}
+/* landing */
+.lg-head{padding:42px 22px 0;display:flex;justify-content:space-between;align-items:center}
+.lg-head h2{margin:0;font-family:"STKaiti","KaiTi",serif;font-size:25px;color:#31483e;letter-spacing:.05em}
+.lg-head .chip{font-size:11px;padding:4px 10px;border-radius:999px;background:#e9e3c8;color:#7c6625;font-weight:700}
+.lg-body{padding:12px 18px 0;height:716px;overflow-y:auto;scrollbar-width:none}
+.lg-body::-webkit-scrollbar{display:none}
+.lg-card{border-radius:16px;background:#fffdf8;border:1px solid rgba(140,135,105,.2);box-shadow:0 8px 20px rgba(100,95,70,.07);padding:14px 15px;margin-bottom:10px}
+.lg-card h4{margin:0 0 8px;font-size:13px;color:#3d4d40}
+.lg-hero{display:flex;align-items:center;gap:14px}
+.lg-hero .badge{width:64px;height:64px;border-radius:16px;background:linear-gradient(160deg,#ffe4ad,#f1b25c);display:grid;place-items:center;font-size:31px;flex:none}
+.lg-hero .num{flex:1}
+.lg-hero .num small{font-size:11px;color:#877c68;display:block}
+.lg-hero .num b{font-family:Georgia,serif;font-size:34px;color:#b06c20;line-height:1.15}
+.lg-hero .num b i{font-family:"Noto Sans SC",sans-serif;font-style:normal;font-size:12px;color:#7c6f5c;margin-left:3px}
+.lg-hero .num em{display:inline-block;font-style:normal;font-family:"STKaiti","KaiTi",serif;font-size:19px;font-weight:700;color:#7d5319;margin-left:6px}
+.lg-empty{font-size:12px;color:#7a6e5c;line-height:1.8;margin:0}
+.bars{display:flex;align-items:flex-end;gap:12px;height:118px;padding:8px 6px 0;margin-top:4px;border-bottom:1px solid #ebe1cd}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar-col .v{font-family:Georgia,serif;font-size:12px;color:#8a5d21;margin-bottom:4px}
+.bar-col .bar{width:100%;max-width:36px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#f3c677,#d8923f);min-height:6px}
+.bar-col.best .bar{background:linear-gradient(180deg,#68c496,#2f9a6a)}
+.bar-labels{display:flex;gap:12px;padding:5px 6px 0}
+.bar-labels span{flex:1;text-align:center;font-size:10.5px;color:#938673}
+.rank-list{display:flex;flex-direction:column;gap:5px}
+.rank-row{display:flex;align-items:center;gap:8px;padding:5.5px 9px;border-radius:11px;background:#fbf6e9;font-size:12px;color:#665c4c}
+.rank-row.cur{background:#fff0cf;box-shadow:inset 0 0 0 1px #ebbf79;color:#6e4b16;font-weight:700}
+.rank-row .no{font-family:Georgia,serif;font-size:14px;color:#c48c3c;width:16px;text-align:center}
+.rank-row .nm{flex:1;font-family:"STKaiti","KaiTi",serif;font-size:15px;font-weight:700}
+.rank-row .fl{font-size:11px;color:#918470}
+.rank-row.cur .fl{color:#95641f}
+.history{list-style:none;margin:0;padding:0}
+.history li{display:flex;justify-content:space-between;font-size:12px;color:#65584a;padding:6px 0;border-bottom:1px dashed rgba(150,135,105,.24)}
+.history li:last-child{border-bottom:0}
+.history li span:last-child{color:#9d6a21;font-weight:700}
+.lg-again{width:100%;height:44px;border-radius:13px;border:0;background:linear-gradient(180deg,#ffe09a,#eda64a);color:#3d2807;font-size:13.5px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:2px}
+.lg-note{font-size:10.5px;color:#9b8f7b;text-align:center;margin:9px 0}
+
+</style>
+</head>
+<body>
+<div class="bg-glyph">反</div>
+<div class="stage">
+  <header class="hero">
+    <p class="eyebrow">DOUYIN INTEREST CARD · REACTION TIME</p>
+    <h1>反应力挑战</h1>
+    <p class="sub">等屏幕变绿立刻点下 · 五轮测出你的真实反应毫秒数</p>
+  </header>
+  <section class="phones">
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>卡面 · Feed 信息流</div>
+      <div class="device" id="cardDevice">
+        <div class="screen feed-screen">
+          <div class="notch"></div>
+          <div class="statusbar"><span>9:41</span><span class="sb-right">5G <span class="bar"></span></span></div>
+          
+<div class="feed-top"><span class="who"><span class="avatar">反</span>反应力挑战</span><span class="pill">能力测评</span></div>
+<div class="card-widget" id="cardWidget">
+  <div class="rt-stage" id="rtStage" data-state="ready">
+    <div class="rt-top"><span id="rtRound">反应力测试 · 共 5 轮</span><div class="rt-dots" id="rtDots"><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="rt-panel on" id="panelReady">
+      <div class="rt-big-icon">⚡</div>
+      <div class="rt-h">测测你的<br>反应有多快</div>
+      <div class="rt-p">屏幕变红就等待，变绿立刻点。<br>变绿到点击的毫秒数就是成绩，<br>一共 5 轮取平均。</div>
+      <button class="rt-btn" id="startBtn" type="button">开始测试</button>
+    </div>
+    <div class="rt-panel" id="panelWaiting">
+      <div class="rt-wait-ring">⏳</div>
+      <div class="rt-h">等待变绿…</div>
+      <div class="rt-p">别着急，变绿之前点会算抢跑哦。</div>
+    </div>
+    <div class="rt-panel" id="panelGo">
+      <div class="rt-go-icon">👆</div>
+      <div class="rt-h" style="font-size:38px">现在点！</div>
+      <div class="rt-p">越快越好，点屏幕任意位置。</div>
+    </div>
+    <div class="rt-panel" id="panelRound">
+      <div class="rt-h" style="font-size:15px;font-weight:600;letter-spacing:.16em;color:rgba(255,244,224,.75)">第 <span id="roundNo">1</span> 轮反应时间</div>
+      <div class="rt-ms"><span id="roundMs">236</span><small>ms</small></div>
+      <div class="rt-sub" id="roundSub">准备下一轮…</div>
+    </div>
+    <div class="rt-panel" id="panelFalse">
+      <div class="rt-big-icon">🚫</div>
+      <div class="rt-h">抢跑啦！</div>
+      <div class="rt-p">屏幕还没变绿就点了。<br>这一轮不算成绩，重新测这一轮。</div>
+      <button class="rt-btn" id="retryBtn" type="button">重测本轮</button>
+    </div>
+    <div class="rt-panel" id="panelResult">
+      <div class="rt-h" style="font-size:15px;font-weight:600;letter-spacing:.16em;color:rgba(255,244,224,.75)">五轮平均反应时间</div>
+      <div class="rt-result-avg"><span id="resAvg">232</span><small>ms</small></div>
+      <div class="rt-result-rank" id="resRank">猎豹反应</div>
+      <div class="rt-sub" id="resSub" style="margin-top:2px"></div>
+      <button class="rt-btn" id="resLandingBtn" type="button">看详细报告 →</button>
+      <button class="rt-btn ghost" id="resAgainBtn" type="button">再测一次</button>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+      <p class="phone-cap">Widget 343 × 436 · 变绿后点击，测 5 轮取平均</p>
+    </div>
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>落地页 · 玩法与记录</div>
+      <div class="device" id="landingDevice">
+        <div class="screen landing-screen" id="landingScreen">
+          <div class="notch"></div>
+          <div class="statusbar dark"><span>9:41</span><span class="sb-right">5G <span class="bar"></span></span></div>
+          
+<div class="lg-head"><h2>反应力报告</h2><span class="chip" id="lChip">等待测试</span></div>
+<div class="lg-body">
+  <div class="lg-card lg-hero">
+    <div class="badge" id="lIcon">⚡</div>
+    <div class="num">
+      <small>五轮平均反应时间</small>
+      <b><span id="lAvg">—</span><i>ms</i></b><em id="lRank">未测试</em>
+    </div>
+  </div>
+  <div class="lg-card">
+    <h4>五轮明细 · <span id="lRoundInfo" style="font-weight:400;color:#938573;font-size:11px">等待测试</span></h4>
+    <div class="bars" id="bars"></div>
+    <div class="bar-labels"><span>第 1 轮</span><span>第 2 轮</span><span>第 3 轮</span><span>第 4 轮</span><span>第 5 轮</span></div>
+  </div>
+  <div class="lg-card">
+    <h4>六档段位</h4>
+    <div class="rank-list" id="rankList"></div>
+  </div>
+  <div class="lg-card">
+    <h4>历史最佳与最近记录</h4>
+    <ul class="history" id="historyList"></ul>
+  </div>
+  <button class="lg-again" id="lgAgainBtn" type="button">再测一次</button>
+  <p class="lg-note">反应时间受设备、网络与状态影响，仅供娱乐与自我对比。</p>
+</div>
+        </div>
+      </div>
+      <p class="phone-cap">落地页 375 × 812 · 平均反应 / 五轮明细 / 六档段位</p>
+    </div>
+  </section>
+  <section class="features">
+      <div class="feat"><b>01</b><h4>等绿再点</h4><p>屏幕先显示「等待变绿」，随机 1.2–3.2 秒后整屏变绿；变绿到点击的间隔就是这一轮的反应时间。</p></div>
+      <div class="feat"><b>02</b><h4>抢跑重测</h4><p>还没变绿就点算抢跑，本轮不计成绩、原轮重测；一共 5 轮有效成绩取平均毫秒数。</p></div>
+      <div class="feat"><b>03</b><h4>六档段位</h4><p>闪电神经 → 猎豹反应 → 飞人级 → 稳中带快 → 正常发挥 → 树懒慢半拍，附五轮柱状明细与历史最佳。</p></div></section>
+  <p class="foot">原型演示 · 成绩受设备与状态影响，仅供娱乐与自我对比 · 正式上线需接入抖音兴趣卡工程</p>
+</div>
+<script>
+
+(function(){
+  var RANKS=[
+    {min:0,max:179,name:'闪电神经',icon:'⚡',range:'＜180 ms',desc:'几乎在变绿的同一瞬间就按下了，属于极少数闪电手。'},
+    {min:180,max:219,name:'猎豹反应',icon:'🐆',range:'180–219 ms',desc:'反应非常快，打游戏抢答都占先机。'},
+    {min:220,max:259,name:'飞人级',icon:'🏃',range:'220–259 ms',desc:'明显快于普通人，手眼配合很出色。'},
+    {min:260,max:309,name:'稳中带快',icon:'🎯',range:'260–309 ms',desc:'稳稳落在常见区间上沿，再专注一点还能更快。'},
+    {min:310,max:369,name:'正常发挥',icon:'🙂',range:'310–369 ms',desc:'属于正常发挥范围，多练几轮会更稳。'},
+    {min:370,max:99999,name:'树懒慢半拍',icon:'🦥',range:'≥370 ms',desc:'慢慢来也没关系，先放轻松再试一次。'}
+  ];
+  function rankOf(ms){for(var i=0;i<RANKS.length;i++){if(ms>=RANKS[i].min&&ms<=RANKS[i].max)return RANKS[i];}return RANKS[RANKS.length-1];}
+  var KEY='reaction-time.v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'{}');if(!Array.isArray(v.history))v.history=[];if(typeof v.best!=='number')v.best=null;return v;}catch(e){return {best:null,history:[]};}}
+  var store=load();
+  var params=new URLSearchParams(location.search);
+  var demo=params.get('demo');
+  var state='ready',round=0,rounds=[],roundTimes=[],falseStarts=0,waitTimer=null,nextTimer=null,greenTs=0;
+  function panel(id){['panelReady','panelWaiting','panelGo','panelRound','panelFalse','panelResult'].forEach(function(p){document.getElementById(p).classList.toggle('on',p===id);});}
+  function setState(s,panelId){state=s;var st=document.getElementById('rtStage');st.dataset.state=s;panel(panelId);}
+  function renderDots(){
+    var ds=document.querySelectorAll('#rtDots i');
+    for(var i=0;i<5;i++){ds[i].className='';if(i<rounds.length)ds[i].classList.add('done');else if(i===round&&(state==='waiting'||state==='go'||state==='false'))ds[i].classList.add('cur');}
+    document.getElementById('rtRound').textContent=state==='ready'?'反应力测试 · 共 5 轮':(state==='result'?'测试完成':'第 '+(Math.min(round+1,5))+' 轮 / 共 5 轮');
+  }
+  function clearTimers(){clearTimeout(waitTimer);clearTimeout(nextTimer);}
+  function startTest(){
+    clearTimers();round=0;rounds=[];roundTimes=[];falseStarts=0;
+    goWaiting();
+  }
+  function goWaiting(){
+    clearTimers();setState('waiting','panelWaiting');renderDots();
+    var delay=1200+Math.random()*2000;
+    waitTimer=setTimeout(function(){
+      setState('go','panelGo');greenTs=performance.now();
+    },delay);
+  }
+  function tap(){
+    if(state==='waiting'){
+      clearTimers();falseStarts++;setState('false','panelFalse');renderDots();return;
+    }
+    if(state==='go'){
+      var rt=Math.max(60,Math.round(performance.now()-greenTs));
+      rounds.push(rt);roundTimes.push(rt);
+      setState('round','panelRound');
+      document.getElementById('roundNo').textContent=round+1;
+      document.getElementById('roundMs').textContent=rt;
+      var avgSoFar=Math.round(rounds.reduce(function(a,b){return a+b;},0)/rounds.length);
+      document.getElementById('roundSub').textContent=round<4?'当前平均 '+avgSoFar+' ms · 准备下一轮…':'五轮完成，正在生成报告…';
+      renderDots();
+      round++;
+      var isLast=round>=5;
+      nextTimer=setTimeout(function(){
+        if(isLast){finish();}else{goWaiting();}
+      },isLast?850:1050);
+    }
+  }
+  function finish(){
+    clearTimers();
+    var avg=Math.round(rounds.reduce(function(a,b){return a+b;},0)/rounds.length);
+    var r=rankOf(avg);
+    var isBest=store.best===null||avg<store.best;
+    if(isBest)store.best=avg;
+    store.last={avg:avg,rounds:rounds.slice(),falseStarts:falseStarts,at:new Date().toISOString().slice(5,10)};
+    store.history.unshift({avg:avg,rank:r.name,at:store.last.at});
+    store.history=store.history.slice(0,5);
+    try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}
+    showResult(avg,r,isBest);
+    renderLanding();
+  }
+  function showResult(avg,r,isBest){
+    setState('result','panelResult');renderDots();
+    document.getElementById('resAvg').textContent=avg;
+    document.getElementById('resRank').textContent=r.icon+' '+r.name;
+    document.getElementById('resSub').textContent=(isBest?'刷新个人最佳！':'历史最佳 '+store.best+' ms')+' · '+r.desc;
+  }
+  function renderLanding(){
+    var last=store.last;
+    var r=last?rankOf(last.avg):null;
+    document.getElementById('lChip').textContent=last?(last.avg+' ms · '+r.name):'等待测试';
+    document.getElementById('lAvg').textContent=last?last.avg:'—';
+    document.getElementById('lRank').textContent=last?r.name:'未测试';
+    document.getElementById('lIcon').textContent=last?r.icon:'⚡';
+    document.getElementById('lRoundInfo').textContent=last?('抢跑 '+last.falseStarts+' 次'):'等待测试';
+    var vals=last?last.rounds:[0,0,0,0,0];
+    var max=Math.max(400,Math.max.apply(null,vals));
+    var minV=last?Math.min.apply(null,vals):0;
+    document.getElementById('bars').innerHTML=vals.map(function(v,i){
+      var h=last?Math.max(8,Math.round(v/max*84)):6;
+      return '<div class="bar-col'+(last&&v===minV?' best':'')+'"><span class="v">'+(last?v+'ms':'—')+'</span><div class="bar" style="height:'+h+'px"></div></div>';
+    }).join('');
+    var curMin=last?Math.min(RANKS.length-1,Math.max(0,RANKS.findIndex(function(k){return last.avg>=k.min&&last.avg<=k.max;}))):-1;
+    document.getElementById('rankList').innerHTML=RANKS.map(function(k,i){
+      return '<div class="rank-row'+(i===curMin?' cur':'')+'"><span class="no">'+(i+1)+'</span><span class="nm">'+k.icon+' '+k.name+'</span><span class="fl">'+k.range+(i===curMin?' · 当前':'')+'</span></div>';
+    }).join('');
+    var hist='<li><span>历史最佳平均</span><span>'+(store.best===null?'—':store.best+' ms')+'</span></li>';
+    hist+=store.history.length?store.history.map(function(h){return '<li><span>'+h.at+' · '+h.rank+'</span><span>'+h.avg+' ms</span></li>';}).join(''):'<li><span>还没有测试记录</span><span>去测一次 →</span></li>';
+    document.getElementById('historyList').innerHTML=hist;
+  }
+  document.getElementById('rtStage').addEventListener('click',function(){tap();});
+  ['startBtn','retryBtn','resLandingBtn','resAgainBtn'].forEach(function(id){document.getElementById(id).addEventListener('click',function(e){e.stopPropagation();});});
+  document.getElementById('startBtn').addEventListener('click',function(){startTest();});
+  document.getElementById('retryBtn').addEventListener('click',function(){goWaiting();});
+  document.getElementById('resAgainBtn').addEventListener('click',function(){startTest();});
+  document.getElementById('resLandingBtn').addEventListener('click',function(){var d=document.getElementById('landingDevice');d.classList.add('flash');setTimeout(function(){d.classList.remove('flash');},1100);d.scrollIntoView({behavior:'smooth',block:'center'});});
+  document.getElementById('lgAgainBtn').addEventListener('click',function(){var d=document.getElementById('cardDevice');d.classList.add('flash');setTimeout(function(){d.classList.remove('flash');},1100);d.scrollIntoView({behavior:'smooth',block:'center'});startTest();});
+  renderLanding();
+  if(demo==='go'){
+    setState('go','panelGo');document.getElementById('rtRound').textContent='第 1 轮 / 共 5 轮';var ds=document.querySelectorAll('#rtDots i');ds[0].className='cur';
+  } else if(demo==='waiting'){
+    setState('waiting','panelWaiting');document.getElementById('rtRound').textContent='第 2 轮 / 共 5 轮';var ds2=document.querySelectorAll('#rtDots i');ds2[0].className='done';ds2[1].className='cur';
+  } else if(demo==='result'){
+    var avg=parseInt(params.get('avg')||'228',10);
+    rounds=[avg-14,avg+8,avg-4,avg+12,avg-2];roundTimes=rounds.slice();
+    store.best=avg===228?avg:Math.min(avg-6,280);store.last={avg:avg,rounds:rounds.slice(),falseStarts:0,at:'12-29'};
+    store.history=[{avg:avg,rank:rankOf(avg).name,at:'12-29'},{avg:store.best,rank:rankOf(store.best).name,at:'12-28'}];
+    showResult(avg,rankOf(avg),true);
+    // recompute sum avg display to match rounds? rounds sum average = avg+0 => avg exactly? (-14+8-4+12-2)=0 yes
+    document.getElementById('resSub').textContent='刷新个人最佳！ · '+rankOf(avg).desc;
+    renderLanding();
+  }
+  window.__reaction={start:startTest,tap:tap,get state(){return state;},get rounds(){return rounds.slice();}};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "slug": "feihua",
+  "name": "飞花令",
+  "category": "culture",
+  "subcategory": "poetry",
+  "tags": [
+    "飞花令",
+    "古诗词",
+    "诗词接龙",
+    "四选一"
+  ],
+  "description": "选一个令字（月/花/风/雪/春），每轮 5 句名诗上句四选一接下句，答对即把诗笺收入对应令字册，五令字共 40 句公版古诗。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "内容仅供古诗词学习与娱乐参考。",
+  "license": "MIT"
+}

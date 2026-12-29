@@ -1,0 +1,27 @@
+{
+  "slug": "reaction-time",
+  "name": "反应力挑战",
+  "category": "test",
+  "subcategory": "ability",
+  "tags": [
+    "反应力测试",
+    "手速挑战",
+    "能力测评",
+    "变绿点击"
+  ],
+  "description": "等待屏幕由红变绿后立刻点击，变绿到点击的间隔即反应时间；抢跑本轮重测，5 轮取平均毫秒数并评六档段位与五轮柱状明细。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "反应时间受设备、网络与状态影响，仅供娱乐与自我对比。",
+  "license": "MIT"
+}

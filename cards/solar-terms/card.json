@@ -1,0 +1,27 @@
+{
+  "slug": "solar-terms",
+  "name": "二十四节气",
+  "category": "culture",
+  "subcategory": "folk",
+  "tags": [
+    "二十四节气",
+    "传统文化",
+    "节气科普",
+    "古诗词"
+  ],
+  "description": "24 节气圆盘按四季排布，点任意节气看日期、三候、习俗食俗与应季诗句；落地页同步生成节气手账并倒计时下一个节气。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "内容仅供传统文化科普与娱乐参考。",
+  "license": "MIT"
+}

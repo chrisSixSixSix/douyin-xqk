@@ -1,0 +1,27 @@
+{
+  "slug": "insert-needle",
+  "name": "见缝插针",
+  "category": "game",
+  "subcategory": "reaction",
+  "tags": [
+    "见缝插针",
+    "反应挑战",
+    "手眼协调",
+    "休闲小游戏"
+  ],
+  "description": "点击从正下方发射针，扎进旋转圆盘的空隙得分，扎到旧针即结束；每扎一根圆盘转得更快，按根数评六档段位。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "单局成绩保存在本机，仅供娱乐参考。",
+  "license": "MIT"
+}

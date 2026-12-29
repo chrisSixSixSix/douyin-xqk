@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>飞花令 · 抖音兴趣卡交互原型</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;padding:48px 24px 44px;overflow-x:hidden;
+  background:
+    radial-gradient(900px 620px at 12% -4%, var(--glow1, rgba(216,177,90,.22)), transparent 62%),
+    radial-gradient(1000px 720px at 88% 4%, var(--glow2, rgba(200,72,47,.14)), transparent 60%),
+    var(--bg, #120e0b);
+  color:var(--ink, #f2e7d3);
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  -webkit-font-smoothing:antialiased;
+}
+.stage{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+.bg-glyph{position:fixed;right:-60px;top:10px;z-index:0;pointer-events:none;user-select:none;
+  font-family:"STKaiti","KaiTi","Ma Shan Zheng",serif;font-size:520px;line-height:1;color:var(--glyph, rgba(242,200,121,.045))}
+.hero{text-align:center;margin-bottom:34px}
+.eyebrow{margin:0 0 12px;font-size:12px;letter-spacing:.4em;color:var(--accent,#d9b06b);font-weight:600}
+.hero h1{margin:0;font-family:"STKaiti","KaiTi","Noto Serif SC",serif;font-weight:700;
+  font-size:clamp(52px,7vw,82px);line-height:1.06;letter-spacing:.04em;
+  background:linear-gradient(180deg,var(--h1a,#fff5dc) 0%,var(--accent,#f4d391) 48%,var(--h1b,#d29a48) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 26px rgba(0,0,0,.25))}
+.hero .sub{margin:14px 0 0;font-size:13.5px;letter-spacing:.18em;color:var(--muted, rgba(242,230,208,.6))}
+.phones{display:flex;justify-content:center;align-items:flex-start;gap:64px;flex-wrap:wrap}
+.phone-col{display:flex;flex-direction:column;align-items:center}
+.phone-label{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:12.5px;letter-spacing:.18em;color:var(--muted, #d9c49a)}
+.phone-label .dot{width:6px;height:6px;border-radius:50%;background:var(--accent,#f0c070);box-shadow:0 0 12px var(--accent,#f0c070)}
+.device{position:relative;padding:10px;border-radius:50px;
+  background:linear-gradient(145deg,#33302c,#181512 55%,#080706);
+  box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,236,200,.13),inset 0 0 0 4px rgba(0,0,0,.55)}
+.device.flash{animation:devFlash 1.05s ease-out}
+@keyframes devFlash{0%{box-shadow:0 0 0 0 var(--accent,#f2c879);box-shadow:0 0 0 0 rgba(242,200,121,.75),0 40px 90px rgba(0,0,0,.62)}36%{box-shadow:0 0 0 10px rgba(242,200,121,.26),0 0 64px 20px rgba(242,200,121,.34),0 40px 90px rgba(0,0,0,.62)}100%{box-shadow:0 0 0 0 rgba(242,200,121,0),0 40px 90px rgba(0,0,0,.62)}}
+.screen{position:relative;width:375px;height:812px;border-radius:40px;overflow:hidden;background:#101010}
+.notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:24px;border-radius:14px;background:#050404;z-index:30;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.phone-cap{margin:14px 0 0;font-size:12px;letter-spacing:.05em;color:var(--muted, rgba(242,230,208,.42))}
+.statusbar{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 26px 0;font-size:12px;font-weight:600;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:rgba(255,246,228,.88)}
+.statusbar.dark{color:#3a2c1f}
+.statusbar .sb-right{display:flex;align-items:center;gap:5px}
+.statusbar .bar{display:inline-block;width:16px;height:9px;border-radius:2.5px;border:1px solid currentColor;position:relative;opacity:.85}
+.statusbar .bar::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:9px;background:currentColor;border-radius:1px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1060px;margin:36px auto 0}
+.feat{padding:18px 20px 20px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
+.feat b{display:block;font-family:Georgia,serif;font-size:19px;color:var(--accent,#e8c479);margin-bottom:4px}
+.feat h4{margin:0 0 6px;font-size:15px;letter-spacing:.04em}
+.feat p{margin:0;font-size:12.5px;line-height:1.75;color:var(--muted, rgba(242,230,208,.62))}
+.foot{text-align:center;margin-top:26px;font-size:11.5px;color:var(--muted, rgba(242,230,208,.36));letter-spacing:.04em}
+@media (max-width:900px){.phones{gap:36px}.features{grid-template-columns:1fr}}
+
+:root{--bg:#120d12;--glow1:rgba(190,58,74,.3);--glow2:rgba(229,187,111,.14);--accent:#e9c785;--ink:#f4ead8;--muted:rgba(240,226,203,.58);--h1a:#fff4e1;--h1b:#c98a5b;--glyph:rgba(233,199,133,.05)}
+.feed-screen{background:radial-gradient(420px 320px at 18% 4%,#55222c,#23131a 62%,#10090d)}
+.landing-screen{background:linear-gradient(180deg,#fcf8ee 0%,#f5edda 55%,#ebe0c8 100%);color:#3a3020;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.feed-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 0;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.feed-top .who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#f7e9d7}
+.feed-top .avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(145deg,#f2c6a0,#b45860);display:grid;place-items:center;font-size:13px;color:#40151d}
+.feed-top .pill{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.13);color:rgba(248,236,220,.82);font-size:11px}
+.card-widget{position:relative;width:343px;height:436px;margin:12px auto 0;border-radius:20px;overflow:hidden;background:linear-gradient(165deg,#fffdf6 0%,#f9f1df 58%,#efe2ca 100%);color:#3c2f20;box-shadow:0 18px 40px rgba(15,8,10,.55),inset 0 0 0 1px rgba(255,251,240,.8);font-family:"Noto Serif SC","Songti SC","SimSun",serif;display:flex;flex-direction:column;user-select:none}
+.wg-deco{position:absolute;inset:0;pointer-events:none;background:radial-gradient(180px 130px at 90% 0,rgba(190,70,80,.16),transparent 70%),radial-gradient(220px 160px at 0 100%,rgba(214,178,88,.18),transparent 70%)}
+.wg-head{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:13px 16px 0}
+.wg-title{font-size:14px;font-weight:700;letter-spacing:.08em;color:#5c2b31;display:flex;align-items:center;gap:7px}
+.wg-title i{width:8px;height:8px;border-radius:50%;background:#b84a56;display:inline-block}
+.wg-chip{font-size:11px;padding:3px 9px;border-radius:999px;background:#f3e5e0;color:#97444d;font-weight:700}
+.screen-box{position:relative;z-index:2;flex:1;padding:12px 16px 0;display:flex;flex-direction:column}
+.pick-tip{text-align:center;font-family:"STKaiti","KaiTi",serif;font-size:19px;color:#5c4330;margin:10px 0 14px}
+.char-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 6px}
+.char-btn{height:84px;border-radius:16px;border:1px solid rgba(150,95,70,.22);background:#fffdf8;cursor:pointer;font-family:"STKaiti","KaiTi",serif;font-size:38px;font-weight:700;color:#5a2d31;box-shadow:0 5px 12px rgba(110,60,50,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;transition:transform .15s}
+.char-btn small{font-family:"Noto Sans SC",sans-serif;font-size:9.5px;color:#9c7c6c;font-weight:500;margin-top:2px;letter-spacing:.05em}
+.char-btn:active{transform:scale(.95)}
+.char-btn.last{grid-column:2}
+.pick-foot{margin-top:auto;text-align:center;font-size:10.5px;color:#9a8670;padding-bottom:12px}
+/* quiz */
+.quiz-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#8e7762;font-family:"Noto Sans SC",sans-serif}
+.qdots{display:flex;gap:4px}.qdots i{width:7px;height:7px;border-radius:50%;background:#e8dac5;display:inline-block}.qdots i.ok{background:#5f8c5b}.qdots i.bad{background:#c35a54}.qdots i.cur{box-shadow:0 0 0 2px #d6a54a}
+.prompt{padding:10px 12px;margin-top:8px;border-radius:12px;background:#f6edde;border-left:3px solid #b84a56;text-align:center}
+.prompt small{display:block;font-size:10px;letter-spacing:.16em;color:#9a8270;font-family:"Noto Sans SC",sans-serif;margin-bottom:3px}
+.prompt b{display:block;font-family:"STKaiti","KaiTi",serif;font-size:23px;line-height:1.35;color:#4e2a2c;letter-spacing:.04em}
+.opts{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.opt{min-height:44px;border-radius:11px;border:1px solid rgba(150,95,70,.2);background:#fffdf8;padding:7px 10px;font-family:"STKaiti","KaiTi",serif;font-size:17px;color:#43301f;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center;line-height:1.3;transition:all .16s}
+.opt:active{transform:scale(.985)}
+.opt.right{background:#e4f1df;border-color:#6c9e66;color:#2e5c2c;font-weight:700}
+.opt.wrong{background:#f8e1df;border-color:#c65c56;color:#9d3833}
+.opt.dim{opacity:.45}
+.quiz-msg{margin-top:8px;font-size:11px;color:#8c7660;font-family:"Noto Sans SC",sans-serif;text-align:center;min-height:16px}
+.quiz-next{margin-top:auto;margin-bottom:12px;height:44px;border-radius:13px;border:0;background:linear-gradient(180deg,#b4575f,#8d3844);color:#fff8ee;font-size:13.5px;font-weight:700;font-family:inherit;cursor:pointer;letter-spacing:.04em}
+.quiz-next[hidden]{display:none}
+.result-box{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding-bottom:8px;display:none}
+.card-widget[data-view="result"] .result-box{display:flex}
+.card-widget[data-view="result"] .quiz-view{display:none}
+.res-seal{width:74px;height:74px;border-radius:50%;border:2.5px solid #b4575f;color:#a03d47;display:grid;place-items:center;font-family:"STKaiti","KaiTi",serif;font-size:17px;line-height:1.15;transform:rotate(-8deg);margin-bottom:6px}
+.res-title{font-family:"STKaiti","KaiTi",serif;font-size:30px;font-weight:700;color:#4e2a2c}
+.res-sub{font-size:12px;color:#8e7762;font-family:"Noto Sans SC",sans-serif;line-height:1.7}
+.res-score{font-family:Georgia,serif;font-size:40px;font-weight:700;color:#b4575f;line-height:1}
+.res-score small{font-size:16px;color:#9a8270;font-weight:500}
+.res-link{margin-top:8px;height:44px;padding:0 22px;border-radius:13px;border:0;background:linear-gradient(180deg,#b4575f,#8d3844);color:#fff8ee;font-size:13.5px;font-weight:700;font-family:inherit;cursor:pointer;width:100%}
+/* landing */
+.lg-head{padding:42px 22px 0;display:flex;justify-content:space-between;align-items:center}
+.lg-head h2{margin:0;font-family:"STKaiti","KaiTi",serif;font-size:26px;color:#4e2a2c;letter-spacing:.06em}
+.lg-head .chip{font-size:11px;padding:4px 10px;border-radius:999px;background:#f1e2df;color:#994a52;font-weight:700}
+.lg-body{padding:12px 18px 0;height:710px;overflow-y:auto;scrollbar-width:none}
+.lg-body::-webkit-scrollbar{display:none}
+.lg-tabs{display:flex;gap:6px;margin-bottom:10px}
+.lg-tabs button{flex:1;height:36px;border-radius:10px;border:1px solid rgba(150,95,70,.18);background:#fbf6ea;font-family:"STKaiti","KaiTi",serif;font-size:17px;color:#6a4c3b;cursor:pointer}
+.lg-tabs button.on{background:#5a2d33;color:#fff6e8;border-color:#5a2d33}
+.lg-progress{font-size:11px;color:#8d7763;font-family:"Noto Sans SC",sans-serif;display:flex;justify-content:space-between;margin-bottom:8px}
+.poem-card{border-radius:14px;background:#fffdf7;border:1px solid rgba(150,110,70,.15);padding:11px 12px;margin-bottom:8px;box-shadow:0 6px 16px rgba(110,70,50,.06)}
+.poem-card.locked{opacity:.55;background:#f6efe2}
+.poem-card .lines{font-family:"STKaiti","KaiTi",serif;font-size:17px;line-height:1.45;color:#3e2b1c}
+.poem-card .src{font-size:10.5px;color:#9a8470;margin-top:4px;font-family:"Noto Sans SC",sans-serif;display:flex;justify-content:space-between}
+.poem-card .src b{color:#5d8a58;font-weight:600}
+.lg-again{width:100%;height:44px;border-radius:13px;border:1px solid #c98d70;background:#fff8ee;color:#9a4a52;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:4px}
+.lg-note{font-size:10.5px;color:#9c8a72;text-align:center;margin:10px 0}
+
+</style>
+</head>
+<body>
+<div class="bg-glyph">飞</div>
+<div class="stage">
+  <header class="hero">
+    <p class="eyebrow">DOUYIN INTEREST CARD · FEIHUA LOTTERY</p>
+    <h1>飞花令</h1>
+    <p class="sub">选一个令字 · 为古诗接上含令字的下一句 · 把答对的诗句收进诗笺</p>
+  </header>
+  <section class="phones">
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>卡面 · Feed 信息流</div>
+      <div class="device" id="cardDevice">
+        <div class="screen feed-screen">
+          <div class="notch"></div>
+          <div class="statusbar"><span>9:41</span><span class="sb-right">5G <span class="bar"></span></span></div>
+          
+<div class="feed-top"><span class="who"><span class="avatar">诗</span>飞花令</span><span class="pill">诗词</span></div>
+<div class="card-widget" id="cardWidget" data-view="pick">
+  <div class="wg-deco"></div>
+  <div class="wg-head"><span class="wg-title"><i></i>飞花令</span><span class="wg-chip" id="wgChip">选令字</span></div>
+  <div class="screen-box" id="pickView">
+    <div class="pick-tip">选一个令字，接出含它的诗句</div>
+    <div class="char-grid" id="charGrid"></div>
+    <div class="pick-foot">每轮 5 句 · 四选一 · 答对收入诗笺</div>
+  </div>
+  <div class="screen-box quiz-view" id="quizView" style="display:none">
+    <div class="quiz-top"><span id="qIndex">第 1 / 5 题</span><span class="qdots" id="qDots"></span></div>
+    <div class="prompt"><small>上句 · 令字「<span id="qChar">月</span>」</small><b id="qPrompt"></b></div>
+    <div class="opts" id="qOpts"></div>
+    <div class="quiz-msg" id="qMsg"></div>
+    <button class="quiz-next" id="qNext" type="button" hidden>下一句 →</button>
+  </div>
+  <div class="screen-box result-box" id="resultBox">
+    <div class="res-seal" id="resSeal">小诗仙</div>
+    <div class="res-title" id="resTitle">五题答对四题</div>
+    <div class="res-score"><span id="resScore">4</span><small> / 5</small></div>
+    <div class="res-sub" id="resSub">这一令的字句已收入诗笺</div>
+    <button class="res-link" id="resLink" type="button">翻开我的诗笺 →</button>
+  </div>
+</div>
+        </div>
+      </div>
+      <p class="phone-cap">Widget 343 × 436 · 五令字，五题一组，四选一接诗</p>
+    </div>
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>落地页 · 玩法与记录</div>
+      <div class="device" id="landingDevice">
+        <div class="screen landing-screen" id="landingScreen">
+          <div class="notch"></div>
+          <div class="statusbar dark"><span>9:41</span><span class="sb-right">5G <span class="bar"></span></span></div>
+          
+<div class="lg-head"><h2>我的诗笺</h2><span class="chip" id="lChip">月 · 0/8</span></div>
+<div class="lg-body">
+  <div class="lg-tabs" id="lTabs"></div>
+  <div class="lg-progress"><span id="lProgText">已集 0 / 8 句</span><span>答对即收入诗笺</span></div>
+  <div id="lList"></div>
+  <button class="lg-again" id="lAgain" type="button">换一个令字，再来一局</button>
+  <p class="lg-note">诗句选自公版古诗词，作者与出处供参考。</p>
+</div>
+        </div>
+      </div>
+      <p class="phone-cap">落地页 375 × 812 · 诗笺收藏 / 五令字切换 / 出处</p>
+    </div>
+  </section>
+  <section class="features">
+      <div class="feat"><b>01</b><h4>五字令</h4><p>月、花、风、雪、春五个常用令字，每个令字背后是一册 8 句的诗笺。</p></div>
+      <div class="feat"><b>02</b><h4>四选一接诗</h4><p>给出上句，从四句都含令字的下句里选出正确的一句，答对即收入诗笺，答错标出正确答案与出处。</p></div>
+      <div class="feat"><b>03</b><h4>公版名句</h4><p>全部选用公版古诗词名句并标注作者与篇名，诗笺按令字收藏进度可随时回看。</p></div></section>
+  <p class="foot">原型演示 · 诗句选自传世古诗词，注释供参考 · 正式上线需接入抖音兴趣卡工程</p>
+</div>
+<script>
+
+(function(){
+  var POOLS={"月":[["露从今夜白","月是故乡明","杜甫《月夜忆舍弟》"],["春江潮水连海平","海上明月共潮生","张若虚《春江花月夜》"],["不知细叶谁裁出","二月春风似剪刀","贺知章《咏柳》"],["故人西辞黄鹤楼","烟花三月下扬州","李白《黄鹤楼送孟浩然之广陵》"],["停车坐爱枫林晚","霜叶红于二月花","杜牧《山行》"],["深林人不知","明月来相照","王维《竹里馆》"],["大漠沙如雪","燕山月似钩","李贺《马诗》"],["可怜九月初三夜","露似真珠月似弓","白居易《暮江吟》"]],"花":[["人面不知何处去","桃花依旧笑春风","崔护《题都城南庄》"],["待到重阳日","还来就菊花","孟浩然《过故人庄》"],["夜来风雨声","花落知多少","孟浩然《春晓》"],["接天莲叶无穷碧","映日荷花别样红","杨万里《晓出净慈寺送林子方》"],["忽如一夜春风来","千树万树梨花开","岑参《白雪歌送武判官归京》"],["借问酒家何处有","牧童遥指杏花村","杜牧《清明》"],["落红不是无情物","化作春泥更护花","龚自珍《己亥杂诗》"],["山重水复疑无路","柳暗花明又一村","陆游《游山西村》"]],"风":[["不知细叶谁裁出","二月春风似剪刀","贺知章《咏柳》"],["野火烧不尽","春风吹又生","白居易《赋得古原草送别》"],["沾衣欲湿杏花雨","吹面不寒杨柳风","志南《绝句》"],["羌笛何须怨杨柳","春风不度玉门关","王之涣《凉州词》"],["千里黄云白日曛","北风吹雁雪纷纷","高适《别董大》"],["柴门闻犬吠","风雪夜归人","刘长卿《逢雪宿芙蓉山主人》"],["九曲黄河万里沙","浪淘风簸自天涯","刘禹锡《浪淘沙》"],["千磨万击还坚劲","任尔东西南北风","郑燮《竹石》"]],"雪":[["孤舟蓑笠翁","独钓寒江雪","柳宗元《江雪》"],["柴门闻犬吠","风雪夜归人","刘长卿《逢雪宿芙蓉山主人》"],["欲渡黄河冰塞川","将登太行雪满山","李白《行路难》"],["梅须逊雪三分白","雪却输梅一段香","卢梅坡《雪梅》"],["有梅无雪不精神","有雪无诗俗了人","卢梅坡《雪梅》"],["千里黄云白日曛","北风吹雁雪纷纷","高适《别董大》"],["山回路转不见君","雪上空留马行处","岑参《白雪歌送武判官归京》"],["轮台东门送君去","去时雪满天山路","岑参《白雪歌送武判官归京》"]],"春":[["好雨知时节","当春乃发生","杜甫《春夜喜雨》"],["竹外桃花三两枝","春江水暖鸭先知","苏轼《惠崇春江晚景》"],["等闲识得东风面","万紫千红总是春","朱熹《春日》"],["野火烧不尽","春风吹又生","白居易《赋得古原草送别》"],["谁言寸草心","报得三春晖","孟郊《游子吟》"],["迟日江山丽","春风花草香","杜甫《绝句》"],["国破山河在","城春草木深","杜甫《春望》"],["日出江花红胜火","春来江水绿如蓝","白居易《忆江南》"]]};
+  var CHARS=["月","花","风","雪","春"];
+  var KEY='feihua.v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'{}');if(!v.collected||typeof v.collected!=='object')v.collected={};return v;}catch(e){return {collected:{}};}}
+  var state=load();
+  var demo=new URLSearchParams(location.search);
+  var char='月';
+  var questions=[],qi=0,ok=0,answered=false,curRight=false;
+  function addCollected(ch,line){if(!state.collected[ch])state.collected[ch]=[];if(state.collected[ch].indexOf(line)<0)state.collected[ch].push(line);try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function buildQuestions(ch){
+    var pool=POOLS[ch];var picked=shuffle(pool).slice(0,5);
+    return picked.map(function(item){
+      var others=shuffle(pool.filter(function(x){return x[1]!==item[1];})).slice(0,3);
+      var opts=shuffle([item].concat(others));
+      return {item:item,opts:opts};
+    });
+  }
+  // pick screen
+  var grid=document.getElementById('charGrid');
+  CHARS.forEach(function(ch,i){
+    var b=document.createElement('button');b.type='button';b.className='char-btn'+(i===4?' last':'');
+    b.innerHTML=ch+'<small>'+POOLS[ch].length+' 句诗笺</small>';
+    b.addEventListener('click',function(){startQuiz(ch);});
+    grid.appendChild(b);
+  });
+  function showView(v){
+    var card=document.getElementById('cardWidget');card.dataset.view=v;
+    document.getElementById('pickView').style.display=v==='pick'?'flex':'none';
+    document.getElementById('quizView').style.display=v==='quiz'?'flex':'none';
+    document.getElementById('wgChip').textContent=v==='pick'?'选令字':(v==='quiz'?'令字 · '+char:char+' · 结算');
+  }
+  function startQuiz(ch){
+    char=ch;questions=buildQuestions(ch);qi=0;ok=0;answered=false;
+    showView('quiz');renderQuestion();
+  }
+  function renderQuestion(){
+    answered=false;curRight=false;
+    var q=questions[qi];var item=q.item;
+    document.getElementById('qIndex').textContent='第 '+(qi+1)+' / 5 题';
+    document.getElementById('qChar').textContent=char;
+    document.getElementById('qPrompt').textContent=item[0];
+    var dots='';for(var i=0;i<5;i++){var cls=i<qi?(questions[i]._ok?'ok':'bad'):(i===qi?'cur':'');dots+='<i class="'+cls+'"></i>';}
+    document.getElementById('qDots').innerHTML=dots;
+    var wrap=document.getElementById('qOpts');wrap.innerHTML='';
+    q.opts.forEach(function(o){
+      var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o[1];
+      b.addEventListener('click',function(){answer(o[1]===item[1],b);});
+      wrap.appendChild(b);
+    });
+    document.getElementById('qMsg').textContent='';
+    document.getElementById('qNext').hidden=true;
+  }
+  function answer(right,btn){
+    if(answered)return;answered=true;curRight=right;questions[qi]._ok=right;
+    if(right){ok++;addCollected(char,questions[qi].item[1]);btn.classList.add('right');document.getElementById('qMsg').textContent='答对啦 · '+questions[qi].item[2];}
+    else{btn.classList.add('wrong');document.querySelectorAll('#qOpts .opt').forEach(function(b){if(b.textContent===questions[qi].item[1])b.classList.add('right');else if(b!==btn)b.classList.add('dim');});document.getElementById('qMsg').textContent='正确下句出自 '+questions[qi].item[2];}
+    var dots='';for(var i=0;i<5;i++){var cls=i<qi?(questions[i]._ok?'ok':'bad'):(i===qi?(right?'ok':'bad'):'');dots+='<i class="'+cls+'"></i>';}
+    document.getElementById('qDots').innerHTML=dots;
+    var next=document.getElementById('qNext');next.hidden=false;next.textContent=qi===4?'看看这一令的成绩 →':'下一句 →';
+    renderLanding();
+  }
+  document.getElementById('qNext').addEventListener('click',function(){
+    if(!answered)return;
+    if(qi<4){qi++;renderQuestion();}
+    else{
+      var title=ok===5?'小诗仙':ok>=4?'咏絮才':ok>=3?'诗社新秀':'初入诗门';
+      document.getElementById('resSeal').textContent=title;
+      document.getElementById('resTitle').textContent='「'+char+'」字令 '+ok+' / 5 句';
+      document.getElementById('resScore').textContent=ok;
+      document.getElementById('resSub').textContent=ok===5?'五句全中，这一令的诗笺又满了不少':'已收入我的诗笺 · 换一个令字再来';
+      showView('result');
+    }
+  });
+  // landing
+  function totalCollected(ch){return (state.collected[ch]||[]).length;}
+  function renderLanding(){
+    var tabs=document.getElementById('lTabs');tabs.innerHTML='';
+    CHARS.forEach(function(ch){
+      var b=document.createElement('button');b.type='button';b.className=ch===char?'on':'';b.textContent=ch;
+      b.addEventListener('click',function(){char=ch;renderLanding();});
+      tabs.appendChild(b);
+    });
+    var got=state.collected[char]||[];
+    document.getElementById('lChip').textContent=char+' · '+got.length+'/8';
+    document.getElementById('lProgText').textContent='已集 '+got.length+' / 8 句';
+    var list=document.getElementById('lList');list.innerHTML='';
+    POOLS[char].forEach(function(item){
+      var has=got.indexOf(item[1])>=0;
+      var d=document.createElement('div');d.className='poem-card'+(has?'':' locked');
+      d.innerHTML='<div class="lines">'+item[0]+'，'+item[1]+'。</div><div class="src"><span>'+item[2]+'</span><b>'+(has?'已收入诗笺':'未收集')+'</b></div>';
+      list.appendChild(d);
+    });
+  }
+  document.getElementById('lAgain').addEventListener('click',function(){showView('pick');qi=0;answered=false;document.getElementById('cardDevice').classList.add('flash');document.getElementById('cardDevice').scrollIntoView({behavior:'smooth',block:'center'});});
+  document.getElementById('resLink').addEventListener('click',function(){renderLanding();document.getElementById('landingDevice').classList.add('flash');document.getElementById('landingDevice').scrollIntoView({behavior:'smooth',block:'center'});});
+  // demo params
+  if(demo.get('char')&&POOLS[demo.get('char')]){startQuiz(demo.get('char'));
+    var qiD=parseInt(demo.get('qi')||'0',10);while(qi<Math.min(4,Math.max(0,qiD))){questions[qi]._ok=true;ok++;addCollected(char,questions[qi].item[1]);qi++;}renderQuestion();
+    if(demo.get('pick')==='right'){var b=Array.from(document.querySelectorAll('#qOpts .opt')).find(function(x){return x.textContent===questions[qi].item[1];});if(b)b.click();}
+    else if(demo.get('pick')==='wrong'){var w=Array.from(document.querySelectorAll('#qOpts .opt')).find(function(x){return x.textContent!==questions[qi].item[1];});if(w)w.click();}
+  } else {showView('pick');}
+  renderLanding();
+})();
+</script>
+</body>
+</html>

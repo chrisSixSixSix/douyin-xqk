@@ -1,0 +1,27 @@
+{
+  "slug": "life-restart",
+  "name": "人生重开模拟器",
+  "category": "interactive",
+  "subcategory": "story",
+  "tags": [
+    "人生模拟",
+    "剧情选择",
+    "结局收集",
+    "文字冒险"
+  ],
+  "description": "抽颜值 / 智力 / 体质 / 家境四项属性，从六岁到五十五岁做 5 次二选一，最终按属性与轨迹生成人生报告，6 个结局收入图鉴。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "内容纯属虚构，仅供娱乐参考。",
+  "license": "MIT"
+}

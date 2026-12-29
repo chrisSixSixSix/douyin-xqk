@@ -135,6 +135,87 @@
 <b>左门进 · 右门出 · 六选一算剩几只 · 8 关由简到难</b>
 </td>
 </tr>
+<!-- new-cards-17-27 -->
+<tr>
+<td width="50%" align="center">
+<b>17-</b> <strong>今日八杯水</strong><br>
+<sub>生活 · 习惯打卡 · 喝水打卡</sub><br><br>
+<a href="cards/water-tracker/README.md"><img src="assets/readme/water-tracker.gif" alt="今日八杯水：点杯子一杯杯把 8 只玻璃杯记满，盖上今日达标红章，落地页同步今日进度、最近 7 天与连续达标天数" width="100%"></a><br>
+<b>点杯子记一杯 · 8 杯达标盖戳 · 最近 7 天 + 连续天数</b>
+</td>
+<td width="50%" align="center">
+<b>18-</b> <strong>二十四节气</strong><br>
+<sub>文化 · 民俗节气 · 节气科普</sub><br><br>
+<a href="cards/solar-terms/README.md"><img src="assets/readme/solar-terms.gif" alt="二十四节气：四季配色的 24 节气盘，点立春看日期、三候、习俗食俗与诗句，落地页同步生成节气手账并倒计时下一节气" width="100%"></a><br>
+<b>24 节气四季盘 · 点节气看三候与诗句 · 落地页手账 + 倒计时</b>
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<b>19-</b> <strong>飞花令</strong><br>
+<sub>文化 · 诗词 · 古诗词接龙</sub><br><br>
+<a href="cards/feihua/README.md"><img src="assets/readme/feihua.gif" alt="飞花令：选一个令字，五题上句接下句四选一，答对诗句收入对应令字诗笺，落地页按令字查看收集进度与出处" width="100%"></a><br>
+<b>选令字 · 上句接下句四选一 · 答对收入诗笺</b>
+</td>
+<td width="50%" align="center">
+<b>20-</b> <strong>末班地铁</strong><br>
+<sub>互动 · 剧情选择 · 多结局</sub><br><br>
+<a href="cards/last-subway/README.md"><img src="assets/readme/last-subway.gif" alt="末班地铁：23:47 末班车卡面完成前 2 次选择，去落地页续完剩下 3 次，五次选择通向 4 个结局并收入结局图鉴" width="100%"></a><br>
+<b>末班车五次选择 · 4 个结局 · 卡面 2 选 + 落地页 3 选</b>
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<b>21-</b> <strong>人生重开模拟器</strong><br>
+<sub>互动 · 剧情选择 · 人生选择</sub><br><br>
+<a href="cards/life-restart/README.md"><img src="assets/readme/life-restart.gif" alt="人生重开模拟器：重开抽取颜值智力体质家境四项属性，从六岁到五十五岁做五次二选一，生成人生报告与六个可收集结局" width="100%"></a><br>
+<b>抽四项属性 · 5 个人生路口 · 6 个结局与人生报告</b>
+</td>
+<td width="50%" align="center">
+<b>22-</b> <strong>找不同</strong><br>
+<sub>游戏 · 解谜 · 眼力挑战</sub><br><br>
+<a href="cards/spot-difference/README.md"><img src="assets/readme/spot-difference.gif" alt="找不同：城市清晨、海边假日、山间露营三幅场景，左右两图各藏五处不同，点对圈出红圈并计时，落地页记录每关最快成绩" width="100%"></a><br>
+<b>三幅场景各藏 5 处不同 · 点哪边都算 · 最佳用时榜</b>
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<b>23-</b> <strong>叠房子</strong><br>
+<sub>游戏 · 休闲 · 手眼挑战</sub><br><br>
+<a href="cards/stack-house/README.md"><img src="assets/readme/stack-house.gif" alt="叠房子：看准左右摆动的积木点一下落层，只保留重叠部分越叠越窄，完美对齐不缩窄，按层数评定六档段位" width="100%"></a><br>
+<b>点击落层只留重叠 · 完美对齐不缩窄 · 六档段位</b>
+</td>
+<td width="50%" align="center">
+<b>24-</b> <strong>象棋残局挑战</strong><br>
+<sub>游戏 · 棋类解谜 · 一步杀</sub><br><br>
+<a href="cards/xiangqi-endgame/README.md"><img src="assets/readme/xiangqi-endgame.gif" alt="象棋残局挑战：铁门栓、马后炮、卧槽马、兵临城下四局红先一步杀，点红子再点绿色落点走棋，走错自动退回并附棋理拆解" width="100%"></a><br>
+<b>四局红先一步杀 · 点子走棋走错可退 · 每局棋理拆解</b>
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<b>25-</b> <strong>三国华容道</strong><br>
+<sub>游戏 · 滑块解谜 · 三国</sub><br><br>
+<a href="cards/huarongdao/README.md"><img src="assets/readme/huarongdao.gif" alt="三国华容道：4×5 木框棋盘，点选曹操、关羽、五虎将和小卒，按方向箭头移动，三关从一步出关到经典横刀立马，最少步数存本机" width="100%"></a><br>
+<b>点将按箭头移动 · 曹操出底关 · 三关从 1 步到经典 81 步</b>
+</td>
+<td width="50%" align="center">
+<b>26-</b> <strong>见缝插针</strong><br>
+<sub>游戏 · 反应挑战 · 手眼挑战</sub><br><br>
+<a href="cards/insert-needle/README.md"><img src="assets/readme/insert-needle.gif" alt="见缝插针：旋转圆盘中心一只表情，点击从正下方发射彩针扎进空隙，每扎一根转得更快，扎到旧针结束并按根数评六档段位" width="100%"></a><br>
+<b>圆盘旋转找空隙 · 点一下扎一针 · 越扎越快别扎旧针</b>
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<b>27-</b> <strong>反应力挑战</strong><br>
+<sub>测评 · 能力自测 · 反应测试</sub><br><br>
+<a href="cards/reaction-time/README.md"><img src="assets/readme/reaction-time.gif" alt="反应力挑战：屏幕先红后绿，变绿立刻点击测毫秒反应，抢跑本轮重测，五轮取平均给出六档段位和逐轮柱状明细" width="100%"></a><br>
+<b>红等绿点 · 5 轮取平均毫秒 · 六档段位与逐轮明细</b>
+</td>
+<td width="50%"></td>
+</tr>
+<!-- /new-cards-17-27 -->
 </table>
 
 用浏览器打开 `site/index.html` 可按一级分类筛选浏览全部卡片；点击缩略图进入对应卡片的说明与原型文件。
@@ -209,3 +290,6 @@ node tools/publish-doctor.mjs <slug>   # 打印这张卡每一步的现成命令
 ## 📄 许可
 
 MIT License · 兴趣卡为学习与娱乐内容，签文、测评、抽签结果等仅供参考，不构成预测、医疗、心理或任何专业建议 · 与抖音官方无关。
+
+
+

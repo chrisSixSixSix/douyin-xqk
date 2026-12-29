@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>今日八杯水 · 抖音兴趣卡交互原型</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;padding:48px 24px 44px;overflow-x:hidden;
+  background:
+    radial-gradient(900px 620px at 12% -4%, var(--glow1, rgba(216,177,90,.22)), transparent 62%),
+    radial-gradient(1000px 720px at 88% 4%, var(--glow2, rgba(200,72,47,.14)), transparent 60%),
+    var(--bg, #120e0b);
+  color:var(--ink, #f2e7d3);
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  -webkit-font-smoothing:antialiased;
+}
+.stage{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+.bg-glyph{position:fixed;right:-60px;top:10px;z-index:0;pointer-events:none;user-select:none;
+  font-family:"STKaiti","KaiTi","Ma Shan Zheng",serif;font-size:520px;line-height:1;color:var(--glyph, rgba(242,200,121,.045))}
+.hero{text-align:center;margin-bottom:34px}
+.eyebrow{margin:0 0 12px;font-size:12px;letter-spacing:.4em;color:var(--accent,#d9b06b);font-weight:600}
+.hero h1{margin:0;font-family:"STKaiti","KaiTi","Noto Serif SC",serif;font-weight:700;
+  font-size:clamp(52px,7vw,82px);line-height:1.06;letter-spacing:.04em;
+  background:linear-gradient(180deg,var(--h1a,#fff5dc) 0%,var(--accent,#f4d391) 48%,var(--h1b,#d29a48) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 26px rgba(0,0,0,.25))}
+.hero .sub{margin:14px 0 0;font-size:13.5px;letter-spacing:.18em;color:var(--muted, rgba(242,230,208,.6))}
+.phones{display:flex;justify-content:center;align-items:flex-start;gap:64px;flex-wrap:wrap}
+.phone-col{display:flex;flex-direction:column;align-items:center}
+.phone-label{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:12.5px;letter-spacing:.18em;color:var(--muted, #d9c49a)}
+.phone-label .dot{width:6px;height:6px;border-radius:50%;background:var(--accent,#f0c070);box-shadow:0 0 12px var(--accent,#f0c070)}
+.device{position:relative;padding:10px;border-radius:50px;
+  background:linear-gradient(145deg,#33302c,#181512 55%,#080706);
+  box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,236,200,.13),inset 0 0 0 4px rgba(0,0,0,.55)}
+.device.flash{animation:devFlash 1.05s ease-out}
+@keyframes devFlash{0%{box-shadow:0 0 0 0 var(--accent,#f2c879);box-shadow:0 0 0 0 rgba(242,200,121,.75),0 40px 90px rgba(0,0,0,.62)}36%{box-shadow:0 0 0 10px rgba(242,200,121,.26),0 0 64px 20px rgba(242,200,121,.34),0 40px 90px rgba(0,0,0,.62)}100%{box-shadow:0 0 0 0 rgba(242,200,121,0),0 40px 90px rgba(0,0,0,.62)}}
+.screen{position:relative;width:375px;height:812px;border-radius:40px;overflow:hidden;background:#101010}
+.notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:24px;border-radius:14px;background:#050404;z-index:30;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.phone-cap{margin:14px 0 0;font-size:12px;letter-spacing:.05em;color:var(--muted, rgba(242,230,208,.42))}
+.statusbar{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 26px 0;font-size:12px;font-weight:600;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:rgba(255,246,228,.88)}
+.statusbar.dark{color:#3a2c1f}
+.statusbar .sb-right{display:flex;align-items:center;gap:5px}
+.statusbar .bar{display:inline-block;width:16px;height:9px;border-radius:2.5px;border:1px solid currentColor;position:relative;opacity:.85}
+.statusbar .bar::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:9px;background:currentColor;border-radius:1px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1060px;margin:36px auto 0}
+.feat{padding:18px 20px 20px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
+.feat b{display:block;font-family:Georgia,serif;font-size:19px;color:var(--accent,#e8c479);margin-bottom:4px}
+.feat h4{margin:0 0 6px;font-size:15px;letter-spacing:.04em}
+.feat p{margin:0;font-size:12.5px;line-height:1.75;color:var(--muted, rgba(242,230,208,.62))}
+.foot{text-align:center;margin-top:26px;font-size:11.5px;color:var(--muted, rgba(242,230,208,.36));letter-spacing:.04em}
+@media (max-width:900px){.phones{gap:36px}.features{grid-template-columns:1fr}}
+
+:root{--bg:#071b22;--glow1:rgba(43,156,177,.34);--glow2:rgba(244,182,92,.16);--accent:#8fe0e8;--ink:#eef8f7;--muted:rgba(224,243,242,.58);--h1a:#f4feff;--h1b:#6cc9d8;--glyph:rgba(143,224,232,.05)}
+.feed-screen{background:radial-gradient(420px 300px at 20% 10%,#2c8ca0,#0f3b49 62%,#08222c)}
+.landing-screen{background:linear-gradient(180deg,#f7fcfc 0%,#eaf7f7 46%,#dceff1 100%);color:#19414b;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.feed-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 0;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.feed-top .who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#f3fcfc}
+.feed-top .avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(145deg,#bff4f7,#48a8bf);display:grid;place-items:center;font-size:14px;color:#0d3d4a}
+.feed-top .pill{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);color:rgba(240,252,252,.8);font-size:11px}
+.card-widget{position:relative;width:343px;height:436px;margin:12px auto 0;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;
+  background:linear-gradient(165deg,#ffffff 0%,#f2fbfd 48%,#d9f0f5 100%);color:#16404a;
+  box-shadow:0 18px 40px rgba(0,20,28,.42),inset 0 0 0 1px rgba(255,255,255,.7);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;user-select:none}
+.wg-deco{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(180px 130px at 88% 0%,rgba(255,219,150,.5),transparent 70%),
+  radial-gradient(220px 160px at 0% 100%,rgba(112,200,224,.28),transparent 70%)}
+.wg-head{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px 16px 0}
+.wg-title{font-size:13px;font-weight:700;color:#145663;letter-spacing:.04em;display:flex;align-items:center;gap:6px}
+.wg-title .drop{width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,#6acbe0,#2f8ea8);display:inline-block}
+.wg-day{font-size:11px;padding:3px 9px;border-radius:999px;background:#e2f4f8;color:#3d7f8e;font-weight:600}
+.wg-q{position:relative;z-index:2;text-align:center;margin-top:12px;font-family:"STKaiti","KaiTi","Noto Serif SC",serif;font-size:22px;font-weight:700;color:#124f5d;letter-spacing:.05em}
+.wg-progress{position:relative;z-index:2;margin:8px 24px 0;display:flex;align-items:center;gap:10px}
+.wg-bar{flex:1;height:10px;border-radius:999px;background:#d6ebf0;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,40,50,.12)}
+.wg-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#66c8dd,#2c93ad);transition:width .28s ease}
+.wg-count{font-size:14px;font-weight:800;color:#155968;min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.cups{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:12px 4px;padding:16px 16px 0}
+.cup{position:relative;border:0;background:transparent;padding:6px 0 4px;height:76px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.cup:active{transform:scale(.96)}
+.cup .glass{position:relative;width:44px;height:52px;border-radius:7px 7px 14px 14px;border:2.5px solid #6aa5b1;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(229,247,250,.55));overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.cup .glass::before{content:"";position:absolute;left:5px;top:5px;width:6px;height:22px;border-radius:999px;background:rgba(255,255,255,.75);transform:rotate(12deg);z-index:3}
+.cup .water{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#7ed6e7 0%,#3ba7c4 70%,#2a8ba8 100%);transition:height .32s cubic-bezier(.2,.8,.2,1)}
+.cup .water::after{content:"";position:absolute;left:-8px;right:-8px;top:-5px;height:10px;border-radius:50%;background:rgba(174,235,246,.85)}
+.cup.on .glass{border-color:#2a8ba8;box-shadow:0 4px 12px rgba(42,139,168,.25)}
+.cup .label{margin-top:3px;font-size:10px;color:#6d9aa4;font-weight:600}
+.cup.on .label{color:#1c6f83}
+.cup.full .glass{box-shadow:0 0 0 2px rgba(244,182,92,.55),0 4px 14px rgba(42,139,168,.28)}
+.stamp{position:absolute;right:18px;top:76px;width:76px;height:76px;border-radius:50%;border:2.5px solid #e08a3c;color:#d56f1d;display:grid;place-items:center;font-family:"STKaiti","KaiTi",serif;font-size:17px;font-weight:700;line-height:1.15;text-align:center;background:rgba(255,247,235,.88);transform:rotate(-12deg) scale(.5);opacity:0;transition:all .35s cubic-bezier(.2,1.4,.4,1);z-index:5;pointer-events:none;padding:6px}
+.stamp.show{opacity:1;transform:rotate(-12deg) scale(1)}
+.wg-hint{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:0 18px 14px;margin-top:auto;font-size:11.5px;color:#5c8b96}
+.wg-link{color:#177c95;font-weight:700;cursor:pointer;padding:6px 0 6px 8px}
+.wg-link:active{opacity:.7}
+/* landing */
+.lg-head{padding:42px 22px 0;display:flex;justify-content:space-between;align-items:center}
+.lg-head h2{margin:0;font-family:"STKaiti","KaiTi",serif;font-size:24px;color:#134b59;letter-spacing:.04em}
+.lg-head .chip{font-size:11px;padding:4px 10px;border-radius:999px;background:#d9f0f4;color:#2d7a8d;font-weight:700}
+.lg-body{padding:14px 20px 0;height:700px;overflow-y:auto;scrollbar-width:none}
+.lg-body::-webkit-scrollbar{display:none}
+.lg-card{border-radius:18px;background:#fff;box-shadow:0 10px 26px rgba(30,100,115,.1);padding:16px 16px 14px;margin-bottom:12px;border:1px solid rgba(70,150,170,.12)}
+.lg-stat{display:flex;align-items:center;gap:14px}
+.lg-stat .big{font-family:Georgia,serif;font-size:42px;font-weight:700;color:#177f99;line-height:1}
+.lg-stat .big small{font-size:17px;color:#7aa9b4;font-weight:600}
+.lg-stat .info{flex:1}
+.lg-stat h3{margin:0 0 4px;font-size:14px;color:#174652}
+.lg-stat p{margin:0;font-size:11.5px;color:#7196a0;line-height:1.6}
+.mini-cups{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:12px}
+.mini-cup{height:34px;border-radius:6px 6px 11px 11px;border:1.5px solid #9cc8d3;background:#eff9fb;position:relative;overflow:hidden}
+.mini-cup i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#7ed6e7,#3ba7c4);transition:height .25s}
+.lg-card h4{margin:0 0 10px;font-size:13px;color:#1a4f5c;display:flex;justify-content:space-between;align-items:center}
+.lg-card h4 span{font-weight:500;font-size:11px;color:#7aa0aa}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.week .day{font-size:10px;color:#82a7b1;margin-bottom:4px}
+.week .dot{width:28px;height:28px;margin:0 auto;border-radius:9px;background:#eaf5f8;display:grid;place-items:center;font-size:11px;color:#8fb3bc;font-weight:700}
+.week .dot.done{background:linear-gradient(145deg,#7bd2e3,#3397b2);color:#fff;box-shadow:0 4px 10px rgba(51,151,178,.25)}
+.week .dot.part{background:#d8f0f5;color:#2f8da3}
+.week .dot.today{outline:2px solid #f0b25a;outline-offset:2px}
+.tips{margin:0;padding:0;list-style:none}
+.tips li{display:flex;gap:8px;font-size:12px;line-height:1.65;color:#3d6c78;padding:5px 0;border-bottom:1px dashed rgba(80,150,165,.18)}
+.tips li:last-child{border-bottom:0}
+.tips li b{color:#e08a3c;font-family:Georgia,serif}
+.lg-reset{margin:2px 0 10px;width:100%;height:44px;border-radius:14px;border:1px solid #e7a45e;background:#fff8ee;color:#c16e1f;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer}
+.lg-reset:active{transform:scale(.99)}
+.lg-note{font-size:10.5px;color:#8aaab2;text-align:center;margin:4px 0 10px}
+
+</style>
+</head>
+<body>
+<div class="bg-glyph">今</div>
+<div class="stage">
+  <header class="hero">
+    <p class="eyebrow">DOUYIN INTEREST CARD · WATER TRACKER</p>
+    <h1>今日八杯水</h1>
+    <p class="sub">点一杯亮一杯 · 8 杯达标 · 最近 7 天打卡与连续达标记录</p>
+  </header>
+  <section class="phones">
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>卡面 · Feed 信息流</div>
+      <div class="device" id="cardDevice">
+        <div class="screen feed-screen">
+          <div class="notch"></div>
+          <div class="statusbar"><span>9:41</span><span class="sb-right">5G <span class="bar"></span></span></div>
+          
+<div class="feed-top"><span class="who"><span class="avatar">水</span>今日八杯水</span><span class="pill">习惯打卡</span></div>
+<div class="card-widget" id="cardWidget">
+  <div class="wg-deco"></div>
+  <div class="wg-head"><span class="wg-title"><i class="drop"></i>今日八杯水</span><span class="wg-day" id="wDay">12 月 29 日</span></div>
+  <div class="wg-q">今天喝了几杯水？</div>
+  <div class="wg-progress"><div class="wg-bar"><i id="wBar"></i></div><span class="wg-count" id="wCount">0 / 8</span></div>
+  <div class="cups" id="cups"></div>
+  <div class="stamp" id="stamp">今日<br>达标</div>
+  <div class="wg-hint"><span id="wHint">点杯子记一杯 · 再点取消</span><span class="wg-link" id="wLink">看今日记录 →</span></div>
+</div>
+        </div>
+      </div>
+      <p class="phone-cap">Widget 343 × 436 · 点水杯记一杯，再点取消</p>
+    </div>
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>落地页 · 玩法与记录</div>
+      <div class="device" id="landingDevice">
+        <div class="screen landing-screen" id="landingScreen">
+          <div class="notch"></div>
+          <div class="statusbar dark"><span>9:41</span><span class="sb-right">5G <span class="bar"></span></span></div>
+          
+<div class="lg-head"><h2>今日记录</h2><span class="chip" id="lChip">今日</span></div>
+<div class="lg-body">
+  <div class="lg-card">
+    <div class="lg-stat"><div class="big"><span id="lBig">0</span><small> / 8 杯</small></div><div class="info"><h3 id="lTitle">今天还没开始喝水</h3><p id="lSub">点一下卡面的杯子，记录今天的第 1 杯。</p></div></div>
+    <div class="mini-cups" id="lCups"></div>
+  </div>
+  <div class="lg-card">
+    <h4>最近 7 天 <span id="lWeekRange"></span></h4>
+    <div class="week" id="week"></div>
+  </div>
+  <div class="lg-card">
+    <h4>连续达标 <span>每天 8 杯记 1 天</span></h4>
+    <div class="lg-stat" style="gap:10px"><div class="big" style="font-size:32px"><span id="lStreak">0</span><small> 天</small></div><div class="info"><h3 id="lStreakWord">从今天开始积累</h3><p>昨天与今天都满 8 杯，连续天数就会 +1。</p></div></div>
+  </div>
+  <div class="lg-card">
+    <h4>喝水小贴士</h4>
+    <ul class="tips"><li><b>01</b><span>少量多次，每次一小杯，比一次猛灌更舒服。</span></li><li><b>02</b><span>别等口渴才想起喝水，把杯子放在看得见的地方。</span></li><li><b>03</b><span>晨起先喝一杯温水，睡前少量润喉即可。</span></li></ul>
+  </div>
+  <button class="lg-reset" id="resetBtn" type="button">重置今日</button>
+  <p class="lg-note">饮水量请按个人情况调整，内容仅供娱乐参考。</p>
+</div>
+        </div>
+      </div>
+      <p class="phone-cap">落地页 375 × 812 · 今日进度 / 七日点阵 / 小贴士</p>
+    </div>
+  </section>
+  <section class="features">
+      <div class="feat"><b>01</b><h4>点杯记账</h4><p>8 个水杯两行四列，点一下水位上升记一杯，再点一下取消，随时可改。</p></div>
+      <div class="feat"><b>02</b><h4>满 8 达标</h4><p>第 8 杯点亮自动盖上「今日达标」印章，进度条同步填满。</p></div>
+      <div class="feat"><b>03</b><h4>七日回看</h4><p>落地页展示最近 7 天打卡点阵、连续达标天数，按日期自动切到新的一天。</p></div></section>
+  <p class="foot">原型演示 · 饮水量请按个人情况调整，内容仅供娱乐参考 · 正式上线需接入抖音兴趣卡工程</p>
+</div>
+<script>
+
+(function(){
+  var KEY='water-tracker.v1';
+  var TIPS=['今天还没开始喝水','今天已过半，继续保持','太棒了，今日已达标'];
+  var today=new Date();
+  function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'{}');if(!v.history||typeof v.history!=='object')v.history={};return v;}catch(e){return {history:{}};}}
+  var state=load();
+  var todayKey=ymd(today);
+  var demo=new URLSearchParams(location.search).get('demo');
+  if(demo!==null && /^[0-9]+$/.test(demo)){
+    state={history:{},demo:true};
+    for(var k=4;k>=1;k--){var d=new Date(today);d.setDate(today.getDate()-k);state.history[ymd(d)]=k<=2?8:5;}
+    state.todayCount=Math.max(0,Math.min(8,parseInt(demo,10)));
+  } else {
+    if(state.todayDate!==todayKey){ state.todayDate=todayKey; state.todayCount=0; }
+  }
+  var cups=[];
+  var cupsEl=document.getElementById('cups');
+  for(var i=0;i<8;i++){
+    var b=document.createElement('button');b.type='button';b.className='cup';b.dataset.i=i;
+    b.innerHTML='<span class="glass"><span class="water"></span></span><span class="label">第 '+(i+1)+' 杯</span>';
+    b.addEventListener('click',function(){toggle(parseInt(this.dataset.i,10));});
+    cupsEl.appendChild(b);cups.push(b);
+  }
+  function toggle(i){
+    var c=state.todayCount;
+    if(i<c-1){state.todayCount=i+1;}
+    else if(i===c-1){state.todayCount=c-1;}
+    else {state.todayCount=Math.min(8,i+1);}
+    if(!state.demo){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+    render();
+  }
+  function render(){
+    var c=state.todayCount||0;
+    document.getElementById('wBar').style.width=(c/8*100)+'%';
+    document.getElementById('wCount').textContent=c+' / 8';
+    cups.forEach(function(b,i){
+      b.classList.toggle('on',i<c);
+      b.classList.toggle('full',c===8);
+      b.querySelector('.water').style.height=i<c?(58+((i*7)%26))+'%':'0%';
+    });
+    document.getElementById('stamp').classList.toggle('show',c===8);
+    document.getElementById('wHint').textContent=c===8?'今日 8 杯已达标，明天继续':'点杯子记一杯 · 再点取消';
+    document.getElementById('wDay').textContent=(today.getMonth()+1)+' 月 '+today.getDate()+' 日';
+    document.getElementById('lBig').textContent=c;
+    document.getElementById('lTitle').textContent=c===0?'今天还没开始喝水':(c===8?'今日已达标，做得好！':'已喝 '+c+' 杯，还差 '+(8-c)+' 杯');
+    document.getElementById('lSub').textContent=c===0?'点一下卡面的杯子，记录今天的第 1 杯。':(c===8?'明天记得回来继续打卡，保持节奏。':'少量多次，下一杯可以在半小时后。');
+    var mc='';for(var i=0;i<8;i++)mc+='<span class="mini-cup"><i style="height:'+(i<c?(58+((i*7)%26)):0)+'%"></i></span>';
+    document.getElementById('lCups').innerHTML=mc;
+    // week
+    var wk=[];var hist=state.history||{};
+    for(var d=6;d>=0;d--){var dd=new Date(today);dd.setDate(today.getDate()-d);var key=ymd(dd);var n=key===todayKey?c:(hist[key]||0);wk.push({d:dd,key:key,n:n});}
+    var html='';var range=[];
+    wk.forEach(function(w,i){
+      if(i===0||i===6)range.push((w.d.getMonth()+1)+'/'+(w.d.getDate()));
+      var cls=w.n>=8?'done':(w.n>0?'part':'');
+      if(w.key===todayKey)cls+=' today';
+      var wd=['日','一','二','三','四','五','六'][w.d.getDay()];
+      html+='<div><div class="day">周'+wd+'</div><div class="dot '+cls+'">'+w.d.getDate()+'</div></div>';
+    });
+    document.getElementById('week').innerHTML=html;
+    document.getElementById('lWeekRange').textContent=range.join(' – ');
+    // streak ending today if today>=8, else through yesterday
+    var streak=0;var cursor=new Date(today);
+    if(c<8)cursor.setDate(cursor.getDate()-1);
+    while(true){var key=ymd(cursor);var n=key===todayKey?c:(hist[key]||0);if(n>=8){streak++;cursor.setDate(cursor.getDate()-1);}else break;}
+    document.getElementById('lStreak').textContent=streak;
+    document.getElementById('lStreakWord').textContent=streak===0?'从今天开始积累':(streak>=3?'节奏很稳，继续保持':'已经连续达标 '+streak+' 天');
+    document.getElementById('lChip').textContent=c===8?'今日已达标':'今日 '+c+'/8';
+  }
+  document.getElementById('wLink').addEventListener('click',function(){document.getElementById('landingDevice').classList.add('flash');document.getElementById('landingDevice').scrollIntoView({behavior:'smooth',block:'center'});});
+  document.getElementById('resetBtn').addEventListener('click',function(){state.todayCount=0;if(!state.demo){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}render();});
+  render();
+})();
+</script>
+</body>
+</html>

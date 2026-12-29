@@ -1,0 +1,27 @@
+{
+  "slug": "spot-difference",
+  "name": "找不同",
+  "category": "game",
+  "subcategory": "puzzle",
+  "tags": [
+    "找不同",
+    "眼力测试",
+    "观察力",
+    "休闲闯关"
+  ],
+  "description": "城市清晨、海边假日、山间露营 3 幅场景，每幅左右两图藏 5 处不同，点哪边都算，点错罚时 3 秒，记录每关最快成绩。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "插画由表情符号拼贴而成，仅供娱乐参考。",
+  "license": "MIT"
+}

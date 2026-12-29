@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>叠房子 · 抖音兴趣卡交互原型</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;padding:48px 24px 44px;overflow-x:hidden;
+  background:
+    radial-gradient(900px 620px at 12% -4%, var(--glow1, rgba(216,177,90,.22)), transparent 62%),
+    radial-gradient(1000px 720px at 88% 4%, var(--glow2, rgba(200,72,47,.14)), transparent 60%),
+    var(--bg, #120e0b);
+  color:var(--ink, #f2e7d3);
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  -webkit-font-smoothing:antialiased;
+}
+.stage{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+.bg-glyph{position:fixed;right:-60px;top:10px;z-index:0;pointer-events:none;user-select:none;
+  font-family:"STKaiti","KaiTi","Ma Shan Zheng",serif;font-size:520px;line-height:1;color:var(--glyph, rgba(242,200,121,.045))}
+.hero{text-align:center;margin-bottom:34px}
+.eyebrow{margin:0 0 12px;font-size:12px;letter-spacing:.4em;color:var(--accent,#d9b06b);font-weight:600}
+.hero h1{margin:0;font-family:"STKaiti","KaiTi","Noto Serif SC",serif;font-weight:700;
+  font-size:clamp(52px,7vw,82px);line-height:1.06;letter-spacing:.04em;
+  background:linear-gradient(180deg,var(--h1a,#fff5dc) 0%,var(--accent,#f4d391) 48%,var(--h1b,#d29a48) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 26px rgba(0,0,0,.25))}
+.hero .sub{margin:14px 0 0;font-size:13.5px;letter-spacing:.18em;color:var(--muted, rgba(242,230,208,.6))}
+.phones{display:flex;justify-content:center;align-items:flex-start;gap:64px;flex-wrap:wrap}
+.phone-col{display:flex;flex-direction:column;align-items:center}
+.phone-label{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:12.5px;letter-spacing:.18em;color:var(--muted, #d9c49a)}
+.phone-label .dot{width:6px;height:6px;border-radius:50%;background:var(--accent,#f0c070);box-shadow:0 0 12px var(--accent,#f0c070)}
+.device{position:relative;padding:10px;border-radius:50px;
+  background:linear-gradient(145deg,#33302c,#181512 55%,#080706);
+  box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,236,200,.13),inset 0 0 0 4px rgba(0,0,0,.55)}
+.device.flash{animation:devFlash 1.05s ease-out}
+@keyframes devFlash{0%{box-shadow:0 0 0 0 var(--accent,#f2c879);box-shadow:0 0 0 0 rgba(242,200,121,.75),0 40px 90px rgba(0,0,0,.62)}36%{box-shadow:0 0 0 10px rgba(242,200,121,.26),0 0 64px 20px rgba(242,200,121,.34),0 40px 90px rgba(0,0,0,.62)}100%{box-shadow:0 0 0 0 rgba(242,200,121,0),0 40px 90px rgba(0,0,0,.62)}}
+.screen{position:relative;width:375px;height:812px;border-radius:40px;overflow:hidden;background:#101010}
+.notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:24px;border-radius:14px;background:#050404;z-index:30;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.phone-cap{margin:14px 0 0;font-size:12px;letter-spacing:.05em;color:var(--muted, rgba(242,230,208,.42))}
+.statusbar{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 26px 0;font-size:12px;font-weight:600;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:rgba(255,246,228,.88)}
+.statusbar.dark{color:#3a2c1f}
+.statusbar .sb-right{display:flex;align-items:center;gap:5px}
+.statusbar .bar{display:inline-block;width:16px;height:9px;border-radius:2.5px;border:1px solid currentColor;position:relative;opacity:.85}
+.statusbar .bar::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:9px;background:currentColor;border-radius:1px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1060px;margin:36px auto 0}
+.feat{padding:18px 20px 20px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
+.feat b{display:block;font-family:Georgia,serif;font-size:19px;color:var(--accent,#e8c479);margin-bottom:4px}
+.feat h4{margin:0 0 6px;font-size:15px;letter-spacing:.04em}
+.feat p{margin:0;font-size:12.5px;line-height:1.75;color:var(--muted, rgba(242,230,208,.62))}
+.foot{text-align:center;margin-top:26px;font-size:11.5px;color:var(--muted, rgba(242,230,208,.36));letter-spacing:.04em}
+@media (max-width:900px){.phones{gap:36px}.features{grid-template-columns:1fr}}
+
+:root{--bg:#131c2c;--glow1:rgba(255,190,92,.2);--glow2:rgba(94,170,214,.22);--accent:#ffc978;--ink:#f5f1e6;--muted:rgba(236,236,224,.6);--h1a:#fff9e9;--h1b:#e0a34c;--glyph:rgba(255,201,120,.045)}
+.feed-screen{background:linear-gradient(180deg,#5ea7d8 0%,#a7d3ea 45%,#fbe7b6 100%)}
+.landing-screen{background:linear-gradient(180deg,#fffaf0 0%,#f6efdf 100%);color:#3c3328;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.feed-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 0;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.feed-top .who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#17354a}
+.feed-top .avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(145deg,#ffe19a,#f29c52);display:grid;place-items:center;font-size:13px;color:#4a2a0b}
+.feed-top .pill{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.7);color:#295163;font-size:11px;font-weight:600}
+.card-widget{position:relative;width:343px;height:436px;margin:12px auto 0;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#5ea7d8 0%,#a9d5eb 42%,#f8e2b1 100%);box-shadow:0 18px 40px rgba(10,30,45,.45),inset 0 0 0 1px rgba(255,255,255,.55);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;user-select:none}
+#gameCanvas{display:block;width:343px;height:436px;cursor:pointer}
+.hud{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:5}
+.hud .score{background:rgba(255,255,255,.86);border-radius:12px;padding:6px 11px;box-shadow:0 4px 10px rgba(30,70,95,.15);line-height:1.15}
+.hud .score small{display:block;font-size:9.5px;color:#6a7d86;letter-spacing:.08em}
+.hud .score b{font-family:Georgia,serif;font-size:20px;color:#254b60}
+.hud .score b i{font-style:normal;font-size:11px;font-family:"Noto Sans SC",sans-serif;color:#6a7d86;margin-left:2px}
+.hud .rank{background:linear-gradient(135deg,#fff6df,#ffe6b6);border:1px solid #e9bd74;border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:800;color:#8a5816;box-shadow:0 4px 10px rgba(30,70,95,.15)}
+.toast{position:absolute;left:50%;top:33%;transform:translate(-50%,-50%) scale(.7);font-family:"STKaiti","KaiTi",serif;font-size:27px;font-weight:700;color:#fff7d6;text-shadow:0 2px 0 #c6862a,0 0 18px rgba(255,196,92,.8);opacity:0;pointer-events:none;z-index:8;white-space:nowrap;transition:all .22s ease-out}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.drop-btn{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;width:210px;height:46px;border-radius:15px;border:0;background:linear-gradient(180deg,#ffd083,#e9963f);color:#3a2207;font-size:14.5px;font-weight:800;font-family:inherit;letter-spacing:.06em;cursor:pointer;box-shadow:0 8px 18px rgba(120,75,20,.35),inset 0 1px 0 rgba(255,255,255,.45);z-index:10}
+.drop-btn:active{transform:translateX(-50%) scale(.97)}
+.overlay{position:absolute;inset:0;background:rgba(18,35,48,.72);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:15;padding:26px}
+.overlay.show{display:flex}
+.ov-card{width:100%;background:#fffaf0;border-radius:20px;padding:20px 18px 16px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.35);color:#3b3024}
+.ov-card .tag{display:inline-block;font-size:10.5px;letter-spacing:.14em;color:#a4702c;background:#ffeed0;padding:3px 10px;border-radius:999px;font-weight:700}
+.ov-card h3{margin:9px 0 3px;font-family:"STKaiti","KaiTi",serif;font-size:30px;color:#3b2b1b;letter-spacing:.04em}
+.ov-card p{margin:0;font-size:12px;line-height:1.75;color:#7d6c57}
+.ov-card .big{font-family:Georgia,serif;font-size:38px;color:#c27a22;line-height:1.15;margin:6px 0 0}
+.ov-card .big small{font-family:"Noto Sans SC",sans-serif;font-size:12px;color:#8a7862;margin-left:3px}
+.ov-rank{font-family:"STKaiti","KaiTi",serif;font-size:24px;font-weight:700;color:#9a5e16;margin:2px 0 8px;letter-spacing:.06em}
+.ov-card button{width:100%;height:46px;border-radius:13px;border:0;background:linear-gradient(180deg,#ffcd7d,#e89640);color:#3a2207;font-size:14px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:10px}
+.ov-card button.ghost{background:#f4e7d0;color:#7a5a2e;margin-top:8px;font-weight:700}
+/* landing */
+.lg-head{padding:42px 22px 0;display:flex;justify-content:space-between;align-items:center}
+.lg-head h2{margin:0;font-family:"STKaiti","KaiTi",serif;font-size:25px;color:#2c4c5e;letter-spacing:.05em}
+.lg-head .chip{font-size:11px;padding:4px 10px;border-radius:999px;background:#ffe7c0;color:#99621e;font-weight:700}
+.lg-body{padding:12px 18px 0;height:716px;overflow-y:auto;scrollbar-width:none}
+.lg-body::-webkit-scrollbar{display:none}
+.lg-card{border-radius:16px;background:#fffdf8;border:1px solid rgba(140,150,130,.18);box-shadow:0 8px 20px rgba(90,100,80,.07);padding:14px 15px;margin-bottom:10px}
+.lg-hero{display:flex;align-items:center;gap:14px}
+.lg-hero .house{width:64px;height:64px;border-radius:16px;background:linear-gradient(160deg,#ffe7b5,#f6b45c);display:grid;place-items:center;font-size:33px;flex:none}
+.lg-hero .num{flex:1}
+.lg-hero .num small{font-size:11px;color:#8b7a65;display:block}
+.lg-hero .num b{font-family:Georgia,serif;font-size:32px;color:#b9701c;line-height:1.15}
+.lg-hero .num b i{font-family:"Noto Sans SC",sans-serif;font-style:normal;font-size:12px;color:#7b6a55;margin-left:3px}
+.lg-hero .num em{display:inline-block;font-style:normal;font-family:"STKaiti","KaiTi",serif;font-size:19px;font-weight:700;color:#8a5717;margin-left:6px}
+.lg-card h4{margin:0 0 8px;font-size:13px;color:#3a5560}
+.rank-list{display:flex;flex-direction:column;gap:5px}
+.rank-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:11px;background:#fbf5e8;font-size:12px;color:#66594a}
+.rank-row.cur{background:#fff0d4;box-shadow:inset 0 0 0 1px #efbf76;color:#6e4a16;font-weight:700}
+.rank-row .no{font-family:Georgia,serif;font-size:14px;color:#c78a34;width:16px;text-align:center}
+.rank-row .nm{flex:1;font-family:"STKaiti","KaiTi",serif;font-size:15px;font-weight:700}
+.rank-row .fl{font-size:11px;color:#93836c}
+.rank-row.cur .fl{color:#946321}
+.history{list-style:none;margin:0;padding:0}
+.history li{display:flex;justify-content:space-between;font-size:12px;color:#655441;padding:6px 0;border-bottom:1px dashed rgba(150,125,90,.22)}
+.history li:last-child{border-bottom:0}
+.history li span:last-child{color:#a36c22;font-weight:700}
+.howto{margin:0;padding-left:16px;font-size:11.5px;line-height:1.85;color:#6b5c49}
+.lg-again{width:100%;height:44px;border-radius:13px;border:0;background:linear-gradient(180deg,#ffcf80,#e99a44);color:#3a2207;font-size:13.5px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:2px}
+.lg-note{font-size:10.5px;color:#9d8e76;text-align:center;margin:10px 0}
+
+</style>
+</head>
+<body>
+<div class="bg-glyph">叠</div>
+<div class="stage">
+  <header class="hero">
+    <p class="eyebrow">DOUYIN INTEREST CARD · STACK A HOUSE</p>
+    <h1>叠房子</h1>
+    <p class="sub">看准时机点一下 · 把每一层稳稳叠上去 · 看看你能盖到哪一段位</p>
+  </header>
+  <section class="phones">
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>卡面 · Feed 信息流</div>
+      <div class="device" id="cardDevice">
+        <div class="screen feed-screen">
+          <div class="notch"></div>
+          <div class="statusbar"><span>9:41</span><span class="sb-right">5G <span class="bar"></span></span></div>
+          
+<div class="feed-top"><span class="who"><span class="avatar">叠</span>叠房子</span><span class="pill">手眼挑战</span></div>
+<div class="card-widget" id="cardWidget">
+  <canvas id="gameCanvas" width="343" height="436"></canvas>
+  <div class="hud">
+    <div class="score"><small>已叠层数</small><b><span id="scoreVal">0</span><i>层</i></b></div>
+    <div class="rank" id="rankVal">帐篷营地</div>
+  </div>
+  <div class="toast" id="toast">完美！</div>
+  <button class="drop-btn" id="dropBtn" type="button" style="display:none">落一层</button>
+  <div class="overlay show" id="startOverlay">
+    <div class="ov-card">
+      <span class="tag">STACK A HOUSE</span>
+      <h3>叠一栋自己的房子</h3>
+      <p>看准摆动的砖块，点一下让它落下。<br>只保留重叠的部分，越叠越窄，<br>叠空就结束。</p>
+      <button type="button" id="startBtn">开始叠第一层</button>
+    </div>
+  </div>
+  <div class="overlay" id="overOverlay">
+    <div class="ov-card">
+      <span class="tag">本局封顶</span>
+      <h3 id="ovRank">木头小屋</h3>
+      <div class="big"><span id="ovScore">0</span><small>层</small></div>
+      <p id="ovDesc">再来一次，下一栋会更稳。</p>
+      <div class="ov-rank" id="ovBest"></div>
+      <button type="button" id="againBtn">再叠一局</button>
+      <button type="button" class="ghost" id="ovLandingBtn">看我的段位与战绩 →</button>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+      <p class="phone-cap">Widget 343 × 436 · 点击落层，越歪越窄，叠高进入下一段位</p>
+    </div>
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>落地页 · 玩法与记录</div>
+      <div class="device" id="landingDevice">
+        <div class="screen landing-screen" id="landingScreen">
+          <div class="notch"></div>
+          <div class="statusbar dark"><span>9:41</span><span class="sb-right">5G <span class="bar"></span></span></div>
+          
+<div class="lg-head"><h2>我的小屋</h2><span class="chip" id="lChip">0 层</span></div>
+<div class="lg-body">
+  <div class="lg-card lg-hero">
+    <div class="house" id="lHouse">⛺</div>
+    <div class="num">
+      <small>历史最高层数</small>
+      <b><span id="lBest">0</span><i>层</i></b><em id="lRank">帐篷营地</em>
+    </div>
+  </div>
+  <div class="lg-card">
+    <h4>六档段位</h4>
+    <div class="rank-list" id="rankList"></div>
+  </div>
+  <div class="lg-card">
+    <h4>最近五局</h4>
+    <ul class="history" id="historyList"></ul>
+  </div>
+  <div class="lg-card">
+    <h4>怎么叠得更稳</h4>
+    <ul class="howto">
+      <li>砖块摆到和下一层左边对齐时再点，重叠面积最大。</li>
+      <li>越往上摆得越快；用底部「落一层」按钮容错更高。</li>
+      <li>误差 3 像素内会触发「完美」，砖块不缩窄。</li>
+    </ul>
+  </div>
+  <button class="lg-again" id="lgAgainBtn" type="button">再叠一局</button>
+  <p class="lg-note">单局成绩保存在本机，仅供娱乐参考。</p>
+</div>
+        </div>
+      </div>
+      <p class="phone-cap">落地页 375 × 812 · 最高层数 / 六档段位 / 最近战绩</p>
+    </div>
+  </section>
+  <section class="features">
+      <div class="feat"><b>01</b><h4>一键落层</h4><p>砖块左右摆动，点屏幕任意位置或下方按钮落下；只保留重叠部分，越叠越窄。</p></div>
+      <div class="feat"><b>02</b><h4>完美对齐</h4><p>误差 3 像素以内触发「完美」，砖块不裁剪并记入连击，手感更爽快。</p></div>
+      <div class="feat"><b>03</b><h4>六档段位</h4><p>帐篷营地 → 木头小屋 → 砖瓦平房 → 精致洋楼 → 云端公寓 → 天空城堡，最高层数与最近战绩存在本机。</p></div></section>
+  <p class="foot">原型演示 · 单局成绩保存在本机，仅供娱乐参考 · 正式上线需接入抖音兴趣卡工程</p>
+</div>
+<script>
+
+(function(){
+  var RANKS=[
+    {min:0,max:2,name:'帐篷营地',icon:'⛺',desc:'先搭一个能遮风的小帐篷，下一栋就能住人。'},
+    {min:3,max:5,name:'木头小屋',icon:'🛖',desc:'原木搭成的小屋，门口还差一盏灯。'},
+    {min:6,max:9,name:'砖瓦平房',icon:'🏠',desc:'砖瓦平房稳稳落成，邻居开始路过打量。'},
+    {min:10,max:14,name:'精致洋楼',icon:'🏡',desc:'带小院的两层洋楼，窗台可以摆花了。'},
+    {min:15,max:20,name:'云端公寓',icon:'🏢',desc:'已经冲破云层，抬头才能看见屋顶。'},
+    {min:21,max:99999,name:'天空城堡',icon:'🏰',desc:'传说中直通云端的天空城堡，整条街都看得见。'}
+  ];
+  function rankOf(n){for(var i=0;i<RANKS.length;i++){if(n>=RANKS[i].min&&n<=RANKS[i].max)return RANKS[i];}return RANKS[RANKS.length-1];}
+  var KEY='stack-house.v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'{}');if(!Array.isArray(v.history))v.history=[];if(typeof v.best!=='number')v.best=0;return v;}catch(e){return {best:0,history:[]};}}
+  var store=load();
+  var params=new URLSearchParams(location.search);
+  var demo=params.get('demo');
+  var cvs=document.getElementById('gameCanvas'),ctx=cvs.getContext('2d');
+  var W=343,H=436,BH=25,BOTTOM=H-84,BASE_W=158;
+  var dpr=Math.min(2,window.devicePixelRatio||1);
+  cvs.width=W*dpr;cvs.height=H*dpr;ctx.scale(dpr,dpr);
+  var COLORS=['#ef8f5b','#f2c15c','#8fc37a','#6fb9d6','#b08bd8','#e87f7c','#5fb8a5'];
+  var state='ready'; // ready | playing | over
+  var stack=[],moving=null,camera=0,perfectStreak=0,lastTs=0,raf=null,startedAt=0;
+  var balloons=[]; // simple decorative clouds
+  function resetTower(floors){
+    stack=[{x:(W-BASE_W)/2,w:BASE_W}];
+    if(floors>1){
+      var xs=[-18,12,-8,22,-25,6,-14,18,-20,10,-6,24,-12,8,-16,14,-10,4,-22,16,-9];
+      var ws=[BASE_W];
+      for(var i=1;i<floors;i++){var pw=stack[stack.length-1].w;var nw=Math.max(28,Math.min(pw-4,pw-Math.abs(xs[(i-1)%xs.length])*0.8));var nx=stack[stack.length-1].x+(xs[(i-1)%xs.length]>0?-Math.abs(xs[(i-1)%xs.length])*0.45:Math.abs(xs[(i-1)%xs.length])*0.45);stack.push({x:nx,w:nw});}
+    }
+    camera=Math.max(0,(stack.length-1)*BH-220);
+  }
+  function topY(){return BOTTOM-(stack.length)*BH+camera;}
+  function spawnMoving(){
+    var top=stack[stack.length-1];
+    var y=topY()-BH;
+    var w=top.w;
+    moving={x:Math.random()*20, w:w, dir:Math.random()<.5?1:-1, y:y, speed:2.1+Math.min(2.4,stack.length*0.12)};
+  }
+  function drawRound(x,y,w,h,r,fill){
+    ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();ctx.fillStyle=fill;ctx.fill();
+  }
+  function drawScene(){
+    ctx.clearRect(0,0,W,H);
+    // sky gradient
+    var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#5ea7d8');g.addColorStop(.42,'#a9d5eb');g.addColorStop(.78,'#f8e2b1');g.addColorStop(1,'#efc88b');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    // sun
+    ctx.beginPath();ctx.arc(282,72,26,0,Math.PI*2);ctx.fillStyle='rgba(255,240,190,.85)';ctx.fill();
+    // clouds drift with camera slightly
+    var t=Date.now()/1000;
+    [[46,96,1.0],[210,128,0.8],[112,58,0.65]].forEach(function(c,i){
+      var cx=(c[0]+t*(5+i*2))%(W+80)-40, cy=c[1]-camera*0.06;
+      ctx.fillStyle='rgba(255,255,255,.72)';ctx.beginPath();ctx.ellipse(cx,cy,28*c[2],11*c[2],0,0,Math.PI*2);ctx.ellipse(cx+18*c[2],cy-6*c[2],18*c[2],10*c[2],0,0,Math.PI*2);ctx.ellipse(cx-16*c[2],cy-2*c[2],16*c[2],8*c[2],0,0,Math.PI*2);ctx.fill();
+    });
+    // ground
+    var groundY=BOTTOM+camera;
+    ctx.fillStyle='#8fbf72';ctx.fillRect(0,groundY,W,H-groundY);
+    ctx.fillStyle='#7aab60';ctx.fillRect(0,groundY,W,4);
+    // grass tufts
+    ctx.fillStyle='#6f9f58';for(var gx=8;gx<W;gx+=29){ctx.fillRect(gx,groundY+12,2,6);ctx.fillRect(gx+5,groundY+16,2,4);}
+    // tower
+    stack.forEach(function(b,i){
+      var y=BOTTOM-(i+1)*BH+camera;
+      if(y>H+20||y<-BH-20)return;
+      var col=COLORS[i%COLORS.length];
+      drawRound(b.x,y,b.w,BH-2,5,col);
+      // highlight top
+      drawRound(b.x+3,y+3,b.w-6,5,2.5,'rgba(255,255,255,.22)');
+      // windows only if wide enough
+      if(b.w>=54){
+        var n=Math.max(2,Math.floor(b.w/46));var ww=11,wh=10,gap=(b.w-(n*ww))/(n+1);
+        for(var k=0;k<n;k++){
+          var wx=b.x+gap+k*(ww+gap), wy=y+7;
+          drawRound(wx,wy,ww,wh,2,'rgba(255,250,225,.82)');
+          ctx.fillStyle='rgba(110,85,50,.35)';ctx.fillRect(wx+ww/2-0.7,wy,1.4,wh);
+        }
+      } else if(b.w>=30){
+        drawRound(b.x+b.w/2-4,y+8,8,8,2,'rgba(255,250,225,.8)');
+      }
+      if(i===0){
+        drawRound(b.x+b.w/2-11,y+7,22,16,4,'#8a5a2b');
+        ctx.fillStyle='#ffd98a';ctx.beginPath();ctx.arc(b.x+b.w/2+6,y+16,1.8,0,Math.PI*2);ctx.fill();
+      }
+    });
+    // roof cap on top floor when not playing? subtle ledge
+    // moving block
+    if(moving&&state==='playing'){
+      var top=stack[stack.length-1];
+      var my=topY()-BH;
+      var col=COLORS[stack.length%COLORS.length];
+      // guide lines
+      ctx.strokeStyle='rgba(255,255,255,.45)';ctx.setLineDash([4,4]);ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(top.x,my+BH);ctx.lineTo(top.x,my+BH+10);ctx.moveTo(top.x+top.w,my+BH);ctx.lineTo(top.x+top.w,my+BH+10);ctx.stroke();ctx.setLineDash([]);
+      drawRound(moving.x,my,moving.w,BH-2,5,col);
+      drawRound(moving.x+3,my+3,moving.w-6,5,2.5,'rgba(255,255,255,.26)');
+      if(moving.w>=54){
+        var n2=Math.max(1,Math.floor(moving.w/50));
+        for(var k2=0;k2<n2;k2++){
+          var wx2=moving.x+moving.w/2-(n2*11+(n2-1)*8)/2+k2*19;
+          drawRound(wx2,my+8,11,9,2,'rgba(255,250,225,.78)');
+        }
+      }
+    }
+    // bottom gradient scrim for button
+    var sg=ctx.createLinearGradient(0,H-84,0,H);sg.addColorStop(0,'rgba(30,55,70,0)');sg.addColorStop(1,'rgba(30,55,70,.34)');
+    ctx.fillStyle=sg;ctx.fillRect(0,H-84,W,84);
+  }
+  function updateHud(){
+    var n=stack.length-1;if(state==='over')n=stack.length-1;
+    document.getElementById('scoreVal').textContent=state==='ready'?0:Math.max(0,stack.length-1);
+    document.getElementById('rankVal').textContent=rankOf(Math.max(0,stack.length-1)).name;
+  }
+  function loop(ts){
+    var dt=Math.min(40,ts-lastTs||16);lastTs=ts;
+    if(state==='playing'&&moving){
+      moving.x+=moving.dir*moving.speed*dt/16.67;
+      var leftLimit=-moving.w*0.7,rightLimit=W-moving.w*0.3;
+      if(moving.x<leftLimit){moving.x=leftLimit;moving.dir=1;}
+      if(moving.x>rightLimit){moving.x=rightLimit;moving.dir=-1;}
+    }
+    drawScene();
+    raf=requestAnimationFrame(loop);
+  }
+  function showToast(txt){
+    var el=document.getElementById('toast');el.textContent=txt;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show');},620);
+  }
+  function drop(){
+    if(state!=='playing'||!moving)return;
+    var top=stack[stack.length-1];var m=moving;
+    var left=Math.max(top.x,m.x),right=Math.min(top.x+top.w,m.x+m.w);
+    var ow=right-left;
+    if(ow<=0){gameOver();return;}
+    var diff=Math.abs(top.x-m.x);
+    if(diff<=3){perfectStreak++;showToast(perfectStreak>=2?'完美 ×'+perfectStreak+'！':'完美！');stack.push({x:top.x,w:top.w,perfect:true});}
+    else{perfectStreak=0;stack.push({x:left,w:ow});}
+    camera=Math.max(0,(stack.length-1)*BH-220);
+    updateHud();
+    // win cap 40 layers
+    if(stack.length-1>=40){gameOver(true);return;}
+    spawnMoving();
+  }
+  function gameOver(win){
+    state='over';moving=null;
+    var score=stack.length-1;
+    document.getElementById('dropBtn').style.display='none';
+    var r=rankOf(score);
+    document.getElementById('ovRank').textContent=r.icon+' '+r.name;
+    document.getElementById('ovScore').textContent=score;
+    document.getElementById('ovDesc').textContent=win?'已经叠到 40 层封顶，这栋房子直通云端！':r.desc;
+    var isBest=score>store.best;
+    if(isBest)store.best=score;
+    store.history.unshift({score:score,rank:r.name,at:new Date().toISOString().slice(5,10)});
+    store.history=store.history.slice(0,5);
+    try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}
+    document.getElementById('ovBest').textContent=(isBest?'新纪录！':'历史最高 '+store.best+' 层');
+    document.getElementById('overOverlay').classList.add('show');
+    updateHud();renderLanding();
+  }
+  function start(){
+    resetTower(1);
+    state='playing';perfectStreak=0;
+    document.getElementById('startOverlay').classList.remove('show');
+    document.getElementById('overOverlay').classList.remove('show');
+    document.getElementById('dropBtn').style.display='block';
+    camera=0;spawnMoving();updateHud();renderLanding();
+    // first block starts centered-ish
+    moving.x=W/2-moving.w/2+50;
+  }
+  function renderLanding(){
+    var best=store.best;var r=rankOf(best);
+    document.getElementById('lBest').textContent=best;
+    document.getElementById('lRank').textContent=r.name;
+    document.getElementById('lHouse').textContent=r.icon;
+    document.getElementById('lChip').textContent=best+' 层 · '+r.name;
+    document.getElementById('rankList').innerHTML=RANKS.map(function(rk,i){
+      var cur=best>=rk.min&&best<=rk.max;
+      var fl=rk.min===0?'0–2 层':(rk.max>=99999?rk.min+'+ 层':rk.min+'–'+rk.max+' 层');
+      return '<div class="rank-row'+(cur?' cur':'')+'"><span class="no">'+(i+1)+'</span><span class="nm">'+rk.icon+' '+rk.name+'</span><span class="fl">'+fl+(cur?' · 当前':'')+'</span></div>';
+    }).join('');
+    document.getElementById('historyList').innerHTML=store.history.length?store.history.map(function(h){return '<li><span>'+h.at+' · '+h.rank+'</span><span>'+h.score+' 层</span></li>';}).join(''):'<li><span>还没有战绩</span><span>去叠第一局 →</span></li>';
+  }
+  cvs.addEventListener('click',function(){if(state==='playing')drop();});
+  document.getElementById('dropBtn').addEventListener('click',function(e){e.stopPropagation();drop();});
+  document.getElementById('startBtn').addEventListener('click',function(e){e.stopPropagation();start();});
+  document.getElementById('againBtn').addEventListener('click',function(e){e.stopPropagation();start();});
+  document.getElementById('ovLandingBtn').addEventListener('click',function(e){e.stopPropagation();var d=document.getElementById('landingDevice');d.classList.add('flash');setTimeout(function(){d.classList.remove('flash');},1100);d.scrollIntoView({behavior:'smooth',block:'center'});});
+  document.getElementById('lgAgainBtn').addEventListener('click',function(){var d=document.getElementById('cardDevice');d.classList.add('flash');setTimeout(function(){d.classList.remove('flash');},1100);d.scrollIntoView({behavior:'smooth',block:'center'});start();});
+  // demo states for screenshots
+  if(demo==='tower'){
+    resetTower(9);state='playing';
+    document.getElementById('startOverlay').classList.remove('show');
+    document.getElementById('dropBtn').style.display='block';
+    spawnMoving();moving.x=92;moving.speed=2.1;updateHud();renderLanding();
+  } else if(demo==='over'){
+    resetTower(12);state='over';moving=null;camera=Math.max(0,(stack.length-1)*BH-220);updateHud();renderLanding();
+    var r=rankOf(12);
+    document.getElementById('ovRank').textContent=r.icon+' '+r.name;
+    document.getElementById('ovScore').textContent='12';
+    document.getElementById('ovDesc').textContent=r.desc;
+    document.getElementById('ovBest').textContent='新纪录！';
+    store.best=12;store.history=[{score:12,rank:r.name,at:'12-29'}];renderLanding();
+    document.getElementById('overOverlay').classList.add('show');
+  } else if(demo==='ready'){
+    resetTower(1);state='ready';updateHud();renderLanding();
+  } else {
+    resetTower(1);updateHud();renderLanding();
+  }
+  raf=requestAnimationFrame(loop);
+  window.__stack={drop:drop,start:start,get state(){return state;},get score(){return stack.length-1;},get moving(){return moving;},get top(){return stack[stack.length-1];}};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "slug": "xiangqi-endgame",
+  "name": "象棋残局挑战",
+  "category": "game",
+  "subcategory": "puzzle",
+  "tags": [
+    "象棋",
+    "残局闯关",
+    "棋类益智",
+    "一步杀"
+  ],
+  "description": "铁门栓、马后炮、卧槽马、兵临城下四局红先一步杀残局，点红子再点落点走棋，走错自动退回，每局附棋理拆解。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "残局为教学简化摆法，仅供娱乐参考。",
+  "license": "MIT"
+}

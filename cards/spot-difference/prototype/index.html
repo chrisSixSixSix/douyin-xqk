@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>找不同 · 抖音兴趣卡交互原型</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;padding:48px 24px 44px;overflow-x:hidden;
+  background:
+    radial-gradient(900px 620px at 12% -4%, var(--glow1, rgba(216,177,90,.22)), transparent 62%),
+    radial-gradient(1000px 720px at 88% 4%, var(--glow2, rgba(200,72,47,.14)), transparent 60%),
+    var(--bg, #120e0b);
+  color:var(--ink, #f2e7d3);
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  -webkit-font-smoothing:antialiased;
+}
+.stage{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+.bg-glyph{position:fixed;right:-60px;top:10px;z-index:0;pointer-events:none;user-select:none;
+  font-family:"STKaiti","KaiTi","Ma Shan Zheng",serif;font-size:520px;line-height:1;color:var(--glyph, rgba(242,200,121,.045))}
+.hero{text-align:center;margin-bottom:34px}
+.eyebrow{margin:0 0 12px;font-size:12px;letter-spacing:.4em;color:var(--accent,#d9b06b);font-weight:600}
+.hero h1{margin:0;font-family:"STKaiti","KaiTi","Noto Serif SC",serif;font-weight:700;
+  font-size:clamp(52px,7vw,82px);line-height:1.06;letter-spacing:.04em;
+  background:linear-gradient(180deg,var(--h1a,#fff5dc) 0%,var(--accent,#f4d391) 48%,var(--h1b,#d29a48) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 26px rgba(0,0,0,.25))}
+.hero .sub{margin:14px 0 0;font-size:13.5px;letter-spacing:.18em;color:var(--muted, rgba(242,230,208,.6))}
+.phones{display:flex;justify-content:center;align-items:flex-start;gap:64px;flex-wrap:wrap}
+.phone-col{display:flex;flex-direction:column;align-items:center}
+.phone-label{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:12.5px;letter-spacing:.18em;color:var(--muted, #d9c49a)}
+.phone-label .dot{width:6px;height:6px;border-radius:50%;background:var(--accent,#f0c070);box-shadow:0 0 12px var(--accent,#f0c070)}
+.device{position:relative;padding:10px;border-radius:50px;
+  background:linear-gradient(145deg,#33302c,#181512 55%,#080706);
+  box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,236,200,.13),inset 0 0 0 4px rgba(0,0,0,.55)}
+.device.flash{animation:devFlash 1.05s ease-out}
+@keyframes devFlash{0%{box-shadow:0 0 0 0 var(--accent,#f2c879);box-shadow:0 0 0 0 rgba(242,200,121,.75),0 40px 90px rgba(0,0,0,.62)}36%{box-shadow:0 0 0 10px rgba(242,200,121,.26),0 0 64px 20px rgba(242,200,121,.34),0 40px 90px rgba(0,0,0,.62)}100%{box-shadow:0 0 0 0 rgba(242,200,121,0),0 40px 90px rgba(0,0,0,.62)}}
+.screen{position:relative;width:375px;height:812px;border-radius:40px;overflow:hidden;background:#101010}
+.notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:24px;border-radius:14px;background:#050404;z-index:30;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.phone-cap{margin:14px 0 0;font-size:12px;letter-spacing:.05em;color:var(--muted, rgba(242,230,208,.42))}
+.statusbar{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 26px 0;font-size:12px;font-weight:600;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:rgba(255,246,228,.88)}
+.statusbar.dark{color:#3a2c1f}
+.statusbar .sb-right{display:flex;align-items:center;gap:5px}
+.statusbar .bar{display:inline-block;width:16px;height:9px;border-radius:2.5px;border:1px solid currentColor;position:relative;opacity:.85}
+.statusbar .bar::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:9px;background:currentColor;border-radius:1px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1060px;margin:36px auto 0}
+.feat{padding:18px 20px 20px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
+.feat b{display:block;font-family:Georgia,serif;font-size:19px;color:var(--accent,#e8c479);margin-bottom:4px}
+.feat h4{margin:0 0 6px;font-size:15px;letter-spacing:.04em}
+.feat p{margin:0;font-size:12.5px;line-height:1.75;color:var(--muted, rgba(242,230,208,.62))}
+.foot{text-align:center;margin-top:26px;font-size:11.5px;color:var(--muted, rgba(242,230,208,.36));letter-spacing:.04em}
+@media (max-width:900px){.phones{gap:36px}.features{grid-template-columns:1fr}}
+
+:root{--bg:#10202a;--glow1:rgba(255,183,77,.16);--glow2:rgba(72,187,201,.18);--accent:#ffcf7a;--ink:#f4f1e7;--muted:rgba(236,238,230,.6);--h1a:#fff8e6;--h1b:#e0a54a;--glyph:rgba(255,207,122,.045)}
+.feed-screen{background:linear-gradient(180deg,#7ec6e8 0%,#bfe4ee 38%,#fff1cf 100%)}
+.landing-screen{background:linear-gradient(180deg,#fffaf0 0%,#f6eddc 100%);color:#3c3328;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.feed-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 0;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.feed-top .who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#1c3a4c}
+.feed-top .avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(145deg,#ffd98a,#ef8f4a);display:grid;place-items:center;font-size:13px;color:#4a2a0b}
+.feed-top .pill{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.72);color:#2f575c;font-size:11px;font-weight:600}
+.card-widget{position:relative;width:343px;height:436px;margin:12px auto 0;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#fff8e8 0%,#fbeed7 100%);color:#2c4238;box-shadow:0 18px 40px rgba(10,35,45,.4),inset 0 0 0 1px rgba(255,255,255,.75);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;display:flex;flex-direction:column;user-select:none}
+.wg-head{display:flex;justify-content:space-between;align-items:center;padding:11px 14px 0}
+.wg-head b{font-size:13px;letter-spacing:.05em;color:#245063}
+.wg-head span{font-size:11px;padding:3px 8px;border-radius:999px;background:#ffe4b8;color:#96601b;font-weight:700}
+.wg-prompt{display:flex;justify-content:space-between;align-items:center;padding:6px 15px 0;font-size:11px;color:#54706f}
+.wg-prompt b{color:#d2683e;font-family:Georgia,serif;font-size:13px}
+.scene-pair{display:flex;justify-content:center;gap:7px;padding:8px 10px 0}
+.scene{position:relative;width:155px;height:282px;border-radius:13px;overflow:hidden;box-shadow:0 5px 12px rgba(60,90,90,.22);cursor:crosshair;flex:none}
+.scene.left{background:linear-gradient(180deg,var(--sky1,#8fd2ee) 0%,var(--sky2,#e9f5e9) 65%,var(--gnd,#8fca86) 65%,var(--gnd2,#5da86a) 100%)}
+.scene.right{background:linear-gradient(180deg,var(--sky1,#8fd2ee) 0%,var(--sky2,#e9f5e9) 65%,var(--gnd,#8fca86) 65%,var(--gnd2,#5da86a) 100%)}
+.item{position:absolute;line-height:1;display:grid;place-items:center;cursor:pointer;transition:transform .15s;z-index:2}
+.item.removed{visibility:hidden}
+.item.wrong{animation:shakeX .25s}
+@keyframes shakeX{25%{transform:translateX(-3px) rotate(-4deg)}75%{transform:translateX(3px) rotate(4deg)}}
+.ring{position:absolute;width:34px;height:34px;border:2.5px solid #ff4d3d;border-radius:50%;z-index:8;pointer-events:none;box-shadow:0 0 0 3px rgba(255,77,61,.22),0 0 10px rgba(255,77,61,.55);transform:scale(.4);animation:pop .25s forwards}
+@keyframes pop{to{transform:scale(1)}}
+.ring::after{content:"";position:absolute;inset:9px;border-radius:50%;background:rgba(255,77,61,.9)}
+.wg-progress{display:flex;justify-content:space-between;align-items:center;padding:9px 16px 0}
+.dots{display:flex;gap:6px}
+.dots i{width:16px;height:6px;border-radius:99px;background:#e6d5b6;display:block}
+.dots i.on{background:#ef6c3f}
+.timer{font-family:Georgia,serif;font-size:13px;color:#7a5b33}
+.timer b{color:#245063;font-size:15px}
+.wg-bottom{margin-top:auto;padding:0 14px 12px}
+.wg-hint{font-size:10.5px;color:#8a765c;text-align:center;margin:0 0 7px;min-height:15px}
+.wg-hint.warn{color:#cf4b32;font-weight:700}
+.finish{position:absolute;inset:0;background:rgba(21,37,44,.72);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:20;padding:22px;text-align:center;color:#fff}
+.finish.show{display:flex}
+.finish .ft{font-family:"STKaiti","KaiTi",serif;font-size:32px;color:#ffe3a8;font-weight:700;letter-spacing:.06em}
+.finish .fs{font-size:13px;color:#e8f2f1;line-height:1.7;margin:6px 0 12px}
+.finish .fs b{color:#ffd27e;font-family:Georgia,serif;font-size:17px}
+.finish button{width:100%;height:46px;border-radius:13px;border:0;background:linear-gradient(180deg,#ffcf7a,#ee9a48);color:#3a250a;font-size:14px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:8px}
+.finish button.ghost{background:rgba(255,255,255,.14);color:#fff;font-weight:600}
+/* landing */
+.lg-head{padding:42px 22px 0;display:flex;justify-content:space-between;align-items:center}
+.lg-head h2{margin:0;font-family:"STKaiti","KaiTi",serif;font-size:25px;color:#274b55;letter-spacing:.05em}
+.lg-head .chip{font-size:11px;padding:4px 10px;border-radius:999px;background:#ffe5bd;color:#9a641f;font-weight:700}
+.lg-body{padding:12px 18px 0;height:716px;overflow-y:auto;scrollbar-width:none}
+.lg-body::-webkit-scrollbar{display:none}
+.lg-card{border-radius:16px;background:#fffdf7;border:1px solid rgba(130,150,140,.18);box-shadow:0 8px 20px rgba(90,110,100,.07);padding:13px 14px;margin-bottom:10px}
+.lg-card h4{margin:0 0 8px;font-size:13px;color:#33545c}
+.lg-intro{font-size:12px;line-height:1.8;color:#6b6152}
+.level{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:12px;cursor:pointer;border:1px solid transparent}
+.level.active{background:#fff5e3;border-color:#f2c27d}
+.level + .level{margin-top:4px}
+.level .thumb{width:46px;height:46px;border-radius:11px;flex:none;display:grid;place-items:center;font-size:23px;background:linear-gradient(160deg,#bfe6f1,#ffe9bd)}
+.level .meta{flex:1}
+.level .meta b{display:block;font-size:13px;color:#2f4a4a}
+.level .meta small{font-size:10.5px;color:#938573}
+.level .best{text-align:right;font-size:10px;color:#948570;line-height:1.5}
+.level .best b{display:block;font-family:Georgia,serif;font-size:15px;color:#d0663a}
+.lg-tip{font-size:11.5px;line-height:1.85;color:#6c6051;margin:0;padding-left:16px}
+.lg-tip li{margin:2px 0}
+.lg-reset{width:100%;height:42px;border-radius:12px;border:1px solid #e2b476;background:#fff7e8;color:#95621f;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:2px}
+.lg-note{font-size:10.5px;color:#a09179;text-align:center;margin:9px 0}
+
+</style>
+</head>
+<body>
+<div class="bg-glyph">找</div>
+<div class="stage">
+  <header class="hero">
+    <p class="eyebrow">DOUYIN INTEREST CARD · SPOT THE DIFFERENCE</p>
+    <h1>找不同</h1>
+    <p class="sub">三幅手绘感小场景 · 每幅找出 5 处不同 · 比一比谁的眼力快</p>
+  </header>
+  <section class="phones">
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>卡面 · Feed 信息流</div>
+      <div class="device" id="cardDevice">
+        <div class="screen feed-screen">
+          <div class="notch"></div>
+          <div class="statusbar"><span>9:41</span><span class="sb-right">5G <span class="bar"></span></span></div>
+          
+<div class="feed-top"><span class="who"><span class="avatar">找</span>找不同</span><span class="pill">眼力挑战</span></div>
+<div class="card-widget" id="cardWidget">
+  <div class="wg-head"><b id="sceneName">城市清晨</b><span id="sceneBadge">第 1 / 3 幅</span></div>
+  <div class="wg-prompt"><span>左右两图共有几处不同？找到 <b>5</b> 处</span><span id="foundLabel">已找到 0 / 5</span></div>
+  <div class="scene-pair">
+    <div class="scene left" id="leftScene"></div>
+    <div class="scene right" id="rightScene"></div>
+  </div>
+  <div class="wg-progress">
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="timer">用时 <b id="timerVal">0.0</b>s</div>
+  </div>
+  <div class="wg-bottom"><p class="wg-hint" id="hint">点一下左右两图里不一样的地方</p></div>
+  <div class="finish" id="finish">
+    <div class="ft">五处全找到！</div>
+    <div class="fs" id="finishSub"></div>
+    <button type="button" id="nextBtn">下一幅 →</button>
+    <button type="button" class="ghost" id="landingBtn">看眼力战绩 →</button>
+  </div>
+</div>
+        </div>
+      </div>
+      <p class="phone-cap">Widget 343 × 436 · 左右两图，点出 5 处不同</p>
+    </div>
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>落地页 · 玩法与记录</div>
+      <div class="device" id="landingDevice">
+        <div class="screen landing-screen" id="landingScreen">
+          <div class="notch"></div>
+          <div class="statusbar dark"><span>9:41</span><span class="sb-right">5G <span class="bar"></span></span></div>
+          
+<div class="lg-head"><h2>眼力战绩</h2><span class="chip" id="lChip">3 幅场景</span></div>
+<div class="lg-body">
+  <div class="lg-card">
+    <div class="lg-intro">每幅图左右藏着 5 处不同，点哪一边都算。找对 1 处点亮一格进度，点错会 +3 秒。三幅场景全部通关后，会显示总成绩。</div>
+  </div>
+  <div class="lg-card">
+    <h4>选一幅开始 · <span id="lTotal" style="font-weight:400;color:#938573;font-size:11px">已通关 0 / 3</span></h4>
+    <div id="levelList"></div>
+  </div>
+  <div class="lg-card">
+    <h4>眼力小技巧</h4>
+    <ul class="lg-tip">
+      <li>先看大色块：天空、地面、太阳有没有变。</li>
+      <li>再数小物件：鸟、花、窗子、影子是否少了一个。</li>
+      <li>最后扫一遍颜色：同一样东西可能只是换了颜色。</li>
+    </ul>
+  </div>
+  <button class="lg-reset" id="resetBtn" type="button">清除本地战绩</button>
+  <p class="lg-note">插画由表情符号拼贴而成，仅供娱乐参考。</p>
+</div>
+        </div>
+      </div>
+      <p class="phone-cap">落地页 375 × 812 · 三关最佳成绩 / 选关重玩 / 小技巧</p>
+    </div>
+  </section>
+  <section class="features">
+      <div class="feat"><b>01</b><h4>三幅场景</h4><p>城市清晨、海边假日、山间露营，每幅场景藏 5 处不同，共 15 处。</p></div>
+      <div class="feat"><b>02</b><h4>点哪边都算</h4><p>左右两图都可以直接点；找对亮起红圈与进度点，点错罚时 3 秒。</p></div>
+      <div class="feat"><b>03</b><h4>眼力榜</h4><p>每关单独记录最快用时，通关自动写入本地战绩；可随时在落地页换关重玩。</p></div></section>
+  <p class="foot">原型演示 · 插画由表情符号拼贴而成，仅供娱乐参考 · 正式上线需接入抖音兴趣卡工程</p>
+</div>
+<script>
+
+(function(){
+  var SCENES=[
+    { id:'morning', name:'城市清晨', icon:'🌆', sky1:'#8fd2ee', sky2:'#f3ecd7', gnd:'#9ccf87', gnd2:'#63ab72',
+      items:[
+        {e:'☀️',x:20,y:10,s:30,right:{e:'🌤️'},diff:true,tip:'太阳躲进了云后'},
+        {e:'☁️',x:68,y:12,s:24},
+        {e:'🏙️',x:14,y:44,s:34},
+        {e:'🏠',x:50,y:47,s:28},
+        {e:'🏢',x:82,y:45,s:32,right:{hue:90},diff:true,tip:'大楼换了颜色'},
+        {e:'🚋',x:35,y:68,s:28},
+        {e:'🐦',x:74,y:30,s:18},
+        {e:'🐦',x:86,y:37,s:16,right:{m:true},diff:true,tip:'少了一只小鸟'},
+        {e:'🌳',x:10,y:80,s:26},
+        {e:'🌷',x:66,y:86,s:15},
+        {e:'🌷',x:78,y:89,s:15,right:{r:25},diff:true,tip:'花朵歪了方向'},
+        {e:'🐱',x:48,y:91,s:18},
+        {e:'🚏',x:92,y:76,s:16,right:{e:'🪧'},diff:true,tip:'路牌变成了木牌'}
+      ]},
+    { id:'beach', name:'海边假日', icon:'🏖️', sky1:'#7fd3f0', sky2:'#fdf0cf', gnd:'#f4dfa6', gnd2:'#e8c780',
+      items:[
+        {e:'⛱️',x:22,y:74,s:32},
+        {e:'⛱️',x:52,y:70,s:26,right:{hue:150},diff:true,tip:'遮阳伞换了颜色'},
+        {e:'⛵',x:70,y:36,s:28},
+        {e:'🐚',x:14,y:89,s:15},
+        {e:'🦀',x:76,y:89,s:20},
+        {e:'🕊️',x:30,y:16,s:18,right:{m:true},diff:true,tip:'少了一只海鸥'},
+        {e:'🌊',x:84,y:56,s:24},
+        {e:'🥥',x:40,y:90,s:16,right:{e:'🍹'},diff:true,tip:'椰子变成了果汁'},
+        {e:'🏖️',x:8,y:56,s:20},
+        {e:'🌞',x:85,y:10,s:26,right:{r:20},diff:true,tip:'太阳歪着升起来了'},
+        {e:'🐟',x:60,y:58,s:16},
+        {e:'⛱️',x:34,y:62,s:16}
+      ]},
+    { id:'camp', name:'山间露营', icon:'🏕️', sky1:'#5d6bb0', sky2:'#e8b9b1', gnd:'#5c9b74', gnd2:'#3b765a',
+      items:[
+        {e:'🌙',x:78,y:12,s:28,right:{e:'⭐'},diff:true,tip:'月亮变成了星星'},
+        {e:'⛺',x:28,y:68,s:36},
+        {e:'🔥',x:54,y:86,s:22,right:{m:true},diff:true,tip:'篝火不见了'},
+        {e:'🌲',x:8,y:66,s:30},
+        {e:'🌲',x:90,y:68,s:28,right:{hue:120},diff:true,tip:'松树换了颜色'},
+        {e:'🦉',x:74,y:54,s:17},
+        {e:'🪁',x:46,y:20,s:18,right:{r:35},diff:true,tip:'风筝转了方向'},
+        {e:'⛰️',x:50,y:46,s:32},
+        {e:'🪵',x:16,y:90,s:18},
+        {e:'🐿️',x:82,y:90,s:16,right:{e:'🦔'},diff:true,tip:'松鼠变成了刺猬'},
+        {e:'✨',x:20,y:16,s:13},
+        {e:'🍂',x:64,y:74,s:14}
+      ]}
+  ];
+  var TIPS=['太阳躲进了云后','大楼换了颜色','少了一只小鸟','花朵歪了方向','路牌变成了木牌'];
+  var KEY='spot-difference.v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'{}');if(!v.best)v.best={};return v;}catch(e){return {best:{}};}}
+  var store=load();
+  var params=new URLSearchParams(location.search);
+  var demo=params.get('demo');
+  var si=parseInt(params.get('scene')||'0',10)||0;
+  var sc=SCENES[si];
+  var found=[],wrong=0,penalty=0,startTs=Date.now(),timerId=null,done=false,running=true;
+  function fmt(ms){return (ms/1000).toFixed(1);}
+  function renderScene(){
+    sc=SCENES[si];
+    document.getElementById('sceneName').textContent=sc.name;
+    document.getElementById('sceneBadge').textContent='第 '+(si+1)+' / 3 幅';
+    ['leftScene','rightScene'].forEach(function(id,isRight){
+      var box=document.getElementById(id);box.innerHTML='';
+      box.style.setProperty('--sky1',sc.sky1);box.style.setProperty('--sky2',sc.sky2);box.style.setProperty('--gnd',sc.gnd);box.style.setProperty('--gnd2',sc.gnd2);
+      sc.items.forEach(function(it,idx){
+        var sp=document.createElement('span');sp.className='item';
+        var ov=it.right||{};
+        var e=isRight&&ov.e?ov.e:it.e;
+        if(isRight&&ov.m)sp.classList.add('removed');
+        sp.textContent=e;
+        sp.style.left='calc('+it.x+'% - '+(it.s/2)+'px)';sp.style.top='calc('+it.y+'% - '+(it.s/2)+'px)';
+        sp.style.width=it.s+'px';sp.style.height=it.s+'px';sp.style.fontSize=(it.s*0.86)+'px';
+        var rot=(it.r||0)+(isRight&&ov.r?ov.r:0);
+        if(rot)sp.style.transform='rotate('+rot+'deg)';
+        if(isRight&&ov.hue)sp.style.filter='hue-rotate('+ov.hue+'deg) saturate(1.25)';
+        sp.dataset.idx=idx;
+        sp.addEventListener('click',function(ev){hit(idx,it,isRight,ev,box);});
+        box.appendChild(sp);
+      });
+    });
+  }
+  function hit(idx,it,isRight,ev,box){
+    if(done)return;
+    if(it.diff&&found.indexOf(idx)<0){
+      found.push(idx);
+      var ov=it.right||{};
+      var x=it.x,y=it.y;
+      // mark on both scenes
+      ['leftScene','rightScene'].forEach(function(id){
+        var b=document.getElementById(id);
+        var ring=document.createElement('span');ring.className='ring';
+        ring.style.left='calc('+x+'% - 17px)';ring.style.top='calc('+y+'% - 17px)';b.appendChild(ring);
+      });
+      setHint('找对了！'+(it.tip||''),false);
+      updateProgress();
+      if(found.length===sc.items.filter(function(i){return i.diff;}).length)finishScene();
+    } else if(!it.diff){
+      wrong++;penalty+=3000;
+      var target=ev.currentTarget;target.classList.add('wrong');setTimeout(function(){target.classList.remove('wrong');},280);
+      setHint('这里两图一样，罚时 +3 秒',true);
+    }
+  }
+  function setHint(t,warn){var h=document.getElementById('hint');h.textContent=t;h.classList.toggle('warn',!!warn);}
+  function updateProgress(){
+    document.getElementById('foundLabel').textContent='已找到 '+found.length+' / 5';
+    var ds=document.querySelectorAll('#dots i');for(var i=0;i<5;i++)ds[i].classList.toggle('on',i<found.length);
+  }
+  function elapsed(){return Date.now()-startTs+penalty;}
+  function tick(){if(!running)return;document.getElementById('timerVal').textContent=fmt(elapsed());}
+  function finishScene(){
+    done=true;running=false;clearInterval(timerId);
+    var ms=elapsed(),sec=ms/1000;
+    var prev=store.best[sc.id];
+    var isBest=!prev||sec<prev;
+    if(isBest){store.best[sc.id]=Math.round(sec*10)/10;try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+    document.getElementById('timerVal').textContent=fmt(ms);
+    document.getElementById('finishSub').innerHTML='用时 <b>'+sec.toFixed(1)+'</b> 秒'+(wrong?' · 点错 '+wrong+' 次':'')+'<br>'+(isBest?'刷新本幅最佳成绩！':'本幅最佳 '+prev.toFixed(1)+' 秒');
+    var nb=document.getElementById('nextBtn');
+    nb.textContent=si<SCENES.length-1?'下一幅：'+SCENES[si+1].name+' →':'三幅全部完成 · 看战绩 →';
+    document.getElementById('finish').classList.add('show');
+    setHint('',false);
+    renderLanding();
+  }
+  function start(i){
+    si=(i>=0&&i<SCENES.length)?i:si;
+    found=[];wrong=0;penalty=0;done=false;running=true;startTs=Date.now();
+    document.getElementById('finish').classList.remove('show');
+    ['leftScene','rightScene'].forEach(function(id){document.getElementById(id).innerHTML='';document.querySelectorAll('.ring').forEach(function(r){r.remove();});});
+    renderScene();updateProgress();
+    document.getElementById('timerVal').textContent='0.0';
+    setHint('点一下左右两图里不一样的地方',false);
+    clearInterval(timerId);timerId=setInterval(tick,100);
+    renderLanding();
+  }
+  function renderLanding(){
+    var doneCount=0;
+    document.getElementById('levelList').innerHTML=SCENES.map(function(s,i){
+      var best=store.best[s.id];if(best!=null)doneCount++;
+      var active=i===si?' active':'';
+      return '<div class="level'+active+'" data-i="'+i+'"><div class="thumb">'+s.icon+'</div><div class="meta"><b>'+s.name+'</b><small>'+(i+1)+' / 3 · 藏 5 处不同</small></div><div class="best">最佳<b>'+(best!=null?best.toFixed(1)+'s':'—')+'</b></div></div>';
+    }).join('');
+    document.getElementById('lTotal').textContent='已通关 '+doneCount+' / 3';
+    document.getElementById('lChip').textContent=doneCount===3?'全部通关':'3 幅场景';
+    document.querySelectorAll('#levelList .level').forEach(function(el){el.addEventListener('click',function(){start(parseInt(el.dataset.i,10));document.getElementById('cardDevice').classList.add('flash');setTimeout(function(){document.getElementById('cardDevice').classList.remove('flash');},1100);document.getElementById('cardDevice').scrollIntoView({behavior:'smooth',block:'center'});});});
+  }
+  document.getElementById('nextBtn').addEventListener('click',function(){
+    if(si<SCENES.length-1){start(si+1);}else{start(0);}
+  });
+  document.getElementById('landingBtn').addEventListener('click',function(){document.getElementById('landingDevice').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('landingDevice').classList.add('flash');setTimeout(function(){document.getElementById('landingDevice').classList.remove('flash');},1100);});
+  document.getElementById('resetBtn').addEventListener('click',function(){store={best:{}};try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){};renderLanding();});
+  renderScene();updateProgress();
+  if(demo==='found'){
+    found=[0];updateProgress();
+    // manually mark first diff ring
+    var it=sc.items[0];
+    ['leftScene','rightScene'].forEach(function(id){var b=document.getElementById(id);var ring=document.createElement('span');ring.className='ring';ring.style.left='calc('+it.x+'% - 17px)';ring.style.top='calc('+it.y+'% - 17px)';b.appendChild(ring);});
+    setHint('找对了！'+(it.tip||''),false);
+  }
+  if(demo==='done'){
+    found=[];sc.items.forEach(function(it,idx){if(it.diff)found.push(idx);});
+    updateProgress();startTs=Date.now()-14800;penalty=0;
+    // finalize directly
+    done=true;running=false;
+    store.best[sc.id]=14.8;try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}
+    document.getElementById('timerVal').textContent='14.8';
+    sc.items.forEach(function(it){if(it.diff){['leftScene','rightScene'].forEach(function(id){var b=document.getElementById(id);var ring=document.createElement('span');ring.className='ring';ring.style.left='calc('+it.x+'% - 17px)';ring.style.top='calc('+it.y+'% - 17px)';b.appendChild(ring);});}});
+    document.getElementById('finishSub').innerHTML='用时 <b>14.8</b> 秒<br>刷新本幅最佳成绩！';
+    document.getElementById('nextBtn').textContent=si<SCENES.length-1?'下一幅：'+SCENES[si+1].name+' →':'三幅全部完成 · 看战绩 →';
+    document.getElementById('finish').classList.add('show');renderLanding();
+  }
+  if(demo!=='done'){timerId=setInterval(tick,100);}
+  renderLanding();
+})();
+</script>
+</body>
+</html>
