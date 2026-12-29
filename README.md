@@ -187,9 +187,9 @@
 </td>
 <td width="50%" align="center">
 <b>24-</b> <strong>象棋残局挑战</strong><br>
-<sub>游戏 · 棋类解谜 · 一步杀</sub><br><br>
-<a href="cards/xiangqi-endgame/README.md"><img src="assets/readme/xiangqi-endgame.gif" alt="象棋残局挑战：铁门栓、马后炮、卧槽马、兵临城下四局红先一步杀，点红子再点绿色落点走棋，走错自动退回并附棋理拆解" width="100%"></a><br>
-<b>四局红先一步杀 · 点子走棋走错可退 · 每局棋理拆解</b>
+<sub>游戏 · 棋类解谜 · 残局闯关</sub><br><br>
+<a href="cards/xiangqi-endgame/README.md"><img src="assets/readme/xiangqi-endgame.gif" alt="象棋残局挑战：八局红先残局由简入深，一步杀四局、两步杀两局、三步杀两局；点红子再点绿点走棋，真实规则校验不能送将，走错自动退回，提示先亮子再圈位，破局解锁棋理" width="100%"></a><br>
+<b>八局残局由简入深 · 真规则校验走错可退 · 破局解锁棋理</b>
 </td>
 </tr>
 <tr>

@@ -51,72 +51,108 @@ body{
 .feat p{margin:0;font-size:12.5px;line-height:1.75;color:var(--muted, rgba(242,230,208,.62))}
 .foot{text-align:center;margin-top:26px;font-size:11.5px;color:var(--muted, rgba(242,230,208,.36));letter-spacing:.04em}
 @media (max-width:900px){.phones{gap:36px}.features{grid-template-columns:1fr}}
+@media (max-width:420px){.phones{overflow-x:clip}}
 
 :root{--bg:#1b1410;--glow1:rgba(212,160,80,.22);--glow2:rgba(170,60,40,.16);--accent:#e8bd7b;--ink:#f4ead6;--muted:rgba(238,224,200,.6);--h1a:#fff3d9;--h1b:#d39a4a;--glyph:rgba(232,189,123,.05)}
-.feed-screen{background:linear-gradient(180deg,#5b3a24 0%,#8a5a33 45%,#c79458 100%)}
-.landing-screen{background:linear-gradient(180deg,#fdf7ea 0%,#f4e9d5 100%);color:#3b2d1d;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
-.feed-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 0;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
-.feed-top .who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#fff2da;text-shadow:0 1px 3px rgba(60,30,10,.5)}
-.feed-top .avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(145deg,#f5d79c,#d79a4e);display:grid;place-items:center;font-size:13px;color:#4a2a0c}
-.feed-top .pill{padding:4px 10px;border-radius:999px;background:rgba(255,246,228,.86);color:#6f4a1e;font-size:11px;font-weight:700}
-.card-widget{position:relative;width:343px;height:436px;margin:12px auto 0;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#f6e5c4 0%,#eacf9f 100%);color:#3a2a18;box-shadow:0 18px 40px rgba(10,4,0,.55),inset 0 0 0 1px rgba(255,246,228,.7);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;display:flex;flex-direction:column;user-select:none}
-.wg-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px 0}
-.wg-head b{font-family:"STKaiti","KaiTi",serif;font-size:16px;color:#4b2c10;letter-spacing:.06em}
-.wg-head span{font-size:10.5px;padding:3px 8px;border-radius:999px;background:#7a3a1f;color:#ffe9c6;font-weight:700}
-.wg-prompt{display:flex;justify-content:space-between;align-items:center;padding:3px 15px 0;font-size:10.5px;color:#7c5a36}
-.wg-prompt b{color:#a33a22}
-.chess-stage{position:relative;flex:1;display:flex;justify-content:center;align-items:flex-start;padding-top:6px}
-.board{position:relative;width:306px;height:337px;border-radius:12px;background:linear-gradient(180deg,#f9e9c8,#edd6a8);box-shadow:inset 0 0 0 2px #8a5a2f,inset 0 0 0 5px #eccf9c,0 5px 12px rgba(90,50,15,.25)}
-.board svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
-.cell-hit{position:absolute;width:30px;height:30px;transform:translate(-50%,-50%);cursor:pointer;z-index:3}
-.piece{position:absolute;width:29px;height:29px;border-radius:50%;transform:translate(-50%,-50%);display:grid;place-items:center;font-family:"STKaiti","KaiTi","Songti SC",serif;font-size:16px;font-weight:700;line-height:1;z-index:5;box-shadow:0 2px 4px rgba(60,30,10,.35);transition:left .18s,top .18s;cursor:pointer}
-.piece.red{background:radial-gradient(circle at 35% 30%,#fffaf0,#f3dfbd);color:#b52d1c;border:1.5px solid #a8321e}
-.piece.black{background:radial-gradient(circle at 35% 30%,#4a4338,#26221c);color:#f7e7c6;border:1.5px solid #0f0c09}
-.piece.sel{box-shadow:0 0 0 3px #e9a23b,0 0 12px rgba(233,162,59,.8),0 2px 4px rgba(60,30,10,.35);z-index:7}
-.piece.shake{animation:pshake .3s}
-@keyframes pshake{25%{margin-left:-3px}75%{margin-left:3px}}
-.dot{position:absolute;width:12px;height:12px;border-radius:50%;background:rgba(33,122,84,.72);box-shadow:0 0 0 3px rgba(33,122,84,.18);transform:translate(-50%,-50%);z-index:4;pointer-events:none}
-.dot.cap{width:24px;height:24px;background:transparent;border:2px solid rgba(190,50,30,.8);box-shadow:none}
-.wg-msg{position:absolute;left:12px;right:12px;bottom:8px;text-align:center;font-size:11px;color:#7c5a36;min-height:16px;z-index:8;pointer-events:none}
-.wg-msg.warn{color:#bb3b22;font-weight:700}
-.win{position:absolute;inset:0;background:rgba(32,18,8,.78);display:none;flex-direction:column;align-items:center;justify-content:center;padding:22px 20px;text-align:center;z-index:20;color:#fff5e4}
+/* ===== 卡面：古风棋室底图 ===== */
+.feed-screen{display:flex;flex-direction:column;background:#17100b url("assets/bg-chess.jpg") center/cover no-repeat}
+.feed-screen::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(18,9,4,.56) 0%,rgba(18,9,4,.16) 20%,rgba(18,9,4,0) 40%,rgba(14,7,3,.30) 74%,rgba(10,5,2,.72) 100%)}
+.feed-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px 18px 0;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.feed-top .who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#fff2da;text-shadow:0 1px 4px rgba(40,18,6,.75)}
+.feed-top .avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(145deg,#f5d79c,#d79a4e);display:grid;place-items:center;font-size:13px;color:#4a2a0c;font-family:"STKaiti","KaiTi",serif;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.feed-top .pill{padding:4px 10px;border-radius:999px;background:rgba(255,246,228,.9);color:#6f4a1e;font-size:11px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.card-widget{position:relative;z-index:2;width:343px;height:436px;margin:12px auto 0;border-radius:20px;overflow:hidden;
+  background:linear-gradient(180deg,#f9ecd0 0%,#efd9ae 100%);color:#3a2a18;
+  box-shadow:0 18px 40px rgba(10,4,0,.6),inset 0 0 0 1px rgba(255,246,228,.72);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;display:flex;flex-direction:column;user-select:none}
+.wg-head{flex:none;display:flex;justify-content:space-between;align-items:center;padding:10px 14px 0;height:33px}
+.wg-head .wg-t{display:flex;align-items:baseline;gap:7px;min-width:0}
+.wg-head b{font-family:"STKaiti","KaiTi",serif;font-size:18px;line-height:1.15;color:#4b2c10;letter-spacing:.06em;white-space:nowrap}
+.wg-head .mat{font-style:normal;font-size:10.5px;color:#8a6a44;white-space:nowrap;letter-spacing:.02em}
+.wg-head .wg-tag{flex:none;font-size:10.5px;padding:3px 9px;border-radius:999px;background:#7a3a1f;color:#ffe9c6;font-weight:700;letter-spacing:.04em}
+.wg-info{flex:none;display:flex;justify-content:space-between;align-items:center;padding:3px 15px 0;height:21px;font-size:10.5px;line-height:16px;color:#7c5a36}
+.wg-info b{color:#a33a22;font-weight:800}
+.wg-steps{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.sdots{display:inline-flex;gap:3px}
+.sdots i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#e0cba6}
+.sdots i.on{background:#b23a22}
+.sdots i.now{background:#e9a23b;box-shadow:0 0 0 2px rgba(233,162,59,.28)}
+.chess-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.board{position:relative;width:306px;height:304px;border-radius:12px;background:linear-gradient(180deg,#f4e0ba,#e7cd9b);box-shadow:inset 0 0 0 2px #8a5a2f,inset 0 0 0 5px #e8c88f,0 5px 12px rgba(90,50,15,.25)}
+.board svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.hits,.marks,.pieces{position:absolute;left:0;top:0;right:0;bottom:0}
+.hits{z-index:3}
+.marks{z-index:4;pointer-events:none}
+.pieces{z-index:5;pointer-events:none}
+.cell-hit{position:absolute;width:30px;height:30px;transform:translate(-50%,-50%);cursor:pointer}
+.piece{position:absolute;width:28px;height:28px;border-radius:50%;transform:translate(-50%,-50%);display:grid;place-items:center;
+  font-family:"STKaiti","KaiTi","Songti SC",serif;font-size:16.5px;font-weight:700;line-height:1;z-index:5;pointer-events:auto;cursor:pointer;
+  transition:left .2s ease,top .2s ease,box-shadow .2s}
+.piece.red{background:radial-gradient(circle at 34% 28%,#fffdf6 0%,#f9ecd4 60%,#f0dcb4 100%);color:#b0261a;border:2px solid #b0261a;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8),0 2px 4px rgba(60,30,10,.4)}
+.piece.black{background:radial-gradient(circle at 34% 28%,#544c40 0%,#2c2620 60%,#16120e 100%);color:#f9e7c2;border:2px solid #0d0a07;box-shadow:inset 0 0 0 1.5px rgba(255,226,170,.24),0 2px 4px rgba(20,10,4,.5)}
+.piece.sel{box-shadow:0 0 0 3px #e9a23b,0 0 12px rgba(233,162,59,.85),0 2px 4px rgba(60,30,10,.35);z-index:7}
+.piece.hintp{animation:hintPulse 1s ease-in-out infinite;z-index:8}
+@keyframes hintPulse{0%,100%{box-shadow:0 0 0 2px rgba(201,53,31,.9),0 0 6px rgba(201,53,31,.5)}50%{box-shadow:0 0 0 5px rgba(201,53,31,.5),0 0 16px rgba(201,53,31,.85)}}
+.dot{position:absolute;width:12px;height:12px;border-radius:50%;background:rgba(33,122,84,.74);box-shadow:0 0 0 3px rgba(33,122,84,.18);transform:translate(-50%,-50%)}
+.dot.cap{width:25px;height:25px;background:transparent;border:2px solid rgba(190,50,30,.85);box-shadow:none}
+.hintq{position:absolute;width:32px;height:32px;border-radius:50%;border:2.5px solid #c9351f;transform:translate(-50%,-50%);box-shadow:0 0 10px rgba(201,53,31,.55);animation:hintRing .9s ease-in-out infinite}
+@keyframes hintRing{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:1}50%{transform:translate(-50%,-50%) scale(1.16);opacity:.62}}
+.lastmark{position:absolute;width:29px;height:29px;border-radius:7px;border:1.5px dashed rgba(122,74,28,.55);transform:translate(-50%,-50%)}
+.wg-status{flex:none;height:16px;line-height:16px;padding:0 8px;text-align:center;font-size:11px;color:#7c5a36;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wg-status.warn{color:#bb3b22;font-weight:700}
+.wg-actions{flex:none;display:flex;gap:10px;padding:5px 14px 11px}
+.act{flex:1;height:44px;border-radius:13px;border:0;font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:.06em;cursor:pointer;transition:transform .08s}
+.act:active{transform:scale(.98)}
+.act.hint{background:linear-gradient(180deg,#f2ca87,#d8964a);color:#3a2108;box-shadow:0 3px 8px rgba(180,110,40,.25)}
+.act.reset{background:#fbf1dc;color:#7a4a1c;border:1px solid #d9b27a;font-weight:700}
+.act:disabled{opacity:.48;cursor:default;box-shadow:none}
+/* 胜利面板 */
+.win{position:absolute;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;padding:28px 20px 16px;text-align:center;color:#fff5e4;
+  background:linear-gradient(180deg,rgba(42,22,9,.93),rgba(24,12,5,.96))}
 .win.show{display:flex}
-.win .wt{font-family:"STKaiti","KaiTi",serif;font-size:38px;color:#ffd88f;font-weight:700;letter-spacing:.1em;line-height:1.1}
-.win .wn{font-family:"STKaiti","KaiTi",serif;font-size:20px;color:#ffe9c2;margin:5px 0 8px;letter-spacing:.08em}
-.win .we{font-size:12px;line-height:1.85;color:#e9dcc6;text-align:left;background:rgba(255,255,255,.08);border-radius:11px;padding:10px 12px;margin-bottom:4px}
-.win button{width:100%;height:44px;border-radius:13px;border:0;background:linear-gradient(180deg,#f2ca87,#d8964a);color:#3a2108;font-size:13.5px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:9px}
-.win button.ghost{background:rgba(255,255,255,.14);color:#fff3df;font-weight:600;margin-top:6px}
-/* landing */
+.win .wk{font-size:10.5px;letter-spacing:.08em;color:#e4b56e;margin-bottom:8px}
+.win .wt{font-family:"STKaiti","KaiTi",serif;font-size:48px;color:#ffd88f;font-weight:700;letter-spacing:.14em;line-height:1.05;text-indent:.14em;animation:winPop .5s ease-out}
+@keyframes winPop{0%{transform:scale(.72);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+.win .wn{font-family:"STKaiti","KaiTi",serif;font-size:19px;color:#ffe9c2;margin:8px 0 10px;letter-spacing:.06em}
+.win .we{width:100%;font-size:12px;line-height:1.8;color:#ecdfc9;text-align:left;background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px}
+.win-actions{margin-top:auto;width:100%;display:flex;flex-direction:column;gap:8px}
+.win-actions button{width:100%;height:44px;border-radius:13px;border:0;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.win-actions .primary{background:linear-gradient(180deg,#f2ca87,#d8964a);color:#3a2108}
+.win-actions .ghost{background:rgba(255,255,255,.13);color:#fff3df;font-weight:600}
+/* ===== 落地页 ===== */
+.landing-screen{background:linear-gradient(180deg,#fdf7ea 0%,#f4e9d5 100%);color:#3b2d1d;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
 .lg-head{padding:42px 22px 0;display:flex;justify-content:space-between;align-items:center}
 .lg-head h2{margin:0;font-family:"STKaiti","KaiTi",serif;font-size:25px;color:#4b2e12;letter-spacing:.05em}
 .lg-head .chip{font-size:11px;padding:4px 10px;border-radius:999px;background:#f2dfbc;color:#8b5a22;font-weight:700}
-.lg-body{padding:12px 18px 0;height:716px;overflow-y:auto;scrollbar-width:none}
-.lg-body::-webkit-scrollbar{display:none}
-.lg-card{border-radius:16px;background:#fffdf7;border:1px solid rgba(150,120,80,.2);box-shadow:0 8px 20px rgba(100,75,40,.08);padding:13px 14px;margin-bottom:10px}
-.lg-card h4{margin:0 0 8px;font-size:13px;color:#5a3d1c}
-.pz{display:flex;gap:10px;align-items:flex-start;padding:9px 8px;border-radius:12px;cursor:pointer;border:1px solid transparent}
-.pz + .pz{margin-top:5px}
-.pz.active{background:#fff4df;border-color:#ecc17d}
-.pz .seal{width:38px;height:38px;border-radius:10px;flex:none;display:grid;place-items:center;font-family:"STKaiti","KaiTi",serif;font-size:20px;font-weight:700;background:#f0dfc1;color:#9a5a1f}
-.pz.solved .seal{background:#c53a24;color:#fff1d8}
-.pz .info{flex:1}
-.pz .info b{font-family:"STKaiti","KaiTi",serif;font-size:16px;color:#3f2810;letter-spacing:.04em}
-.pz .info .tag{font-size:10px;color:#a06a2c;margin-left:5px}
-.pz .info p{margin:2px 0 0;font-size:11px;line-height:1.65;color:#76624b}
-.pz .st{font-size:10px;font-weight:700;padding:3px 7px;border-radius:999px;background:#f2e6d1;color:#917c60;flex:none;margin-top:2px}
-.pz.solved .st{background:#ffe1d6;color:#b23a22}
+.lg-body{padding:10px 14px 0;height:726px;overflow:hidden;display:flex;flex-direction:column}
+.lg-card{border-radius:16px;background:#fffdf7;border:1px solid rgba(150,120,80,.2);box-shadow:0 8px 20px rgba(100,75,40,.08);padding:10px 12px;margin-bottom:8px;flex:none}
+.lg-card h4{margin:0 0 5px;font-size:12.5px;color:#5a3d1c}
 .lg-prog{font-size:11px;color:#8a6a40;font-weight:400;margin-left:4px}
-.lg-note{font-size:10.5px;color:#9d8d74;text-align:center;margin:9px 0}
-
+.pz{display:flex;gap:9px;align-items:flex-start;padding:5px 7px;border-radius:12px;cursor:pointer;border:1px solid transparent;min-height:44px}
+.pz + .pz{margin-top:2px}
+.pz.active{background:#fff4df;border-color:#ecc17d}
+.pz .seal{width:32px;height:32px;border-radius:9px;flex:none;display:grid;place-items:center;font-family:"STKaiti","KaiTi",serif;font-size:17px;font-weight:700;background:#f0dfc1;color:#9a5a1f;margin-top:1px}
+.pz.solved .seal{background:#c53a24;color:#fff1d8}
+.pz .info{flex:1;min-width:0}
+.pz .r1{display:flex;align-items:center;gap:5px;height:18px}
+.pz .r1 b{font-family:"STKaiti","KaiTi",serif;font-size:15px;line-height:18px;color:#3f2810;letter-spacing:.04em}
+.pz .r1 .lvl{font-size:9.5px;color:#a06a2c;font-weight:700;background:#f6e7cf;padding:1px 6px;border-radius:999px;line-height:13px}
+.pz .r1 .st{margin-left:auto;font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:#f2e6d1;color:#917c60;line-height:13px}
+.pz.solved .r1 .st{background:#ffe1d6;color:#b23a22}
+.pz .info p{margin:2px 0 0;font-size:10.5px;line-height:1.55;color:#76624b;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pz:not(.solved) .info p{color:#a38f74}
+.lg-tip{margin:2px 6px 0;font-size:10.5px;line-height:1.65;color:#7a6650;flex:none}
+.lg-note{font-size:10px;color:#9d8d74;text-align:center;margin:5px 0 0;flex:none}
 </style>
 </head>
 <body>
-<div class="bg-glyph">象</div>
+<div class="bg-glyph">棋</div>
 <div class="stage">
   <header class="hero">
     <p class="eyebrow">DOUYIN INTEREST CARD · XIANGQI ENDGAME</p>
     <h1>象棋残局挑战</h1>
-    <p class="sub">四局红先一步杀 · 点子选位 · 走完看棋理</p>
+    <p class="sub">八局红先残局 · 一步杀到三步杀 · 走错可退 · 破局解锁棋理</p>
   </header>
   <section class="phones">
     <div class="phone-col">
@@ -125,24 +161,42 @@ body{
         <div class="screen feed-screen">
           <div class="notch"></div>
           <div class="statusbar"><span>9:41</span><span class="sb-right">5G <span class="bar"></span></span></div>
-          
 <div class="feed-top"><span class="who"><span class="avatar">棋</span>象棋残局挑战</span><span class="pill">残局闯关</span></div>
 <div class="card-widget" id="cardWidget">
-  <div class="wg-head"><b id="pzName">铁门栓</b><span id="pzTag">红先 · 一步杀</span></div>
-  <div class="wg-prompt"><span id="pzGoal">红方先行，走出一步绝杀</span><span>第 <b id="pzNo">1</b> / 4 局</span></div>
-  <div class="chess-stage"><div class="board" id="board"></div></div>
-  <div class="wg-msg" id="msg">点一颗红子，再点落点</div>
+  <div class="wg-head">
+    <div class="wg-t"><b id="pzName">兵临城下</b><i class="mat" id="pzMat">车兵 对 车</i></div>
+    <span class="wg-tag" id="pzTag">一步杀</span>
+  </div>
+  <div class="wg-info">
+    <span>第 <b id="pzNo">1</b> / 8 局</span>
+    <span class="wg-steps" id="pzSteps"></span>
+  </div>
+  <div class="chess-stage">
+    <div class="board" id="board">
+      <div class="hits" id="hits"></div>
+      <div class="marks" id="marks"></div>
+      <div class="pieces" id="pieces"></div>
+    </div>
+  </div>
+  <div class="wg-status" id="msg">红先 · 找出一着绝杀</div>
+  <div class="wg-actions">
+    <button type="button" class="act hint" id="btnHint">提示</button>
+    <button type="button" class="act reset" id="btnReset">重摆</button>
+  </div>
   <div class="win" id="winBox">
-    <div class="wt">绝杀！</div>
-    <div class="wn" id="winName">铁门栓</div>
+    <div class="wk" id="winKicker">残局已破 · 第 1 / 8 局</div>
+    <div class="wt">绝杀</div>
+    <div class="wn" id="winName">兵临城下 · 车占中路，兵封两门</div>
     <div class="we" id="winExp"></div>
-    <button type="button" id="winNext">下一局 →</button>
-    <button type="button" class="ghost" id="winLanding">看四局棋理与进度 →</button>
+    <div class="win-actions">
+      <button type="button" class="primary" id="winNext">下一局 →</button>
+      <button type="button" class="ghost" id="winLand">回看棋理与进度 →</button>
+    </div>
   </div>
 </div>
         </div>
       </div>
-      <p class="phone-cap">Widget 343 × 436 · 四副一步杀残局，点子走棋</p>
+      <p class="phone-cap">Widget 343 × 436 · 八局残局，点红子再点落点</p>
     </div>
     <div class="phone-col">
       <div class="phone-label"><span class="dot"></span>落地页 · 玩法与记录</div>
@@ -150,113 +204,294 @@ body{
         <div class="screen landing-screen" id="landingScreen">
           <div class="notch"></div>
           <div class="statusbar dark"><span>9:41</span><span class="sb-right">5G <span class="bar"></span></span></div>
-          
-<div class="lg-head"><h2>残局谱</h2><span class="chip" id="lChip">已破 0 / 4</span></div>
+<div class="lg-head"><h2>残局谱</h2><span class="chip" id="lChip">已破 0 / 8</span></div>
 <div class="lg-body">
   <div class="lg-card">
-    <h4>四局一步杀 · <span class="lg-prog" id="lProg">已完成 0 / 4</span></h4>
+    <h4>八局由简入深 · <span class="lg-prog" id="lProg">已完成 0 / 8</span></h4>
     <div id="pzList"></div>
   </div>
-  <div class="lg-card">
-    <h4>怎么看残局</h4>
-    <p style="margin:0;font-size:11.5px;line-height:1.85;color:#6d5b44">先数黑将还剩几个格子能走，再找红方哪一步能同时管住这些格子。点中红子会标出它能走的落点，点落点即可试走；走错会退回去，不会扣步数。</p>
-  </div>
+  <p class="lg-tip">先数黑将还剩几格能走，再找哪一步把这些格子全管住。点红子标出合法落点，走错自动退回，卡壳就点「提示」；将死或困毙都算赢。</p>
   <p class="lg-note">残局为教学简化摆法，仅供娱乐参考。</p>
 </div>
         </div>
       </div>
-      <p class="phone-cap">落地页 375 × 812 · 四局进度 / 棋理拆解 / 换局重来</p>
+      <p class="phone-cap">落地页 375 × 812 · 八局进度 / 棋理拆解 / 换局重来</p>
     </div>
   </section>
   <section class="features">
-      <div class="feat"><b>01</b><h4>四副残局</h4><p>铁门栓、马后炮、卧槽马、兵临城下，均为红先一步杀，点自己的红子再点落点。</p></div>
-      <div class="feat"><b>02</b><h4>走错可悔</h4><p>走成不是杀棋的着法会自动退回并提示，不扣步数，随时可以重摆重来。</p></div>
-      <div class="feat"><b>03</b><h4>棋理拆解</h4><p>每破一局，落地页都会点亮该局并给出棋理说明，四局进度自动记在本机。</p></div></section>
+      <div class="feat"><b>01</b><h4>八局由简入深</h4><p>四局一步杀打底，两局两步杀过渡，两局三步杀压轴；由简入深，每局在限定步数内将死黑将。</p></div>
+      <div class="feat"><b>02</b><h4>真规则棋盘</h4><p>按象棋规则计算合法着法：不能送将、将帅不能照面；将死或困毙判胜，多步局里黑方会按谱自动应将。</p></div>
+      <div class="feat"><b>03</b><h4>提示与棋理</h4><p>卡壳可点提示，先亮应走的棋子、再圈出落点；每破一局，落地页点亮该局并解锁棋理，进度自动记在本机。</p></div></section>
   <p class="foot">原型演示 · 残局为教学简化摆法，仅供娱乐参考 · 正式上线需接入抖音兴趣卡工程</p>
 </div>
 <script>
-
 (function(){
-  var PUZZLES=[{"id":"tie-men-shuan","name":"铁门栓","tag":"红先 · 一步杀","brief":"车借兵力贴身将杀","hint":"红车平到九宫心口，兵在身后护车。","explanation":"红车一步沉到九宫心（黑将正前方），借身后红兵保护，黑将吃不动；左右又被自家双车堵死，无路可退。","red":{"king":[4,9],"rook":[[1,1]],"pawn":[[4,2]]},"black":{"king":[4,0],"rook":[[3,0],[5,0]]},"solution":{"from":[1,1],"to":[4,1]}},{"id":"horse-cannon","name":"马后炮","tag":"红先 · 一步杀","brief":"跳马作架，车护马脚","hint":"红马跳到中路，给身后的红炮当炮架。","explanation":"红马跳至中宫前，正好成为红炮的炮架，隔马将军；底线红车护住马脚，黑将不能吃马，左右又有自家双车挡路。","red":{"king":[4,9],"cannon":[[4,3]],"horse":[[3,3]],"rook":[[1,1]]},"black":{"king":[4,0],"rook":[[3,0],[5,0]]},"solution":{"from":[3,3],"to":[4,1]}},{"id":"wo-cao-horse","name":"卧槽马","tag":"红先 · 一步杀","brief":"马踏卧槽位将杀","hint":"红马往九宫侧翼跳，兵守住九宫心。","explanation":"红马跳到九宫侧翼的卧槽位照将，黑将左右被自家士堵住；红兵提前控住九宫心，黑将既不能退也不能吃马。","red":{"king":[4,9],"horse":[[1,3]],"pawn":[[4,2]]},"black":{"king":[4,0],"advisor":[[3,0],[5,0]]},"solution":{"from":[1,3],"to":[3,2]}},{"id":"rook-pawn-mate","name":"兵临城下","tag":"红先 · 一步杀","brief":"车占中路，兵封两门","hint":"红车横到中路沉底将，红兵已经守好两处退路。","explanation":"红车横到中路沉底照将；红兵过河后横着控住九宫侧翼与九宫心，黑将不能平、不能退，被自己的车堵住另一侧，一步成杀。","red":{"king":[4,9],"rook":[[0,3]],"pawn":[[3,1]]},"black":{"king":[4,0],"rook":[[5,0]]},"solution":{"from":[0,3],"to":[4,3]}}];
+  var PUZZLES = [{"id":"rook-pawn-mate","name":"兵临城下","tag":"一步杀","material":"车兵 对 车","brief":"车占中路，兵封两门","hint":"红兵早已伏在九宫侧门把关，红车只差一步到位。","explanation":"车平中（或沉底）照将：过河兵横控九宫心与左门，黑将吃不着、平不开，另一侧被自家黑车堵死。","moves":1,"red":{"king":[3,9],"rook":[[0,3]],"pawn":[[3,1]]},"black":{"king":[4,0],"rook":[[5,0]]},"root":"bk40.br50.rk39.rp31.rr03","table":{"bk40.br50.rk39.rp31.rr03":{"left":1,"red":{"0,3-4,3":{"mate":true},"0,3-0,0":{"mate":true}}}}},{"id":"tie-men-shuan","name":"铁门栓","tag":"一步杀","material":"车兵 对 双车","brief":"车塞宫心，兵护其后","hint":"红车平到九宫心口，兵在身后护车。","explanation":"红车占住九宫心照将，身后红兵护车，黑将吃不动，左右又被自家双车堵死。兵拱心口同样成杀。","moves":1,"red":{"king":[4,9],"rook":[[1,1]],"pawn":[[4,2]]},"black":{"king":[4,0],"rook":[[3,0],[5,0]]},"root":"bk40.br30.br50.rk49.rp42.rr11","table":{"bk40.br30.br50.rk49.rp42.rr11":{"left":1,"red":{"1,1-4,1":{"mate":true},"4,2-4,1":{"mate":true}}}}},{"id":"wo-cao-horse","name":"卧槽马","tag":"一步杀","material":"马兵 对 双士","brief":"马踏卧槽，兵镇宫心","hint":"红马往九宫侧翼跳，找那个「日」字拐角。","explanation":"马跳卧槽位照将（两处皆可）：黑将被双士夹在底线，平不开、上不来，九宫心还有红兵镇守。","moves":1,"red":{"king":[4,9],"horse":[[1,3]],"pawn":[[4,2]]},"black":{"king":[4,0],"advisor":[[3,0],[5,0]]},"root":"ba30.ba50.bk40.rh13.rk49.rp42","table":{"ba30.ba50.bk40.rh13.rk49.rp42":{"left":1,"red":{"1,3-2,1":{"mate":true},"1,3-3,2":{"mate":true}}}}},{"id":"horse-cannon","name":"马后炮","tag":"一步杀","material":"车马炮 对 双车","brief":"中宫立架，炮镇底将","hint":"红炮已经瞄准中路，只缺一个炮架。","explanation":"马跳九宫心当炮架，隔子照将；马与车互相保护，黑将吃不动架子，两侧又被双车堵死。车占中也杀。","moves":1,"red":{"king":[4,9],"cannon":[[4,3]],"horse":[[3,3]],"rook":[[1,1]]},"black":{"king":[4,0],"rook":[[3,0],[5,0]]},"root":"bk40.br30.br50.rc43.rh33.rk49.rr11","table":{"bk40.br30.br50.rc43.rh33.rk49.rr11":{"left":1,"red":{"3,3-4,1":{"mate":true},"1,1-4,1":{"mate":true}}}}},{"id":"sunken-cannon","name":"沉底炮","tag":"两步杀","material":"车炮 对 单士","brief":"炮沉底线，车借帅势","hint":"第一步先把红炮沉到底线，借黑士做炮架。","explanation":"炮沉底隔士照将，黑士只能缩回宫心；红车再沉底将，黑将吃车会与红帅照面，平五路又被炮借车做架盯死。","moves":2,"red":{"king":[3,9],"rook":[[3,1]],"cannon":[[1,4]]},"black":{"king":[4,0],"advisor":[[3,0]]},"root":"ba30.bk40.rc14.rk39.rr31","table":{"ba30.bk40.rc14.rk39.rr31":{"left":2,"red":{"1,4-1,0":{"replies":{"3,0-4,1":"ba41.bk40.rc10.rk39.rr31"}}}},"ba41.bk40.rc10.rk39.rr31":{"left":1,"red":{"3,1-3,0":{"mate":true}}}}},{"id":"double-check-gate","name":"请君入瓮","tag":"两步杀","material":"车马炮 对 双士","brief":"平炮逼士，沉车双将","hint":"红炮先平到中路，借红马做架将一军，逼黑士缩回宫心。","explanation":"炮平中隔马照将，黑方两士只能挑一个缩回宫心；红车沉底，车横将、炮隔马将同时成立，双将无解。","moves":2,"red":{"king":[3,9],"rook":[[7,8]],"cannon":[[8,5]],"horse":[[4,2]]},"black":{"king":[4,0],"advisor":[[3,2],[5,2]]},"root":"ba32.ba52.bk40.rc85.rh42.rk39.rr78","table":{"ba32.ba52.bk40.rc85.rh42.rk39.rr78":{"left":2,"red":{"8,5-4,5":{"replies":{"3,2-4,1":"ba41.ba52.bk40.rc45.rh42.rk39.rr78","5,2-4,1":"ba32.ba41.bk40.rc45.rh42.rk39.rr78"}}}},"ba41.ba52.bk40.rc45.rh42.rk39.rr78":{"left":1,"red":{"7,8-7,0":{"mate":true}}},"ba32.ba41.bk40.rc45.rh42.rk39.rr78":{"left":1,"red":{"7,8-7,0":{"mate":true}}}}},{"id":"double-cannon","name":"重炮","tag":"三步杀","material":"双炮 对 双士","brief":"双炮同线，前炮作架","hint":"两门红炮要叠在一条线上——先把一门炮平到中路。","explanation":"炮平中锁将门：黑将平四会照面，士动成炮架，只能上将；再平一炮，末着前炮一摆成重炮绝杀。","moves":3,"red":{"king":[3,9],"cannon":[[3,5],[7,4]]},"black":{"king":[4,0],"advisor":[[5,0],[5,2]]},"root":"ba50.ba52.bk40.rc35.rc74.rk39","table":{"ba50.ba52.bk40.rc35.rc74.rk39":{"left":3,"red":{"3,5-4,5":{"replies":{"4,0-4,1":"ba50.ba52.bk41.rc45.rc74.rk39"}}}},"ba50.ba52.bk41.rc45.rc74.rk39":{"left":2,"red":{"7,4-5,4":{"replies":{"4,1-4,2":"ba50.ba52.bk42.rc45.rc54.rk39","4,1-4,0":"ba50.ba52.bk40.rc45.rc54.rk39"}}}},"ba50.ba52.bk42.rc45.rc54.rk39":{"left":1,"red":{"5,4-4,4":{"mate":true}}},"ba50.ba52.bk40.rc45.rc54.rk39":{"left":1,"red":{"5,4-4,4":{"mate":true}}}}},{"id":"horse-leap","name":"马跃檀溪","tag":"三步杀","material":"车马 对 车","brief":"马跳将门，车封两路","hint":"先用红马将军逼黑将表态，再看红车往哪一路沉底。","explanation":"马跳右肩照将：黑将上一步，车沉底横将即杀；黑将平五路，车占五路逼黑车来垫，吃车绝杀。","moves":3,"red":{"king":[3,9],"rook":[[0,6]],"horse":[[4,2]]},"black":{"king":[4,0],"rook":[[7,2]]},"root":"bk40.br72.rh42.rk39.rr06","table":{"bk40.br72.rh42.rk39.rr06":{"left":3,"red":{"4,2-6,1":{"replies":{"4,0-5,0":"bk50.br72.rh61.rk39.rr06","4,0-4,1":"bk41.br72.rh61.rk39.rr06"}}}},"bk50.br72.rh61.rk39.rr06":{"left":2,"red":{"0,6-5,6":{"replies":{"7,2-5,2":"bk50.br52.rh61.rk39.rr56"}}}},"bk41.br72.rh61.rk39.rr06":{"left":2,"red":{"0,6-0,1":{"mate":true}}},"bk50.br52.rh61.rk39.rr56":{"left":1,"red":{"5,6-5,2":{"mate":true}}}}}];
   var KEY='xiangqi-endgame.v1';
-  function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'{}');if(!Array.isArray(v.solved))v.solved=[];return v;}catch(e){return {solved:[]};}}
-  var store=load();
-  var params=new URLSearchParams(location.search);
-  var demo=params.get('demo');
-  var pi=parseInt(params.get('p')||'0',10)||0;
-  var CELL=33, PADX=21, PADY=20; // board 282x310, grid 8x9 cells => 240x270; margins 21/20
-  var boardEl=document.getElementById('board');
-  var pieces=[],selected=null,legal=[],locked=false,pz=PUZZLES[pi],solvedFlag=false;
-  var NAMES={king:'帅',rook:'车',cannon:'炮',horse:'马',pawn:'兵',advisor:'士',elephant:'相'};
-  var BNAMES={king:'将',rook:'车',cannon:'炮',horse:'马',pawn:'卒',advisor:'士',elephant:'象'};
-  function inside(f,r){return f>=3&&f<=5&&((r>=0&&r<=2)||(r>=7&&r<=9));}
-  function inBoard(f,r){return f>=0&&f<=8&&r>=0&&r<=9;}
-  function pieceAt(f,r){for(var i=0;i<pieces.length;i++){if(pieces[i].f===f&&pieces[i].r===r)return pieces[i];}return null;}
-  function buildPieces(){
-    pieces=[];var id=0;
-    Object.keys(pz.red).forEach(function(t){
-      var v=pz.red[t];if(t==='king'){pieces.push({id:++id,side:'red',type:t,f:v[0],r:v[1],label:NAMES[t]});}
-      else v.forEach(function(pos){pieces.push({id:++id,side:'red',type:t,f:pos[0],r:pos[1],label:NAMES[t]});});
+  var N=PUZZLES.length;
+
+  /* ============ 象棋规则引擎（与开发期求解器同一套逻辑） ============ */
+  var RNAME={k:'帅',r:'车',c:'炮',h:'马',p:'兵',a:'士',e:'相'};
+  var BNAME={k:'将',r:'车',c:'炮',h:'马',p:'卒',a:'士',e:'象'};
+  var LONG={king:'k',rook:'r',cannon:'c',horse:'h',pawn:'p',advisor:'a',elephant:'e'};
+  function own(o,k){return Object.prototype.hasOwnProperty.call(o,k);}
+  function fromPuzzles(pz){
+    var out={};
+    [['red','r'],['black','b']].forEach(function(pair){
+      var g={},src=pz[pair[0]];
+      Object.keys(src).forEach(function(k){
+        var t=LONG[k]||k;
+        if(t==='k')g.k=src[k].slice();
+        else g[t]=(g[t]||[]).concat(src[k].map(function(p){return p.slice();}));
+      });
+      out[pair[1]]=g;
     });
-    Object.keys(pz.black).forEach(function(t){
-      var v=pz.black[t];if(t==='king'){pieces.push({id:++id,side:'black',type:t,f:v[0],r:v[1],label:BNAMES[t]});}
-      else v.forEach(function(pos){pieces.push({id:++id,side:'black',type:t,f:pos[0],r:pos[1],label:BNAMES[t]});});
-    });
+    return out;
   }
-  function pseudoMoves(p){
-    var out=[],f=p.f,r=p.r,dirs=[[1,0],[-1,0],[0,1],[0,-1]];
-    function add(tf,tr){if(!inBoard(tf,tr))return;var q=pieceAt(tf,tr);if(q&&q.side===p.side)return;out.push([tf,tr]);}
-    if(p.type==='rook'){
-      dirs.forEach(function(d){var tf=f+d[0],tr=r+d[1];while(inBoard(tf,tr)){var q=pieceAt(tf,tr);if(!q){out.push([tf,tr]);}else{if(q.side!==p.side)out.push([tf,tr]);break;}tf+=d[0];tr+=d[1];}});
-    } else if(p.type==='cannon'){
-      dirs.forEach(function(d){var tf=f+d[0],tr=r+d[1],jumped=false;while(inBoard(tf,tr)){var q=pieceAt(tf,tr);if(!q){if(!jumped)out.push([tf,tr]);}else if(!jumped){jumped=true;}else{if(q.side!==p.side)out.push([tf,tr]);break;}tf+=d[0];tr+=d[1];}});
-    } else if(p.type==='horse'){
-      [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]].forEach(function(m){
-        var lf=f+(Math.abs(m[0])===2?(m[0]>0?1:-1):0), lr=r+(Math.abs(m[1])===2?(m[1]>0?1:-1):0);
-        if(!inBoard(lf,lr)||pieceAt(lf,lr))return;add(f+m[0],r+m[1]);
-      });
-    } else if(p.type==='pawn'){
-      var fw=p.side==='red'?-1:1;add(f,r+fw);
-      if((p.side==='red'&&r<=4)||(p.side==='black'&&r>=5)){add(f-1,r);add(f+1,r);}
-    } else if(p.type==='king'){
-      dirs.forEach(function(d){var tf=f+d[0],tr=r+d[1];if(!inside(tf,tr))return;add(tf,tr);});
-    } else if(p.type==='advisor'){
-      [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(function(d){var tf=f+d[0],tr=r+d[1];if(!inside(tf,tr))return;add(tf,tr);});
-    } else if(p.type==='elephant'){
-      [[2,2],[2,-2],[-2,2],[-2,-2]].forEach(function(d){
-        var tf=f+d[0],tr=r+d[1];if(!inBoard(tf,tr))return;
-        if(p.side==='red'&&tr<5)return;if(p.side==='black'&&tr>4)return;
-        if(pieceAt(f+d[0]/2,r+d[1]/2))return;add(tf,tr);
-      });
+  function cloneBoard(b){return JSON.parse(JSON.stringify(b));}
+  function IN(f,r){return f>=0&&f<=8&&r>=0&&r<=9;}
+  function PALACE(f,r,s){return f>=3&&f<=5&&(s==='r'?r>=7&&r<=9:r>=0&&r<=2);}
+  function listPieces(b,s){
+    var out=[],g=b[s];
+    for(var t in g){
+      if(!own(g,t))continue;
+      if(t==='k'){if(g.k)out.push({t:'k',s:s,f:g.k[0],r:g.k[1]});}
+      else g[t].forEach(function(pos){out.push({t:t,s:s,f:pos[0],r:pos[1]});});
     }
     return out;
   }
-  function renderBoardSvg(){
-    var W=306,H=337,ox=PADX,oy=PADY,step=CELL;
-    var s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
-    s+='<rect x="'+(ox-9)+'" y="'+(oy-9)+'" width="'+(step*8+18)+'" height="'+(step*9+18)+'" rx="4" fill="none" stroke="#8a5a2f" stroke-width="2.2"/>';
-    // horizontal lines
-    for(var r=0;r<=9;r++){s+='<line x1="'+ox+'" y1="'+(oy+r*step)+'" x2="'+(ox+8*step)+'" y2="'+(oy+r*step)+'" stroke="#8a5a2f" stroke-width="1.2"/>';}
-    // vertical lines: outer full, inner broken by river (ranks 5..4 gap)
+  function at(b,f,r){
+    var sides=['r','b'];
+    for(var i=0;i<2;i++){
+      var s=sides[i],g=b[s];
+      if(g.k&&g.k[0]===f&&g.k[1]===r)return {t:'k',s:s,f:f,r:r};
+      for(var t in g){
+        if(t==='k'||!own(g,t))continue;
+        var v=g[t];
+        for(var j=0;j<v.length;j++)if(v[j][0]===f&&v[j][1]===r)return {t:t,s:s,f:f,r:r};
+      }
+    }
+    return null;
+  }
+  function findType(b,s,f,r){
+    var g=b[s];
+    if(g.k&&g.k[0]===f&&g.k[1]===r)return 'k';
+    for(var t in g){
+      if(t==='k'||!own(g,t))continue;
+      var v=g[t];
+      for(var j=0;j<v.length;j++)if(v[j][0]===f&&v[j][1]===r)return t;
+    }
+    return null;
+  }
+  function applyMove(board,s,from,to){
+    var nb=cloneBoard(board),t=findType(board,s,from[0],from[1]);
+    if(!t)return nb;
+    var g=nb[s],og=nb[s==='r'?'b':'r'];
+    if(og.k&&og.k[0]===to[0]&&og.k[1]===to[1])og.k=null;
+    for(var k in og){
+      if(k==='k'||!own(og,k))continue;
+      og[k]=og[k].filter(function(p){return !(p[0]===to[0]&&p[1]===to[1]);});
+    }
+    if(t==='k')g.k=[to[0],to[1]];
+    else{
+      var arr=g[t];
+      for(var i=0;i<arr.length;i++)if(arr[i][0]===from[0]&&arr[i][1]===from[1]){arr.splice(i,1);break;}
+      arr.push([to[0],to[1]]);
+    }
+    return nb;
+  }
+  function pseudoMovesFrom(board,s,f,r){
+    var p=findType(board,s,f,r);
+    var out=[];
+    function push(tf,tr){
+      if(!IN(tf,tr))return;
+      var q=at(board,tf,tr);
+      if(q&&q.s===s)return;
+      out.push([tf,tr]);
+    }
+    var dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+    var i,df,dr,tf,tr,q;
+    if(p==='r'){
+      for(i=0;i<4;i++){
+        df=dirs[i][0];dr=dirs[i][1];tf=f+df;tr=r+dr;
+        while(IN(tf,tr)){
+          q=at(board,tf,tr);
+          if(!q)out.push([tf,tr]);
+          else{if(q.s!==s)out.push([tf,tr]);break;}
+          tf+=df;tr+=dr;
+        }
+      }
+    }else if(p==='c'){
+      for(i=0;i<4;i++){
+        df=dirs[i][0];dr=dirs[i][1];tf=f+df;tr=r+dr;
+        var jumped=false;
+        while(IN(tf,tr)){
+          q=at(board,tf,tr);
+          if(!q){if(!jumped)out.push([tf,tr]);}
+          else if(!jumped){jumped=true;}
+          else{if(q.s!==s)out.push([tf,tr]);break;}
+          tf+=df;tr+=dr;
+        }
+      }
+    }else if(p==='h'){
+      var jumps=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];
+      for(i=0;i<8;i++){
+        df=jumps[i][0];dr=jumps[i][1];
+        var lf=f+(Math.abs(df)===2?Math.sign(df):0),lr=r+(Math.abs(dr)===2?Math.sign(dr):0);
+        if(!IN(lf,lr)||at(board,lf,lr))continue;
+        push(f+df,r+dr);
+      }
+    }else if(p==='p'){
+      var fw=s==='r'?-1:1;
+      push(f,r+fw);
+      if((s==='r'&&r<=4)||(s==='b'&&r>=5)){push(f-1,r);push(f+1,r);}
+    }else if(p==='k'){
+      for(i=0;i<4;i++){
+        tf=f+dirs[i][0];tr=r+dirs[i][1];
+        if(!PALACE(tf,tr,s))continue;
+        push(tf,tr);
+      }
+    }else if(p==='a'){
+      var dia=[[1,1],[1,-1],[-1,1],[-1,-1]];
+      for(i=0;i<4;i++){
+        tf=f+dia[i][0];tr=r+dia[i][1];
+        if(!PALACE(tf,tr,s))continue;
+        push(tf,tr);
+      }
+    }else if(p==='e'){
+      var ed=[[2,2],[2,-2],[-2,2],[-2,-2]];
+      for(i=0;i<4;i++){
+        tf=f+ed[i][0];tr=r+ed[i][1];
+        if(!IN(tf,tr))continue;
+        if(s==='r'&&tr<5)continue;
+        if(s==='b'&&tr>4)continue;
+        if(at(board,f+ed[i][0]/2,r+ed[i][1]/2))continue;
+        push(tf,tr);
+      }
+    }
+    return out;
+  }
+  function inCheck(board,s){
+    var kb=board[s].k;
+    if(!kb)return true;
+    var kp={f:kb[0],r:kb[1]};
+    var opp=s==='r'?'b':'r';
+    var K=board[opp].k;
+    if(K&&K[0]===kp.f){
+      var mid=0;
+      for(var r=Math.min(K[1],kp.r)+1;r<Math.max(K[1],kp.r);r++)if(at(board,kp.f,r))mid++;
+      if(mid===0)return true;
+    }
+    var ps=listPieces(board,opp);
+    for(var i=0;i<ps.length;i++){
+      var p=ps[i],df=kp.f-p.f,dr=kp.r-p.r;
+      if(p.t==='r'){
+        if(df===0||dr===0){
+          var sf=Math.sign(df),sr=Math.sign(dr),tf=p.f+sf,tr=p.r+sr,blocked=false;
+          while(tf!==kp.f||tr!==kp.r){if(at(board,tf,tr)){blocked=true;break;}tf+=sf;tr+=sr;}
+          if(!blocked)return true;
+        }
+      }else if(p.t==='c'){
+        if(df===0||dr===0){
+          var cf=Math.sign(df),cr=Math.sign(dr),xf=p.f+cf,xr=p.r+cr,screens=0;
+          while(xf!==kp.f||xr!==kp.r){if(at(board,xf,xr))screens++;xf+=cf;xr+=cr;}
+          if(screens===1)return true;
+        }
+      }else if(p.t==='h'){
+        var af=Math.abs(df),ar=Math.abs(dr);
+        if((af===1&&ar===2)||(af===2&&ar===1)){
+          var hf=p.f+(af===2?Math.sign(df):0),hr=p.r+(ar===2?Math.sign(dr):0);
+          if(!at(board,hf,hr))return true;
+        }
+      }else if(p.t==='p'){
+        var fw=opp==='r'?-1:1;
+        if(df===0&&dr===fw)return true;
+        if(dr===0&&Math.abs(df)===1&&((opp==='r'&&p.r<=4)||(opp==='b'&&p.r>=5)))return true;
+      }else if(p.t==='k'){
+        if(Math.abs(df)+Math.abs(dr)===1)return true;
+      }else if(p.t==='a'){
+        if(Math.abs(df)===1&&Math.abs(dr)===1)return true;
+      }else if(p.t==='e'){
+        if(Math.abs(df)===2&&Math.abs(dr)===2&&!at(board,p.f+df/2,p.r+dr/2))return true;
+      }
+    }
+    return false;
+  }
+  function legalMoves(board,s){
+    var out=[],ps=listPieces(board,s);
+    for(var i=0;i<ps.length;i++){
+      var p=ps[i],tos=pseudoMovesFrom(board,s,p.f,p.r);
+      for(var j=0;j<tos.length;j++){
+        var nb=applyMove(board,s,[p.f,p.r],tos[j]);
+        if(!inCheck(nb,s))out.push({from:[p.f,p.r],to:tos[j],piece:p.t,cap:at(board,tos[j][0],tos[j][1])?at(board,tos[j][0],tos[j][1]).t:null});
+      }
+    }
+    return out;
+  }
+  function boardKey(b){
+    var parts=[];
+    ['r','b'].forEach(function(s){listPieces(b,s).forEach(function(p){parts.push(p.s+p.t+p.f+p.r);});});
+    parts.sort();
+    return parts.join('.');
+  }
+  function parseMk(k){var a=k.split('-');var f=a[0].split(','),t=a[1].split(',');return {from:[+f[0],+f[1]],to:[+t[0],+t[1]]};}
+
+  /* ============ 页面与状态 ============ */
+  var params=new URLSearchParams(location.search);
+  var CELL=30,PADX=33,PADY=17,BW=306,BH=304;
+  var $=function(id){return document.getElementById(id);};
+  var boardEl=$('board'),hitsEl=$('hits'),marksEl=$('marks'),piecesEl=$('pieces'),msgEl=$('msg');
+  var pzNameEl=$('pzName'),pzMatEl=$('pzMat'),pzTagEl=$('pzTag'),pzNoEl=$('pzNo'),pzStepsEl=$('pzSteps');
+  var winBox=$('winBox'),winKicker=$('winKicker'),winName=$('winName'),winExp=$('winExp'),winNext=$('winNext'),winLand=$('winLand');
+  var btnHint=$('btnHint'),btnReset=$('btnReset'),lChip=$('lChip'),lProg=$('lProg'),pzListEl=$('pzList');
+  var cardDevice=$('cardDevice'),landingDevice=$('landingDevice');
+
+  function loadStore(){
+    try{
+      var v=JSON.parse(localStorage.getItem(KEY)||'{}');
+      if(!Array.isArray(v.solved))v.solved=[];
+      v.solved=v.solved.filter(function(id){return PUZZLES.some(function(p){return p.id===id;});});
+      return v;
+    }catch(e){return {solved:[]};}
+  }
+  function saveStore(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+  var store=loadStore();
+
+  var pi=0,pz=null,board=null,nodeKey='',node=null,steps=0;
+  var pieces=[],pid=0,elMap={},selected=null,legal=[],locked=false,finished=false;
+  var hintStage=0,hintMove=null,lastMove=null;
+
+  function px(f){return (PADX+f*CELL)+'px';}
+  function py(r){return (PADY+r*CELL)+'px';}
+  function pieceAt(f,r){for(var i=0;i<pieces.length;i++)if(pieces[i].f===f&&pieces[i].r===r)return pieces[i];return null;}
+  function buildPieces(){
+    pieces=[];pid=0;
+    ['r','b'].forEach(function(s){
+      listPieces(board,s).forEach(function(p){
+        pieces.push({id:++pid,s:s,t:p.t,f:p.f,r:p.r,label:(s==='r'?RNAME:BNAME)[p.t]});
+      });
+    });
+  }
+  function boardSvg(){
+    var ox=PADX,oy=PADY,step=CELL;
+    var s='<svg viewBox="0 0 '+BW+' '+BH+'" xmlns="http://www.w3.org/2000/svg">';
+    s+='<rect x="'+(ox-9)+'" y="'+(oy-9)+'" width="'+(step*8+18)+'" height="'+(step*9+18)+'" rx="4" fill="none" stroke="#8a5a2f" stroke-width="2"/>';
+    for(var r=0;r<=9;r++)s+='<line x1="'+ox+'" y1="'+(oy+r*step)+'" x2="'+(ox+8*step)+'" y2="'+(oy+r*step)+'" stroke="#8a5a2f" stroke-width="1.15"/>';
     for(var f=0;f<=8;f++){
       var x=ox+f*step;
-      if(f===0||f===8){s+='<line x1="'+x+'" y1="'+oy+'" x2="'+x+'" y2="'+(oy+9*step)+'" stroke="#8a5a2f" stroke-width="1.2"/>';}
+      if(f===0||f===8)s+='<line x1="'+x+'" y1="'+oy+'" x2="'+x+'" y2="'+(oy+9*step)+'" stroke="#8a5a2f" stroke-width="1.15"/>';
       else{
         s+='<line x1="'+x+'" y1="'+oy+'" x2="'+x+'" y2="'+(oy+4*step)+'" stroke="#8a5a2f" stroke-width="1.1"/>';
         s+='<line x1="'+x+'" y1="'+(oy+5*step)+'" x2="'+x+'" y2="'+(oy+9*step)+'" stroke="#8a5a2f" stroke-width="1.1"/>';
       }
     }
-    // palace diagonals
     s+='<line x1="'+(ox+3*step)+'" y1="'+oy+'" x2="'+(ox+5*step)+'" y2="'+(oy+2*step)+'" stroke="#8a5a2f" stroke-width="1.1"/>';
     s+='<line x1="'+(ox+5*step)+'" y1="'+oy+'" x2="'+(ox+3*step)+'" y2="'+(oy+2*step)+'" stroke="#8a5a2f" stroke-width="1.1"/>';
     s+='<line x1="'+(ox+3*step)+'" y1="'+(oy+7*step)+'" x2="'+(ox+5*step)+'" y2="'+(oy+9*step)+'" stroke="#8a5a2f" stroke-width="1.1"/>';
     s+='<line x1="'+(ox+5*step)+'" y1="'+(oy+7*step)+'" x2="'+(ox+3*step)+'" y2="'+(oy+9*step)+'" stroke="#8a5a2f" stroke-width="1.1"/>';
-    // border inner thicker
     s+='<rect x="'+ox+'" y="'+oy+'" width="'+(step*8)+'" height="'+(step*9)+'" fill="none" stroke="#8a5a2f" stroke-width="1.4"/>';
-    // river text
-    s+='<text x="'+(ox+step*1.25)+'" y="'+(oy+4.5*step+4)+'" font-size="15" fill="#9a6937" font-family="STKaiti,KaiTi,serif" letter-spacing="5">楚 河</text>';
-    s+='<text x="'+(ox+step*5.15)+'" y="'+(oy+4.5*step+4)+'" font-size="15" fill="#9a6937" font-family="STKaiti,KaiTi,serif" letter-spacing="5">汉 界</text>';
-    // corner marks
+    s+='<text x="'+(ox+step*1.22)+'" y="'+(oy+4.5*step+5)+'" font-size="14" fill="#9a6132" font-family="STKaiti,KaiTi,serif" letter-spacing="6">楚 河</text>';
+    s+='<text x="'+(ox+step*5.18)+'" y="'+(oy+4.5*step+5)+'" font-size="14" fill="#9a6132" font-family="STKaiti,KaiTi,serif" letter-spacing="6">汉 界</text>';
     [[1,1],[7,1],[1,8],[7,8],[0,3],[8,3],[0,6],[8,6],[2,2],[6,2],[2,7],[6,7],[4,3],[4,6],[3,4],[5,4],[3,5],[5,5]].forEach(function(c){
       var cx=ox+c[0]*step,cy=oy+c[1]*step;
       [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(q){
@@ -267,115 +502,260 @@ body{
     s+='</svg>';
     return s;
   }
-  function draw(){
-    boardEl.innerHTML=renderBoardSvg();
-    // cell hits for all 90 intersections
+  function initBoard(){
+    boardEl.insertAdjacentHTML('afterbegin',boardSvg());
     for(var r=0;r<=9;r++)for(var f=0;f<=8;f++){
       (function(ff,rr){
-        var hit=document.createElement('span');hit.className='cell-hit';
-        hit.style.left=(PADX+ff*CELL)+'px';hit.style.top=(PADY+rr*CELL)+'px';
-        hit.addEventListener('click',function(){onCell(ff,rr);});
-        boardEl.appendChild(hit);
+        var h=document.createElement('span');
+        h.className='cell-hit';h.setAttribute('data-cell',ff+','+rr);
+        h.style.left=px(ff);h.style.top=py(rr);
+        h.addEventListener('click',function(){onCell(ff,rr);});
+        hitsEl.appendChild(h);
       })(f,r);
     }
-    // legal dots
-    legal.forEach(function(m){
-      var q=pieceAt(m[0],m[1]);var d=document.createElement('span');d.className='dot'+(q?' cap':'');
-      d.style.left=(PADX+m[0]*CELL)+'px';d.style.top=(PADY+m[1]*CELL)+'px';boardEl.appendChild(d);
-    });
-    // pieces
+  }
+  function syncPieces(){
+    var seen={};
     pieces.forEach(function(p){
-      var el=document.createElement('span');el.className='piece '+p.side+(selected&&selected.id===p.id?' sel':'');
-      el.style.left=(PADX+p.f*CELL)+'px';el.style.top=(PADY+p.r*CELL)+'px';el.textContent=p.label;
-      el.dataset.id=p.id;
-      el.addEventListener('click',function(e){e.stopPropagation();onPieceClick(p);});
-      boardEl.appendChild(el);
+      var el=elMap[p.id];
+      if(!el){
+        el=document.createElement('span');
+        el.textContent=p.label;
+        el.addEventListener('click',function(e){e.stopPropagation();onPieceClick(p);});
+        piecesEl.appendChild(el);
+        elMap[p.id]=el;
+      }
+      seen[p.id]=1;
+      var cls='piece '+p.s;
+      if(selected===p)cls+=' sel';
+      if(hintStage>=1&&hintMove&&hintMove.from[0]===p.f&&hintMove.from[1]===p.r)cls+=' hintp';
+      el.className=cls;
+      el.style.left=px(p.f);el.style.top=py(p.r);
+      el.setAttribute('data-sq',p.f+','+p.r);
+      el.setAttribute('data-id',p.id);
+    });
+    Object.keys(elMap).forEach(function(id){
+      if(!seen[id]){var el=elMap[id];if(el.parentNode)el.parentNode.removeChild(el);delete elMap[id];}
     });
   }
-  function setMsg(t,warn){var m=document.getElementById('msg');m.textContent=t;m.classList.toggle('warn',!!warn);}
+  function syncMarks(){
+    var html='';
+    if(lastMove)html+='<span class="lastmark" style="left:'+px(lastMove.to[0])+';top:'+py(lastMove.to[1])+'"></span>';
+    if(selected&&!locked){
+      legal.forEach(function(t){
+        html+='<span class="dot'+(pieceAt(t[0],t[1])?' cap':'')+'" style="left:'+px(t[0])+';top:'+py(t[1])+'"></span>';
+      });
+    }
+    if(hintStage===2&&hintMove)html+='<span class="hintq" style="left:'+px(hintMove.to[0])+';top:'+py(hintMove.to[1])+'"></span>';
+    marksEl.innerHTML=html;
+  }
+  function defaultMsg(){
+    return pz.moves===1?'红先 · 找出一着绝杀':'红先 · '+pz.moves+' 步内绝杀，黑方自动应将';
+  }
+  function setMsg(t,warn){msgEl.textContent=t;msgEl.className='wg-status'+(warn?' warn':'');}
+  function updateHud(){
+    var total=pz.moves,shown=Math.min(steps+1,total),dots='';
+    for(var i=0;i<total;i++)dots+='<i class="'+(i<steps?'on':(i===steps?'now':''))+'"></i>';
+    pzStepsEl.innerHTML='<span class="sdots">'+dots+'</span>第 <b>'+shown+'</b> / <b>'+total+'</b> 步';
+    pzNameEl.textContent=pz.name;pzMatEl.textContent=pz.material;pzTagEl.textContent=pz.tag;pzNoEl.textContent=pi+1;
+  }
+  function updateHintBtn(){
+    btnHint.disabled=hintStage>=3||locked||finished;
+    btnHint.textContent=hintStage>=3?'提示已用':'提示';
+  }
+
+  /* ============ 走子与回合 ============ */
+  function movePiece(p,tf,tr){
+    var cap=pieceAt(tf,tr);
+    if(cap&&cap!==p)pieces=pieces.filter(function(x){return x!==cap;});
+    p.f=tf;p.r=tr;
+  }
+  function tryMove(p,tf,tr){
+    if(locked||finished||!selected)return;
+    var of=[p.f,p.r];
+    var mk=p.f+','+p.r+'-'+tf+','+tr;
+    var mv=node.red[mk];
+    if(!mv){
+      locked=true;
+      var cap=pieceAt(tf,tr);
+      selected=null;legal=[];hintStage=0;hintMove=null;
+      movePiece(p,tf,tr);
+      syncPieces();syncMarks();updateHintBtn();
+      setMsg(pz.moves===1?'这一步不是绝杀，再想想':'这步拿不下，再想想',true);
+      setTimeout(function(){
+        if(cap)pieces.push(cap);
+        p.f=of[0];p.r=of[1];
+        locked=false;
+        syncPieces();syncMarks();updateHintBtn();
+        setMsg(defaultMsg(),false);
+      },680);
+      return;
+    }
+    selected=null;legal=[];hintStage=0;hintMove=null;
+    movePiece(p,tf,tr);
+    board=applyMove(board,'r',of,[tf,tr]);
+    steps++;lastMove={from:of,to:[tf,tr],side:'r'};
+    updateHud();syncPieces();syncMarks();
+    if(mv.mate){
+      locked=true;updateHintBtn();
+      setMsg('绝杀！',false);
+      setTimeout(function(){showWin();},560);
+      return;
+    }
+    locked=true;updateHintBtn();
+    setMsg(inCheck(board,'b')?'将军！':'好棋！',false);
+    var rkeys=Object.keys(mv.replies),rk=rkeys[0];
+    setTimeout(function(){
+      var bt=parseMk(rk);
+      var bp=pieceAt(bt.from[0],bt.from[1]);
+      if(bp){
+        movePiece(bp,bt.to[0],bt.to[1]);
+        board=applyMove(board,'b',bt.from,bt.to);
+        lastMove={from:bt.from,to:bt.to,side:'b'};
+      }
+      nodeKey=mv.replies[rk];node=pz.table[nodeKey];
+      syncPieces();syncMarks();
+      setTimeout(function(){
+        locked=false;hintStage=0;hintMove=null;
+        syncPieces();syncMarks();updateHintBtn();updateHud();
+        setMsg('黑方已将应，轮到你走 · 还剩 '+(pz.moves-steps)+' 步',false);
+      },460);
+    },640);
+  }
   function onPieceClick(p){
-    if(locked)return;
-    if(p.side!=='red'){setMsg('这是黑方的子，先点红子走棋',true);return;}
-    if(selected&&selected.id===p.id){selected=null;legal=[];draw();setMsg('点一颗红子，再点落点',false);return;}
-    selected=p;legal=pseudoMoves(p);draw();
-    setMsg('已选「'+p.label+'」，点绿色落点走棋',false);
+    if(locked||finished)return;
+    if(p.s==='b'){
+      if(selected&&legal.some(function(t){return t[0]===p.f&&t[1]===p.r;})){tryMove(selected,p.f,p.r);return;}
+      setMsg('黑方的子不用你走，点红子 →',true);return;
+    }
+    if(selected===p){
+      selected=null;legal=[];syncPieces();syncMarks();setMsg(defaultMsg(),false);return;
+    }
+    selected=p;
+    legal=[];
+    legalMoves(board,'r').forEach(function(m){if(m.from[0]===p.f&&m.from[1]===p.r)legal.push(m.to);});
+    syncPieces();syncMarks();
+    setMsg('已选「'+p.label+'」，点绿点落子',false);
   }
   function onCell(f,r){
-    if(locked)return;
+    if(locked||finished)return;
     var q=pieceAt(f,r);
     if(q){onPieceClick(q);return;}
     if(!selected){setMsg('先点一颗红子',false);return;}
-    var ok=legal.some(function(m){return m[0]===f&&m[1]===r;});
-    if(!ok){setMsg('这一步走不到那里',true);return;}
-    var sim=selected;
-    var isSol=(sim.f===pz.solution.from[0]&&sim.r===pz.solution.from[1]&&f===pz.solution.to[0]&&r===pz.solution.to[1]);
-    if(isSol){
-      var captured=pieceAt(f,r);
-      if(captured)pieces=pieces.filter(function(x){return x.id!==captured.id;});
-      sim.f=f;sim.r=r;selected=null;legal=[];draw();
-      win();
-    } else {
-      // try move, shake and revert
-      locked=true;
-      var of=sim.f,orr=sim.r;var cap=pieceAt(f,r);
-      if(cap)pieces=pieces.filter(function(x){return x.id!==cap.id;});
-      sim.f=f;sim.r=r;selected=null;legal=[];draw();setMsg('这一步不是绝杀，再想想',true);
-      setTimeout(function(){
-        sim.f=of;sim.r=orr;
-        if(cap)pieces.push(cap);
-        locked=false;draw();
-      },620);
+    if(!legal.some(function(t){return t[0]===f&&t[1]===r;})){setMsg('这一步走不到那里',true);return;}
+    tryMove(selected,f,r);
+  }
+  function onHint(){
+    if(locked||finished||!node)return;
+    var keys=Object.keys(node.red);
+    if(!keys.length)return;
+    if(hintStage>=3)return;
+    hintMove=parseMk(keys[0]);
+    if(hintStage===0){
+      hintStage=1;
+      if(selected&&!(selected.f===hintMove.from[0]&&selected.r===hintMove.from[1])){selected=null;legal=[];}
+      setMsg('提示：走这颗闪红光的子',false);
+    }else if(hintStage===1){
+      hintStage=2;
+      setMsg('提示：走到红圈标出的位置',false);
+    }else{
+      hintStage=3;hintMove=null;
+      setMsg('提示已用完，靠你自己啦',true);
     }
+    syncPieces();syncMarks();updateHintBtn();
   }
-  function win(){
-    locked=true;solvedFlag=true;
-    if(store.solved.indexOf(pz.id)<0){store.solved.push(pz.id);try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
-    document.getElementById('winName').textContent=pz.name+' · '+pz.brief;
-    document.getElementById('winExp').textContent=pz.explanation;
-    document.getElementById('winNext').textContent=pi<PUZZLES.length-1?'下一局：'+PUZZLES[pi+1].name+' →':'四局全部破解 · 看棋理 →';
-    document.getElementById('winBox').classList.add('show');
+
+  /* ============ 破局与落地页 ============ */
+  function flashDevice(el){
+    if(!el)return;
+    el.classList.remove('flash');
+    void el.offsetWidth;
+    el.classList.add('flash');
+    setTimeout(function(){el.classList.remove('flash');},1100);
+  }
+  function scrollToDevice(el){
+    if(el&&el.scrollIntoView){try{el.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){el.scrollIntoView();}}
+  }
+  function showWin(){
+    if(store.solved.indexOf(pz.id)<0){store.solved.push(pz.id);saveStore();}
+    finished=true;locked=false;updateHintBtn();
+    winKicker.textContent='残局已破 · 第 '+(pi+1)+' / '+N+' 局';
+    winName.textContent=pz.name+' · '+pz.brief;
+    winExp.textContent=pz.explanation;
+    winNext.textContent=pi<N-1?'下一局：'+PUZZLES[pi+1].name+' →':'八局全破 · 看总谱 →';
+    winBox.classList.add('show');
     renderLanding();
-  }
-  function loadPuzzle(i){
-    pi=(i>=0&&i<PUZZLES.length)?i:pi;pz=PUZZLES[pi];
-    selected=null;legal=[];locked=false;solvedFlag=false;
-    buildPieces();
-    document.getElementById('pzName').textContent=pz.name;
-    document.getElementById('pzTag').textContent=pz.tag;
-    document.getElementById('pzNo').textContent=pi+1;
-    document.getElementById('pzGoal').textContent='提示：'+pz.hint;
-    document.getElementById('winBox').classList.remove('show');
-    setMsg('点一颗红子，再点落点',false);
-    draw();renderLanding();
   }
   function renderLanding(){
     var cnt=store.solved.length;
-    document.getElementById('lChip').textContent='已破 '+cnt+' / 4';
-    document.getElementById('lProg').textContent='已完成 '+cnt+' / 4';
-    document.getElementById('pzList').innerHTML=PUZZLES.map(function(p,i){
+    lChip.textContent='已破 '+cnt+' / '+N;
+    lProg.textContent='已完成 '+cnt+' / '+N;
+    pzListEl.innerHTML=PUZZLES.map(function(p,i){
       var ok=store.solved.indexOf(p.id)>=0;
-      return '<div class="pz'+(ok?' solved':'')+(i===pi?' active':'')+'" data-i="'+i+'"><div class="seal">'+(ok?'破':'局')+'</div><div class="info"><b>'+p.name+'</b><span class="tag">'+p.tag+'</span><p>'+p.explanation+'</p></div><div class="st">'+(ok?'已破解':'未破解')+'</div></div>';
+      return '<div class="pz'+(ok?' solved':'')+(i===pi?' active':'')+'" data-i="'+i+'">'+
+        '<div class="seal">'+(ok?'破':'局')+'</div>'+
+        '<div class="info"><div class="r1"><b>'+p.name+'</b><span class="lvl">'+p.tag+'</span><span class="st">'+(ok?'已破解':'未破解')+'</span></div>'+
+        '<p>'+(ok?p.explanation:p.brief)+'</p></div></div>';
     }).join('');
-    document.querySelectorAll('#pzList .pz').forEach(function(el){el.addEventListener('click',function(){loadPuzzle(parseInt(el.dataset.i,10));var d=document.getElementById('cardDevice');d.classList.add('flash');setTimeout(function(){d.classList.remove('flash');},1100);d.scrollIntoView({behavior:'smooth',block:'center'});});});
+    Array.prototype.forEach.call(pzListEl.querySelectorAll('.pz'),function(el){
+      el.addEventListener('click',function(){
+        if(locked)return;
+        loadPuzzle(parseInt(el.getAttribute('data-i'),10));
+        flashDevice(cardDevice);scrollToDevice(cardDevice);
+      });
+    });
   }
-  document.getElementById('winNext').addEventListener('click',function(){
-    if(pi<PUZZLES.length-1){loadPuzzle(pi+1);}else{var d=document.getElementById('landingDevice');d.classList.add('flash');setTimeout(function(){d.classList.remove('flash');},1100);d.scrollIntoView({behavior:'smooth',block:'center'});}
+  function loadPuzzle(i){
+    pi=(i>=0&&i<N)?i:pi;pz=PUZZLES[pi];
+    board=fromPuzzles(pz);nodeKey=pz.root;node=pz.table[nodeKey];
+    steps=0;selected=null;legal=[];locked=false;finished=false;hintStage=0;hintMove=null;lastMove=null;
+    elMap={};piecesEl.innerHTML='';marksEl.innerHTML='';
+    buildPieces();
+    winBox.classList.remove('show');
+    updateHud();updateHintBtn();setMsg(defaultMsg(),false);
+    syncPieces();syncMarks();renderLanding();
+  }
+
+  btnHint.addEventListener('click',onHint);
+  btnReset.addEventListener('click',function(){
+    if(locked)return;
+    loadPuzzle(pi);
+    setMsg('已重摆本局 · '+defaultMsg(),false);
   });
-  document.getElementById('winLanding').addEventListener('click',function(){var d=document.getElementById('landingDevice');d.classList.add('flash');setTimeout(function(){d.classList.remove('flash');},1100);d.scrollIntoView({behavior:'smooth',block:'center'});});
-  loadPuzzle(pi);
-  window.__chess={loadPuzzle:loadPuzzle,selectSolution:function(){var p=pieceAt(pz.solution.from[0],pz.solution.from[1]);onPieceClick(p);},solve:function(){var p=pieceAt(pz.solution.from[0],pz.solution.from[1]);if(!(selected&&selected.id===p.id)){onPieceClick(p);}onCell(pz.solution.to[0],pz.solution.to[1]);},get pi(){return pi;}};
-  if(demo==='select'){
-    var sp=pieceAt(pz.solution.from[0],pz.solution.from[1]);onPieceClick(sp);
-  } else if(demo==='win'){
-    if(store.solved.indexOf(pz.id)<0)store.solved.push(pz.id);
-    if(store.solved.indexOf(PUZZLES[1].id)<0)store.solved.push(PUZZLES[1].id);
-    var p=pieceAt(pz.solution.from[0],pz.solution.from[1]);
-    if(p){var cap=pieceAt(pz.solution.to[0],pz.solution.to[1]);if(cap)pieces=pieces.filter(function(x){return x.id!==cap.id;});p.f=pz.solution.to[0];p.r=pz.solution.to[1];}
-    selected=null;legal=[];draw();
-    document.getElementById('winName').textContent=pz.name+' · '+pz.brief;
-    document.getElementById('winExp').textContent=pz.explanation;
-    document.getElementById('winBox').classList.add('show');renderLanding();
-  }
+  winNext.addEventListener('click',function(){
+    if(pi<N-1){loadPuzzle(pi+1);}
+    else{winBox.classList.remove('show');flashDevice(landingDevice);scrollToDevice(landingDevice);}
+  });
+  winLand.addEventListener('click',function(){flashDevice(landingDevice);scrollToDevice(landingDevice);});
+
+  initBoard();
+  var p0=parseInt(params.get('p')||'0',10);
+  loadPuzzle(isNaN(p0)?0:p0);
+
+  /* ============ 调试 / 验收接口 ============ */
+  window.__chess={
+    get state(){return {pi:pi,id:pz.id,moves:pz.moves,steps:steps,left:node.left,locked:locked,finished:finished,hintStage:hintStage,nodeKey:nodeKey,selected:selected?[selected.f,selected.r]:null,legal:legal.map(function(t){return t.slice();}),lastMove:lastMove,win:winBox.classList.contains('show'),solved:store.solved.slice(),msg:msgEl.textContent};},
+    cellCenter:function(f,r){
+      var br=boardEl.getBoundingClientRect();
+      return {x:br.left+PADX+f*CELL,y:br.top+PADY+r*CELL};
+    },
+    reload:function(i){loadPuzzle(i);},
+    clickSquare:function(f,r){if(locked||finished)return false;var q=pieceAt(f,r);if(q)onPieceClick(q);else onCell(f,r);return true;},
+    moveTo:function(f,r){if(locked||finished||!selected)return false;tryMove(selected,f,r);return true;},
+    winningMoves:function(){return Object.keys(node.red);},
+    playWinningStep:function(){
+      if(locked||finished)return false;
+      var keys=Object.keys(node.red);
+      if(!keys.length)return false;
+      var m=parseMk(keys[0]);
+      var p=pieceAt(m.from[0],m.from[1]);
+      if(!p)return false;
+      if(selected!==p)onPieceClick(p);
+      if(locked||!selected)return false;
+      tryMove(p,m.to[0],m.to[1]);
+      return true;
+    }
+  };
 })();
 </script>
 </body>
