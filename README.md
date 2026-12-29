@@ -224,35 +224,71 @@
 
 ## 🚀 怎么使用
 
-需要 **Node.js ≥ 22**。仓库脚本零依赖，不需要 `npm install`。
+仓库里的卡是本地高保真原型，**不能直接上传 HTML**。上传到抖音用官方 `interest-card-cli`：在你自己的账号下建官方工程，把卡片按规范搬进去，校验、验收、填资料后提审。不想写代码，也可以打开网页版 [AI 工坊](https://creator.douyin.com/creator-micro/ai-application/creator?_withType=true&space=%22ai_ext_personal%22) 对话生成后提审。
+
+需要 **Node.js ≥ 22**，仓库脚本零依赖，不需要 `npm install`。
+
+### 准备一次
+
+- 抖音号满 18 岁并完成实名（未实名时 `create` 会报 `CARD_CREATE_NOT_ALLOWED`）。
+- 安装官方 CLI，并登录授权（约 30 天有效；首次登录前先在浏览器访问一次上面的 AI 工坊页面）：
+
+```bash
+npx -y --registry https://registry.npmjs.org/ --@open-dy:registry=https://registry.npmjs.org/ @open-dy/interest-card-cli@beta install --json
+interest-card-cli login --platform creator --json
+```
+
+- 克隆仓库并体检（Node、CLI、登录态、卡片数量）：
 
 ```bash
 git clone https://github.com/chrisSixSixSix/douyin-xqk.git
 cd douyin-xqk
-
-# 生成卡片索引 cards/catalog.json 与本地画廊 site/index.html
-node tools/build-gallery.mjs
-
-# 检查发布环境（Node、interest-card-cli、登录态、卡片数量）
 node tools/publish-doctor.mjs
 ```
 
-- **在线看**：看上面的[卡片画廊](#cards)，点缩略图进各卡 `cards/<slug>/README.md`。
-- **本地看**：直接打开 `site/index.html`，或打开 `cards/<slug>/prototype/index.html`。左侧是 343×436 卡面，右侧是 375×812 落地页；只用点击交互，不请求外网资源。
-- **新建卡片**：`node tools/new-card.mjs <slug> "<中文名>" --category fun/lucky`（分类可写 `一级id/二级id`，也可写中文如 `"娱乐/好运锦鲤"`）。
-- **工具脚本**：`tools/new-card.mjs` 新建卡片、`tools/build-gallery.mjs` 刷新 `catalog.json` 与画廊、`tools/publish-doctor.mjs` 做环境检查和单卡发布清单。
-
 <a id="publish"></a>
 
-### 发布到抖音
-
-**原型 HTML 不能直接上传。** 抖音不支持上传 HTML 或 H5 链接，官方工程内也不能使用 iframe 或 web-view。发布走网页版 AI 工坊或官方 `interest-card-cli`：建工程 → 搬入卡面与落地页 → 校验 → 三图截图验收 → 封面 → 填资料 → 提审。
+### 上传一张卡
 
 ```bash
-node tools/publish-doctor.mjs <slug>   # 打印这张卡每一步的现成命令
+node tools/publish-doctor.mjs <slug>   # 打印这张卡的发布前清单和每一步现成命令
 ```
 
-完整流程、报错对照和官方资料见 [`docs/发布教程.md`](docs/发布教程.md)。
+1. **建官方工程并拉到本仓库**（每张卡单独建，不复用）：
+
+```bash
+interest-card-cli create --blank --json
+interest-card-cli pull <projectId> .\cards\<slug>\official --json
+cd .\cards\<slug>\official
+interest-card-cli rename --name "<卡片中文名>" --json
+```
+
+2. **搬入卡面与落地页**：按 [`docs/开发规范.md`](docs/开发规范.md) 把 `cards/<slug>/prototype/index.html` 改写成官方工程——`opencard/src/` 写卡面，`src/` 写落地页，`feed/feed-card.json` 按 Schema 填，`config/card-routing.json` 顶层补 `"cardType": "post"`。图片、音频、字体先用 `interest-card-cli transfer-file <本地文件> --json` 转存为官方地址再写进代码（单文件 ≤ 10 MiB）；`BgMusicUrl` 必填。
+3. **推送并校验**：
+
+```bash
+interest-card-cli push --message "完成卡面与落地页" --json
+interest-card-cli verify --full --json
+```
+
+4. **截图验收**：`browser open --shot card`、`browser shot --area face --name face`、`browser open --page landing --shot landing` 三张图必须打开看，按官方 7 项审美评审逐项打分（每项 ≥ 4 分）。
+5. **做封面**（1080×1920，首次提审前做好，发布后锁定）：从 `interest-card-cli cover inspect --json` 开始。
+6. **填资料**：`interest-card-cli publish config --name "..." --summary "..." --icon <图标地址> --search-alias "..." --search-tag "..." --json`，再用 `interest-card-cli publish config --json` 回读确认非空。
+7. **预检并提审**：
+
+```bash
+interest-card-cli precheck --json
+interest-card-cli publish check --json
+interest-card-cli publish submit --json   # 首次返回 confirmUrl，在浏览器打开点「确认发布」
+interest-card-cli review status --watch --json
+```
+
+8. **上线后看数据**：`interest-card-cli data metrics --range 7d --json`。
+
+- **本地预览原型**：直接打开 `site/index.html`（可按一级分类筛选），或打开 `cards/<slug>/prototype/index.html`。
+- **新建卡片**：`node tools/new-card.mjs <slug> "<中文名>" --category fun/lucky`（分类可写 `一级id/二级id`，也可写中文如 `"娱乐/好运锦鲤"`）。
+- **工具脚本**：`tools/new-card.mjs` 新建卡片、`tools/build-gallery.mjs` 刷新 `catalog.json` 与画廊、`tools/publish-doctor.mjs` 做环境检查和单卡发布清单。
+- 完整流程、报错对照和官方资料见 [`docs/发布教程.md`](docs/发布教程.md)。
 
 <a id="constraints"></a>
 
