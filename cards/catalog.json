@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-29T17:38:57.388Z",
-  "total": 27,
+  "generatedAt": "2026-12-30T02:56:11.396Z",
+  "total": 28,
   "byStatus": {
-    "prototype": 27
+    "prototype": 28
   },
   "byCategory": {
+    "game": 10,
     "culture": 2,
-    "game": 9,
     "test": 4,
     "interactive": 2,
     "life": 2,
@@ -23,7 +23,7 @@
     {
       "id": "game",
       "name": "游戏",
-      "count": 9
+      "count": 10
     },
     {
       "id": "study",
@@ -57,6 +57,37 @@
     }
   ],
   "cards": [
+    {
+      "slug": "rainy-shutter",
+      "name": "雨夜快门",
+      "category": "game",
+      "subcategory": "puzzle",
+      "tags": [
+        "密室逃脱",
+        "解谜闯关",
+        "多结局",
+        "段位结算"
+      ],
+      "description": "雨夜误入「长夜照相馆」：卡面解开第一把门锁，落地页接着闯完剩下五间房，每间一道谜题；提示会扣分，逃出后二选一决定结局，按分数评定六档摄影师段位并收集双结局图鉴。",
+      "status": "prototype",
+      "version": "0.1.0",
+      "createdAt": "2026-12-30",
+      "updatedAt": "2026-12-30",
+      "prototype": "prototype/index.html",
+      "officialProject": null,
+      "douyin": {
+        "projectId": null,
+        "workId": null,
+        "url": null,
+        "publishedAt": null
+      },
+      "disclaimer": "剧情纯属虚构，仅供娱乐参考。",
+      "license": "MIT",
+      "categoryName": "游戏",
+      "subcategoryName": "解谜",
+      "preview": "preview/01-初始态-卡面门厅.png",
+      "hasOfficial": false
+    },
     {
       "slug": "feihua",
       "name": "飞花令",
@@ -441,13 +472,14 @@
         "象棋",
         "残局闯关",
         "棋类益智",
-        "一步杀"
+        "多步杀",
+        "闯关"
       ],
-      "description": "铁门栓、马后炮、卧槽马、兵临城下四局红先一步杀残局，点红子再点落点走棋，走错自动退回，每局附棋理拆解。",
+      "description": "八局红先残局由简入深：四局一步杀、两局两步杀、两局三步杀，从兵临城下、铁门栓、卧槽马、马后炮到沉底炮、请君入瓮、重炮、马跃檀溪。按象棋规则校验合法着法（不能送将、将帅不能照面），多步局黑方按谱自动应将；走错退回不扣步数，提示分两步亮子圈位，破局解锁棋理。",
       "status": "prototype",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "createdAt": "2026-12-29",
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2026-12-30",
       "prototype": "prototype/index.html",
       "officialProject": null,
       "douyin": {

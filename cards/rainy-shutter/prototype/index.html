@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>雨夜快门 · 抖音兴趣卡交互原型</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;padding:48px 24px 44px;overflow-x:hidden;
+  background:
+    radial-gradient(900px 620px at 12% -4%, rgba(64,110,170,.22), transparent 62%),
+    radial-gradient(1000px 720px at 88% 4%, rgba(240,183,106,.12), transparent 60%),
+    var(--bg, #0a1220);
+  color:var(--ink, #f2e7d3);
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  -webkit-font-smoothing:antialiased;
+}
+.stage{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+.bg-glyph{position:fixed;right:-40px;top:10px;z-index:0;pointer-events:none;user-select:none;
+  font-family:"STKaiti","KaiTi","Ma Shan Zheng",serif;font-size:520px;line-height:1;color:rgba(240,183,106,.04)}
+.hero{text-align:center;margin-bottom:34px}
+.eyebrow{margin:0 0 12px;font-size:12px;letter-spacing:.4em;color:#d9b06b;font-weight:600}
+.hero h1{margin:0;font-family:"STKaiti","KaiTi","Noto Serif SC",serif;font-weight:700;
+  font-size:clamp(52px,7vw,82px);line-height:1.06;letter-spacing:.04em;
+  background:linear-gradient(180deg,#fff6e4 0%,#f4d391 48%,#c78f4a 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 26px rgba(0,0,0,.25))}
+.hero .sub{margin:14px 0 0;font-size:13.5px;letter-spacing:.18em;color:rgba(242,230,208,.6)}
+.phones{display:flex;justify-content:center;align-items:flex-start;gap:64px;flex-wrap:wrap}
+.phone-col{display:flex;flex-direction:column;align-items:center}
+.phone-label{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:12.5px;letter-spacing:.18em;color:#d9c49a}
+.phone-label .dot{width:6px;height:6px;border-radius:50%;background:#f0c070;box-shadow:0 0 12px #f0c070}
+.device{position:relative;padding:10px;border-radius:50px;
+  background:linear-gradient(145deg,#33302c,#181512 55%,#080706);
+  box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,236,200,.13),inset 0 0 0 4px rgba(0,0,0,.55)}
+.device.flash{animation:devFlash 1.05s ease-out}
+@keyframes devFlash{0%{box-shadow:0 0 0 0 rgba(242,200,121,.75),0 40px 90px rgba(0,0,0,.62)}36%{box-shadow:0 0 0 10px rgba(242,200,121,.26),0 0 64px 20px rgba(242,200,121,.34),0 40px 90px rgba(0,0,0,.62)}100%{box-shadow:0 0 0 0 rgba(242,200,121,0),0 40px 90px rgba(0,0,0,.62)}}
+.screen{position:relative;width:375px;height:812px;border-radius:40px;overflow:hidden;background:#101010}
+.notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:24px;border-radius:14px;background:#050404;z-index:30;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.phone-cap{margin:14px 0 0;font-size:12px;letter-spacing:.05em;color:rgba(242,230,208,.42)}
+.statusbar{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 26px 0;font-size:12px;font-weight:600;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:rgba(255,246,228,.88)}
+.statusbar.dark{color:#d9d2c2}
+.statusbar .sb-right{display:flex;align-items:center;gap:5px}
+.statusbar .bar{display:inline-block;width:16px;height:9px;border-radius:2.5px;border:1px solid currentColor;position:relative;opacity:.85}
+.statusbar .bar::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:9px;background:currentColor;border-radius:1px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1060px;margin:36px auto 0}
+.feat{padding:18px 20px 20px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
+.feat b{display:block;font-family:Georgia,serif;font-size:19px;color:#e8c479;margin-bottom:4px}
+.feat h4{margin:0 0 6px;font-size:15px;letter-spacing:.04em}
+.feat p{margin:0;font-size:12.5px;line-height:1.75;color:rgba(242,230,208,.62)}
+.foot{text-align:center;margin-top:26px;font-size:11.5px;color:rgba(242,230,208,.36);letter-spacing:.04em}
+@media (max-width:900px){.phones{gap:36px}.features{grid-template-columns:1fr}}
+
+/* ---------- 卡面（Feed 343×436） ---------- */
+.feed-screen{background:#070b12}
+.feed-top{display:flex;justify-content:space-between;align-items:center;padding:13px 18px 0;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.feed-top .who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#eef3fa}
+.feed-top .avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(145deg,#3c5f86,#182b44);display:grid;place-items:center;font-size:13px;color:#f5c477}
+.feed-top .pill{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);color:rgba(235,232,224,.74);font-size:11px}
+.card-widget{position:relative;width:343px;height:436px;margin:11px auto 0;border-radius:20px;overflow:hidden;
+  background:#0c1626 url("assets/bg-studio.jpg") center 46%/cover no-repeat;color:#f1e8d8;
+  box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 0 0 1px rgba(240,190,120,.16);
+  font-family:"Noto Serif SC","Songti SC","SimSun",serif;display:flex;flex-direction:column;user-select:none}
+.card-widget::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,11,20,.88) 0%,rgba(6,11,20,.56) 26%,rgba(6,11,20,.72) 58%,rgba(6,11,20,.96) 100%)}
+.wg-head{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:12px 15px 0}
+.wg-title{font-size:13.5px;font-weight:700;letter-spacing:.08em;color:#f2c27b;display:flex;align-items:center;gap:7px;font-family:"Noto Sans SC",sans-serif}
+.wg-title i{width:8px;height:8px;border-radius:50%;background:#f0a04a;box-shadow:0 0 10px #f0a04a;display:inline-block}
+.wg-chip{font-size:10.5px;padding:3px 9px;border-radius:999px;background:rgba(240,183,106,.16);color:#f4cd8a;font-weight:600;font-family:"Noto Sans SC",sans-serif}
+.wg-progress{position:relative;z-index:2;display:flex;gap:5px;justify-content:center;margin-top:8px}
+.wg-progress i{width:24px;height:3px;border-radius:999px;background:rgba(255,255,255,.16);display:inline-block}
+.wg-progress i.on{background:rgba(240,183,106,.55)}
+.wg-progress i.done{background:#f0b76a;box-shadow:0 0 8px rgba(240,183,106,.5)}
+.story-wrap{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;padding:8px 16px 8px;min-height:0}
+.story-kicker{font-size:10.5px;letter-spacing:.14em;color:#9db2cb;font-family:"Noto Sans SC",sans-serif;margin-bottom:4px}
+.story-text{font-size:14px;line-height:1.7;color:#f1e8d6;letter-spacing:.01em;flex:1;display:flex;align-items:center;min-height:0}
+.card-puzzle{display:flex;flex-direction:column}
+.code-display{display:flex;gap:8px;justify-content:center;margin-bottom:8px}
+.code-display i{width:44px;height:44px;border-radius:10px;background:rgba(8,14,26,.72);border:1px solid rgba(240,183,106,.28);display:grid;place-items:center;font-style:normal;font-family:"Noto Sans SC",sans-serif;font-size:24px;font-weight:700;color:#f6d28f}
+.code-display i.on{border-color:rgba(240,183,106,.72);background:rgba(240,183,106,.12)}
+.code-display.shake{animation:shake .32s ease}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.key{height:40px;border-radius:11px;border:1px solid rgba(240,183,106,.22);background:rgba(12,22,38,.72);color:#f1e8d6;font-family:"Noto Sans SC",sans-serif;font-size:18px;font-weight:700;cursor:pointer;transition:all .12s}
+.key:active{transform:scale(.96);background:rgba(240,183,106,.18)}
+.key-clr{font-size:13px;font-weight:600;color:#c8b593}
+.key-ok{font-size:13.5px;font-weight:800;background:linear-gradient(180deg,#f0b76a,#d18d3e);color:#25190c;border:0}
+.card-msg{min-height:15px;margin:4px 0 0;text-align:center;font-family:"Noto Sans SC",sans-serif;font-size:11px;color:#9db2cb;line-height:1.3}
+.card-msg.warn{color:#f4cd8a}
+.card-msg.bad{color:#f08b73}
+.continue-box{margin-top:auto;display:none;flex-direction:column;gap:10px}
+.card-widget[data-mode="continue"] .continue-box{display:flex}
+.card-widget[data-mode="continue"] .card-puzzle{display:none}
+.continue-tip{text-align:center;font-size:12.5px;color:#b9c9dc;line-height:1.7;font-family:"Noto Sans SC",sans-serif}
+.continue-btn{height:48px;border-radius:14px;border:0;background:linear-gradient(180deg,#f0b76a,#d18d3e);color:#25190c;font-size:14.5px;font-weight:800;font-family:"Noto Sans SC",sans-serif;cursor:pointer;letter-spacing:.04em;box-shadow:0 8px 18px rgba(209,141,62,.28)}
+.continue-btn:active{transform:scale(.985)}
+.done-strip{display:none;margin-top:auto;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:14px;border:1px dashed rgba(240,183,106,.45);color:#f1c983;font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.04em;background:rgba(240,183,106,.08);text-align:center;padding:0 8px}
+.card-widget[data-mode="done"] .done-strip{display:flex}
+.card-widget[data-mode="done"] .card-puzzle{display:none}
+.card-widget[data-mode="done"] .continue-box{display:none}
+.wg-foot{position:relative;z-index:2;display:flex;justify-content:space-between;font-size:10px;color:#8ea2ba;padding:0 15px 7px;font-family:"Noto Sans SC",sans-serif}
+
+/* ---------- 落地页（375×812） ---------- */
+.landing-screen{display:flex;flex-direction:column;background:linear-gradient(180deg,#0c1728 0%,#0e1c30 46%,#0a1320 100%);color:#f2eadb;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.landing-screen::before{content:"";position:absolute;left:0;top:0;right:0;height:290px;background:url("assets/bg-studio.jpg") center 22%/cover no-repeat;opacity:.2;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 55%,transparent 100%)}
+.lg-head{position:relative;z-index:2;padding:12px 18px 0;display:flex;justify-content:space-between;align-items:center}
+.lg-head h2{margin:0;font-family:"STKaiti","KaiTi","Noto Serif SC",serif;font-size:25px;color:#f3c47c;letter-spacing:.06em}
+.lg-head .chip{font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(240,183,106,.15);color:#f0c47f;font-weight:700}
+.lg-prog{position:relative;z-index:2;display:flex;justify-content:space-between;padding:8px 16px 0;gap:2px}
+.pstep{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.pdot{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;border:1px solid rgba(240,183,106,.28);color:#7f93aa;font-family:Georgia,serif}
+.pname{font-size:9px;color:#7f93aa;letter-spacing:.02em}
+.pstep.on .pdot{border-color:#f0b76a;color:#25190c;background:#f0b76a}
+.pstep.on .pname{color:#f4cd8a}
+.pstep.done .pdot{border-color:rgba(240,183,106,.55);color:#f0b76a;background:rgba(240,183,106,.14)}
+.pstep.done .pname{color:#c5a36e}
+.lg-body{position:relative;z-index:2;flex:1;min-height:0;padding:10px 14px 0;overflow:hidden}
+.lg-note{position:relative;z-index:2;font-size:10px;color:#7d8fa5;text-align:center;margin:0;padding:6px 0 10px}
+
+/* 房间通用 */
+.room{display:flex;flex-direction:column;height:100%}
+.room-art{position:relative;height:62px;border-radius:14px;border:1px solid rgba(240,183,106,.18);background:linear-gradient(135deg,rgba(240,183,106,.14),rgba(20,36,60,.55));display:flex;align-items:center;padding:0 14px;margin-bottom:9px;overflow:hidden;flex:none}
+.room-art svg{width:54px;height:40px;flex:none;opacity:.92}
+.art-no{margin-left:auto;font-family:Georgia,serif;font-size:42px;color:rgba(240,183,106,.2);line-height:1;font-weight:700}
+.art-name{position:absolute;left:78px;top:50%;transform:translateY(-50%);font-family:"STKaiti","KaiTi",serif;font-size:20px;color:#f4cd8a;letter-spacing:.08em}
+.art-2{background:linear-gradient(135deg,rgba(176,44,44,.32),rgba(30,14,18,.66))}
+.art-3{background:linear-gradient(135deg,rgba(240,183,106,.2),rgba(30,26,20,.6))}
+.art-4{background:linear-gradient(135deg,rgba(120,96,60,.3),rgba(18,24,34,.62))}
+.art-5{background:linear-gradient(135deg,rgba(90,120,150,.28),rgba(14,22,34,.62))}
+.art-6{background:linear-gradient(135deg,rgba(240,183,106,.2),rgba(26,24,34,.62))}
+.room-story{margin:0 0 9px;font-family:"Noto Serif SC","Songti SC",serif;font-size:13.8px;line-height:1.72;color:#eee4d2}
+.puzzle{flex:none}
+.room-msg{min-height:19px;margin:7px 2px 0;font-size:11.5px;line-height:1.5;color:#93a8c1}
+.room-msg.good{color:#f4cd8a}
+.room-msg.bad{color:#f08b73}
+.room-msg.info{color:#93a8c1}
+.room-msg.warn{color:#f4cd8a}
+.room-foot{display:flex;justify-content:space-between;align-items:center;margin-top:5px}
+.hint-btn{height:42px;padding:0 14px;border-radius:12px;border:1px solid rgba(240,183,106,.34);background:rgba(240,183,106,.08);color:#f1c983;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer}
+.hint-btn:disabled{opacity:.45;cursor:default}
+.hint-count{font-size:10px;color:#7f93aa}
+.hint-box{margin-top:8px;padding:8px 10px;border-left:2px solid #f0b76a;border-radius:0 10px 10px 0;background:rgba(240,183,106,.08);font-size:12px;line-height:1.65;color:#f0dfc0}
+.hint-box b{display:block;font-size:10px;letter-spacing:.14em;color:#c79f60;margin-bottom:2px}
+.next-btn{width:100%;height:48px;margin-top:9px;border-radius:14px;border:0;background:linear-gradient(180deg,#f0b76a,#d18d3e);color:#25190c;font-size:14px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 8px 18px rgba(209,141,62,.25)}
+.next-btn:active{transform:scale(.985)}
+.shake{animation:shake .32s ease}
+
+/* 第 2 间 · 暗房 */
+.bottles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bottle{position:relative;min-height:104px;padding:9px 6px 7px;border-radius:14px;border:1px solid rgba(240,183,106,.26);background:rgba(255,255,255,.045);color:#f2e7d3;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-family:inherit}
+.bottle b{font-size:13px;letter-spacing:.02em}
+.bottle small{font-size:9.5px;color:#90a3ba;line-height:1.3;text-align:center}
+.bic{width:22px;height:34px;stroke:#f0b76a;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bic .line{stroke-width:1.2;opacity:.6}
+.bottle.picked{border-color:rgba(240,183,106,.72);background:rgba(240,183,106,.14)}
+.bord{position:absolute;top:5px;right:5px;width:18px;height:18px;border-radius:50%;background:#f0b76a;color:#25190c;font-size:11px;font-weight:800;display:none;place-items:center;font-family:Georgia,serif}
+.bottle.picked .bord{display:grid}
+.order-row{margin-top:8px;text-align:center;font-size:11.5px;color:#9db2cb;min-height:18px}
+
+/* 第 3 间 · 摄影棚 */
+.scene-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.item{height:62px;border-radius:14px;border:1px solid rgba(240,183,106,.24);background:rgba(255,255,255,.045);color:#f2e7d3;display:flex;align-items:center;gap:9px;padding:0 12px;cursor:pointer;font-family:inherit;text-align:left;position:relative;transition:all .14s}
+.item svg{width:26px;height:26px;stroke:#f0b76a;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.item b{font-size:13.5px}
+.item small{margin-left:auto;font-size:9.5px;color:#7f93aa}
+.item.tried{opacity:.48}
+.item.tried small{color:#c98f74}
+.item.found{border-color:#f0b76a;background:rgba(240,183,106,.16)}
+
+/* 第 4 间 · 档案室 */
+.boxes{display:flex;flex-direction:column;gap:8px}
+.boxcard{display:flex;align-items:center;gap:11px;min-height:62px;padding:8px 12px;border-radius:14px;border:1px solid rgba(240,183,106,.24);background:rgba(255,255,255,.045);color:#f2e7d3;cursor:pointer;font-family:inherit;text-align:left;position:relative;transition:all .14s}
+.boxcard .bx{width:30px;height:30px;border-radius:8px;border:1.5px solid rgba(240,183,106,.6);display:grid;place-items:center;font-family:Georgia,serif;font-size:15px;font-weight:700;color:#f4cd8a;flex:none}
+.boxcard p{margin:0;font-family:"Noto Serif SC","Songti SC",serif;font-size:13.5px;line-height:1.5}
+.boxcard.tried{opacity:.5}
+.boxcard.open{border-color:#f0b76a;background:rgba(240,183,106,.16);opacity:1}
+.boxcard.open .bx{background:#f0b76a;color:#25190c}
+
+/* 第 5 间 · 冲印间 */
+.mirror-strip{height:72px;border-radius:12px;background:linear-gradient(180deg,#f4e6c8,#e7d3ab);display:grid;place-items:center;margin-bottom:9px;box-shadow:inset 0 0 0 1px rgba(90,60,20,.25),0 8px 18px rgba(0,0,0,.3)}
+.mirror-digits{display:inline-block;transform:scaleX(-1);font-family:"Courier New",Georgia,serif;font-size:46px;font-weight:700;letter-spacing:12px;color:#3d2a16;line-height:1;padding-left:12px}
+.code-display.three i{width:48px}
+
+/* 第 6 间 · 老板办公室 */
+.answer-row{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:9px}
+.answer-row i{height:36px;border-radius:8px;border:1px dashed rgba(240,183,106,.3);background:rgba(8,14,26,.5);display:grid;place-items:center;font-style:normal;font-family:"STKaiti","KaiTi",serif;font-size:18px;color:#f6d28f}
+.answer-row i.on{border-style:solid;border-color:rgba(240,183,106,.7)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.tile{height:54px;border-radius:12px;border:1px solid rgba(240,183,106,.26);background:rgba(255,255,255,.05);color:#f4ead9;font-family:"STKaiti","KaiTi",serif;font-size:24px;cursor:pointer;transition:all .12s}
+.tile:active{transform:scale(.96)}
+.tile.used{opacity:.26;pointer-events:none}
+.reselect-row{display:flex;justify-content:center;margin-top:8px}
+.reselect{height:34px;padding:0 16px;border-radius:999px;border:1px solid rgba(240,183,106,.3);background:transparent;color:#c8b593;font-size:11.5px;font-family:inherit;cursor:pointer}
+
+/* 结局选择 */
+.choice-stage{display:flex;flex-direction:column;height:100%}
+.choice-title{margin:2px 0 6px;font-family:"STKaiti","KaiTi",serif;font-size:24px;color:#f4cd8a;letter-spacing:.08em}
+.choice-q{margin:6px 0 8px;font-size:13px;color:#b9c9dc}
+.choice-btn{display:flex;align-items:center;gap:10px;min-height:54px;padding:10px 14px;border-radius:14px;border:1px solid rgba(240,183,106,.28);background:rgba(240,183,106,.08);color:#f2e6d2;font-size:14px;font-weight:600;font-family:inherit;text-align:left;cursor:pointer;margin-bottom:9px}
+.choice-btn .k{width:24px;height:24px;border-radius:50%;border:1px solid rgba(240,183,106,.5);display:grid;place-items:center;font-family:Georgia,serif;font-size:12px;color:#f0b76a;flex:none}
+.choice-note{margin:2px 0 0;font-size:10.5px;color:#7f93aa;text-align:center}
+
+/* 结局卡与成绩 */
+.ending{display:flex;flex-direction:column}
+.end-card{border-radius:16px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(240,183,106,.24);box-shadow:0 14px 30px rgba(0,0,0,.35);animation:rise .28s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.end-media{position:relative;height:112px;overflow:hidden}
+.end-media img{width:100%;height:100%;object-fit:cover;display:block}
+.end-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,24,.02) 0%,rgba(8,14,24,.74) 100%)}
+.end-seal{position:absolute;left:12px;bottom:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:2px solid #f4c87e;color:#f8d79b;display:grid;place-items:center;font-family:"STKaiti","KaiTi",serif;font-size:12px;line-height:1.05;background:rgba(10,16,28,.55);transform:rotate(-6deg)}
+.end-name{position:absolute;left:58px;bottom:11px;z-index:2;font-family:"STKaiti","KaiTi",serif;font-size:22px;font-weight:700;color:#f8d596;letter-spacing:.05em;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.end-body{padding:9px 12px 10px}
+.end-summary{margin:0 0 4px;font-family:"Noto Serif SC",serif;font-size:13.5px;font-weight:700;color:#f5d08c;line-height:1.55}
+.end-text{margin:0;font-family:"Noto Serif SC",serif;font-size:12.3px;line-height:1.72;color:#e9dfcd}
+.end-quote{margin:6px 0 0;padding-left:9px;border-left:2px solid rgba(240,183,106,.5);font-family:"Noto Serif SC",serif;font-size:12px;line-height:1.6;color:#c7b490}
+.score-card{margin-top:9px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(240,183,106,.18)}
+.score-top{display:flex;align-items:center;justify-content:space-between}
+.score-main{display:flex;align-items:baseline;gap:4px}
+.score-main b{font-family:Georgia,serif;font-size:32px;color:#f6d28f;line-height:1}
+.score-main span{font-size:11px;color:#9db2cb}
+.rank-badge{text-align:right;line-height:1.2}
+.rank-badge b{display:block;font-size:16px;letter-spacing:.04em}
+.rank-badge small{font-size:10px;color:#9db2cb;letter-spacing:.1em}
+.score-stats{margin-top:5px;font-size:10.5px;color:#9db2cb;line-height:1.5}
+.tier-ladder{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}
+.tier{padding:5px 2px 4px;border-radius:8px;border:1px solid rgba(255,255,255,.08);text-align:center;opacity:.5}
+.tier b{display:block;font-size:10.5px;color:#cfd8e3}
+.tier small{display:block;font-size:8.5px;color:#8395a9;margin-top:1px;line-height:1.2}
+.tier.on{opacity:1;border-color:rgba(240,183,106,.6);background:rgba(240,183,106,.14)}
+.tier.on b{color:#f6d28f}
+.end-gallery{margin-top:9px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(240,183,106,.14)}
+.eg-label{font-size:10.5px;letter-spacing:.12em;color:#93a8c1;margin-bottom:6px}
+.eg-slots{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.end-slot{border-radius:10px;border:1px dashed rgba(240,183,106,.25);padding:6px 8px;text-align:center;color:#75869b;background:rgba(255,255,255,.02)}
+.end-slot b{display:block;font-family:"STKaiti","KaiTi",serif;font-size:15px;font-weight:400}
+.end-slot small{display:block;font-size:9px;color:#7f92a8;margin-top:1px}
+.end-slot.got{border-style:solid;border-color:rgba(240,183,106,.5);background:rgba(240,183,106,.09)}
+.end-slot.got b{color:#f3c47c}
+.end-slot.got small{color:#d2b98f}
+.restart-btn{width:100%;height:48px;border-radius:14px;border:0;background:linear-gradient(180deg,#f0b76a,#d18d3e);color:#25190c;font-size:14px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:9px}
+
+/* 未进场 / 门厅还锁着 */
+.locked{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 6px 0}
+.locked-door{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:rgba(240,183,106,.1);border:1px solid rgba(240,183,106,.28);font-size:26px;margin-bottom:8px}
+.locked h3{margin:0 0 4px;font-family:"STKaiti","KaiTi",serif;font-size:20px;color:#f4cd8a;letter-spacing:.08em}
+.locked-txt{margin:0 0 12px;font-size:12.5px;line-height:1.7;color:#b9c9dc}
+.locked-list{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;width:100%;margin-bottom:12px}
+.locked-list span{font-size:11px;padding:6px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.09);color:#8ea3bb;background:rgba(255,255,255,.03)}
+.locked-list span.first{color:#f4cd8a;border-color:rgba(240,183,106,.45);background:rgba(240,183,106,.1)}
+.best-box{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(240,183,106,.14);font-size:11.5px;color:#d7c49c;text-align:left}
+.best-box b{font-weight:600;color:#93a8c1;flex:none}
+</style>
+</head>
+<body>
+<div class="bg-glyph">雨</div>
+<div class="stage">
+  <header class="hero">
+    <p class="eyebrow">DOUYIN INTEREST CARD · RAINY NIGHT SHUTTER</p>
+    <h1>雨夜快门</h1>
+    <p class="sub">六间房 · 六道锁 · 你能不用提示逃出「长夜照相馆」吗？</p>
+  </header>
+  <section class="phones">
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>卡面 · Feed 信息流</div>
+      <div class="device" id="cardDevice">
+        <div class="screen feed-screen">
+          <div class="notch"></div>
+          <div class="statusbar"><span>9:41</span><span class="sb-right">5G <span class="bar"></span></span></div>
+          <div class="feed-top"><span class="who"><span class="avatar">雨</span>雨夜快门</span><span class="pill">密室解谜</span></div>
+          <div class="card-widget" id="cardWidget" data-mode="room1">
+            <div class="wg-head"><span class="wg-title"><i></i>雨夜快门</span><span class="wg-chip" id="wgChip">第 1 间 · 门厅</span></div>
+            <div class="wg-progress" id="wgProg"></div>
+            <div class="story-wrap">
+              <div class="story-kicker" id="sKicker">第 1 间 / 共 6 间 · 门厅</div>
+              <div class="story-text" id="sText"></div>
+              <div class="card-puzzle" id="cardPuzzle">
+                <div class="code-display" id="cDisp"><i></i><i></i><i></i><i></i></div>
+                <div class="keypad" id="cardPad"></div>
+                <div class="card-msg" id="cMsg">输入四位密码</div>
+              </div>
+              <div class="continue-box" id="continueBox">
+                <div class="continue-tip" id="continueTip"></div>
+                <button class="continue-btn" id="continueBtn" type="button">推门进去 →</button>
+              </div>
+              <div class="done-strip" id="doneStrip"><span>✓ 已逃出 · 结局已收入图鉴</span></div>
+            </div>
+            <div class="wg-foot"><span>六间房 · 六道锁</span><span>不用提示也能逃出去？</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="phone-cap">Widget 343 × 436 · 门厅解第一把锁，再去落地页走完剩下五间</p>
+    </div>
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>落地页 · 五间房 + 结局</div>
+      <div class="device" id="landingDevice">
+        <div class="screen landing-screen" id="landingScreen">
+          <div class="notch"></div>
+          <div class="statusbar dark"><span>9:41</span><span class="sb-right">5G <span class="bar"></span></span></div>
+          <div class="lg-head"><h2>雨夜快门</h2><span class="chip" id="lChip">未进场</span></div>
+          <div class="lg-prog" id="lProg"></div>
+          <div class="lg-body" id="lgBody"><div id="lStage"></div></div>
+          <p class="lg-note">剧情纯属虚构，仅供娱乐参考。</p>
+        </div>
+      </div>
+      <p class="phone-cap">落地页 375 × 812 · 五间房解谜 + 结局选择 + 段位结算</p>
+    </div>
+  </section>
+  <section class="features">
+    <div class="feat"><b>01</b><h4>六间房 · 六道锁</h4><p>门厅数字锁、暗房药水池、摄影棚找胶卷、档案室三盒一真、冲印间镜像相纸、办公室拼出八个字。</p></div>
+    <div class="feat"><b>02</b><h4>不靠提示也能过</h4><p>每条线索都写在房间里；卡住可以点两级提示，每用一次提示扣 15 分，零提示通关才是满分。</p></div>
+    <div class="feat"><b>03</b><h4>六档段位 · 双结局</h4><p>按提示与失误计分，评定青铜到王者六档摄影师段位；逃出后二选一，两个结局可收入图鉴。</p></div>
+  </section>
+  <p class="foot">原型演示 · 剧情纯属虚构，仅供娱乐参考 · 正式上线需接入抖音兴趣卡工程</p>
+</div>
+<script>
+(function(){
+  "use strict";
+  var KEY = "rainy-shutter.v1";
+  var TEXT_ROOM1 = "雨夜，你推开「长夜照相馆」，身后的锁『咔哒』落下。柜台便签：『第一把锁的答案，是挂钟停下的时刻。』挂钟停在 9 点 15 分。";
+  var ROOM_META = {
+    1: { name: "门厅" },
+    2: { name: "暗房" },
+    3: { name: "摄影棚" },
+    4: { name: "档案室" },
+    5: { name: "冲印间" },
+    6: { name: "老板办公室", short: "办公室" }
+  };
+  var TIERS = [
+    { min: 94, rank: "王者", name: "传奇馆主", color: "#f2c27b" },
+    { min: 82, rank: "钻石", name: "金牌摄影师", color: "#9fd0ff" },
+    { min: 70, rank: "铂金", name: "暗房高手", color: "#c9b8ff" },
+    { min: 56, rank: "黄金", name: "机敏学徒", color: "#f4c25e" },
+    { min: 40, rank: "白银", name: "见习访客", color: "#d3dbe4" },
+    { min: 0,  rank: "青铜", name: "迷路新人", color: "#c79a73" }
+  ];
+  var ENDINGS = {
+    take: {
+      id: "take", name: "把长夜带回家", seal: "带走",
+      summary: "你把那晚的光，装进了口袋。",
+      text: "你把合影夹进外套内袋，推门走进雨后的街道。路灯把水洼照得发亮。很多年后你才明白，老周留给你的不只是一张照片，而是那个雨夜整条街的笑脸。",
+      quote: "照片会老，时光不会。", img: "assets/ending-take.jpg"
+    },
+    leave: {
+      id: "leave", name: "长夜有灯", seal: "挂回",
+      summary: "总有人推开同一扇门，被同一盏灯照亮。",
+      text: "你把合影挂回门厅的墙上，关掉最后一盏灯。后来，每一个雨夜推门进来躲雨的人，都会看见这张笑脸，还有柜台便签上新添的一行字：『六间房都走过了，门永远为你开着。』",
+      quote: "长夜有灯，有人等你。", img: "assets/ending-leave.jpg"
+    }
+  };
+  var END_ORDER = ["take", "leave"];
+  var HINTS = {
+    2: ["木牌说：『浮现』是显影液，『停住』是停显液，『不怕光』是定影液。", "顺序是：显影液 → 停显液 → 定影液。"],
+    3: ["字条说『每天看着客人笑』——客人拍照前，都会对着什么整理头发和衣领？", "点『梳妆镜』——胶卷就贴在它的背面。"],
+    4: ["如果相册在 A 盒：A 的话是假，B 的话是真，C 的话也是真——变成两句真话了。", "相册在 C 盒：那时只有 A 说的是真话，B、C 都是假的。"],
+    5: ["相纸放反了：把上面的数字从右往左读。", "反过来读是 5、2、0——三位密码就是 520。"],
+    6: ["老周拍了一辈子照片。照片会变旧，但有些东西不会。", "八个字是：照片会老，时光不会。"]
+  };
+  var BOTTLES = [
+    { id: "fix",  name: "定影液", desc: "让影像不再褪色" },
+    { id: "dev",  name: "显影液", desc: "让影像慢慢浮现" },
+    { id: "stop", name: "停显液", desc: "让显影停在此刻" }
+  ];
+  var BOTTLE_ORDER = ["dev", "stop", "fix"];
+  var SCENE_ITEMS = [
+    { id: "camera",   name: "相机",   tip: "相机里空空的，没有胶卷。" },
+    { id: "light",    name: "补光灯", tip: "灯罩后面什么都没有，只有一点余温。" },
+    { id: "backdrop", name: "背景布", tip: "你掀起背景布的一角——后面只有一堵白墙。" },
+    { id: "mirror",   name: "梳妆镜", right: true }
+  ];
+  var ITEM_SVG = {
+    camera: '<svg viewBox="0 0 48 48"><rect x="5" y="14" width="38" height="26" rx="5"/><circle cx="24" cy="27" r="8"/><circle cx="24" cy="27" r="3"/><path d="M16 14l4-6h8l4 6"/></svg>',
+    light: '<svg viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="18" rx="4"/><path d="M24 22v10M12 42l12-10 12 10M8 42h32"/></svg>',
+    backdrop: '<svg viewBox="0 0 48 48"><path d="M10 4h28v40H10z"/><path d="M10 12h28M18 4v40M30 4v40"/></svg>',
+    mirror: '<svg viewBox="0 0 48 48"><ellipse cx="24" cy="17" rx="10" ry="12"/><path d="M24 29v9M16 42h16M18 17l10-5"/></svg>'
+  };
+  var BOXES = [
+    { id: "A", line: "相册不在我这里。" },
+    { id: "B", line: "相册在 A 盒里。" },
+    { id: "C", line: "相册不在这里。" }
+  ];
+  var PHRASE = "照片会老时光不会";
+  var TILES = ["会", "光", "时", "照", "老", "不", "会", "片"];
+  var ART = {
+    2: '<svg viewBox="0 0 60 40"><circle cx="18" cy="13" r="6" fill="#e0533f"/><path d="M18 3v3M18 20v3M8 13h3M25 13h3M11 6l2 2M23 18l2 2M23 6l-2 2M11 18l-2 2" stroke="#e0533f" stroke-width="1.4" fill="none" stroke-linecap="round"/><rect x="36" y="16" width="6" height="18" rx="1.5" fill="none" stroke="#f0b76a" stroke-width="1.4"/><rect x="45" y="11" width="6" height="23" rx="1.5" fill="none" stroke="#f0b76a" stroke-width="1.4"/><rect x="26" y="33" width="28" height="3" rx="1.5" fill="#f0b76a" opacity=".45"/></svg>',
+    3: '<svg viewBox="0 0 60 40"><rect x="8" y="4" width="22" height="16" rx="3" fill="none" stroke="#f0b76a" stroke-width="1.5"/><path d="M12 12h14M19 20v12M12 36l7-6 7 6M8 36h22" stroke="#f0b76a" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="44" cy="12" r="6" fill="none" stroke="#f0b76a" stroke-width="1.5"/><path d="M44 18v16M38 36h12" stroke="#f0b76a" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    4: '<svg viewBox="0 0 60 40"><rect x="6" y="12" width="14" height="20" rx="2" fill="none" stroke="#f0b76a" stroke-width="1.5"/><rect x="23" y="8" width="14" height="24" rx="2" fill="none" stroke="#f0b76a" stroke-width="1.5"/><rect x="40" y="14" width="14" height="18" rx="2" fill="none" stroke="#f0b76a" stroke-width="1.5"/><path d="M10 18h6M27 14h6M44 20h6" stroke="#f0b76a" stroke-width="1.3" opacity=".6"/></svg>',
+    5: '<svg viewBox="0 0 60 40"><rect x="10" y="5" width="40" height="30" rx="2" fill="none" stroke="#f0b76a" stroke-width="1.5"/><path d="M10 15h40M20 5v30M30 5v30M40 5v30" stroke="#f0b76a" stroke-width="1.1" opacity=".55"/><circle cx="20" cy="26" r="3" fill="#f0b76a" opacity=".7"/></svg>',
+    6: '<svg viewBox="0 0 60 40"><rect x="8" y="22" width="44" height="4" rx="2" fill="#f0b76a" opacity=".7"/><path d="M14 22V12h16v10M22 12V8" stroke="#f0b76a" stroke-width="1.5" fill="none"/><rect x="36" y="8" width="12" height="9" rx="1.5" fill="none" stroke="#f0b76a" stroke-width="1.4"/><path d="M38 12h8M38 14.5h5" stroke="#f0b76a" stroke-width="1.1" opacity=".6"/></svg>'
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function computeScore(hints, wrongs){ return Math.max(0, 100 - 15 * hints - 5 * wrongs); }
+  function tierOf(score){
+    for (var i = 0; i < TIERS.length; i++) if (score >= TIERS[i].min) return TIERS[i];
+    return TIERS[TIERS.length - 1];
+  }
+  function freshStore(){
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY) || "{}");
+      var s = { best: null, endings: [] };
+      if (o && o.best && typeof o.best.score === "number") s.best = o.best;
+      if (o && Array.isArray(o.endings)) s.endings = o.endings.filter(function(x){ return !!ENDINGS[x]; });
+      return s;
+    } catch (e) { return { best: null, endings: [] }; }
+  }
+  function saveStore(){ if (DEMO) return; try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+
+  var DEMO = false;
+  var store = freshStore();
+  var state = blankState();
+  var cardInput = "";
+  var room5Input = "";
+
+  function blankState(){
+    return {
+      phase: "card", room: 1,
+      solved: { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false },
+      hints: 0, wrongs: 0,
+      hintLevel: { 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 },
+      seq: [], ending: null, score: null, tier: null
+    };
+  }
+
+  /* ---------- 卡面 ---------- */
+  function renderCardDisplay(){
+    var boxes = $("cDisp").children;
+    for (var i = 0; i < 4; i++) {
+      boxes[i].textContent = cardInput[i] || "";
+      boxes[i].className = cardInput[i] ? "on" : "";
+    }
+  }
+  function renderRoom5Display(){
+    var boxes = $("r5Disp").children;
+    for (var i = 0; i < 3; i++) {
+      boxes[i].textContent = room5Input[i] || "";
+      boxes[i].className = room5Input[i] ? "on" : "";
+    }
+  }
+  function onCardKey(k){
+    if (state.phase !== "card") return;
+    var msg = $("cMsg");
+    if (k === "clear") { cardInput = ""; renderCardDisplay(); msg.textContent = "输入四位密码"; msg.className = "card-msg"; return; }
+    if (k === "ok") {
+      if (cardInput.length < 4) { msg.textContent = "还差 " + (4 - cardInput.length) + " 位数字"; msg.className = "card-msg warn"; return; }
+      if (cardInput === "0915") {
+        state.solved[1] = true; state.room = 2; state.phase = "continue"; state.seq = [];
+        cardInput = ""; renderAll();
+        flash($("cardDevice"));
+        return;
+      }
+      state.wrongs++;
+      msg.textContent = "锁纹丝不动。再看看便签和挂钟。"; msg.className = "card-msg bad";
+      shakeEl($("cDisp"));
+      cardInput = ""; renderCardDisplay();
+      return;
+    }
+    if (cardInput.length >= 4) return;
+    cardInput += k; renderCardDisplay(); msg.textContent = ""; msg.className = "card-msg";
+  }
+
+  function renderCard(){
+    var card = $("cardWidget");
+    if (state.phase === "card") {
+      card.dataset.mode = "room1";
+      $("wgChip").textContent = "第 1 间 · 门厅";
+      $("sKicker").textContent = "第 1 间 / 共 6 间 · 门厅";
+      $("sText").textContent = TEXT_ROOM1;
+      $("continueTip").textContent = "";
+      $("continueBtn").textContent = "推门进去 →";
+      renderCardDisplay();
+    } else if (state.phase === "ending") {
+      card.dataset.mode = "done";
+      var e = ENDINGS[state.ending];
+      $("wgChip").textContent = "已逃出";
+      $("sKicker").textContent = "结局 · " + e.name;
+      $("sText").textContent = "这一夜，你逃出了长夜照相馆——「" + e.name + "」。" + (store.best ? "本机最佳 " + store.best.score + " 分 · " + store.best.tierName + "。" : "");
+      $("doneStrip").innerHTML = '<span>✓ 已逃出 · 「' + e.name + '」收入图鉴</span>';
+    } else {
+      card.dataset.mode = "continue";
+      var isChoice = state.phase === "choice";
+      $("wgChip").textContent = isChoice ? "门已打开" : ("第 " + state.room + " 间 · " + ROOM_META[state.room].name);
+      $("sKicker").textContent = "第 1 间 · 门厅 已完成";
+      $("sText").textContent = isChoice
+        ? "六间房都走完了，大门已经打开。最后的选择，在落地页里等你。"
+        : "第一把锁开了。门后是暗房的红光——后面还有五间房，在等你去解。";
+      $("continueTip").textContent = isChoice ? "最后一步在落地页：选一个结局。" : "第一把锁已开，落地页还有 5 间房。";
+      $("continueBtn").textContent = isChoice ? "去落地页 →" : "推门进去 →";
+    }
+  }
+
+  /* ---------- 落地页 ---------- */
+  function renderProgress(){
+    var bars = "";
+    for (var i = 1; i <= 6; i++) {
+      var cls = state.solved[i] ? "done" : (state.phase === "card" && i === 1 ? "on" : "");
+      bars += '<i class="' + cls + '"></i>';
+    }
+    $("wgProg").innerHTML = bars;
+    var html = "";
+    for (var j = 1; j <= 6; j++) {
+      var st = state.solved[j] ? "done" : ((j === state.room && state.phase !== "card") ? "on" : "todo");
+      html += '<div class="pstep ' + st + '"><span class="pdot">' + (st === "done" ? "✓" : j) + '</span><span class="pname">' + (ROOM_META[j].short || ROOM_META[j].name) + '</span></div>';
+    }
+    $("lProg").innerHTML = html;
+  }
+
+  function lockedHtml(){
+    var best = store.best;
+    var gotNames = END_ORDER.filter(function(id){ return store.endings.indexOf(id) >= 0; }).map(function(id){ return ENDINGS[id].name; });
+    var list = ["门厅", "暗房", "摄影棚", "档案室", "冲印间", "老板办公室"].map(function(nm, i){
+      return '<span class="' + (i === 0 ? "first" : "") + '">' + (i + 1) + ' ' + nm + '</span>';
+    }).join("");
+    return '<section class="locked">' +
+      '<div class="locked-door">🔒</div>' +
+      '<h3>门厅还锁着</h3>' +
+      '<p class="locked-txt">先在卡面解开第一把锁，<br>剩下的五间房才会为你亮灯。</p>' +
+      '<div class="locked-list">' + list + '</div>' +
+      '<div class="best-box"><b>本机最佳</b><span>' + (best ? best.score + ' 分 · ' + best.tierName + (best.hints === 0 ? ' · 无提示通关' : '') : '还没有逃出去过') + '</span></div>' +
+      '<div class="best-box"><b>结局图鉴</b><span>' + store.endings.length + ' / 2' + (gotNames.length ? ' · ' + gotNames.join('、') : '') + '</span></div>' +
+    '</section>';
+  }
+
+  function roomShell(n, art, story, puzzleHtml){
+    return '<section class="room" data-room="' + n + '">' +
+      '<div class="room-art art-' + n + '">' + art + '<span class="art-name">' + ROOM_META[n].name + '</span><span class="art-no">' + n + '</span></div>' +
+      '<p class="room-story">' + story + '</p>' +
+      '<div class="puzzle" id="puz' + n + '">' + puzzleHtml + '</div>' +
+      '<p class="room-msg info" id="msg' + n + '"></p>' +
+      '<div class="room-foot"><button class="hint-btn" id="hintBtn" type="button">看提示</button><span class="hint-count" id="hintCount"></span></div>' +
+      '<div class="hint-box" id="hintBox" style="display:none"></div>' +
+      '<div id="nextWrap"></div>' +
+    '</section>';
+  }
+  function msg(n, text, cls){
+    var el = $("msg" + n); if (!el) return;
+    el.textContent = text; el.className = "room-msg" + (cls ? " " + cls : "");
+  }
+  function shakeEl(el){
+    if (!el) return;
+    el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+    setTimeout(function(){ el.classList.remove("shake"); }, 420);
+  }
+  function updateHintBtn(n){
+    var hb = $("hintBtn"), cnt = $("hintCount"); if (!hb) return;
+    var lv = state.hintLevel[n] || 0;
+    hb.textContent = lv >= 2 ? "提示已用完" : (lv === 0 ? "看提示（1/2）" : "再提示一点（2/2）");
+    hb.disabled = lv >= 2;
+    cnt.textContent = "已用提示 " + state.hints + " 次 · 每次 −15 分";
+  }
+  function bindRoomFoot(n){
+    var hb = $("hintBtn"); if (!hb) return;
+    updateHintBtn(n);
+    hb.addEventListener("click", function(){ useHint(n); });
+  }
+  function useHint(n){
+    var lv = state.hintLevel[n] || 0;
+    if (lv >= 2 || state.solved[n]) return;
+    state.hintLevel[n] = lv + 1;
+    state.hints++;
+    var box = $("hintBox");
+    box.style.display = "block";
+    box.innerHTML = '<b>提示 ' + (lv + 1) + ' / 2</b>' + HINTS[n][lv];
+    updateHintBtn(n);
+  }
+  function solvedRoom(n, text, nextLabel){
+    if (state.solved[n]) return;
+    state.solved[n] = true; state.seq = [];
+    msg(n, text, "good");
+    var foot = $("lStage").querySelector(".room-foot"); if (foot) foot.style.display = "none";
+    var hb = $("hintBox"); if (hb) hb.style.display = "none";
+    var pz = $("puz" + n); if (pz) pz.classList.add("solved");
+    var wrap = $("nextWrap");
+    wrap.innerHTML = '<button class="next-btn" id="nextBtn" type="button">' + nextLabel + '</button>';
+    $("nextBtn").addEventListener("click", function(){
+      state.room = n + 1; state.seq = [];
+      renderAll();
+      flash($("landingDevice"));
+    });
+    renderProgress();
+  }
+
+  /* 第 2 间 · 暗房 */
+  function renderRoom2(){
+    var stage = $("lStage");
+    var bottleHtml = BOTTLES.map(function(b){
+      return '<button class="bottle" type="button" data-b="' + b.id + '">' +
+        '<span class="bord"></span>' +
+        '<svg class="bic" viewBox="0 0 24 36"><rect x="8" y="2" width="8" height="5" rx="1.5"/><path d="M8 7 L6 13 V31 a2 2 0 0 0 2 2 h8 a2 2 0 0 0 2-2 V13 L16 7 Z"/><path class="line" d="M7 22 h10"/></svg>' +
+        '<b>' + b.name + '</b><small>' + b.desc + '</small></button>';
+    }).join("");
+    stage.innerHTML = roomShell(2, ART[2],
+      '红灯幽幽。水槽边排着三只药水瓶，木牌写着：『按顺序点它们——先让影像慢慢浮现，再让时间停住，最后让它不怕光。』',
+      '<div class="bottles">' + bottleHtml + '</div><div class="order-row" id="orderRow">已点顺序：0 / 3</div>');
+    state.seq = [];
+    Array.prototype.forEach.call(stage.querySelectorAll(".bottle"), function(btn){
+      btn.addEventListener("click", function(){ pickBottle(btn); });
+    });
+    bindRoomFoot(2);
+  }
+  function pickBottle(btn){
+    if (state.solved[2] || state.seq.length >= 3 || btn.classList.contains("picked")) return;
+    state.seq.push(btn.dataset.b);
+    btn.classList.add("picked");
+    btn.querySelector(".bord").textContent = state.seq.length;
+    var names = state.seq.map(function(x){
+      for (var i = 0; i < BOTTLES.length; i++) if (BOTTLES[i].id === x) return BOTTLES[i].name;
+      return "";
+    });
+    $("orderRow").textContent = "已点顺序：" + names.join(" → ") + "（" + state.seq.length + " / 3）";
+    if (state.seq.length === 3) {
+      if (state.seq.join(",") === BOTTLE_ORDER.join(",")) {
+        solvedRoom(2, "顺序对了！相纸在药水里慢慢浮出一张笑脸，暗房的门开了。", "去摄影棚 →");
+      } else {
+        state.wrongs++;
+        msg(2, "顺序不对，药水全流回去了。再想想木牌上的话。", "bad");
+        shakeEl($("puz2"));
+        setTimeout(function(){
+          if (state.solved[2] || state.phase !== "landing" || state.room !== 2) return;
+          state.seq = [];
+          Array.prototype.forEach.call($("lStage").querySelectorAll(".bottle"), function(b){
+            b.classList.remove("picked");
+            b.querySelector(".bord").textContent = "";
+          });
+          var row = $("orderRow"); if (row) row.textContent = "已点顺序：0 / 3";
+        }, 420);
+      }
+    }
+  }
+
+  /* 第 3 间 · 摄影棚 */
+  function renderRoom3(){
+    var stage = $("lStage");
+    var items = SCENE_ITEMS.map(function(it){
+      return '<button class="item" type="button" data-item="' + it.id + '">' + ITEM_SVG[it.id] + '<b>' + it.name + '</b><small>· 看看</small></button>';
+    }).join("");
+    stage.innerHTML = roomShell(3, ART[3],
+      '摄影棚里，补光灯还亮着，相机却是空的——胶卷不在里面。墙上贴着老周的字条：『它每天看着客人笑，却没有人正眼看过它。』点一件东西找找看。',
+      '<div class="scene-grid">' + items + '</div>');
+    Array.prototype.forEach.call(stage.querySelectorAll(".item"), function(btn){
+      btn.addEventListener("click", function(){
+        if (state.solved[3]) return;
+        var id = btn.dataset.item;
+        var it = SCENE_ITEMS.filter(function(x){ return x.id === id; })[0];
+        if (it.right) {
+          btn.classList.add("found");
+          btn.querySelector("small").textContent = "找到了";
+          solvedRoom(3, "镜子背面用胶带粘着一卷胶卷，还有一把刻着『档案室』的铜钥匙。", "去档案室 →");
+        } else {
+          if (!btn.classList.contains("tried")) { btn.classList.add("tried"); btn.querySelector("small").textContent = "空的"; }
+          msg(3, it.tip, "info");
+        }
+      });
+    });
+    bindRoomFoot(3);
+  }
+
+  /* 第 4 间 · 档案室 */
+  function renderRoom4(){
+    var stage = $("lStage");
+    var cards = BOXES.map(function(b){
+      return '<button class="boxcard" type="button" data-box="' + b.id + '"><span class="bx">' + b.id + '</span><p>' + b.line + '</p></button>';
+    }).join("");
+    stage.innerHTML = roomShell(4, ART[4],
+      '架子上摆着三只铁盒，盒身各贴着一句话。便签上写着：『三句话，只有一句是真的。』找到那本旧相册，点开它。',
+      '<div class="boxes">' + cards + '</div>');
+    Array.prototype.forEach.call(stage.querySelectorAll(".boxcard"), function(btn){
+      btn.addEventListener("click", function(){
+        if (state.solved[4] || btn.classList.contains("tried") || btn.classList.contains("open")) return;
+        var id = btn.dataset.box;
+        if (id === "C") {
+          btn.classList.add("open");
+          solvedRoom(4, "打开 C 盒：旧相册静静躺在里面，封面上写着一行字——『请翻到最后一页』。", "去冲印间 →");
+        } else {
+          btn.classList.add("tried");
+          state.wrongs++;
+          msg(4, "打开 " + id + " 盒：只有一叠发黄的空相袋。", "bad");
+          shakeEl($("puz4"));
+        }
+      });
+    });
+    bindRoomFoot(4);
+  }
+
+  /* 第 5 间 · 冲印间 */
+  function buildKeypad(el, cb){
+    var keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "clear", "0", "ok"];
+    el.innerHTML = keys.map(function(k){
+      return '<button class="key' + (k === "ok" ? " key-ok" : (k === "clear" ? " key-clr" : "")) + '" type="button" data-k="' + k + '">' +
+        (k === "clear" ? "清空" : (k === "ok" ? "确认" : k)) + '</button>';
+    }).join("");
+    Array.prototype.forEach.call(el.querySelectorAll(".key"), function(b){
+      b.addEventListener("click", function(){ cb(b.dataset.k); });
+    });
+  }
+  function renderRoom5(){
+    var stage = $("lStage");
+    stage.innerHTML = roomShell(5, ART[5],
+      '显影槽里泡着一张刚显影的相纸。上面的数字却是反的——『相纸放反了』。把它读对，输入冲印机的三位密码盘。',
+      '<div class="mirror-strip"><span class="mirror-digits">520</span></div>' +
+      '<div class="code-display three" id="r5Disp"><i></i><i></i><i></i></div>' +
+      '<div class="keypad" id="r5Pad"></div>');
+    room5Input = "";
+    buildKeypad($("r5Pad"), onRoom5Key);
+    renderRoom5Display();
+    bindRoomFoot(5);
+  }
+  function onRoom5Key(k){
+    if (state.solved[5]) return;
+    if (k === "clear") { room5Input = ""; renderRoom5Display(); msg(5, "", "info"); return; }
+    if (k === "ok") {
+      if (room5Input.length < 3) { msg(5, "还差 " + (3 - room5Input.length) + " 位数字", "warn"); return; }
+      if (room5Input === "520") {
+        solvedRoom(5, "『滴——』冲印机吐出最后一张相纸：整条长夜街的街坊都挤在照相馆门口，笑得比闪光灯还亮。", "推开办公室的门 →");
+        return;
+      }
+      state.wrongs++;
+      msg(5, "机器嗡了一声，又停了。相纸上的数字，要反着读。", "bad");
+      shakeEl($("r5Disp"));
+      room5Input = ""; renderRoom5Display();
+      return;
+    }
+    if (room5Input.length >= 3) return;
+    room5Input += k; renderRoom5Display(); msg(5, "", "info");
+  }
+
+  /* 第 6 间 · 老板办公室 */
+  function renderRoom6(){
+    var stage = $("lStage");
+    var ans = "";
+    for (var i = 0; i < 8; i++) ans += '<i></i>';
+    var tiles = TILES.map(function(ch, i){
+      return '<button class="tile" type="button" data-i="' + i + '">' + ch + '</button>';
+    }).join("");
+    stage.innerHTML = roomShell(6, ART[6],
+      '办公桌上压着老周留下的信：『能走到这里，说明你读懂了这间铺子。把钉在墙上的八个字，按顺序点成一句话吧。』',
+      '<div class="answer-row" id="r6Ans">' + ans + '</div><div class="tiles" id="r6Tiles">' + tiles + '</div>' +
+      '<div class="reselect-row"><button class="reselect" id="r6Clear" type="button">重选</button></div>');
+    state.seq = [];
+    Array.prototype.forEach.call($("r6Tiles").querySelectorAll(".tile"), function(t){
+      t.addEventListener("click", function(){ pickTile(t); });
+    });
+    $("r6Clear").addEventListener("click", function(){
+      if (state.solved[6] || state.phase !== "landing") return;
+      state.seq = []; renderRoom6Select(); msg(6, "", "info");
+    });
+    bindRoomFoot(6);
+  }
+  function renderRoom6Select(){
+    var boxes = $("r6Ans").children;
+    for (var i = 0; i < 8; i++) {
+      var idx = state.seq[i];
+      boxes[i].textContent = idx == null ? "" : TILES[idx];
+      boxes[i].className = idx == null ? "" : "on";
+    }
+    Array.prototype.forEach.call($("r6Tiles").querySelectorAll(".tile"), function(t){
+      var i = parseInt(t.dataset.i, 10);
+      t.classList.toggle("used", state.seq.indexOf(i) >= 0);
+    });
+  }
+  function pickTile(t){
+    if (state.solved[6] || state.seq.length >= 8) return;
+    var i = parseInt(t.dataset.i, 10);
+    if (state.seq.indexOf(i) >= 0) return;
+    state.seq.push(i);
+    renderRoom6Select();
+    if (state.seq.length === 8) {
+      var text = state.seq.map(function(idx){ return TILES[idx]; }).join("");
+      if (text === PHRASE) {
+        state.solved[6] = true; state.phase = "choice"; state.room = 6;
+        renderAll();
+        flash($("landingDevice"));
+      } else {
+        state.wrongs++;
+        msg(6, "念起来不太顺，再想想老周想说什么。", "bad");
+        shakeEl($("r6Tiles"));
+        setTimeout(function(){
+          if (state.solved[6] || state.phase !== "landing") return;
+          state.seq = []; renderRoom6Select();
+        }, 450);
+      }
+    }
+  }
+
+  /* 结局选择 */
+  function choiceHtml(){
+    return '<section class="choice-stage">' +
+      '<div class="room-art art-6">' + ART[6] + '<span class="art-name">卷帘门</span><span class="art-no">6</span></div>' +
+      '<h3 class="choice-title">大门开了</h3>' +
+      '<p class="room-story">卷帘门缓缓升起，雨停了。桌上那张合影的背面，老周写着：『送给看懂它的人。』</p>' +
+      '<p class="choice-q">这张合影，你要——</p>' +
+      '<button class="choice-btn" type="button" data-end="take"><span class="k">A</span><span>带走，夹进外套内袋</span></button>' +
+      '<button class="choice-btn" type="button" data-end="leave"><span class="k">B</span><span>挂回门厅的墙上</span></button>' +
+      '<p class="choice-note">选择会通向不同结局，并结算你这一趟的逃生成绩。</p>' +
+    '</section>';
+  }
+  function bindChoice(){
+    Array.prototype.forEach.call($("lStage").querySelectorAll(".choice-btn"), function(b){
+      b.addEventListener("click", function(){ finishRun(b.dataset.end); });
+    });
+  }
+  function finishRun(id){
+    if (state.phase !== "choice") return;
+    state.ending = id;
+    state.score = computeScore(state.hints, state.wrongs);
+    state.tier = tierOf(state.score);
+    state.phase = "ending";
+    if (!DEMO) {
+      if (store.endings.indexOf(id) < 0) store.endings.push(id);
+      if (!store.best || state.score > store.best.score) {
+        store.best = { score: state.score, tierName: state.tier.name, tierRank: state.tier.rank, hints: state.hints, wrongs: state.wrongs };
+      }
+      saveStore();
+    }
+    renderAll();
+    flash($("landingDevice"));
+  }
+
+  function endingHtml(e){
+    var score = state.score == null ? 100 : state.score;
+    var tier = state.tier || tierOf(score);
+    var got = store.endings.slice();
+    if (state.ending && got.indexOf(state.ending) < 0) got.push(state.ending);
+    var ladder = TIERS.map(function(t){
+      return '<span class="tier' + (t.rank === tier.rank ? " on" : "") + '"><b>' + t.rank + '</b><small>' + t.name + '</small></span>';
+    }).join("");
+    var slots = END_ORDER.map(function(id){
+      var has = got.indexOf(id) >= 0;
+      return '<div class="end-slot' + (has ? " got" : "") + '"><b>' + (has ? ENDINGS[id].name : "？？？") + '</b><small>' + (has ? ENDINGS[id].seal : "尚未收集") + '</small></div>';
+    }).join("");
+    return '<section class="ending">' +
+      '<div class="end-card">' +
+        '<div class="end-media"><img src="' + e.img + '" alt="' + e.name + ' 结局插画"><span class="end-seal">' + e.seal + '</span><span class="end-name">' + e.name + '</span></div>' +
+        '<div class="end-body">' +
+          '<p class="end-summary">' + e.summary + '</p>' +
+          '<p class="end-text">' + e.text + '</p>' +
+          '<p class="end-quote">「' + e.quote + '」</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="score-card">' +
+        '<div class="score-top"><div class="score-main"><b>' + score + '</b><span>分</span></div>' +
+        '<div class="rank-badge" style="color:' + tier.color + '"><b>' + tier.name + '</b><small>' + tier.rank + ' 段位</small></div></div>' +
+        '<div class="score-stats">提示 ' + state.hints + ' 次（每次 −15） · 失误 ' + state.wrongs + ' 次（每次 −5）' + (state.hints === 0 ? ' · 无提示通关' : '') + '</div>' +
+        '<div class="tier-ladder">' + ladder + '</div>' +
+      '</div>' +
+      '<div class="end-gallery"><div class="eg-label">结局图鉴 · ' + got.length + ' / 2</div><div class="eg-slots">' + slots + '</div></div>' +
+      '<button class="restart-btn" id="restartBtn" type="button">再逃一次</button>' +
+    '</section>';
+  }
+  function bindEnding(){
+    var b = $("restartBtn"); if (b) b.addEventListener("click", resetRun);
+  }
+  function resetRun(){
+    state = blankState(); cardInput = ""; room5Input = "";
+    renderAll();
+    flash($("cardDevice"));
+  }
+
+  function renderLanding(){
+    var stage = $("lStage"), chip = $("lChip");
+    if (state.phase === "card") {
+      chip.textContent = "未进场";
+      stage.innerHTML = lockedHtml();
+    } else if (state.phase === "ending") {
+      var e = ENDINGS[state.ending];
+      chip.textContent = "结局 · " + e.name;
+      stage.innerHTML = endingHtml(e);
+      bindEnding();
+    } else if (state.phase === "choice") {
+      chip.textContent = "最后一件事";
+      stage.innerHTML = choiceHtml();
+      bindChoice();
+    } else {
+      var n = state.room;
+      chip.textContent = "第 " + n + " 间 · " + ROOM_META[n].name;
+      if (n === 2) renderRoom2();
+      else if (n === 3) renderRoom3();
+      else if (n === 4) renderRoom4();
+      else if (n === 5) renderRoom5();
+      else if (n === 6) renderRoom6();
+    }
+  }
+
+  function renderAll(){ renderProgress(); renderCard(); renderLanding(); }
+  function flash(el){
+    if (!el) return;
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+    try { el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+  }
+
+  /* ---- 演示态（截图 / 预览用，不影响正常游玩） ---- */
+  var params = new URLSearchParams(location.search);
+  var demo = params.get("demo");
+  if (demo) {
+    DEMO = true;
+    state = blankState();
+    var upto = { room1done: 1, room2: 1, room3: 2, room4: 3, room5: 4, room6: 5, choice: 6, ending: 6 }[demo];
+    if (upto != null) for (var k = 1; k <= upto; k++) state.solved[k] = true;
+    if (demo === "room1done") { state.phase = "continue"; state.room = 2; }
+    else if (demo === "choice") { state.phase = "choice"; state.room = 6; }
+    else if (demo === "ending") {
+      var eid = params.get("id"); if (!ENDINGS[eid]) eid = "take";
+      state.ending = eid; state.hints = 0; state.wrongs = 1;
+      state.score = computeScore(state.hints, state.wrongs);
+      state.tier = tierOf(state.score);
+      state.phase = "ending"; state.room = 6;
+      if (store.endings.indexOf(eid) < 0) store.endings.push(eid);
+    } else if (demo.indexOf("room") === 0) {
+      state.phase = "landing";
+      state.room = parseInt(demo.replace("room", ""), 10) || 2;
+    } else {
+      state.phase = "card";
+    }
+  }
+
+  buildKeypad($("cardPad"), onCardKey);
+  $("continueBtn").addEventListener("click", function(){
+    if (state.phase === "continue") {
+      state.phase = "landing";
+      renderCard(); renderLanding();
+      flash($("landingDevice"));
+    } else if (state.phase === "choice") {
+      flash($("landingDevice"));
+    }
+  });
+
+  window.RainyShutter = {
+    get state(){ return state; },
+    get store(){ return store; },
+    computeScore: computeScore,
+    tierOf: tierOf,
+    TIERS: TIERS,
+    ENDINGS: ENDINGS,
+    HINTS: HINTS,
+    PHRASE: PHRASE,
+    TILES: TILES,
+    BOTTLE_ORDER: BOTTLE_ORDER,
+    BOXES: BOXES,
+    isDemo: function(){ return DEMO; }
+  };
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

@@ -10,7 +10,7 @@
 
 [![许可](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-MIT-16a34a?style=flat-square)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A5%2022-339933?style=flat-square)](package.json)
-[![卡片](https://img.shields.io/badge/%E5%8D%A1%E7%89%87-27%20%E5%BC%A0-f59e0b?style=flat-square)](#cards)
+[![卡片](https://img.shields.io/badge/%E5%8D%A1%E7%89%87-28%20%E5%BC%A0-f59e0b?style=flat-square)](#cards)
 [![分类](https://img.shields.io/badge/%E5%88%86%E7%B1%BB-8%20%C3%97%2039-7c3aed?style=flat-square)](categories.json)
 [![依赖](https://img.shields.io/badge/%E4%BE%9D%E8%B5%96-0-0ea5e9?style=flat-square)](package.json)
 
@@ -213,7 +213,12 @@
 <a href="cards/reaction-time/README.md"><img src="assets/readme/reaction-time.gif" alt="反应力挑战：屏幕先红后绿，变绿立刻点击测毫秒反应，抢跑本轮重测，五轮取平均给出六档段位和逐轮柱状明细" width="100%"></a><br>
 <b>红等绿点 · 5 轮取平均毫秒 · 六档段位与逐轮明细</b>
 </td>
-<td width="50%"></td>
+<td width="50%" align="center">
+<b>28-</b> <strong>雨夜快门</strong><br>
+<sub>游戏 · 解谜 · 密室逃脱</sub><br><br>
+<a href="cards/rainy-shutter/README.md"><img src="assets/readme/rainy-shutter.gif" alt="雨夜快门：卡面输入四位密码打开门厅第一把锁，落地页接着闯暗房药水顺序、摄影棚找胶卷、档案室三盒一真、冲印间镜像相纸、办公室拼八个字，两级提示扣分，逃出后二选一结局并结算六档段位与结局图鉴" width="100%"></a><br>
+<b>六间房六道锁 · 不用提示逃出去 · 六档段位 + 双结局</b>
+</td>
 </tr>
 <!-- /new-cards-17-27 -->
 </table>

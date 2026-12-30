@@ -1,0 +1,27 @@
+{
+  "slug": "rainy-shutter",
+  "name": "雨夜快门",
+  "category": "game",
+  "subcategory": "puzzle",
+  "tags": [
+    "密室逃脱",
+    "解谜闯关",
+    "多结局",
+    "段位结算"
+  ],
+  "description": "雨夜误入「长夜照相馆」：卡面解开第一把门锁，落地页接着闯完剩下五间房，每间一道谜题；提示会扣分，逃出后二选一决定结局，按分数评定六档摄影师段位并收集双结局图鉴。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2026-12-30",
+  "updatedAt": "2026-12-30",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "剧情纯属虚构，仅供娱乐参考。",
+  "license": "MIT"
+}
