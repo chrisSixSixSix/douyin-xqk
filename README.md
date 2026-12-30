@@ -250,6 +250,25 @@ node tools/publish-doctor.mjs
 
 ### 上传一张卡
 
+#### 让 AI 帮你发布（推荐）
+
+把仓库链接和卡名（或 slug）发给能读写本地文件、执行命令的 AI 助手，例如 **豆包工作**、**WorkBuddy**，让它照着本仓库的说明代劳。你只需要：准备已实名的抖音号；在浏览器里点一次 CLI 登录授权；首次提交时点一次「确认发布」。
+
+可直接复制给 AI：
+
+> 请用 douyin-xqk 仓库帮我把 `<卡片名或 slug>` 发布成我抖音号下的兴趣卡。先读仓库的 `README.md`、`docs/开发规范.md` 和 `docs/发布教程.md`，按「路线 B：CLI + 本仓库」执行：检查环境 → 新建官方工程 → 迁移原型到官方工程并转存素材 → push 并 verify → 截图验收 → 做封面 → 填资料 → precheck、publish check、submit；需要我在浏览器里授权或确认发布时提醒我。仓库地址：https://github.com/chrisSixSixSix/douyin-xqk
+
+AI 大致会按这几步做：
+
+1. **检查环境**：跑 `node tools/publish-doctor.mjs`，确认 Node、`interest-card-cli` 和登录态；缺什么提醒你装或点授权。
+2. **建官方工程**：`create` → `pull` 到 `cards/<slug>/official` → `rename`。
+3. **迁移卡片**：把 `prototype/index.html` 改写成官方工程卡面与落地页，填 `feed/feed-card.json`，用 `transfer-file` 转存图片 / 音频并配好 BGM 和路由。
+4. **校验验收**：`push` → `verify --full` → 截图看卡面和落地页，按官方 7 项审美评审打分（每项 ≥ 4 分）。
+5. **做封面并提审**：生成 1080×1920 封面 → `publish config` 填名称 / 简介 / 图标 / 搜索词 → `precheck` → `publish check` → `publish submit`（首次由你在浏览器点「确认发布」）→ `review status` 看审核。
+6. **你负责的部分**：完成实名认证，在浏览器里确认授权 / 发布，以及在审核被拒时确认修改方向；其余命令交给 AI。
+
+不想让 AI 代劳的话，手动步骤：
+
 ```bash
 node tools/publish-doctor.mjs <slug>   # 打印这张卡的发布前清单和每一步现成命令
 ```
