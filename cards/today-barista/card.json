@@ -1,0 +1,28 @@
+{
+  "slug": "today-barista",
+  "name": "今天你当咖啡师",
+  "category": "study",
+  "subcategory": "language",
+  "tags": [
+    "英语听力",
+    "角色扮演",
+    "咖啡店点单",
+    "打工体验",
+    "段位"
+  ],
+  "description": "今天你当咖啡师：客人用英文点咖啡，听清后逐栏二选一（杯型、冷热、糖度、牛奶、浓缩……），全选好点「开始做」——全对拿满小费、点「看英文」减半；早班 24 单从 8:00 AM 忙到午后，按小费评六档段位，落地页句子本可回听 24 句原文。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2026-12-30",
+  "updatedAt": "2026-12-30",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "语音为 AI 合成、句子按日常口语整理，仅供学习参考。",
+  "license": "MIT"
+}

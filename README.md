@@ -10,7 +10,7 @@
 
 [![许可](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-MIT-16a34a?style=flat-square)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A5%2022-339933?style=flat-square)](package.json)
-[![卡片](https://img.shields.io/badge/%E5%8D%A1%E7%89%87-28%20%E5%BC%A0-f59e0b?style=flat-square)](#cards)
+[![卡片](https://img.shields.io/badge/%E5%8D%A1%E7%89%87-31%20%E5%BC%A0-f59e0b?style=flat-square)](#cards)
 [![分类](https://img.shields.io/badge/%E5%88%86%E7%B1%BB-8%20%C3%97%2039-7c3aed?style=flat-square)](categories.json)
 [![依赖](https://img.shields.io/badge/%E4%BE%9D%E8%B5%96-0-0ea5e9?style=flat-square)](package.json)
 
@@ -221,6 +221,32 @@
 </td>
 </tr>
 <!-- /new-cards-17-27 -->
+<!-- new-cards-29-31 -->
+
+<tr>
+<td width="50%" align="center">
+<b>29-</b> <strong>今天你当服务员</strong><br>
+<sub>学习 · 语言学习 · 角色扮演</sub><br><br>
+<a href="cards/today-waiter/README.md"><img src="assets/readme/today-waiter.gif" alt="今天你当服务员：听客人英文点单，每单 2–3 栏逐栏二选一，全选好点「下单」拿小费、看英文减半；晚市 24 单攒六档段位，落地页句子本可回听 24 句原文" width="100%"></a><br>
+<b>听英文点单 · 逐栏二选一 · 24 单小费段位</b>
+</td>
+<td width="50%" align="center">
+<b>30-</b> <strong>今天你当酒店前台</strong><br>
+<sub>学习 · 语言学习 · 角色扮演</sub><br><br>
+<a href="cards/today-frontdesk/README.md"><img src="assets/readme/today-frontdesk.gif" alt="今天你当酒店前台：听客人英文说出入住要求，从房型、楼层、婴儿床、毛巾等每单 2–3 栏里二选一，选好点「就这么办」拿小费；晚班 24 单攒六档段位，落地页句子本回听 24 句原文" width="100%"></a><br>
+<b>听英文办入住 · 逐栏二选一 · 24 单小费段位</b>
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<b>31-</b> <strong>今天你当咖啡师</strong><br>
+<sub>学习 · 语言学习 · 角色扮演</sub><br><br>
+<a href="cards/today-barista/README.md"><img src="assets/readme/today-barista.gif" alt="今天你当咖啡师：听客人英文点咖啡，从杯型、冷热、糖度、牛奶、浓缩等每单 2–3 栏里二选一，选好点「开始做」拿小费；早班 24 单攒六档段位，落地页句子本回听 24 句原文" width="100%"></a><br>
+<b>听英文点咖啡 · 逐栏二选一 · 24 单小费段位</b>
+</td>
+<td width="50%"></td>
+</tr>
+<!-- /new-cards-29-31 -->
 </table>
 
 用浏览器打开 `site/index.html` 可按一级分类筛选浏览全部卡片；点击缩略图进入对应卡片的说明与原型文件。
