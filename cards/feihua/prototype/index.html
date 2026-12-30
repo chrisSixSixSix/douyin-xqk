@@ -59,20 +59,20 @@ body{
 .feed-top .who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#f7e9d7}
 .feed-top .avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(145deg,#f2c6a0,#b45860);display:grid;place-items:center;font-size:13px;color:#40151d}
 .feed-top .pill{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.13);color:rgba(248,236,220,.82);font-size:11px}
-.card-widget{position:relative;width:343px;height:436px;margin:12px auto 0;border-radius:20px;overflow:hidden;background:linear-gradient(165deg,#fffdf6 0%,#f9f1df 58%,#efe2ca 100%);color:#3c2f20;box-shadow:0 18px 40px rgba(15,8,10,.55),inset 0 0 0 1px rgba(255,251,240,.8);font-family:"Noto Serif SC","Songti SC","SimSun",serif;display:flex;flex-direction:column;user-select:none}
+.card-widget{position:absolute;z-index:8;left:50%;top:190px;transform:translateX(-50%);width:343px;height:436px;border-radius:20px;overflow:hidden;background:linear-gradient(165deg,#fffdf6 0%,#f9f1df 58%,#efe2ca 100%);color:#3c2f20;box-shadow:0 18px 40px rgba(15,8,10,.55),inset 0 0 0 1px rgba(255,251,240,.8);font-family:"Noto Serif SC","Songti SC","SimSun",serif;display:flex;flex-direction:column;user-select:none}
 .wg-deco{position:absolute;inset:0;pointer-events:none;background:radial-gradient(180px 130px at 90% 0,rgba(190,70,80,.16),transparent 70%),radial-gradient(220px 160px at 0 100%,rgba(214,178,88,.18),transparent 70%)}
 .wg-head{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:13px 16px 0}
 .wg-title{font-size:14px;font-weight:700;letter-spacing:.08em;color:#5c2b31;display:flex;align-items:center;gap:7px}
 .wg-title i{width:8px;height:8px;border-radius:50%;background:#b84a56;display:inline-block}
 .wg-chip{font-size:11px;padding:3px 9px;border-radius:999px;background:#f3e5e0;color:#97444d;font-weight:700}
 .screen-box{position:relative;z-index:2;flex:1;padding:12px 16px 0;display:flex;flex-direction:column}
-.pick-tip{text-align:center;font-family:"STKaiti","KaiTi",serif;font-size:19px;color:#5c4330;margin:10px 0 14px}
+.pick-tip{text-align:center;font-family:"STKaiti","KaiTi",serif;font-size:19px;color:#5c4330;margin:auto 0 15px}
 .char-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 6px}
 .char-btn{height:84px;border-radius:16px;border:1px solid rgba(150,95,70,.22);background:#fffdf8;cursor:pointer;font-family:"STKaiti","KaiTi",serif;font-size:38px;font-weight:700;color:#5a2d31;box-shadow:0 5px 12px rgba(110,60,50,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;transition:transform .15s}
 .char-btn small{font-family:"Noto Sans SC",sans-serif;font-size:9.5px;color:#9c7c6c;font-weight:500;margin-top:2px;letter-spacing:.05em}
 .char-btn:active{transform:scale(.95)}
 .char-btn.last{grid-column:2}
-.pick-foot{margin-top:auto;text-align:center;font-size:10.5px;color:#9a8670;padding-bottom:12px}
+.pick-foot{margin-top:13px;text-align:center;font-size:10.5px;color:#9a8670;padding-bottom:12px}
 /* quiz */
 .quiz-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#8e7762;font-family:"Noto Sans SC",sans-serif}
 .qdots{display:flex;gap:4px}.qdots i{width:7px;height:7px;border-radius:50%;background:#e8dac5;display:inline-block}.qdots i.ok{background:#5f8c5b}.qdots i.bad{background:#c35a54}.qdots i.cur{box-shadow:0 0 0 2px #d6a54a}

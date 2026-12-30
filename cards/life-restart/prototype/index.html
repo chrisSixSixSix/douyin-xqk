@@ -60,7 +60,7 @@ body{
 .feed-top .who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#f4eefb}
 .feed-top .avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(145deg,#d9c0f5,#7a58bb);display:grid;place-items:center;font-size:13px;color:#261545}
 .feed-top .pill{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.13);color:rgba(245,236,252,.8);font-size:11px}
-.card-widget{position:relative;width:343px;height:436px;margin:12px auto 0;flex:none;border-radius:20px;overflow:hidden;background:linear-gradient(175deg,#241a44 0%,#191133 56%,#120d26 100%);color:#f2ebf7;box-shadow:0 18px 40px rgba(8,3,24,.6),inset 0 0 0 1px rgba(240,196,119,.18);display:flex;flex-direction:column;user-select:none}
+.card-widget{position:absolute;z-index:8;left:50%;top:190px;transform:translateX(-50%);width:343px;height:436px;border-radius:20px;overflow:hidden;background:linear-gradient(175deg,#241a44 0%,#191133 56%,#120d26 100%);color:#f2ebf7;box-shadow:0 18px 40px rgba(8,3,24,.6),inset 0 0 0 1px rgba(240,196,119,.18);display:flex;flex-direction:column;user-select:none}
 .card-widget::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(180px 140px at 78% 8%,rgba(240,196,119,.14),transparent 70%),radial-gradient(1.2px 1.2px at 18% 22%,rgba(255,244,220,.55),transparent 100%),radial-gradient(1px 1px at 72% 38%,rgba(255,244,220,.4),transparent 100%),radial-gradient(1.4px 1.4px at 38% 76%,rgba(255,244,220,.3),transparent 100%)}
 .wg-wheel{position:absolute;right:0;top:-74px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(240,196,119,.22);pointer-events:none}
 .wg-wheel::before{content:"";position:absolute;inset:24px;border-radius:50%;border:1px dashed rgba(240,196,119,.25)}
@@ -88,7 +88,9 @@ body{
 .talent-box{margin-top:9px;min-height:52px;padding:8px 12px;border-radius:13px;background:rgba(240,196,119,.1);border:1px solid rgba(240,196,119,.25);text-align:center;font-size:11.5px;color:#e9d7bb;line-height:1.5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .talent-box b{color:#f6cc88;font-size:13.5px;letter-spacing:.04em}
 .talent-box span{font-size:10.5px;color:#c2b2d8}
-.wg-actions{margin-top:auto;display:flex;gap:9px}
+.feed-actions{position:absolute;left:16px;right:16px;bottom:44px;z-index:8;display:none;gap:9px}
+.card-widget[data-view="intro"] ~ .feed-actions,.card-widget[data-view="rolled"] ~ .feed-actions{display:flex}
+#paneStart{justify-content:center}
 .rolled-actions{display:flex;gap:9px;width:100%}
 .roll-btn{flex:1;height:48px;border-radius:14px;border:0;background:linear-gradient(180deg,#f0c477,#d18c3f);color:#24170a;font-size:15px;font-weight:800;cursor:pointer;letter-spacing:.04em;box-shadow:0 8px 18px rgba(209,140,63,.3);font-family:inherit;-webkit-tap-highlight-color:transparent}
 .roll-btn:active{transform:scale(.985)}
@@ -222,13 +224,6 @@ body{
                 <div class="attr unknown" data-k="jia"><span class="lab">家境</span><b>?</b></div>
               </div>
               <div class="talent-box" id="talentBox"><span>点击下方按钮，看看这一世的起点。</span></div>
-              <div class="wg-actions">
-                <button class="roll-btn" id="rollBtn" data-act="roll" type="button">重开这一生</button>
-                <div class="rolled-actions hide" id="rolledActions">
-                  <button class="ghost-btn" id="reRollBtn" data-act="reroll" type="button">再抽一次</button>
-                  <button class="roll-btn" id="startBtn" data-act="start" type="button">开始这一生 →</button>
-                </div>
-              </div>
             </div>
 
             <div class="pane hide" id="panePlay">
@@ -251,6 +246,13 @@ body{
                 <div class="res-attrs" id="resAttrs"></div>
               </div>
               <button class="res-link" id="resLink" data-act="land" type="button">看人生报告 →</button>
+            </div>
+          </div>
+          <div class="feed-actions" id="feedActions">
+            <button class="roll-btn" id="rollBtn" data-act="roll" type="button">重开这一生</button>
+            <div class="rolled-actions hide" id="rolledActions">
+              <button class="ghost-btn" id="reRollBtn" data-act="reroll" type="button">再抽一次</button>
+              <button class="roll-btn" id="startBtn" data-act="start" type="button">开始这一生 →</button>
             </div>
           </div>
         </div>
