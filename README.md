@@ -10,7 +10,7 @@
 
 [![许可](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-MIT-16a34a?style=flat-square)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A5%2022-339933?style=flat-square)](package.json)
-[![卡片](https://img.shields.io/badge/%E5%8D%A1%E7%89%87-31%20%E5%BC%A0-f59e0b?style=flat-square)](#cards)
+[![卡片](https://img.shields.io/badge/%E5%8D%A1%E7%89%87-33%20%E5%BC%A0-f59e0b?style=flat-square)](#cards)
 [![分类](https://img.shields.io/badge/%E5%88%86%E7%B1%BB-8%20%C3%97%2039-7c3aed?style=flat-square)](categories.json)
 [![依赖](https://img.shields.io/badge/%E4%BE%9D%E8%B5%96-0-0ea5e9?style=flat-square)](package.json)
 
@@ -247,7 +247,8 @@
 <td width="50%"></td>
 </tr>
 <!-- /new-cards-29-31 -->
-<!-- new-cards-32 -->
+<!-- new-cards-32-33 -->
+
 <tr>
 <td width="50%" align="center">
 <b>32-</b> <strong>一箭穿星</strong><br>
@@ -255,9 +256,14 @@
 <a href="cards/star-piercer/README.md"><img src="assets/readme/star-piercer.gif" alt="一箭穿星：金色航线在深空里左右摆动，看准扫过星链的一瞬点「航线锁定」，火箭沿锁定方向直飞，穿过行星圆盘即加分，每发 4 颗共 5 发 1000 颗，第 3 发起行星链会摇摆，显示发射偏差 x.xx°，按总星数评六档段位" width="100%"></a><br>
 <b>看准航线一箭穿星链 · 五发 1000 颗 · 六档段位</b>
 </td>
-<td width="50%"></td>
+<td width="50%" align="center">
+<b>33-</b> <strong>一针到底</strong><br>
+<sub>游戏 · 休闲 · 弹射瞄准</sub><br><br>
+<a href="cards/needle-streak/README.md"><img src="assets/readme/needle-streak.gif" alt="一针到底：针在左下角来回摆，点一下出针，靠摆针时机对准锯齿气球长廊，撞弹壁就换一条腿继续扎球，红橙蓝绿 +1、金球 +5；六条长短廊每针轮换，单针球数评六档段位，落地页今日球榜记最高球数、长廊图鉴和最近几针" width="100%"></a><br>
+<b>摆针点一下出针 · 撞壁续弹扎气球 · 六长廊六段位</b>
+</td>
 </tr>
-<!-- /new-cards-32 -->
+<!-- /new-cards-32-33 -->
 </table>
 
 用浏览器打开 `site/index.html` 可按一级分类筛选浏览全部卡片；点击缩略图进入对应卡片的说明与原型文件。

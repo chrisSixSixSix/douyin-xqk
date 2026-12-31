@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-31T18:24:06.514Z",
-  "total": 32,
+  "generatedAt": "2026-12-31T18:27:02.000Z",
+  "total": 33,
   "byStatus": {
-    "prototype": 32
+    "prototype": 33
   },
   "byCategory": {
-    "game": 11,
+    "game": 12,
     "study": 7,
     "culture": 2,
     "test": 4,
@@ -23,7 +23,7 @@
     {
       "id": "game",
       "name": "游戏",
-      "count": 11
+      "count": 12
     },
     {
       "id": "study",
@@ -57,6 +57,39 @@
     }
   ],
   "cards": [
+    {
+      "slug": "needle-streak",
+      "name": "一针到底",
+      "category": "game",
+      "subcategory": "casual",
+      "tags": [
+        "弹射瞄准",
+        "一针到底",
+        "气球长廊",
+        "段位",
+        "收集图鉴",
+        "休闲小游戏"
+      ],
+      "description": "一针到底：针在左下角来回摆，点一下出针，靠摆针时机对准锯齿气球长廊——撞一次弹壁换一条腿继续扎球，红橙蓝绿气球 +1、金球 +5；六条长短廊每针轮换（试针缓坡 / 笔直长廊 / 珠帘密廊 / 陡坡云梯 / 断桥残廊 / 黄金夹道），单针球数评六档段位（试针学徒→一针到底），落地页「今日球榜」记录最高球数、本针战绩、六档段位、长廊图鉴与最近几针。",
+      "status": "prototype",
+      "version": "0.1.0",
+      "createdAt": "2027-01-01",
+      "updatedAt": "2027-01-01",
+      "prototype": "prototype/index.html",
+      "officialProject": null,
+      "douyin": {
+        "projectId": null,
+        "workId": null,
+        "url": null,
+        "publishedAt": null
+      },
+      "disclaimer": "「击败全国 %」为内置实力曲线估算的本机演示数据，仅供娱乐；本作品为休闲小游戏，不涉及现金、实物奖励或博彩。",
+      "license": "MIT",
+      "categoryName": "游戏",
+      "subcategoryName": "休闲",
+      "preview": "preview/01-初始态.png",
+      "hasOfficial": false
+    },
     {
       "slug": "star-piercer",
       "name": "一箭穿星",
