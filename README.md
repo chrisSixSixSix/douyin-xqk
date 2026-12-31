@@ -247,6 +247,17 @@
 <td width="50%"></td>
 </tr>
 <!-- /new-cards-29-31 -->
+<!-- new-cards-32 -->
+<tr>
+<td width="50%" align="center">
+<b>32-</b> <strong>一箭穿星</strong><br>
+<sub>游戏 · 休闲 · 点击时机</sub><br><br>
+<a href="cards/star-piercer/README.md"><img src="assets/readme/star-piercer.gif" alt="一箭穿星：金色航线在深空里左右摆动，看准扫过星链的一瞬点「航线锁定」，火箭沿锁定方向直飞，穿过行星圆盘即加分，每发 4 颗共 5 发 1000 颗，第 3 发起行星链会摇摆，显示发射偏差 x.xx°，按总星数评六档段位" width="100%"></a><br>
+<b>看准航线一箭穿星链 · 五发 1000 颗 · 六档段位</b>
+</td>
+<td width="50%"></td>
+</tr>
+<!-- /new-cards-32 -->
 </table>
 
 用浏览器打开 `site/index.html` 可按一级分类筛选浏览全部卡片；点击缩略图进入对应卡片的说明与原型文件。

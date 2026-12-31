@@ -1,0 +1,28 @@
+{
+  "slug": "star-piercer",
+  "name": "一箭穿星",
+  "category": "game",
+  "subcategory": "casual",
+  "tags": [
+    "一箭穿星",
+    "瞄准射击",
+    "点击时机",
+    "手眼协调",
+    "段位挑战"
+  ],
+  "description": "看准金色航线摆过行星的一瞬间点「航线锁定」，火箭沿锁定方向直飞，穿过行星圆盘就算穿中：每发 4 颗行星按盘面大小 40 / 45 / 55 / 60 颗，五发共 1000 颗，第 3 发起行星链会轻轻摇摆，锁定时显示「发射偏差 x.xx°」。按总星数评六档段位（见习宇航员→宇宙传奇），记录最高星数与最近五局，成绩存本机。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2027-01-01",
+  "updatedAt": "2027-01-01",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "单局成绩保存在本机，仅供娱乐参考。",
+  "license": "MIT"
+}
