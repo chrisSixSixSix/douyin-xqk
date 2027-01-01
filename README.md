@@ -253,8 +253,8 @@
 <td width="50%" align="center">
 <b>32-</b> <strong>一发入魂</strong><br>
 <sub>游戏 · 休闲 · 点击时机</sub><br><br>
-<a href="cards/one-shot/README.md"><img src="assets/readme/one-shot.gif" alt="一发入魂：金线从射手处左右来回摆，看准它扫过五个目标连成一线的一瞬点一下射出，发射偏差越小串得越多，每穿中一个得 1000 个、五个全中 5000 个；内置射箭射气球 / 子弹打苹果 / 火箭串星球三个动画版本，每个版本单独记最佳，按得分评六档段位" width="100%"></a><br>
-<b>金线摆到一瞬点一下 · 一枪串 5 个 5000 个 · 三版本六段位</b>
+<a href="cards/one-shot/README.md"><img src="assets/readme/one-shot.gif" alt="一发入魂：5000 个目标沿一条直线从起点向远处连续排开，玩家从初始端瞄准，金线自动来回摆动，点一下的瞬间射出；弹道与目标线夹角越小，沿长链连穿得越多，穿中几个就记几分、满分 5000 个；内置射箭射气球 / 子弹打苹果 / 火箭串星球三个动画版本，每个版本单独记最佳，按穿中个数评六档段位" width="100%"></a><br>
+<b>一条线 5000 个 · 金线来回摆点一下射出 · 越准连穿越多 · 三版本六段位</b>
 </td>
 <td width="50%" align="center">
 <b>33-</b> <strong>一针到底</strong><br>

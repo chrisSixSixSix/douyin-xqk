@@ -256,7 +256,7 @@ body[data-theme="rocket"] .feed-screen{
   <header class="hero">
     <p class="eyebrow">抖音兴趣卡 · 高保真交互原型</p>
     <h1>一发入魂</h1>
-    <p class="sub">金线来回摆 · 点一下射出 · 偏离几度决定一枪串中几个 · 三个动画版本 · 满分 5000 个</p>
+    <p class="sub">金线来回摆 · 点一下射出 · 偏差越小连穿越多 · 一条线 5000 个 · 三个动画版本</p>
   </header>
 
   <section class="phones">
@@ -300,16 +300,16 @@ body[data-theme="rocket"] .feed-screen{
               <div class="ov-inner">
                 <span class="ov-tag">ONE SHOT · 一发入魂</span>
                 <h3>一发入魂</h3>
-                <p class="ov-lead">金线来回摆，扫过目标连线的一瞬点一下</p>
+                <p class="ov-lead">金线摆回目标线的一瞬点一下，偏得越小穿得越多</p>
                 <div class="theme-pick" id="themePick">
                   <button class="theme-tile selected" type="button" data-theme="archery"><i class="tt-check">✓</i><span class="tt-ico">🏹</span><span class="tt-name">射箭射气球</span></button>
                   <button class="theme-tile" type="button" data-theme="bullet"><i class="tt-check">✓</i><span class="tt-ico">🍎</span><span class="tt-name">子弹打苹果</span></button>
                   <button class="theme-tile" type="button" data-theme="rocket"><i class="tt-check">✓</i><span class="tt-ico">🚀</span><span class="tt-name">火箭串星球</span></button>
                 </div>
                 <ul class="ov-rules">
-                  <li><span>🎯</span>一局只有一枪，五个目标排成一条隐藏直线</li>
-                  <li><span>💥</span>偏得越少串得越多，越远越小越难擦中</li>
-                  <li><span>⭐</span>每中一个 1000 个，五个全中 5000 个</li>
+                  <li><span>🎯</span>一局一枪，5000 个目标排成一条不断的长链</li>
+                  <li><span>💥</span>偏差越小越贴线，一个接一个连穿到偏出为止</li>
+                  <li><span>⭐</span>穿中几个就得几个，5000 个全穿是满分</li>
                 </ul>
               </div>
               <button class="btn-primary ov-bottom" id="startBtn" type="button">开始瞄准</button>
@@ -317,12 +317,12 @@ body[data-theme="rocket"] .feed-screen{
 
             <div class="overlay" id="overOv">
               <div class="ov-inner ov-over">
-                <span class="ov-tag" id="ovTag">🏹 射箭射气球 · 命中 4 / 5</span>
-                <div class="ov-medal" id="ovIcon">🏆</div>
-                <h3 id="ovRank">百步穿杨</h3>
-                <div class="ov-score"><b id="ovScore">4000</b><small>个</small><span class="ov-best" id="ovBest">新纪录！</span></div>
-                <p class="ov-stats" id="ovStats">命中 4 / 5 个 · 发射偏差 0.68°</p>
-                <p class="ov-desc" id="ovDesc">只差最后一个就全中，功夫已经到家。</p>
+                <span class="ov-tag" id="ovTag">🏹 射箭射气球 · 穿过 86 个</span>
+                <div class="ov-medal" id="ovIcon">⚡</div>
+                <h3 id="ovRank">快枪手</h3>
+                <div class="ov-score"><b id="ovScore">86</b><small>个</small><span class="ov-best" id="ovBest">新纪录！</span></div>
+                <p class="ov-stats" id="ovStats">发射偏差 0.12° · 穿过 86 / 5000 个</p>
+                <p class="ov-desc" id="ovDesc">一枪穿出几十个，准星越来越听话。</p>
               </div>
               <div class="ov-cta">
                 <button class="btn-primary" id="againBtn" type="button">再来一枪</button>
@@ -338,22 +338,22 @@ body[data-theme="rocket"] .feed-screen{
                 <span class="ov-tag">怎么玩</span>
                 <h3>一发入魂</h3>
                 <ul class="rule-list">
-                  <li><b>1</b><span>每局只有一枪：五个目标排成一条隐藏的直线，每中一个得 1000 个，五个全中就是满分 5000 个。</span></li>
-                  <li><b>2</b><span>金线从射手处左右来回摆，看准它扫过整条目标连线的一瞬间，点底部「发射」或点画面任意位置。</span></li>
-                  <li><b>3</b><span>弹道是一条直线，擦到目标边缘也算命中；但越远的目标越小、容差越窄，偏出去一点它就从你旁边溜走。</span></li>
-                  <li><b>4</b><span>「发射偏差」是锁定角与最佳航线的夹角，越小越准；偏差越大，能串中的目标越少，通常只剩近处的大家伙。</span></li>
-                  <li><b>5</b><span>三个动画版本（射箭射气球 / 子弹打苹果 / 火箭串星球）玩法相同、星图各自随机；每个版本单独记最佳，按总分评六档段位。</span></li>
+                  <li><b>1</b><span>一局只有一枪：5000 个目标沿一条直线一个挨一个排开、看不到尽头，你站在长链起点这一端。</span></li>
+                  <li><b>2</b><span>金线从起点自动摆开又摆回：每次摆回目标线、和整条长链排成一条直线的一瞬间，点「发射」或点画面任意位置。</span></li>
+                  <li><b>3</b><span>弹体沿点击瞬间的角度直飞；发射偏差是这条弹道与目标直线的夹角。偏得越小越贴着线走、连穿的目标越多；几乎在直线上就一直穿下去，偏出线外才停住。</span></li>
+                  <li><b>4</b><span>穿中几个就得几个，穿满 5000 个就是满分；偏差大一点点，飞出去不远就会离开长链，只穿到最前面几个。</span></li>
+                  <li><b>5</b><span>三个动画版本（射箭射气球 / 子弹打苹果 / 火箭串星球）规则、容差完全一样；每个版本单独记最佳，按得分评六档段位。</span></li>
                 </ul>
               </div>
               <button class="btn-primary ov-bottom" id="rulesClose" type="button">知道了</button>
             </div>
           </div>
-          <p class="host-tip">看准金线扫过目标的一瞬 · 点一下发射</p>
+          <p class="host-tip">等金线摆回目标线的一瞬 · 点一下发射</p>
           <div class="host-foot"><button class="host-btn" id="hostBtn" type="button">查看战绩</button></div>
         </div>
         <div class="notch"></div>
       </div>
-      <p class="phone-cap">Widget 343 × 436 · 一枪定音，三个动画版本</p>
+      <p class="phone-cap">Widget 343 × 436 · 一枪一线，5000 个目标三版本</p>
     </div>
 
     <div class="phone-col">
@@ -371,7 +371,7 @@ body[data-theme="rocket"] .feed-screen{
               <div class="bc-main">
                 <span class="bc-label">历史最高</span>
                 <div class="bc-num"><b id="lBest">0</b><i>个</i><span class="bc-rank" id="lRank">见习射手</span></div>
-                <div class="bc-next" id="lNext">再中 1000 个到「稳手射手」</div>
+                <div class="bc-next" id="lNext">再穿 5 个到「稳手射手」</div>
               </div>
             </section>
             <section class="panel theme-card">
@@ -387,11 +387,11 @@ body[data-theme="rocket"] .feed-screen{
               <ul class="history" id="historyList"></ul>
             </section>
             <section class="panel tips-card">
-              <div class="panel-head"><span class="panel-title">一枪全中的诀窍</span></div>
+              <div class="panel-head"><span class="panel-title">一枪穿更多的小诀窍</span></div>
               <ul class="howto">
-                <li>别急着按：金线走到和目标连成一条直线的瞬间再点，越接近中心越稳。</li>
-                <li>越远的目标越小、容差越窄，稍微偏一点就会只串中前几个，先保近再追远。</li>
-                <li>三个版本玩法一样、星图不同，每个版本单独记最佳，换着玩更练手感。</li>
+                <li>别急着按：金线摆回目标线、和整条长链完全重合的一瞬再点，越贴线穿得越远。</li>
+                <li>偏差大一点点，往往就只能穿最前面几个；把偏差压到 0.5° 以内，才能一路连穿上百个。</li>
+                <li>三个版本判定一样、画面不同，每个版本单独记最佳，换着玩更练手感。</li>
               </ul>
             </section>
             <p class="disclaimer" id="lDisclaimer">单局成绩保存在本机，仅供娱乐参考。</p>
@@ -405,41 +405,43 @@ body[data-theme="rocket"] .feed-screen{
   </section>
 
   <section class="how">
-    <div class="how-item"><span class="no">01</span><h4>一枪定胜负</h4><p>每局只有一枪：金线从射手处左右来回摆，看准它扫过五个目标的一瞬间，点「发射」或直接点画面任意处。</p></div>
-    <div class="how-item"><span class="no">02</span><h4>偏离度决定命中</h4><p>弹道是一条直线，擦到目标边缘就算命中；越远的目标越小、容差越窄，偏一点就只串中前几个。每中一个 1000 个，五个全中 5000 个。</p></div>
-    <div class="how-item"><span class="no">03</span><h4>三个动画版本</h4><p>🏹 射箭射气球 / 🍎 子弹打苹果 / 🚀 火箭串星球——玩法一致、星图各自随机，六档段位从见习射手到一发入魂，版本最佳与最近五局存在本机。</p></div>
+    <div class="how-item"><span class="no">01</span><h4>一枪定胜负</h4><p>每局只有一枪：5000 个目标排成一条看不到尽头的直线，金线从起点自动摆开又摆回，等它和整条长链排成一条直线的一瞬，点「发射」或直接点画面任意处。</p></div>
+    <div class="how-item"><span class="no">02</span><h4>偏差越小穿得越多</h4><p>弹道是一条直线，和长链的夹角（发射偏差）越小就越贴着线走，目标一个接一个连穿；偏出线外就停在旁边。穿中几个就得几个，最高 5000 个。</p></div>
+    <div class="how-item"><span class="no">03</span><h4>三个动画版本</h4><p>🏹 射箭射气球 / 🍎 子弹打苹果 / 🚀 火箭串星球——长链、容差、计分完全一致，只是弹体与目标不同；六档段位从见习射手到一发入魂，版本最佳与最近五局存在本机。</p></div>
   </section>
   <p class="footnote">原型演示 · 单局成绩保存在本机，仅供娱乐参考 · 正式上线需接入抖音兴趣卡工程</p>
 </main>
 
 <script>
+
 (function(){
   'use strict';
 
   /* ================= 段位 / 主题 / 配置 ================= */
   var RANKS=[
-    {id:'novice', name:'见习射手', icon:'🌱', min:0,    max:999,  desc:'准星还没找到，再来一枪就有手感了。'},
-    {id:'steady', name:'稳手射手', icon:'🎯', min:1000, max:1999, desc:'能稳稳打中最近的目标，准星开始听话。'},
-    {id:'quick',  name:'快枪手',   icon:'⚡', min:2000, max:2999, desc:'手感来了，一枪已经能串起前三个。'},
-    {id:'eagle',  name:'鹰眼射手', icon:'🦅', min:3000, max:3999, desc:'远处的目标也躲不过你的眼睛。'},
-    {id:'master', name:'百步穿杨', icon:'🏆', min:4000, max:4999, desc:'只差最后一个就全中，功夫已经到家。'},
-    {id:'legend', name:'一发入魂', icon:'👑', min:5000, max:5000, desc:'五个全中、弹无虚发，一枪封神。'}
+    {id:'novice', name:'见习射手', icon:'🌱', min:0,    max:4,    desc:'刚摸到弓弦，再等准一点就能连穿一串。'},
+    {id:'steady', name:'稳手射手', icon:'🎯', min:5,    max:29,   desc:'能贴着边连穿几个，手感正在回来。'},
+    {id:'quick',  name:'快枪手',   icon:'⚡', min:30,   max:99,   desc:'一枪穿出几十个，准星越来越听话。'},
+    {id:'eagle',  name:'鹰眼射手', icon:'🦅', min:100,  max:299,  desc:'偏差压到半度以内，目标一个接一个倒下。'},
+    {id:'master', name:'百步穿杨', icon:'🏆', min:300,  max:999,  desc:'几乎贴着直线飞，几百个目标一口气串完。'},
+    {id:'legend', name:'一发入魂', icon:'👑', min:1000, max:5000, desc:'千个起步、最多五千个全穿，这一枪封神。'}
   ];
   var THEME_IDS=['archery','bullet','rocket'];
   var THEMES={
-    archery:{id:'archery', name:'射箭射气球', icon:'🏹', speed:820,  demoHits:3},
-    bullet: {id:'bullet',  name:'子弹打苹果', icon:'🍎', speed:1080, demoHits:4},
-    rocket: {id:'rocket',  name:'火箭串星球', icon:'🚀', speed:660,  demoHits:3}
+    archery:{id:'archery', name:'射箭射气球', icon:'🏹', durMul:1.0,  demoScore:86},
+    bullet: {id:'bullet',  name:'子弹打苹果', icon:'🍎', durMul:0.86, demoScore:128},
+    rocket: {id:'rocket',  name:'火箭串星球', icon:'🚀', durMul:1.15, demoScore:54}
   };
   var CFG={
     W:343, H:436, OX:171.5, OY:351,
-    AMP:62, SWEEP_PERIOD:4.2,
-    COUNT:5, VALUE:1000, TOTAL:5000,
-    PROJ_R:3.5, ROUTE_MIN:8, ROUTE_MAX:22,
-    D_START:58, TOP_PAD:84, END_D:400,
-    RADII:[26,23,20,18,16]
+    COUNT:5000,
+    D0:78, STEP:30, TARGET_R:13, PROJ_R:3, R_HIT:16,
+    ANGLE_MIN:8, ANGLE_MAX:22,
+    SW_AMP:20, SW_PERIOD:2.0,
+    STOP_MARGIN:26, ANCHOR:118, CAM_VIS:400
   };
   var KEY='one-shot.v1';
+  var DEG=Math.PI/180;
   var KINDS=[
     {id:'earth',  base:'#3d8ee6', dark:'#0d3a7d', light:'#a8e3ff', glow:'rgba(70,150,255,.5)',   accent:'rgba(76,201,139,.85)'},
     {id:'ring',   base:'#e9b866', dark:'#7e4f1d', light:'#ffeec4', glow:'rgba(255,196,110,.46)', accent:'rgba(255,220,150,.9)'},
@@ -471,8 +473,8 @@ body[data-theme="rocket"] .feed-screen{
   function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
   function fr(n){ var x=Math.sin(n*127.1+311.7)*43758.5453; return x-Math.floor(x); }
   function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
-  function shuffle(arr,r){ for(var i=arr.length-1;i>0;i--){ var j=Math.floor(r()*(i+1)); var t=arr[i]; arr[i]=arr[j]; arr[j]=t; } return arr; }
   function rr(c,x,y,w,h,r){ r=Math.min(r,w/2,h/2); c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+  function readySeed(id){ return id==='archery'?20270101:(id==='bullet'?20270102:20270103); }
 
   function loadStore(){
     try{
@@ -481,20 +483,20 @@ body[data-theme="rocket"] .feed-screen{
       var data=JSON.parse(raw);
       if(!data||typeof data!=='object') return blankStore();
       var out=blankStore();
-      if(typeof data.best==='number'&&isFinite(data.best)&&data.best>0) out.best=Math.min(CFG.TOTAL,Math.floor(data.best));
+      if(typeof data.best==='number'&&isFinite(data.best)&&data.best>0) out.best=Math.min(CFG.COUNT,Math.floor(data.best));
       if(data.bests&&typeof data.bests==='object'){
         for(var i=0;i<THEME_IDS.length;i++){
           var id=THEME_IDS[i], v=Number(data.bests[id]);
-          if(isFinite(v)&&v>0) out.bests[id]=Math.min(CFG.TOTAL,Math.floor(v));
+          if(isFinite(v)&&v>0) out.bests[id]=Math.min(CFG.COUNT,Math.floor(v));
         }
       }
       if(Array.isArray(data.history)){
         for(var j=0;j<data.history.length&&out.history.length<5;j++){
           var h=data.history[j]; if(!h||typeof h!=='object') continue;
           var sc=Number(h.score); if(!isFinite(sc)||sc<0) continue;
-          sc=Math.min(CFG.TOTAL,Math.floor(sc));
-          var th=THEME_IDS.indexOf(h.theme)>=0?h.theme:'rocket';
-          out.history.push({score:sc, rank:(typeof h.rank==='string'&&h.rank)?h.rank:rankOf(sc).name, at:(typeof h.at==='string'&&h.at)?h.at:formatDate(), theme:th});
+          sc=Math.min(CFG.COUNT,Math.floor(sc));
+          var th=THEME_IDS.indexOf(h.theme)>=0?h.theme:'archery';
+          out.history.push({score:sc, rank:rankOf(sc).name, at:(typeof h.at==='string'&&h.at)?h.at:formatDate(), theme:th});
         }
       }
       if(out.best===0&&out.history.length) out.best=out.history[0].score;
@@ -551,15 +553,16 @@ body[data-theme="rocket"] .feed-screen{
   var state='ready';          // ready | aim | fly | over
   var theme='archery';
   var score=0, hitCount=0, rng=mulberry32(1);
-  var theta0=0, targets=[], posBase=[];
-  var aimT=0, locked=null, dev=null, fl=null, frozenPos=null;
+  var theta0=0, side=1;       // 目标长链方向（弧度）与瞄准摆动方向
+  var ux=0, uy=-1, nx=1, ny=0;
+  var pattern=[];
+  var aimT=CFG.SW_PERIOD/2, locked=null, dev=null, fl=null;
   var frozen=false, demoMode=false, rulesOpen=false, hapticOn=true;
   var bits=[], rings=[], floats=[];
-  var shakeT=0, shakeAmp=3.2;
+  var shakeT=0, shakeAmp=2.4;
   var tGlobal=0, lastTs=0;
   var store=blankStore();
   var autoPlan=null;
-  var idle=null;
   var assets={};
   var params=new URLSearchParams(location.search);
 
@@ -636,131 +639,86 @@ body[data-theme="rocket"] .feed-screen{
 
   function saveStore(){ if(demoMode) return; try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} }
 
-  /* ================= 目标生成 ================= */
-  function genTargetsWith(r, id){
-    var sgn=(r()<0.5?-1:1);
-    var mag=CFG.ROUTE_MIN+r()*(CFG.ROUTE_MAX-CFG.ROUTE_MIN);
-    var th=sgn*mag*Math.PI/180;
-    var cos=Math.cos(th);
-    var dEnd=(OY-(CFG.TOP_PAD+CFG.RADII[4]+1))/cos-4;
-    var dStart=CFG.D_START;
-    var list=[];
-    var n;
-    for(n=0;n<CFG.COUNT;n++){
-      var rad=CFG.RADII[n]+(n===0?0:(r()-0.5)*2);
-      rad=clamp(rad,14,28);
-      var d=dStart+(dEnd-dStart)*n/(CFG.COUNT-1)+((n>0&&n<CFG.COUNT-1)?(r()-0.5)*5:0);
-      list.push({id:n+1, d:d, val:CFG.VALUE, r:rad, pierced:false, flash:0, hot:false, kind:null, colorIdx:0});
-    }
-    if(id==='rocket'){
-      var ks=shuffle(KINDS.slice(), r);
-      for(n=0;n<list.length;n++) list[n].kind=ks[n%ks.length].id;
-    }else if(id==='archery'){
-      var ci=shuffle([0,1,2,3,4,5], r);
-      for(n=0;n<list.length;n++) list[n].colorIdx=ci[n];
+  /* ================= 长链生成 ================= */
+  function buildPattern(id, r){
+    var arr=new Array(CFG.COUNT), i, prev=-1, v, len;
+    if(id==='rocket'||id==='archery'){
+      len=id==='rocket'?KINDS.length:BALLOONS.length;
+      for(i=0;i<CFG.COUNT;i++){
+        v=Math.floor(r()*len);
+        if(v===prev) v=(v+1+Math.floor(r()*(len-1)))%len;
+        arr[i]=v; prev=v;
+      }
     }else{
-      var ak=shuffle([0,0,0,1,2], r);
-      for(n=0;n<list.length;n++) list[n].colorIdx=ak[n];
+      for(i=0;i<CFG.COUNT;i++){
+        v=Math.floor(r()*6); arr[i]=(v<3?0:(v<5?1:2));
+      }
+      for(i=2;i<CFG.COUNT;i++){
+        if(arr[i]===arr[i-1]&&arr[i]===arr[i-2]) arr[i]=(arr[i]+1)%3;
+      }
     }
-    return {theta:th, targets:list};
-  }
-
-  function makeIdle(id){
-    var g=genTargetsWith(mulberry32(id==='archery'?20270101:(id==='bullet'?20270102:20270103)), id);
-    var sa=Math.sin(g.theta), ca=Math.cos(g.theta), pos=[];
-    for(var i=0;i<g.targets.length;i++){ pos.push({x:OX+g.targets[i].d*sa, y:OY-g.targets[i].d*ca}); }
-    return {targets:g.targets, pos:pos};
+    return arr;
   }
 
   function genRound(seed){
     rng=mulberry32(seed>>>0);
-    var g=genTargetsWith(rng, theme);
-    theta0=g.theta; targets=g.targets;
-    var sa=Math.sin(theta0), ca=Math.cos(theta0);
-    posBase=[];
-    for(var i=0;i<targets.length;i++){ posBase.push({x:OX+targets[i].d*sa, y:OY-targets[i].d*ca}); }
-    aimT=0; dev=null; locked=null; fl=null; frozenPos=null; score=0; hitCount=0;
+    side=rng()<0.5?1:-1;
+    var mag=CFG.ANGLE_MIN+rng()*(CFG.ANGLE_MAX-CFG.ANGLE_MIN);
+    var tiltSign=rng()<0.5?-1:1;
+    theta0=tiltSign*mag*DEG;
+    ux=Math.sin(theta0); uy=-Math.cos(theta0);
+    nx=Math.cos(theta0); ny=Math.sin(theta0);
+    pattern=buildPattern(theme, rng);
+    aimT=CFG.SW_PERIOD/2;
+    dev=null; locked=null; fl=null; autoPlan=null;
+    score=0; hitCount=0;
   }
 
-  /* ================= 瞄准 / 飞行数学 ================= */
-  function sweepAt(t){ return -CFG.AMP*Math.cos(6.283185307*t/CFG.SWEEP_PERIOD); }
-  function analyze(angleDeg, pos){
-    var ivs=[], i;
-    for(i=0;i<targets.length;i++){
-      var p=targets[i], dx=pos[i].x-OX, dy=OY-pos[i].y;
-      var dist=Math.sqrt(dx*dx+dy*dy);
-      var c=Math.atan2(dx,dy)*180/Math.PI;
-      var w=Math.asin(Math.min(1,(p.r+CFG.PROJ_R)/dist))*180/Math.PI;
-      ivs.push({lo:c-w, hi:c+w, val:p.val});
-    }
-    var step=0.05, N=Math.round(2*CFG.AMP/step)+1;
-    var scores=new Array(N), best=0, g, k2;
-    for(g=0;g<N;g++){
-      var a=-CFG.AMP+g*step, s=0;
-      for(k2=0;k2<ivs.length;k2++){ if(a>=ivs[k2].lo&&a<=ivs[k2].hi) s+=ivs[k2].val; }
-      scores[g]=s; if(s>best) best=s;
-    }
-    var runs=[], rs=-1, g2;
-    for(g2=0;g2<N;g2++){
-      if(scores[g2]===best && best>0){ if(rs<0) rs=g2; if(g2===N-1){ runs.push([rs,g2]); } }
-      else { if(rs>=0){ runs.push([rs,g2-1]); rs=-1; } }
-    }
-    var center=angleDeg, bestDist=1e9, r2;
-    for(r2=0;r2<runs.length;r2++){
-      var c2=-CFG.AMP+((runs[r2][0]+runs[r2][1])/2)*step;
-      if(Math.abs(angleDeg-c2)<bestDist){ bestDist=Math.abs(angleDeg-c2); center=c2; }
-    }
-    var now=0, k3;
-    for(k3=0;k3<ivs.length;k3++){ if(angleDeg>=ivs[k3].lo&&angleDeg<=ivs[k3].hi) now+=ivs[k3].val; }
-    return {best:best, center:center, score:now, runs:runs, step:step};
+  /* ================= 长链命中数学 ================= */
+  // 发射偏差 devDeg（度，>=0）时沿直线能连续穿中的目标个数
+  function hitsForDev(devDeg){
+    if(devDeg<=1e-9) return CFG.COUNT;
+    var dmax=CFG.R_HIT/Math.sin(devDeg*DEG);
+    if(dmax<CFG.D0-1e-9) return 0;
+    var n=Math.floor((dmax-CFG.D0)/CFG.STEP+1e-9)+1;
+    return Math.max(0,Math.min(CFG.COUNT,n));
   }
-  function hitsAt(angleDeg, pos){
-    var a=angleDeg*Math.PI/180, sa=Math.sin(a), ca=Math.cos(a), list=[], i;
-    for(i=0;i<targets.length;i++){
-      var p=targets[i], dx=pos[i].x-OX, dyUp=OY-pos[i].y;
-      var tp=dx*sa+dyUp*ca;
-      var perp=Math.abs(dyUp*sa-dx*ca);
-      if(tp>0 && perp<=p.r+CFG.PROJ_R) list.push({i:i, tp:tp});
+  // 恰好能穿中 n 个目标的一个偏差角度（度），用于测试与演示
+  function devForScore(n){
+    n=Math.round(Number(n));
+    if(!isFinite(n)||n<0) return null;
+    if(n===0) return 20;
+    var Dn=CFG.D0+CFG.STEP*n;
+    if(n>=CFG.COUNT) return Math.asin(CFG.R_HIT/(CFG.D0+CFG.STEP*(CFG.COUNT-1)))/DEG*0.7;
+    var lo=Math.asin(Math.min(1,CFG.R_HIT/Dn))/DEG;
+    var hi=Math.asin(Math.min(1,CFG.R_HIT/(Dn-CFG.STEP)))/DEG;
+    return (lo+hi)/2;
+  }
+  function fmtDev(v){
+    if(v===null||v===undefined||!isFinite(v)) return '— —';
+    return (v<0.1?v.toFixed(3):v.toFixed(2))+'°';
+  }
+  // 自动摆角产生的实时偏差（0..2*SW_AMP）
+  function sweepOffset(t){ return CFG.SW_AMP*(1-Math.cos(2*Math.PI*t/CFG.SW_PERIOD)); }
+  // 从 afterT 起，下一次偏差等于 targetDev 的时刻
+  function timeForDev(targetDev, afterT){
+    var A=CFG.SW_AMP, T=CFG.SW_PERIOD;
+    targetDev=clamp(targetDev,0,2*A);
+    afterT=afterT||0;
+    var v=clamp(1-targetDev/A,-1,1);
+    var phi=Math.acos(v);
+    var bases=[];
+    if(phi<=1e-9){ bases=[0]; }
+    else if(phi>=Math.PI-1e-9){ bases=[T/2]; }
+    else { bases=[phi/(2*Math.PI)*T, T-phi/(2*Math.PI)*T]; }
+    var best=Infinity;
+    for(var b=0;b<bases.length;b++){
+      var k=Math.ceil((afterT-bases[b]-1e-9)/T);
+      var t=bases[b]+k*T;
+      if(t<afterT-1e-7) t+=T;
+      if(t<best) best=t;
     }
-    list.sort(function(a1,b1){return a1.tp-b1.tp;});
-    return list;
-  }
-  function pointerAt(t){
-    var pos=posBase, sw=sweepAt(t), info=analyze(sw,pos);
-    return {sweep:sw, center:info.center, dev:sw-info.center, predicted:info.score, best:info.best, t:t};
-  }
-  // 能稳定串中 k 个目标的角度偏移（相对最佳航线的绝对值，度）
-  function devForHits(k){
-    var ws=[], i;
-    for(i=0;i<targets.length;i++){
-      var p=targets[i], dx=posBase[i].x-OX, dy=OY-posBase[i].y;
-      var dist=Math.sqrt(dx*dx+dy*dy);
-      ws.push(Math.asin(Math.min(1,(p.r+CFG.PROJ_R)/dist))*180/Math.PI);
-    }
-    ws.sort(function(a,b){return a-b;});
-    var n=ws.length;
-    if(k>=n) return +(ws[0]*0.45).toFixed(3);
-    if(k<=0) return +(ws[n-1]+6).toFixed(3);
-    return +(((ws[n-k-1]+ws[n-k])/2)).toFixed(3);
-  }
-  function devForScore(sc){
-    if(!isFinite(sc)||sc<0||sc%CFG.VALUE!==0) return null;
-    return devForHits(Math.round(sc/CFG.VALUE));
-  }
-  function findCross(targetDev){
-    var T=CFG.SWEEP_PERIOD;
-    function f(t){ return pointerAt(t).dev-targetDev; }
-    var prevT=0, prevV=f(0), t;
-    for(t=0.004;t<=T;t+=0.004){
-      var v=f(t);
-      if((prevV<0&&v>=0)||(prevV>0&&v<=0)){
-        var a=prevT, b=t, fa=prevV;
-        for(var i=0;i<26;i++){ var m=(a+b)/2, fm=f(m); if((fa<0&&fm<0)||(fa>0&&fm>0)){ a=m; fa=fm; } else b=m; }
-        return (a+b)/2;
-      }
-      prevT=t; prevV=v;
-    }
-    return 0;
+    return best;
   }
 
   /* ================= 绘制：公共 ================= */
@@ -796,57 +754,57 @@ body[data-theme="rocket"] .feed-screen{
     ctx.stroke(); ctx.restore();
   }
 
-  function drawRingPart(p, x, y, front){
-    var r=p.r, tilt=(fr(p.id*1.7)-0.5)*0.5-0.06;
+  function drawRingPart(id, r, x, y, front){
+    var tilt=(fr(id*1.7)-0.5)*0.5-0.06;
     ctx.save(); ctx.translate(x,y); ctx.rotate(tilt);
-    ctx.lineWidth=Math.max(2.2, r*0.24);
+    ctx.lineWidth=Math.max(2.0, r*0.22);
     ctx.strokeStyle='rgba(255,214,150,.82)';
     ctx.beginPath();
-    if(front) ctx.ellipse(0,0,r*1.82,r*0.52,0,0.12,Math.PI-0.12);
-    else ctx.ellipse(0,0,r*1.82,r*0.52,0,Math.PI+0.12,6.2832-0.12);
+    if(front) ctx.ellipse(0,0,r*1.62,r*0.46,0,0.12,Math.PI-0.12);
+    else ctx.ellipse(0,0,r*1.62,r*0.46,0,Math.PI+0.12,6.2832-0.12);
     ctx.stroke(); ctx.restore();
   }
 
-  function drawPlanetTarget(p, pos, t){
-    var r=p.r, x=pos.x, y=pos.y, k=KIND_BY_ID[p.kind], i, q, b, c;
-    ctx.save();
-    var g=ctx.createRadialGradient(x,y,r*0.55,x,y,r*1.95);
+  function drawPlanetShape(i, x, y, t, hot, alpha){
+    var r=CFG.TARGET_R, v=pattern[i]%KINDS.length, kind=KINDS[v].id, k=KIND_BY_ID[kind];
+    var id=i+1, q, b, c;
+    ctx.save(); ctx.globalAlpha=alpha;
+    var g=ctx.createRadialGradient(x,y,r*0.55,x,y,r*1.9);
     g.addColorStop(0,k.glow); g.addColorStop(1,'rgba(0,0,0,0)');
-    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r*1.95,0,6.2832); ctx.fill();
-    if(p.pierced) ctx.globalAlpha=0.62;
-    if(k.id==='ring') drawRingPart(p,x,y,false);
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r*1.9,0,6.2832); ctx.fill();
+    if(kind==='ring') drawRingPart(id,r,x,y,false);
     ctx.save();
     ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.clip();
     var sg=ctx.createRadialGradient(x-r*0.38,y-r*0.42,r*0.08,x,y,r*1.28);
     sg.addColorStop(0,k.light); sg.addColorStop(0.42,k.base); sg.addColorStop(1,k.dark);
     ctx.fillStyle=sg; ctx.fillRect(x-r,y-r,r*2,r*2);
-    var id=p.id;
-    if(k.id==='earth'){
-      for(i=0;i<3;i++){
-        var aa=fr(id*3+i)*6.2832, rr0=r*(0.22+0.42*fr(id*5+i));
-        var bx=x+Math.cos(aa)*r*0.52, by=y+Math.sin(aa)*r*0.44;
+    var n0, aa, rr0, bx, by;
+    if(kind==='earth'){
+      for(n0=0;n0<3;n0++){
+        aa=fr(id*3+n0)*6.2832; rr0=r*(0.22+0.42*fr(id*5+n0));
+        bx=x+Math.cos(aa)*r*0.52; by=y+Math.sin(aa)*r*0.44;
         ctx.fillStyle=k.accent; ctx.beginPath(); ctx.ellipse(bx,by,rr0,rr0*0.62,aa*0.6,0,6.2832); ctx.fill();
       }
       ctx.strokeStyle='rgba(255,255,255,.5)'; ctx.lineWidth=Math.max(1.2,r*0.14); ctx.lineCap='round';
       ctx.beginPath(); ctx.arc(x,y,r*0.72,fr(id)*3,fr(id)*3+0.7); ctx.stroke();
-    }else if(k.id==='jupiter'){
+    }else if(kind==='jupiter'){
       for(b=0;b<4;b++){
         var byy=y-r+(b+0.62)*(r*2/4.5), bh=r*(0.12+0.12*fr(id+b));
         ctx.fillStyle=(b%2)? 'rgba(255,222,184,.42)':'rgba(120,50,25,.38)';
         ctx.beginPath(); ctx.ellipse(x,byy,r*1.05,bh*0.62,0,0,6.2832); ctx.fill();
       }
       ctx.fillStyle=k.accent; ctx.beginPath(); ctx.ellipse(x+r*0.32,y+r*0.28,r*0.22,r*0.14,-0.3,0,6.2832); ctx.fill();
-    }else if(k.id==='mars'){
+    }else if(kind==='mars'){
       for(c=0;c<4;c++){
         var cx=x+(fr(id*7+c)-0.5)*r*1.25, cy=y+(fr(id*11+c)-0.5)*r*1.25, cr=r*(0.1+0.14*fr(id+c));
         ctx.fillStyle=k.accent; ctx.beginPath(); ctx.arc(cx,cy,cr,0,6.2832); ctx.fill();
         ctx.strokeStyle='rgba(255,200,170,.35)'; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(cx,cy,cr,3.4,5.2); ctx.stroke();
       }
-    }else if(k.id==='ice'){
+    }else if(kind==='ice'){
       ctx.fillStyle=k.accent; ctx.beginPath(); ctx.ellipse(x,y-r*0.72,r*0.78,r*0.46,0,0,6.2832); ctx.fill();
       ctx.strokeStyle='rgba(255,255,255,.45)'; ctx.lineWidth=Math.max(1.4,r*0.16); ctx.lineCap='round';
       ctx.beginPath(); ctx.arc(x+r*0.1,y+r*0.15,r*0.6,0.4,1.3); ctx.stroke();
-    }else if(k.id==='violet'){
+    }else if(kind==='violet'){
       ctx.fillStyle=k.accent;
       var sx=x-r*0.12, sy=y-r*0.15, sr0=r*0.5;
       ctx.beginPath();
@@ -855,7 +813,7 @@ body[data-theme="rocket"] .feed-screen{
       ctx.quadraticCurveTo(sx-sr0*0.12,sy+sr0*0.12,sx-sr0,sy);
       ctx.quadraticCurveTo(sx-sr0*0.12,sy-sr0*0.12,sx,sy-sr0);
       ctx.fill();
-    }else if(k.id==='ring'){
+    }else if(kind==='ring'){
       for(q=0;q<3;q++){
         var qy=y-r+(q+0.8)*(r*2/3.6);
         ctx.fillStyle=(q%2)? 'rgba(255,236,200,.32)':'rgba(120,70,25,.30)';
@@ -868,55 +826,41 @@ body[data-theme="rocket"] .feed-screen{
     ctx.restore();
     ctx.strokeStyle='rgba(255,255,255,.22)'; ctx.lineWidth=1.1;
     ctx.beginPath(); ctx.arc(x,y,r-0.6,Math.PI*0.86,Math.PI*1.62); ctx.stroke();
-    if(k.id==='ring') drawRingPart(p,x,y,true);
-    if(p.hot&&!p.pierced) drawHotRing(x,y,r+4,t,false);
-    if(p.pierced){
-      ctx.save(); ctx.strokeStyle='rgba(125,240,208,.9)'; ctx.lineWidth=1.6; ctx.setLineDash([4,3]);
-      ctx.beginPath(); ctx.arc(x,y,r+3.5,0,6.2832); ctx.stroke(); ctx.restore();
-    }
-    if(p.flash>0){
-      ctx.save(); ctx.globalAlpha=Math.min(1,p.flash/0.38); ctx.fillStyle='#ffffff';
-      ctx.beginPath(); ctx.arc(x,y,r+2,0,6.2832); ctx.fill(); ctx.restore();
-    }
+    if(kind==='ring') drawRingPart(id,r,x,y,true);
     ctx.restore();
+    if(hot) drawHotRing(x,y,r+4,t,false);
   }
 
-  function drawBalloonTarget(p, pos, t){
-    if(p.pierced) return;
-    var r=p.r, x=pos.x, y=pos.y, k=BALLOONS[p.colorIdx%BALLOONS.length];
-    var bob=Math.sin(t*1.6+p.id*1.9)*1.3, by=y+bob;
-    var rx=r*0.9, ry=r*1.06, ky=by+ry*0.98;
-    ctx.save();
+  function drawBalloonShape(i, x, y, t, hot, alpha){
+    var r=CFG.TARGET_R, v=pattern[i]%BALLOONS.length, k=BALLOONS[v];
+    var id=i+1;
+    var bob=Math.sin(t*1.6+(i%9)*1.7)*1.1, by=y+bob;
+    var rx=r*0.9, ry=r*1.05, ky=by+ry*0.98;
+    ctx.save(); ctx.globalAlpha=alpha;
     var g=ctx.createRadialGradient(x,by,rx*0.55,x,by,rx*1.85);
     g.addColorStop(0,'rgba(255,255,255,.10)'); g.addColorStop(1,'rgba(0,0,0,0)');
     ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,by,rx*1.85,0,6.2832); ctx.fill();
-    // string
-    ctx.strokeStyle='rgba(255,255,255,.55)'; ctx.lineWidth=1.2;
-    ctx.beginPath(); ctx.moveTo(x,ky); ctx.quadraticCurveTo(x+4+Math.sin(t*1.3+p.id)*4, ky+10, x+Math.sin(t*1.6+p.id)*2.5, ky+18); ctx.stroke();
-    // knot
-    ctx.fillStyle=k.dark; ctx.beginPath(); ctx.moveTo(x-3.4,ky+1.6); ctx.lineTo(x+3.4,ky+1.6); ctx.lineTo(x,ky-2.6); ctx.closePath(); ctx.fill();
-    // body
+    ctx.strokeStyle='rgba(255,255,255,.5)'; ctx.lineWidth=1.1;
+    ctx.beginPath(); ctx.moveTo(x,ky); ctx.quadraticCurveTo(x+3+Math.sin(t*1.3+i)*3, ky+8, x+Math.sin(t*1.6+i)*2, ky+15); ctx.stroke();
+    ctx.fillStyle=k.dark; ctx.beginPath(); ctx.moveTo(x-3.2,ky+1.4); ctx.lineTo(x+3.2,ky+1.4); ctx.lineTo(x,ky-2.4); ctx.closePath(); ctx.fill();
     ctx.beginPath(); ctx.ellipse(x,by,rx,ry,0,0,6.2832);
     var sg=ctx.createRadialGradient(x-rx*0.36,by-ry*0.4,rx*0.08,x,by,ry*1.25);
     sg.addColorStop(0,k.light); sg.addColorStop(0.4,k.base); sg.addColorStop(1,k.dark);
     ctx.fillStyle=sg; ctx.fill();
-    ctx.strokeStyle='rgba(0,0,0,.16)'; ctx.lineWidth=1.2; ctx.stroke();
-    // gloss
+    ctx.strokeStyle='rgba(0,0,0,.16)'; ctx.lineWidth=1.1; ctx.stroke();
     ctx.fillStyle='rgba(255,255,255,.55)'; ctx.beginPath(); ctx.ellipse(x-rx*0.4,by-ry*0.42,rx*0.17,ry*0.26,-0.5,0,6.2832); ctx.fill();
     ctx.fillStyle='rgba(255,255,255,.28)'; ctx.beginPath(); ctx.ellipse(x-rx*0.1,by-ry*0.58,rx*0.07,ry*0.1,-0.5,0,6.2832); ctx.fill();
     ctx.restore();
-    if(p.hot) drawHotRing(x,by,0,t,true,rx+4,ry+4);
+    if(hot) drawHotRing(x,by,0,t,true,rx+4,ry+4);
   }
 
-  function drawAppleTarget(p, pos, t){
-    if(p.pierced) return;
-    var r=p.r, x=pos.x, y=pos.y, k=APPLES[p.colorIdx%APPLES.length];
-    ctx.save();
+  function drawAppleShape(i, x, y, t, hot, alpha){
+    var r=CFG.TARGET_R, v=pattern[i]%APPLES.length, k=APPLES[v];
+    ctx.save(); ctx.globalAlpha=alpha;
     var g=ctx.createRadialGradient(x,y,r*0.5,x,y,r*1.85);
     g.addColorStop(0,'rgba(255,120,96,.26)'); g.addColorStop(1,'rgba(0,0,0,0)');
     ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r*1.85,0,6.2832); ctx.fill();
     ctx.translate(x,y);
-    // body
     var sg=ctx.createRadialGradient(-0.36*r,-0.4*r,0.08*r,0,0.08*r,1.25*r);
     sg.addColorStop(0,k.light); sg.addColorStop(0.42,k.base); sg.addColorStop(1,k.dark);
     ctx.fillStyle=sg;
@@ -928,21 +872,17 @@ body[data-theme="rocket"] .feed-screen{
     ctx.bezierCurveTo(-0.52*r,0.92*r,-0.93*r,0.62*r,-0.94*r,0.06*r);
     ctx.bezierCurveTo(-0.95*r,-0.52*r,-0.44*r,-0.86*r,0,-0.64*r);
     ctx.closePath(); ctx.fill();
-    // top dimple
     ctx.fillStyle='rgba(80,16,18,.28)'; ctx.beginPath(); ctx.ellipse(0,-0.58*r,0.26*r,0.1*r,0,0,6.2832); ctx.fill();
-    // stem
     ctx.strokeStyle='#5a3418'; ctx.lineWidth=Math.max(1.8,r*0.11); ctx.lineCap='round';
     ctx.beginPath(); ctx.moveTo(0,-0.62*r); ctx.quadraticCurveTo(0.06*r,-0.9*r,0.16*r,-1.04*r); ctx.stroke();
-    // leaf
     ctx.save(); ctx.translate(0.32*r,-0.9*r); ctx.rotate(-0.45);
     var lg2=ctx.createLinearGradient(-0.3*r,0,0.3*r,0); lg2.addColorStop(0,k.leaf); lg2.addColorStop(1,'#2f7a38');
     ctx.fillStyle=lg2; ctx.beginPath(); ctx.ellipse(0,0,0.34*r,0.16*r,0,0,6.2832); ctx.fill();
     ctx.strokeStyle='rgba(255,255,255,.35)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(-0.26*r,0); ctx.lineTo(0.26*r,0); ctx.stroke();
     ctx.restore();
-    // gloss
     ctx.fillStyle='rgba(255,255,255,.5)'; ctx.beginPath(); ctx.ellipse(-0.42*r,-0.28*r,0.22*r,0.11*r,-0.6,0,6.2832); ctx.fill();
     ctx.restore();
-    if(p.hot) drawHotRing(x,y,r+4,t,false);
+    if(hot) drawHotRing(x,y,r+4,t,false);
   }
 
   /* ================= 绘制：瞄准线 ================= */
@@ -963,19 +903,18 @@ body[data-theme="rocket"] .feed-screen{
     ctx.restore();
   }
 
-  function drawRay(){
-    if(state==='aim'){
-      var sw=sweepAt(aimT), ra=sw*Math.PI/180;
-      ctx.save(); ctx.translate(OX,OY);
-      ctx.strokeStyle='rgba(255,214,130,.2)'; ctx.lineWidth=1;
-      ctx.beginPath(); ctx.arc(0,0,72,-Math.PI/2-CFG.AMP*Math.PI/180,-Math.PI/2+CFG.AMP*Math.PI/180); ctx.stroke();
-      ctx.fillStyle='rgba(255,220,140,.85)';
-      ctx.beginPath(); ctx.arc(Math.sin(ra)*72,-Math.cos(ra)*72,2.4,0,6.2832); ctx.fill();
-      ctx.restore();
-      drawRayLine(ra, 660, 1, tGlobal*46, false);
-    }else if(state==='fly' && locked && theme==='rocket'){
-      drawRayLine(locked.angle*Math.PI/180, Math.min(fl.d+26, 680), 1, 0, true);
-    }
+  function drawAimRay(t){
+    var off=sweepOffset(aimT)*DEG, ang=theta0+side*off;
+    var a0=Math.min(theta0, theta0+side*2*CFG.SW_AMP*DEG)-Math.PI/2;
+    var a1=Math.max(theta0, theta0+side*2*CFG.SW_AMP*DEG)-Math.PI/2;
+    ctx.save(); ctx.translate(OX,OY);
+    ctx.strokeStyle='rgba(255,214,130,.2)'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.arc(0,0,70,a0,a1); ctx.stroke();
+    var ra=ang-Math.PI/2;
+    ctx.fillStyle='rgba(255,220,140,.85)';
+    ctx.beginPath(); ctx.arc(Math.cos(ra)*70,Math.sin(ra)*70,2.4,0,6.2832); ctx.fill();
+    ctx.restore();
+    drawRayLine(ang, 700, 1, t*46, false);
   }
 
   /* ================= 绘制：射手与弹体 ================= */
@@ -1050,16 +989,13 @@ body[data-theme="rocket"] .feed-screen{
     var a=angle;
     ctx.save(); ctx.translate(OX,OY); ctx.rotate(a);
     if(mode==='fly' && fl){ var rt=Math.min(1,fl.t/0.07); ctx.translate(0, 3.2*Math.max(0,1-rt*0.75)); }
-    // grip
     ctx.save(); ctx.translate(5,6); ctx.rotate(0.36);
     var gg=ctx.createLinearGradient(-6,0,6,0); gg.addColorStop(0,'#43302a'); gg.addColorStop(1,'#1d1315');
     ctx.fillStyle=gg; rr(ctx,-6.2,0,12.4,21,3.6); ctx.fill();
     ctx.strokeStyle='rgba(255,255,255,.13)'; ctx.lineWidth=1;
     for(var i=0;i<4;i++){ ctx.beginPath(); ctx.moveTo(-5,4+i*4.2); ctx.lineTo(5,2.4+i*4.2); ctx.stroke(); }
     ctx.restore();
-    // trigger guard
     ctx.strokeStyle='#5b6781'; ctx.lineWidth=2.2; ctx.beginPath(); ctx.arc(-1,9,6.4,0.5,2.7); ctx.stroke();
-    // slide / barrel
     var sg=ctx.createLinearGradient(-6,0,6,0);
     sg.addColorStop(0,'#f2f5ff'); sg.addColorStop(0.42,'#c5cfe4'); sg.addColorStop(0.78,'#7d89a4'); sg.addColorStop(1,'#505b73');
     ctx.fillStyle=sg; rr(ctx,-6,-24,12,32,3); ctx.fill();
@@ -1068,7 +1004,6 @@ body[data-theme="rocket"] .feed-screen{
     ctx.strokeStyle='rgba(30,40,60,.35)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(-6,-13); ctx.lineTo(6,-13); ctx.stroke();
     ctx.fillStyle='#6d7a95'; ctx.fillRect(-2.6,8,5.2,3.4);
     ctx.restore();
-    // muzzle flash + casing (world coordinates)
     if(mode==='fly' && fl && fl.t<0.085){
       var mx=OX+Math.sin(a)*27, my=OY-Math.cos(a)*27, k=1-fl.t/0.085;
       ctx.save(); ctx.translate(mx,my); ctx.rotate(a); ctx.globalAlpha=k;
@@ -1154,6 +1089,90 @@ body[data-theme="rocket"] .feed-screen{
     }
   }
 
+  /* ================= 绘制：场景 ================= */
+  function currentView(){
+    if((state==='fly'||state==='over') && locked && fl){
+      return {theta0:locked.theta0, cam:camFor(fl.tip), ux:locked.ux, uy:locked.uy, nx:locked.nx, ny:locked.ny};
+    }
+    return {theta0:theta0, cam:0, ux:ux, uy:uy, nx:nx, ny:ny};
+  }
+  function camFor(tip){ return Math.max(0, tip*locked.cosD - CFG.ANCHOR); }
+  function linePos(s, lat, view){
+    var along=s-view.cam;
+    return {x:OX+view.ux*along+view.nx*(lat||0), y:OY+view.uy*along+view.ny*(lat||0)};
+  }
+
+  function drawChainGuide(view){
+    var p0=linePos(0,0,view), p1=linePos(view.cam+520,0,view);
+    ctx.save(); ctx.strokeStyle='rgba(255,236,190,.15)'; ctx.lineWidth=1.4; ctx.setLineDash([2,7]);
+    ctx.beginPath(); ctx.moveTo(p0.x,p0.y); ctx.lineTo(p1.x,p1.y); ctx.stroke(); ctx.restore();
+  }
+
+  function drawTargets(view, t){
+    var i0=Math.max(0, Math.floor((view.cam-40-CFG.D0)/CFG.STEP));
+    var i1=Math.min(CFG.COUNT-1, Math.ceil((view.cam+CFG.CAM_VIS-CFG.D0)/CFG.STEP));
+    var piercedLimit=0, hotLimit=0;
+    if(state==='aim'){ hotLimit=hitsForDev(sweepOffset(aimT)); }
+    else if(state==='fly'||state==='over'){ piercedLimit=fl?fl.nextIdx:0; }
+    i0=Math.max(i0, piercedLimit);
+    for(var i=i1;i>=i0;i--){
+      var s=CFG.D0+CFG.STEP*i;
+      var pos=linePos(s,0,view);
+      if(pos.x<-32||pos.x>W+32||pos.y<-32||pos.y>H+32) continue;
+      var rel=s-view.cam;
+      var alpha=rel<34?clamp(rel/34,0,1):1;
+      if(alpha<=0.01) continue;
+      var hot=(state==='aim') && i<hotLimit;
+      if(theme==='archery') drawBalloonShape(i,pos.x,pos.y,t,hot,alpha);
+      else if(theme==='bullet') drawAppleShape(i,pos.x,pos.y,t,hot,alpha);
+      else drawPlanetShape(i,pos.x,pos.y,t,hot,alpha);
+    }
+  }
+
+  function drawSpeedLines(view, speed, t){
+    var count=10, i;
+    ctx.save(); ctx.lineCap='round';
+    for(i=0;i<count;i++){
+      var ph=(t*2.4+i*0.617)%1;
+      var s=view.cam+CFG.ANCHOR+24+ph*250;
+      var lat=((i%2?1:-1)*(9+((i*37)%64)));
+      var pos=linePos(s,lat,view);
+      var len=clamp(speed*0.012,12,52);
+      var a=0.26*(1-ph);
+      ctx.strokeStyle='rgba(255,240,200,'+a.toFixed(3)+')'; ctx.lineWidth=1.3;
+      ctx.beginPath(); ctx.moveTo(pos.x,pos.y); ctx.lineTo(pos.x-view.ux*len,pos.y-view.uy*len); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawShooterAndProjectile(view, t){
+    if(state==='ready'){ drawShooter(theme, theta0, 'ready', t, null); return; }
+    if(state==='aim'){ drawShooter(theme, theta0+side*sweepOffset(aimT)*DEG, 'aim', t, null); return; }
+    if((state==='fly'||state==='over') && locked && fl){
+      var ang=locked.angRad;
+      var es=Math.sin(ang), ec=Math.cos(ang);
+      var tipPos=linePos(fl.tip*locked.cosD, fl.tip*locked.sinD, view);
+      var stopped=(state==='over')||!!fl.stopping;
+      if(theme==='rocket'){
+        // 尾光
+        ctx.save();
+        var tg=ctx.createLinearGradient(tipPos.x,tipPos.y,tipPos.x-150*es,tipPos.y+150*ec);
+        tg.addColorStop(0,'rgba(255,220,130,.75)'); tg.addColorStop(1,'rgba(255,200,100,0)');
+        ctx.strokeStyle=tg; ctx.lineWidth=3; ctx.lineCap='round';
+        ctx.beginPath(); ctx.moveTo(tipPos.x-12*es,tipPos.y+12*ec); ctx.lineTo(tipPos.x-150*es,tipPos.y+150*ec); ctx.stroke();
+        ctx.restore();
+        drawRocketAt(tipPos.x-19*es, tipPos.y+19*ec, ang, stopped?0.55:1.35);
+      }else{
+        drawShooter(theme, ang, state==='over'?'over':'fly', t, state==='fly'?fl:null);
+        if(theme==='archery'){
+          drawArrow(tipPos.x-19*es, tipPos.y+19*ec, ang, t);
+        }else{
+          drawBullet(tipPos.x-8*es, tipPos.y+8*ec, ang, t);
+        }
+      }
+    }
+  }
+
   function draw(){
     var t=tGlobal, i;
     ctx.clearRect(0,0,W,H);
@@ -1165,98 +1184,79 @@ body[data-theme="rocket"] .feed-screen{
     if(shakeT>0){ var k=Math.min(1,shakeT/0.22); sx=Math.sin(shakeT*96)*shakeAmp*k; sy=Math.cos(shakeT*73)*shakeAmp*0.6*k; }
     ctx.save(); ctx.translate(sx,sy);
 
-    drawRay();
-
-    var isIdle=(state==='ready');
-    var plist=isIdle?idle.targets:targets;
-    var poslist=isIdle?idle.pos:posBase;
-    for(i=0;i<plist.length;i++){
-      if(theme==='rocket') drawPlanetTarget(plist[i],poslist[i],t);
-      else if(theme==='archery') drawBalloonTarget(plist[i],poslist[i],t);
-      else drawAppleTarget(plist[i],poslist[i],t);
-    }
-
+    var view=currentView();
+    if((state==='fly') && locked && fl && !fl.stopping && fl.speed>650) drawSpeedLines(view, fl.speed, t);
+    drawChainGuide(view);
+    if(state==='aim') drawAimRay(t);
+    drawTargets(view, t);
     drawFx();
-
-    if(state==='ready'){
-      drawShooter(theme, 0, 'ready', t, null);
-    }else if(state==='aim'){
-      drawShooter(theme, sweepAt(aimT)*Math.PI/180, 'aim', t, null);
-    }else if(state==='fly' && locked && fl){
-      var a2=locked.angle*Math.PI/180;
-      if(theme==='rocket'){
-        drawRocketAt(OX+Math.sin(a2)*fl.d, OY-Math.cos(a2)*fl.d, a2, 1.35);
-      }else{
-        drawShooter(theme, a2, 'fly', t, fl);
-        if(fl.d>8){
-          if(theme==='archery') drawArrow(OX+Math.sin(a2)*fl.d, OY-Math.cos(a2)*fl.d, a2, t);
-          else drawBullet(OX+Math.sin(a2)*fl.d, OY-Math.cos(a2)*fl.d, a2, t);
-        }
-      }
-    }else if(state==='over' && locked && theme!=='rocket'){
-      drawShooter(theme, locked.angle*Math.PI/180, 'over', t, null);
-    }
+    drawShooterAndProjectile(view, t);
     ctx.restore();
   }
 
   /* ================= 命中与粒子 ================= */
-  function burstFor(p, pos){
-    var x=pos.x, y=pos.y, n, ang, sp;
+  function burstFor(i, x, y){
+    var x0=x, y0=y, n, ang, sp, v=pattern[i]||0;
     if(theme==='rocket'){
-      var k=KIND_BY_ID[p.kind];
-      for(n=0;n<16;n++){
+      var k=KINDS[v%KINDS.length];
+      for(n=0;n<14;n++){
         ang=Math.random()*6.2832; sp=40+Math.random()*130;
-        bits.push({shape:'dot', x:x, y:y, vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp, drag:2.4, life:0.42+Math.random()*0.34, max:0.76, r:1+Math.random()*2.2, color:(n%3===0)?'#FFE08A':k.light});
+        bits.push({shape:'dot', x:x0, y:y0, vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp, drag:2.4, life:0.42+Math.random()*0.34, max:0.76, r:1+Math.random()*2.2, color:(n%3===0)?'#FFE08A':k.light});
       }
-      rings.push({x:x,y:y,r:p.r*0.6,vr:130,life:0.45,max:0.45,color:k.light,lw:2});
+      return k.light;
     }else if(theme==='archery'){
-      var kb=BALLOONS[p.colorIdx%BALLOONS.length];
+      var kb=BALLOONS[v%BALLOONS.length];
       var cols=[kb.base,kb.light,'#FFE08A',kb.base];
-      for(n=0;n<16;n++){
-        ang=Math.random()*6.2832; sp=90+Math.random()*210;
-        bits.push({shape:'rect', x:x, y:y, vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp-40, g:260, drag:1.2,
+      for(n=0;n<12;n++){
+        ang=Math.random()*6.2832; sp=90+Math.random()*200;
+        bits.push({shape:'rect', x:x0, y:y0, vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp-40, g:260, drag:1.2,
           w:3+Math.random()*4, h:2+Math.random()*3, rot:Math.random()*6.2832, vr:(Math.random()-0.5)*18,
-          life:0.5+Math.random()*0.5, max:1.0, color:cols[n%cols.length]});
+          life:0.42+Math.random()*0.34, max:0.76, color:cols[n%cols.length]});
       }
-      for(n=0;n<6;n++){
+      for(n=0;n<4;n++){
         ang=Math.random()*6.2832; sp=60+Math.random()*150;
-        bits.push({shape:'dot', x:x, y:y, vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp-30, g:180, drag:1.4, life:0.4+Math.random()*0.3, max:0.7, r:1.2+Math.random()*1.4, color:'#FFE08A'});
+        bits.push({shape:'dot', x:x0, y:y0, vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp-30, g:180, drag:1.4, life:0.34+Math.random()*0.22, max:0.56, r:1.2+Math.random()*1.4, color:'#FFE08A'});
       }
-      rings.push({x:x,y:y,r:p.r*0.45,vr:230,life:0.32,max:0.32,color:kb.light,lw:2.4});
+      return kb.light;
     }else{
-      var ka=APPLES[p.colorIdx%APPLES.length], r=p.r*0.58;
-      bits.push({shape:'half', x:x-2, y:y, vx:-70-Math.random()*30, vy:-120-Math.random()*40, g:620, drag:0.6, rot:-0.4, vr:-5.5, life:0.78, max:0.78, r:r, color:ka.base});
-      bits.push({shape:'half', x:x+2, y:y, vx:70+Math.random()*30, vy:-120-Math.random()*40, g:620, drag:0.6, rot:0.4, vr:5.5, life:0.78, max:0.78, r:r, color:ka.base});
-      for(n=0;n<10;n++){
+      var ka=APPLES[v%APPLES.length], r=CFG.TARGET_R*0.58;
+      bits.push({shape:'half', x:x0-2, y:y0, vx:-70-Math.random()*30, vy:-120-Math.random()*40, g:620, drag:0.6, rot:-0.4, vr:-5.5, life:0.62, max:0.62, r:r, color:ka.base});
+      bits.push({shape:'half', x:x0+2, y:y0, vx:70+Math.random()*30, vy:-120-Math.random()*40, g:620, drag:0.6, rot:0.4, vr:5.5, life:0.62, max:0.62, r:r, color:ka.base});
+      for(n=0;n<7;n++){
         ang=Math.random()*6.2832; sp=60+Math.random()*150;
-        bits.push({shape:'dot', x:x, y:y, vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp-50, g:420, drag:0.5, life:0.4+Math.random()*0.25, max:0.65, r:1.4+Math.random()*1.4, color:(n%3===0)?ka.light:ka.base});
+        bits.push({shape:'dot', x:x0, y:y0, vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp-50, g:420, drag:0.5, life:0.32+Math.random()*0.2, max:0.52, r:1.4+Math.random()*1.4, color:(n%3===0)?ka.light:ka.base});
       }
       for(n=0;n<2;n++){
-        bits.push({shape:'seed', x:x, y:y, vx:(n?1:-1)*(50+Math.random()*30), vy:-110-Math.random()*30, g:620, drag:0.4, rot:0.3, vr:(n?-1:1)*7, w:1.7, h:2.7, life:0.6, max:0.6, color:'#4a2a14'});
+        bits.push({shape:'seed', x:x0, y:y0, vx:(n?1:-1)*(50+Math.random()*30), vy:-110-Math.random()*30, g:620, drag:0.4, rot:0.3, vr:(n?-1:1)*7, w:1.7, h:2.7, life:0.46, max:0.46, color:'#4a2a14'});
       }
-      rings.push({x:x,y:y,r:p.r*0.5,vr:240,life:0.3,max:0.3,color:ka.light,lw:2.4});
+      return ka.light;
     }
-    floats.push({x:x,y:y-p.r-4,txt:'+'+p.val,t:0,life:0.95,color:'#FFE08A'});
   }
 
-  function pierceTarget(i){
-    var p=targets[i]; if(!p||p.pierced) return;
-    p.pierced=true; p.hot=false;
-    if(theme==='rocket') p.flash=0.38;
-    hitCount++; score+=p.val;
-    burstFor(p, posBase[i]);
-    shakeT=0.22; shakeAmp=3.2;
-    if(hapticOn && navigator.vibrate){ try{ navigator.vibrate(12); }catch(e){} }
+  function onPierce(k){
+    score+=k; hitCount+=k;
+    var last=fl.nextIdx-1;
+    var view={theta0:locked.theta0, cam:camFor(fl.tip), ux:locked.ux, uy:locked.uy, nx:locked.nx, ny:locked.ny};
+    var p0=linePos(CFG.D0+CFG.STEP*last, 0, view);
+    var col=burstFor(last, p0.x+(Math.random()-0.5)*4, p0.y+(Math.random()-0.5)*4);
+    if(k>=4) burstFor(last-1, p0.x+(Math.random()-0.5)*8, p0.y+(Math.random()-0.5)*8);
+    var ringGap=fl.speed>1500?0.1:0.06;
+    if(!fl.lastRing || tGlobal-fl.lastRing>ringGap){
+      fl.lastRing=tGlobal;
+      rings.push({x:p0.x,y:p0.y,r:CFG.TARGET_R*0.45,vr:150,life:0.26,max:0.26,color:col,lw:2});
+    }
+    if(fl.speed<850){
+      floats.push({x:p0.x, y:p0.y-14, txt:'+'+k, t:0, life:0.72, color:'#FFE08A'});
+      if(floats.length>4) floats.splice(0, floats.length-4);
+    }
+    if(bits.length>140) bits.splice(0, bits.length-140);
+    if(rings.length>8) rings.splice(0, rings.length-8);
+    shakeT=0.14; shakeAmp=2.2;
+    if(hapticOn && navigator.vibrate){ try{ navigator.vibrate(k>20?18:9); }catch(e){} }
     updateHud();
   }
 
   /* ================= 主循环 ================= */
-  function syncHot(){
-    var sw=sweepAt(aimT), hh=hitsAt(sw,posBase), h;
-    for(h=0;h<targets.length;h++) targets[h].hot=false;
-    for(h=0;h<hh.length;h++) targets[hh[h].i].hot=true;
-  }
-
   function step(dt){
     if(frozen) return;
     tGlobal+=dt;
@@ -1271,16 +1271,26 @@ body[data-theme="rocket"] .feed-screen{
         lock();
         if(res) res(true);
       }
-      if(state==='aim') syncHot();
     }
-    if(state==='fly' && fl){
-      fl.t+=dt; fl.d=fl.t*THEMES[theme].speed;
-      while(fl.nextIdx<fl.hits.length && fl.hits[fl.nextIdx].tp<=fl.d){
-        pierceTarget(fl.hits[fl.nextIdx].i); fl.nextIdx++;
+    if(state==='fly' && fl && locked){
+      if(fl.stopping){
+        fl.stopT-=dt;
+        if(fl.stopT<=0) finishRun();
+      }else{
+        fl.t+=dt;
+        var u=Math.min(1, fl.t/locked.dur);
+        fl.tip=locked.tEndTip*(u*u*(3-2*u));
+        fl.speed=(fl.tip-fl.prevTip)/Math.max(dt,1e-4);
+        fl.prevTip=fl.tip;
+        var k=0;
+        while(fl.nextIdx<locked.n){
+          var tp=(CFG.D0+CFG.STEP*fl.nextIdx)*locked.cosD;
+          if(tp<=fl.tip+1e-6){ fl.nextIdx++; k++; } else break;
+        }
+        if(k>0) onPierce(k);
+        if(u>=1){ fl.stopping=true; fl.stopT=0.28; fl.tip=locked.tEndTip; fl.speed=0; }
       }
-      if(fl.d>=CFG.END_D){ finishRun(); }
     }
-    for(i=0;i<targets.length;i++){ if(targets[i].flash>0) targets[i].flash=Math.max(0,targets[i].flash-dt); }
     for(i=bits.length-1;i>=0;i--){
       var b=bits[i];
       b.x+=b.vx*dt; b.y+=b.vy*dt;
@@ -1313,12 +1323,12 @@ body[data-theme="rocket"] .feed-screen{
   function updateHud(){
     bestHud.textContent=String(store.best);
     scoreHud.textContent=String(score);
-    capHud.textContent=score+' / '+CFG.TOTAL;
-    pbarFill.style.width=clamp(score/CFG.TOTAL*100,0,100)+'%';
+    capHud.textContent=score+' / '+CFG.COUNT;
+    pbarFill.style.width=clamp(score/CFG.COUNT*100,0,100)+'%';
     var r=rankOf(score);
     rankChip.textContent=r.icon+' '+r.name;
   }
-  function updateDev(){ devVal.textContent=(dev===null||dev===undefined)?'— —':dev.toFixed(2)+'°'; }
+  function updateDev(){ devVal.textContent=fmtDev(dev); }
   function setState(s){
     state=s;
     cardWidget.dataset.state=s;
@@ -1336,27 +1346,35 @@ body[data-theme="rocket"] .feed-screen{
   /* ================= 流程 ================= */
   function clearRound(){
     bits=[]; rings=[]; floats=[]; shakeT=0;
-    dev=null; locked=null; fl=null; frozenPos=null; autoPlan=null;
+    dev=null; locked=null; fl=null; autoPlan=null;
     rulesOpen=false; rulesOv.classList.remove('show');
   }
   function syncTiles(){
     var tiles=themePick.querySelectorAll('.theme-tile');
     for(var i=0;i<tiles.length;i++) tiles[i].classList.toggle('selected', tiles[i].getAttribute('data-theme')===theme);
   }
+  function setTheme(id){ theme=id; document.body.dataset.theme=id; ensureTheme(id); syncTiles(); }
   function selectTheme(id){
     if(THEME_IDS.indexOf(id)<0) return false;
     if(state!=='ready') return false;
-    theme=id; document.body.dataset.theme=id;
-    ensureTheme(id); syncTiles();
-    idle=makeIdle(id);
-    renderLanding();
+    setTheme(id);
+    clearRound();
+    genRound(readySeed(id));
+    updateHud(); updateDev(); renderLanding();
     return true;
   }
   function startRound(id){
-    if(THEME_IDS.indexOf(id)>=0 && id!==theme){ theme=id; document.body.dataset.theme=id; ensureTheme(id); syncTiles(); }
-    ensureTheme(theme);
+    if(THEME_IDS.indexOf(id)>=0 && id!==theme) setTheme(id);
+    else ensureTheme(theme);
     clearRound();
     genRound((Math.random()*0xffffffff)>>>0);
+    setState('aim'); updateHud(); updateDev();
+  }
+  function startWithSeed(seed, id){
+    if(THEME_IDS.indexOf(id)>=0 && id!==theme) setTheme(id);
+    else ensureTheme(theme);
+    clearRound();
+    genRound(seed>>>0);
     setState('aim'); updateHud(); updateDev();
   }
   function reroll(){
@@ -1368,23 +1386,32 @@ body[data-theme="rocket"] .feed-screen{
   function enterReady(){
     clearRound();
     score=0; hitCount=0;
-    targets=[]; posBase=[];
     ensureTheme(theme);
-    idle=makeIdle(theme);
+    genRound(readySeed(theme));
     setState('ready'); updateHud(); updateDev(); renderLanding();
   }
   function lock(){
     if(state!=='aim' || rulesOpen) return false;
-    var ang=sweepAt(aimT);
-    var info=analyze(ang,posBase);
-    dev=Math.abs(ang-info.center);
-    locked={angle:ang};
-    for(var i=0;i<targets.length;i++) targets[i].hot=false;
-    var hits=hitsAt(ang,posBase);
-    fl={t:0, d:0, hits:hits, nextIdx:0};
-    setState('fly');
-    updateDev();
+    var off=sweepOffset(aimT);
+    var devRad=off*DEG;
+    var n=hitsForDev(off);
+    var angRad=theta0+side*devRad;
+    var cosD=Math.cos(devRad), sinD=Math.sin(devRad);
+    var tEndTip;
+    if(n>0) tEndTip=(CFG.D0+CFG.STEP*(n-1))*cosD+CFG.STOP_MARGIN;
+    else tEndTip=CFG.D0*cosD+CFG.STOP_MARGIN;
+    var base=clamp(0.5+0.135*Math.sqrt(tEndTip/100),0.62,2.35);
+    var dur=base*THEMES[theme].durMul;
+    dev=off;
+    locked={theta0:theta0, side:side, devDeg:off, devRad:devRad, angRad:angRad, n:n, cosD:cosD, sinD:sinD, tEndTip:tEndTip, dur:dur, ux:ux, uy:uy, nx:nx, ny:ny};
+    fl={t:0, tip:0, nextIdx:0, stopping:false, stopT:0, speed:0, prevTip:0, lastRing:0};
+    setState('fly'); updateDev(); updateHud();
     return true;
+  }
+  function lockAtDev(targetDev){
+    if(state!=='aim') return false;
+    aimT=timeForDev(clamp(targetDev,0,2*CFG.SW_AMP), aimT);
+    return lock();
   }
   function finishRun(){
     var r=rankOf(score);
@@ -1395,13 +1422,12 @@ body[data-theme="rocket"] .feed-screen{
     store.history.unshift({score:score, rank:r.name, at:formatDate(), theme:theme});
     if(store.history.length>5) store.history.length=5;
     saveStore();
-    ovTag.textContent=THEMES[theme].icon+' '+THEMES[theme].name+' · 命中 '+hitCount+' / '+CFG.COUNT;
+    ovTag.textContent=THEMES[theme].icon+' '+THEMES[theme].name+' · 穿过 '+score+' 个';
     ovIcon.textContent=r.icon; ovRank.textContent=r.name; ovScore.textContent=String(score);
     ovBest.textContent=isNew?'新纪录！':('最高 '+store.best+' 个');
     ovBest.classList.toggle('old',!isNew);
-    ovStats.textContent='命中 '+hitCount+' / '+CFG.COUNT+' 个 · 发射偏差 '+(dev===null?0:dev).toFixed(2)+'°';
+    ovStats.textContent='发射偏差 '+fmtDev(dev===null?0:dev)+' · 穿过 '+score+' / '+CFG.COUNT+' 个';
     ovDesc.textContent=r.desc;
-    fl=null;
     setState('over');
     updateHud(); updateDev(); renderLanding();
   }
@@ -1413,12 +1439,12 @@ body[data-theme="rocket"] .feed-screen{
     lBest.textContent=String(best);
     lRank.textContent=r.name;
     var nr=nextRankOf(best);
-    lNext.textContent=nr?('再中 '+(nr.min-best)+' 个到「'+nr.name+'」'):'已是最高段位 · 一枪封神！';
+    lNext.textContent=nr?('再穿 '+(nr.min-best)+' 个到「'+nr.name+'」'):'已是最高段位 · 一枪封神！';
     lChip.textContent='当前 '+best+' 个 · '+r.name;
     var html='', i;
     for(i=0;i<RANKS.length;i++){
       var rk=RANKS[i], cur=(rk.id===r.id);
-      var flText=(rk.max>=CFG.TOTAL)?(CFG.TOTAL+' 个'):(rk.min+'–'+rk.max+' 个');
+      var flText=(rk.max>=CFG.COUNT)?(rk.min+'–'+CFG.COUNT+' 个'):(rk.min+'–'+rk.max+' 个');
       html+='<div class="rank-row'+(cur?' cur':'')+'"><span class="no">'+(i+1)+'</span><span class="nm"><span class="ico">'+rk.icon+'</span>'+rk.name+'</span><span class="fl">'+flText+'</span></div>';
     }
     rankList.innerHTML=html;
@@ -1434,7 +1460,7 @@ body[data-theme="rocket"] .feed-screen{
       hh='<li class="empty"><span class="h-go">还没有战绩，快去卡面射一枪吧</span></li>';
     }else{
       for(i=0;i<store.history.length;i++){
-        var h=store.history[i], hm=THEMES[h.theme]||THEMES.rocket;
+        var h=store.history[i], hm=THEMES[h.theme]||THEMES.archery;
         hh+='<li><span class="h-left"><span class="h-at">'+h.at+'</span><span class="h-ico">'+hm.icon+'</span><span class="h-rank">'+h.rank+'</span></span><span class="h-score">'+h.score+' 个</span></li>';
       }
     }
@@ -1494,55 +1520,61 @@ body[data-theme="rocket"] .feed-screen{
   /* ================= 演示状态 ================= */
   function demoStore(){
     var today=formatDate();
-    return {best:4000, bests:{archery:4000,bullet:4000,rocket:4000}, history:[
-      {score:4000, rank:rankOf(4000).name, at:today,   theme:'archery'},
-      {score:4000, rank:rankOf(4000).name, at:'12-31', theme:'bullet'},
-      {score:3000, rank:rankOf(3000).name, at:'12-30', theme:'rocket'},
-      {score:2000, rank:rankOf(2000).name, at:'12-29', theme:'archery'}
+    return {best:528, bests:{archery:412,bullet:528,rocket:186}, history:[
+      {score:412, rank:rankOf(412).name, at:today,   theme:'archery'},
+      {score:528, rank:rankOf(528).name, at:'12-31', theme:'bullet'},
+      {score:186, rank:rankOf(186).name, at:'12-30', theme:'rocket'},
+      {score:96,  rank:rankOf(96).name,  at:'12-29', theme:'bullet'}
     ]};
   }
   function autoLock(targetDev){
     return new Promise(function(resolve){
-      targetDev=targetDev||0;
+      targetDev=clamp(Number(targetDev)||0,0,2*CFG.SW_AMP);
       if(state!=='aim'){ resolve(false); return; }
-      var cross=findCross(targetDev);
-      if(aimT>=cross){ lock(); resolve(true); return; }
-      autoPlan={t:cross, resolve:resolve};
+      var t=timeForDev(targetDev, aimT);
+      if(aimT>=t-1e-4){ aimT=t; lock(); resolve(true); return; }
+      autoPlan={t:t, resolve:resolve};
     });
   }
   function enterDemo(kind, themeId){
     demoMode=true; frozen=false; autoPlan=null;
     var id=THEME_IDS.indexOf(themeId)>=0?themeId:(kind==='result'?'rocket':'archery');
-    theme=id; document.body.dataset.theme=id; ensureTheme(id); syncTiles();
+    setTheme(id);
     clearRound();
-    var seed=20270101+(id==='bullet'?1:id==='rocket'?2:0);
+    var seed=readySeed(id);
     if(kind==='aim'){
       store=demoStore();
       genRound(seed);
-      var devT=devForHits(4)*0.92;
-      aimT=findCross(devT);
-      setState('aim'); syncHot();
-      updateHud(); updateDev(); renderLanding();
+      var d=devForScore(12);
+      aimT=timeForDev(d, CFG.SW_PERIOD/2);
+      setState('aim'); updateHud(); updateDev(); renderLanding();
       frozen=true;
     }else if(kind==='fly'){
       store=demoStore();
       genRound(seed);
-      var k=THEMES[id].demoHits;
-      var devT2=devForHits(k);
-      aimT=findCross(devT2);
-      setState('aim');
+      var targetN=THEMES[id].demoScore;
+      var dv=devForScore(targetN);
+      aimT=timeForDev(dv, CFG.SW_PERIOD/2);
+      setState('aim'); updateHud(); updateDev();
       lock();
+      var want=Math.max(1, Math.floor(targetN*0.62));
       var guard=0;
-      while(state==='fly' && fl && fl.nextIdx<k-1 && guard++<800){ step(0.008); }
-      while(state==='fly' && fl && fl.nextIdx<k && guard++<800){ step(0.008); }
-      if(state==='fly'){ step(0.055); }
+      while(state==='fly' && fl && !fl.stopping && fl.nextIdx<want && guard++<5000){ step(1/120); }
+      for(var q=0;q<4 && state==='fly' && fl && !fl.stopping;q++) step(1/120);
       updateHud(); updateDev(); renderLanding();
       frozen=true;
     }else if(kind==='result'){
       store=demoStore();
       genRound(seed);
-      score=CFG.TOTAL; hitCount=CFG.COUNT; dev=0.26; locked={angle:0}; frozenPos=null;
-      setState('fly'); fl=null;
+      var nFull=CFG.COUNT;
+      var zero=0.0043*DEG;
+      var cosD=Math.cos(zero), sinD=Math.sin(zero);
+      var tEnd=(CFG.D0+CFG.STEP*(nFull-1))*cosD+CFG.STOP_MARGIN;
+      var base=clamp(0.5+0.135*Math.sqrt(tEnd/100),0.62,2.35);
+      locked={theta0:theta0, side:side, devDeg:0.0043, devRad:zero, angRad:theta0+side*zero, n:nFull, cosD:cosD, sinD:sinD, tEndTip:tEnd, dur:base*THEMES[theme].durMul, ux:ux, uy:uy, nx:nx, ny:ny};
+      score=nFull; hitCount=nFull; dev=0.0043;
+      fl={t:locked.dur, tip:tEnd, nextIdx:nFull, stopping:false, stopT:0, speed:0, prevTip:tEnd, lastRing:0};
+      setState('fly'); updateDev(); updateHud();
       finishRun();
       frozen=true;
     }
@@ -1559,7 +1591,7 @@ body[data-theme="rocket"] .feed-screen{
   }else{
     demoMode=Boolean(demo);
     store=demoMode?blankStore():loadStore();
-    idle=makeIdle(theme);
+    genRound(readySeed(theme));
     score=0; hitCount=0;
     setState('ready');
     updateHud(); updateDev(); renderLanding();
@@ -1573,51 +1605,49 @@ body[data-theme="rocket"] .feed-screen{
     themes:THEMES,
     config:CFG,
     rankOf:rankOf,
+    nextRankOf:nextRankOf,
+    hitsForDev:hitsForDev,
+    devForScore:devForScore,
+    timeForDev:timeForDev,
     state:function(){
+      var swing=state==='aim'?sweepOffset(aimT):null;
+      var viewCam=(locked&&fl)?camFor(fl.tip):0;
       return {
         state:state, theme:theme, score:score, hitCount:hitCount,
+        dev:(dev===null||dev===undefined)?null:+dev.toFixed(4),
         theta:+(theta0*180/Math.PI).toFixed(3),
-        hits:fl?fl.hits.length:null, nextIdx:fl?fl.nextIdx:null,
-        dev:(dev===null||dev===undefined)?null:+dev.toFixed(3),
-        sweep:state==='aim'?+sweepAt(aimT).toFixed(2):null,
+        side:side,
         aimT:+aimT.toFixed(3),
-        locked:locked?+locked.angle.toFixed(3):null,
-        targets:targets.map(function(p){ return {val:p.val,r:+p.r.toFixed(1),d:+p.d.toFixed(1),pierced:p.pierced,hot:!!p.hot,vis:p.kind||p.colorIdx}; }),
-        d:fl?+fl.d.toFixed(1):null,
+        offset:swing===null?null:+swing.toFixed(4),
+        predicted:swing===null?null:hitsForDev(swing),
+        n:locked?locked.n:null,
+        nextIdx:fl?fl.nextIdx:null,
+        tip:fl?+fl.tip.toFixed(2):null,
+        tipAlong:fl&&locked?+(fl.tip*locked.cosD).toFixed(2):null,
+        cam:(locked&&fl)?+viewCam.toFixed(2):0,
+        stopping:fl?!!fl.stopping:false,
         best:store.best, bests:JSON.parse(JSON.stringify(store.bests)),
         history:store.history.map(function(h){ return {score:h.score,rank:h.rank,at:h.at,theme:h.theme}; }),
         demoMode:demoMode, frozen:frozen, rulesOpen:rulesOpen,
         overlays:{start:startOv.classList.contains('show'),over:overOv.classList.contains('show'),rules:rulesOv.classList.contains('show')},
-        bodyTheme:document.body.dataset.theme
+        bodyTheme:document.body.dataset.theme,
+        tGlobal:+tGlobal.toFixed(2)
       };
     },
-    pointer:function(){ if(state!=='aim'||!targets.length) return null; return pointerAt(aimT); },
-    hitsFor:function(angleDeg){ if(!targets.length) return 0; return hitsAt(angleDeg,posBase).length; },
+    pointer:function(){
+      if(state!=='aim') return null;
+      var off=sweepOffset(aimT);
+      return {offset:+off.toFixed(4), predicted:hitsForDev(off), angle:+(theta0*180/Math.PI+side*off).toFixed(3)};
+    },
     selectTheme:selectTheme,
     start:startRound,
-    startWithSeed:function(seed, id){
-      if(THEME_IDS.indexOf(id)>=0){ theme=id; document.body.dataset.theme=id; ensureTheme(id); syncTiles(); }
-      clearRound(); genRound(seed>>>0); setState('aim'); updateHud(); updateDev();
-    },
+    startWithSeed:startWithSeed,
     reroll:reroll,
     lock:lock,
+    lockAtDev:lockAtDev,
     enterReady:enterReady,
     enterDemo:enterDemo,
-    autoLock:autoLock,
-    devForHits:devForHits,
-    devForScore:devForScore,
-    poseForDev:function(targetDev){ return findCross(targetDev); },
-    lockAt:function(angleDeg){
-      if(state!=='aim') return false;
-      var info=analyze(angleDeg,posBase);
-      dev=Math.abs(angleDeg-info.center);
-      locked={angle:angleDeg};
-      for(var i=0;i<targets.length;i++) targets[i].hot=false;
-      var hits=hitsAt(angleDeg,posBase);
-      fl={t:0,d:0,hits:hits,nextIdx:0};
-      setState('fly'); updateDev();
-      return true;
-    }
+    autoLock:autoLock
   };
 })();
 </script>
