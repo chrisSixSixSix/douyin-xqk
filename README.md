@@ -20,6 +20,11 @@
 
 </div>
 
+<div align="center">
+<img src="assets/readme/site-preview.png" alt="原型工作台：左侧按分类列出全部卡片，右侧实时预览游戏原型，底部一键复制交给 WorkBuddy 发布为抖音兴趣卡的提示词" width="100%">
+<sub><b>原型工作台</b> · <code>npm run dev</code> 后在浏览器里逐张试玩，选中即预览，再一键复制提示词交给 WorkBuddy 发布</sub>
+</div>
+
 <a id="cards"></a>
 
 ## 🃏 卡片画廊
@@ -315,13 +320,27 @@
 </tr>
 </table>
 
-用浏览器打开 `site/index.html` 可按一级分类筛选浏览全部卡片；点击缩略图进入对应卡片的说明与原型文件。
+用浏览器打开 `site/index.html` 可以按一级分类筛选浏览全部卡片；推荐用下方[本地原型工作台](#usage)逐张试玩，选中即预览。
 
 <a id="usage"></a>
 
 ## 🚀 怎么使用
 
 仓库里的卡是本地高保真原型，**不能直接上传 HTML**。正式上线要走抖音官方 `interest-card-cli` 流程。
+
+### 🖥️ 本地预览全部原型（有一点点编程基础就能跑）
+
+仓库自带一个本地原型工作台：左侧按一级分类列出全部卡片，点哪张右侧就实时预览哪张；底部一键复制一段提示词，发给 WorkBuddy / 豆包工作就能把这张原型改写成官方工程并提审上线。
+
+```bash
+git clone https://github.com/chrisSixSixSix/douyin-xqk.git
+cd douyin-xqk
+npm run dev          # 零依赖、不用 npm install，默认打开 http://localhost:5173
+```
+
+- 搜索框按 `/` 聚焦，`↑` `↓` 切换卡片，`S` 随机挑一张，`R` 重载预览；手机宽度下左侧目录收进抽屉。
+- 页面每次刷新都会重新扫描 `cards/`，改完原型不用重新构建；`site/index.html` 是同一页面的静态产物，也可以直接双击打开。
+- 底部「复制提示词」会自动带上当前卡片的 slug 和发布路线，右侧列出它会替你完成的步骤；复制后的 `node tools/publish-doctor.mjs <slug>` 可再核对一遍发布前清单。
 
 ### 🌟 最推荐：让 AI 助手帮你做卡、发卡（新手首选）
 
@@ -411,9 +430,9 @@ interest-card-cli review status --watch --json
 
 8. **上线后看数据**：`interest-card-cli data metrics --range 7d --json`。
 
-- **本地预览原型**：直接打开 `site/index.html`（可按一级分类筛选），或打开 `cards/<slug>/prototype/index.html`。
+- **本地预览原型**：`npm run dev` 打开本地原型工作台（左侧分类挑卡、右侧实时预览、底部复制发布提示词，见[怎么使用](#usage)），或直接打开 `cards/<slug>/prototype/index.html`。
 - **新建卡片**：`node tools/new-card.mjs <slug> "<中文名>" --category fun/lucky`（分类可写 `一级id/二级id`，也可写中文如 `"娱乐/好运锦鲤"`）。
-- **工具脚本**：`tools/new-card.mjs` 新建卡片、`tools/build-gallery.mjs` 刷新 `catalog.json` 与画廊、`tools/publish-doctor.mjs` 做环境检查和单卡发布清单。
+- **工具脚本**：`tools/new-card.mjs` 新建卡片、`tools/serve.mjs`（`npm run dev`）启动本地原型工作台、`tools/build-gallery.mjs` 生成工作台 `site/index.html` 与 `catalog.json`、`tools/publish-doctor.mjs` 做环境检查和单卡发布清单。
 - 完整流程、报错对照和官方资料见 [`docs/发布教程.md`](docs/发布教程.md)。
 
 <a id="constraints"></a>

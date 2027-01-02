@@ -6,6 +6,8 @@
   "description": "抖音兴趣卡开源作品集：多卡管理 + 高保真原型 + 发布教程与工具",
   "license": "MIT",
   "scripts": {
+    "dev": "node tools/serve.mjs",
+    "start": "node tools/serve.mjs",
     "new": "node tools/new-card.mjs",
     "gallery": "node tools/build-gallery.mjs",
     "doctor": "node tools/publish-doctor.mjs"
