@@ -53,6 +53,12 @@
 <b>点选交换 · 连消得分 · 六档软糖段位</b>
 </td>
 </tr>
+</table>
+
+<details>
+<summary>🎴 展开查看其余 29 张卡片（05–33）</summary>
+
+<table width="100%">
 <tr>
 <td width="50%" align="center">
 <b>05-</b> <strong>落子无悔</strong><br>
@@ -267,6 +273,8 @@
 </tr>
 <!-- /new-cards-32-33 -->
 </table>
+
+</details>
 
 用浏览器打开 `site/index.html` 可按一级分类筛选浏览全部卡片；点击缩略图进入对应卡片的说明与原型文件。
 
