@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>倒水量水 · 抖音兴趣卡交互原型</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap"/>
+<style>
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;padding:46px 24px 42px;overflow-x:hidden;
+  background:
+    radial-gradient(960px 640px at 10% -5%, var(--glow1), transparent 62%),
+    radial-gradient(1000px 720px at 90% 2%, var(--glow2), transparent 60%),
+    var(--page,#0c1317);
+  color:var(--ink,#f4ead8);
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  -webkit-font-smoothing:antialiased;
+}
+.stage{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+.bg-glyph{position:fixed;right:-52px;top:6px;z-index:0;pointer-events:none;user-select:none;
+  font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif;font-size:540px;line-height:1;color:var(--glyph,rgba(255,210,130,.045))}
+.hero{text-align:center;margin-bottom:30px}
+.eyebrow{margin:0 0 10px;font-size:11.5px;letter-spacing:.42em;color:var(--eyebrow,#e2b26a);font-weight:700}
+.hero h1{margin:0;font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif;font-weight:400;
+  font-size:clamp(46px,6.6vw,84px);line-height:1.05;letter-spacing:.04em;
+  background:linear-gradient(180deg,var(--h1a,#fff8e6) 0%,var(--accent,#ffd98f) 50%,var(--h1b,#e0a04a) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 26px rgba(0,0,0,.3))}
+.hero h1.long{font-size:clamp(34px,4.6vw,60px);letter-spacing:.02em}
+.hero .sub{margin:12px 0 0;font-size:13px;letter-spacing:.14em;color:var(--subink,rgba(240,230,212,.62))}
+.phones{display:flex;justify-content:center;align-items:flex-start;gap:60px;flex-wrap:wrap}
+.phone-col{display:flex;flex-direction:column;align-items:center}
+.phone-label{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:12px;letter-spacing:.16em;color:var(--label,#d9c49a)}
+.phone-label .dot{width:6px;height:6px;border-radius:50%;background:var(--accent,#f0c070);box-shadow:0 0 12px var(--accent,#f0c070)}
+.device{position:relative;padding:10px;border-radius:50px;
+  background:linear-gradient(145deg,#34312c,#191613 55%,#080706);
+  box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,236,200,.13),inset 0 0 0 4px rgba(0,0,0,.55)}
+.device.flash{animation:devFlash 1.05s ease-out}
+@keyframes devFlash{0%{box-shadow:0 0 0 0 rgba(242,200,121,.75),0 40px 90px rgba(0,0,0,.62)}36%{box-shadow:0 0 0 10px rgba(242,200,121,.26),0 0 64px 20px rgba(242,200,121,.34),0 40px 90px rgba(0,0,0,.62)}100%{box-shadow:0 0 0 0 rgba(242,200,121,0),0 40px 90px rgba(0,0,0,.62)}}
+.screen{position:relative;width:375px;height:812px;border-radius:40px;overflow:hidden;background:#101418}
+.notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:24px;border-radius:14px;background:#050404;z-index:60;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.phone-cap{margin:12px 0 0;font-size:11.5px;letter-spacing:.05em;color:rgba(240,230,212,.42);text-align:center;max-width:375px}
+.statusbar{position:relative;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:16px 26px 0;font-size:12px;font-weight:600;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:rgba(255,246,228,.9)}
+.statusbar.dark{color:#3a2c1f}
+.statusbar .sb-right{display:flex;align-items:center;gap:5px}
+.statusbar .bar{display:inline-block;width:16px;height:9px;border-radius:2.5px;border:1px solid currentColor;position:relative;opacity:.85}
+.statusbar .bar::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:9px;background:currentColor;border-radius:1px}
+.how3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1060px;margin:34px auto 0}
+.how-item{padding:18px 20px 20px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
+.how-item .no{display:block;font-family:Georgia,serif;font-size:19px;color:var(--accent,#e8c479);margin-bottom:4px}
+.how-item h4{margin:0 0 6px;font-size:15px;letter-spacing:.04em;color:var(--h4,#f6eedc)}
+.how-item p{margin:0;font-size:12.5px;line-height:1.75;color:var(--subink,rgba(240,230,212,.62))}
+.footnote{text-align:center;margin-top:24px;font-size:11.5px;color:var(--subink,rgba(240,230,212,.36));letter-spacing:.04em}
+@media (max-width:1040px){.phones{gap:40px}.how3{grid-template-columns:1fr;max-width:640px}}
+@media (max-width:860px){.phones{flex-direction:column;align-items:center;gap:44px}.bg-glyph{display:none}}
+@media (max-width:430px){body{padding:30px 6px 36px}.hero h1{font-size:40px}.hero h1.long{font-size:30px}.device{zoom:.86}.phone-cap{margin-top:8px}}
+
+/* ============ Feed card 343 × 436 ============ */
+.feed-screen{background:var(--feed-bg,#1a2433)}
+.host-head{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:13px 20px 0;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.host-title{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--fink,#fff7e8);letter-spacing:.02em;white-space:nowrap}
+.host-title .avatar{width:27px;height:27px;border-radius:50%;background:var(--avatar-bg,linear-gradient(145deg,#ffe7a6,#f29a4a));display:grid;place-items:center;font-family:"Ma Shan Zheng","STKaiti",serif;font-size:14px;color:#3a2108;box-shadow:0 3px 8px rgba(0,0,0,.22);flex:none}
+.host-more{padding:5px 11px;border-radius:999px;background:rgba(8,12,22,.34);border:1px solid rgba(255,255,255,.28);color:var(--fink,#fff7e8);font-size:10.5px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+.card-widget{position:absolute;left:50%;top:190px;transform:translateX(-50%);width:343px;height:436px;border-radius:20px;overflow:hidden;
+  background:var(--feed-bg,#1a2433);
+  box-shadow:0 22px 48px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.16);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;user-select:none;-webkit-user-select:none;z-index:3}
+.card-widget::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(160px 120px at 86% 8%,var(--wglow1,rgba(255,255,255,.16)),transparent 70%),radial-gradient(220px 180px at 8% 96%,var(--wglow2,rgba(255,255,255,.10)),transparent 72%)}
+.hud{position:absolute;top:9px;left:11px;right:11px;display:flex;justify-content:space-between;align-items:center;z-index:14;pointer-events:none}
+.hud>*{pointer-events:auto}
+.hud-l{display:flex;align-items:center;gap:5px;min-width:0}
+.lv-chip{display:inline-block;max-width:112px;padding:5px 9px;border-radius:999px;background:rgba(8,12,24,.55);border:1px solid rgba(255,255,255,.24);color:#fff;font-size:10px;font-weight:700;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.hud-stat{display:inline-block;padding:5px 9px;border-radius:999px;background:rgba(8,12,24,.42);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.92);font-size:10.5px;font-weight:600;white-space:nowrap;line-height:1.1;letter-spacing:.01em}
+.hud-stat b{color:var(--accent,#ffd27a);font-family:Georgia,"Noto Serif SC",serif;font-size:13px;font-weight:700;margin:0 1px}
+.hud-r{display:flex;align-items:center;gap:5px}
+.pill{position:relative;height:22px;padding:0 9px;border-radius:999px;border:1px solid rgba(255,255,255,.26);background:rgba(8,12,24,.52);color:#fff;font-size:10px;font-weight:700;font-family:inherit;letter-spacing:.03em;cursor:pointer;line-height:1;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.pill::after{content:"";position:absolute;left:-2px;right:-2px;top:-11px;bottom:-11px}
+.pill:active{transform:scale(.95)}
+.play-area{position:absolute;left:0;right:0;top:46px;bottom:66px;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 12px}
+.ctrl-bar{position:absolute;left:14px;right:14px;bottom:12px;height:46px;display:flex;gap:8px;justify-content:center;align-items:center;z-index:10}
+.btn-action{flex:1;min-width:0;height:44px;padding:0 6px;border-radius:13px;border:1px solid rgba(255,255,255,.26);background:rgba(10,16,30,.52);color:#fff;font-family:inherit;font-weight:700;font-size:12.5px;letter-spacing:.02em;cursor:pointer;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .1s ease,opacity .15s ease,background .15s ease}
+.btn-action.primary{background:var(--btn-grad,linear-gradient(180deg,#ffd083,#e8973a));border:0;color:var(--btn-ink,#3b2207);box-shadow:0 7px 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-action:disabled{opacity:.42;cursor:default}
+.btn-action:active:not(:disabled){transform:scale(.965)}
+
+/* overlays */
+.overlay{position:absolute;inset:0;z-index:24;display:none;align-items:center;justify-content:center;padding:14px;background:linear-gradient(180deg,rgba(8,13,24,.58),rgba(8,13,24,.75));backdrop-filter:blur(3.5px);-webkit-backdrop-filter:blur(3.5px)}
+.overlay.show{display:flex}
+.ov-card{width:100%;max-width:288px;background:linear-gradient(180deg,#fffdf7,#faf1e2);border-radius:20px;padding:13px 15px 14px;text-align:center;color:#3a3128;box-shadow:0 18px 40px rgba(4,10,20,.42),inset 0 0 0 1px rgba(255,255,255,.8);animation:ovIn .28s cubic-bezier(.2,1.15,.35,1) both}
+@keyframes ovIn{0%{opacity:0;transform:translateY(9px) scale(.96)}100%{opacity:1;transform:none}}
+.ov-tag{display:inline-block;font-size:8.5px;font-weight:700;letter-spacing:.16em;color:#93601c;background:#ffedcd;padding:3px 10px 3px 12px;border-radius:999px}
+.ov-card h3{margin:6px 0 2px;font-family:"Ma Shan Zheng","STKaiti",serif;font-weight:400;font-size:26px;line-height:1.15;color:#2a2a28;letter-spacing:.03em}
+.ov-lead{margin:0;font-size:11px;line-height:1.5;color:#736656}
+.lv-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:9px 0 7px}
+.lv-tile{height:56px;padding:0 3px;border-radius:12px;border:1.5px solid #e7d8bf;background:#fbf5e9;color:#5a4a35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s,box-shadow .15s}
+.lv-tile .no{font-size:8.5px;color:#a78d66;letter-spacing:.04em;line-height:1.1}
+.lv-tile .nm{font-family:"Noto Serif SC",serif;font-weight:700;font-size:11.5px;color:#4a3b29;white-space:nowrap;line-height:1.25}
+.lv-tile .mt{font-size:8px;color:#9c886c;line-height:1.15;white-space:nowrap}
+.lv-tile.selected{border-color:var(--accent-strong,#e2a23c);background:#fff1d6;box-shadow:inset 0 0 0 1px var(--accent-strong,#e2a23c)}
+.lv-tile.selected .no,.lv-tile.selected .mt{color:#9a651c}
+.ov-rules{list-style:none;margin:0 0 10px;padding:8px 9px;border-radius:11px;background:#f7ecd7;display:flex;flex-direction:column;gap:5px;text-align:left}
+.ov-rules li{display:flex;align-items:center;gap:6px;font-size:9.8px;line-height:1.3;color:#5e5142;white-space:nowrap}
+.ov-rules li span{width:14px;flex:none;text-align:center;font-size:11px}
+.btn-primary{display:block;width:100%;height:46px;border:0;border-radius:23px;background:var(--btn-grad,linear-gradient(180deg,#ffd083,#e8973a));color:var(--btn-ink,#3b2206);font-family:"Noto Serif SC",serif;font-size:14.5px;font-weight:700;letter-spacing:.09em;cursor:pointer;box-shadow:0 8px 16px rgba(150,100,30,.26),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .12s ease}
+.btn-primary:active{transform:scale(.97)}
+.btn-ghost{display:block;width:100%;height:42px;border:1px solid #d9c4a0;border-radius:21px;background:#fff8ea;color:#7a5826;font-family:"Noto Serif SC",serif;font-size:12px;font-weight:700;letter-spacing:.04em;cursor:pointer;transition:transform .12s ease}
+.btn-ghost:active{transform:scale(.975)}
+.ov-medal{width:50px;height:50px;margin:5px auto 2px;border-radius:15px;background:linear-gradient(160deg,#ffe9b8,#f7b55f);display:grid;place-items:center;font-size:27px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 6px 12px rgba(200,140,60,.25);transform:rotate(-3deg)}
+.ov-over h3{margin:3px 0 0;font-size:29px}
+.ov-score{display:flex;align-items:baseline;justify-content:center;gap:4px;margin-top:2px}
+.ov-score b{font-family:Georgia,"Noto Serif SC",serif;font-size:34px;line-height:1.05;color:#bd7420;font-weight:700}
+.ov-score small{font-size:11px;color:#8a7862}
+.ov-best{margin-left:6px;align-self:center;font-size:9px;font-weight:700;color:#fff;background:linear-gradient(135deg,#f08a5d,#e0693b);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.ov-best.old{background:#efe2cc;color:#7a6344}
+.ov-desc{margin:4px 0 5px;font-size:11px;line-height:1.55;color:#6f6252}
+.ov-stats{font-size:9.5px;color:#9a8a75;letter-spacing:.02em;margin-bottom:9px}
+.ov-ghosts{display:flex;gap:8px;margin-top:7px}
+.ov-ghosts .btn-ghost{flex:1;height:44px;font-size:11.5px}
+.ov-over.fail .ov-medal{background:linear-gradient(160deg,#dfe8f2,#a9bccf)}
+.ov-over.fail .ov-score{display:none}
+.ov-over.fail .ov-best{display:none}
+.ov-over.fail #retryBtn{display:none}
+.ov-over.fail .ov-ghosts{margin-top:8px}
+.rules-ov-card{max-width:294px;padding:15px 17px 14px}
+.rules-ov-card h3{margin:0 0 2px;font-size:24px}
+.ov-rules-full{list-style:none;margin:9px 0 12px;padding:9px 11px;border-radius:12px;background:#f7ecd7;display:flex;flex-direction:column;gap:7px;text-align:left}
+.ov-rules-full li{display:flex;gap:7px;font-size:10px;line-height:1.45;color:#5a4d3f}
+.ov-rules-full li b{color:#a2621e;flex:none;font-family:Georgia,serif;font-size:11px}
+.host-tip{position:absolute;left:0;right:0;bottom:93px;margin:0;padding:0 20px;text-align:center;font-size:10.5px;letter-spacing:.06em;line-height:1.5;color:var(--fink-soft,rgba(255,247,232,.62));z-index:4}
+.host-foot{position:absolute;left:0;right:0;bottom:31px;display:flex;justify-content:center;z-index:4}
+.host-btn{width:210px;height:45px;border-radius:23px;border:1px solid rgba(255,255,255,.45);background:rgba(12,18,30,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--fink,#fff7ec);font-family:"Noto Serif SC",serif;font-size:13.5px;font-weight:700;letter-spacing:.12em;cursor:pointer;box-shadow:0 10px 22px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .12s ease}
+.host-btn:active{transform:scale(.97)}
+
+/* ============ Landing 375 × 812 ============ */
+.landing-screen{
+  background:
+    radial-gradient(130% 44% at 100% 0%, var(--lg-glow,rgba(255,212,146,.5)), transparent 62%),
+    radial-gradient(95% 40% at 0% 100%, rgba(160,190,210,.24), transparent 64%),
+    linear-gradient(180deg,#fff8eb 0%,#f9eedb 100%);
+  color:#3c3328;display:flex;flex-direction:column;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.landing-screen::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(160,120,70,.14) 1px,transparent 1.2px);background-size:16px 16px;mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 70%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 70%,transparent 100%)}
+.landing-head{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 20px 2px}
+.lh-brand{display:flex;align-items:center;gap:7px;min-width:0;flex:1;font-family:"Ma Shan Zheng","STKaiti",serif;font-size:21px;color:#3a332b;letter-spacing:.03em;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lh-brand i{width:7px;height:7px;flex:none;border-radius:50%;background:var(--accent-strong,#e2a23c);box-shadow:0 0 0 3px rgba(226,162,60,.18)}
+.lh-note{flex:none;font-size:9px;color:#a08b72;letter-spacing:.02em;white-space:nowrap}
+.land-content{position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;padding:4px 16px 2px;overflow-y:auto;scrollbar-width:none}
+.land-content::-webkit-scrollbar{display:none}
+.best-card{display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:16px;
+  background:linear-gradient(140deg,rgba(255,255,255,.93),rgba(255,248,233,.86));
+  border:1px solid rgba(214,164,92,.34);box-shadow:0 6px 16px rgba(150,105,45,.1);position:relative;overflow:hidden}
+.best-card::after{content:"";position:absolute;right:-22px;top:-30px;width:108px;height:108px;border-radius:50%;background:radial-gradient(circle,var(--lg-glow,rgba(255,205,130,.34)),transparent 68%);pointer-events:none}
+.bc-icon{width:54px;height:54px;border-radius:15px;background:linear-gradient(160deg,#ffe7b5,#f4b05a);display:grid;place-items:center;font-size:27px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 5px 12px rgba(200,140,60,.22);transform:rotate(-3deg)}
+.bc-main{flex:1;min-width:0}
+.bc-label{display:block;font-size:9px;letter-spacing:.14em;color:#97836a}
+.bc-num{display:flex;align-items:baseline;gap:3px;margin-top:1px}
+.bc-num b{font-family:Georgia,"Noto Serif SC",serif;font-size:30px;line-height:1.02;color:#b56f20;font-weight:700}
+.bc-num i{font-style:normal;font-size:11px;color:#8a7660}
+.bc-rank{margin-left:7px;font-family:"Ma Shan Zheng","STKaiti",serif;font-size:20px;color:#3a3832;letter-spacing:.03em;white-space:nowrap}
+.bc-next{margin-top:2px;font-size:9.5px;color:#8a7660;letter-spacing:.01em;white-space:nowrap}
+.panel{margin-top:7px;padding:8px 11px 9px;border-radius:15px;background:rgba(255,253,247,.86);border:1px solid rgba(160,120,70,.17);box-shadow:0 4px 12px rgba(140,100,50,.05)}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.panel-title{font-family:"Noto Serif SC",serif;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#3d4f58}
+.panel-sub{font-size:9.5px;color:#9a8770;letter-spacing:.02em;white-space:nowrap}
+.lv-list{display:flex;flex-direction:column;gap:4px}
+.lv-row{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:4px 8px;border-radius:11px;border:1px solid transparent;background:rgba(250,242,228,.86);text-align:left;font-family:inherit;cursor:pointer;color:#5f5142}
+.lv-row .lv-no{width:24px;height:24px;flex:none;border-radius:8px;background:#ecd9bb;color:#8b5a20;display:grid;place-items:center;font-family:Georgia,"Noto Serif SC",serif;font-weight:700;font-size:12px}
+.lv-row .lv-info{flex:1;min-width:0}
+.lv-row .lv-info b{display:block;font-family:"Noto Serif SC",serif;font-size:12px;font-weight:700;color:#453a2d;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv-row .lv-info i{display:block;font-style:normal;font-size:9px;color:#94816a;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv-row .lv-best{flex:none;text-align:right;font-size:9px;color:#94816a;line-height:1.35;white-space:nowrap}
+.lv-row .lv-best b{display:block;font-family:Georgia,"Noto Serif SC",serif;font-size:14px;color:#a8641f;line-height:1.15}
+.lv-row .lv-best i{font-style:normal;display:block;font-size:8.5px}
+.lv-row.done .lv-no{background:#3f7a63;color:#fff2d6}
+.lv-row.done .lv-best i{color:#2f7259;font-weight:700}
+.lv-row.cur{background:#fff0d6;border-color:#edbc72;box-shadow:inset 0 0 0 1px #edbc72}
+.rules-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.rules-list li{position:relative;padding-left:11px;font-size:9.8px;line-height:1.55;color:#6a5a48}
+.rules-list li::before{content:"";position:absolute;left:1px;top:5.5px;width:4px;height:4px;border-radius:50%;background:var(--accent-strong,#e2a23c)}
+.tips-card{padding-bottom:8px}
+.tips-card .panel-head{margin-bottom:3px}
+.howto{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px}
+.howto li{position:relative;padding-left:11px;font-size:9.8px;line-height:1.5;color:#6a5a48}
+.howto li::before{content:"";position:absolute;left:1px;top:5.5px;width:4px;height:4px;border-radius:50%;background:var(--accent-strong,#e2a23c)}
+.disclaimer{margin-top:auto;padding:5px 0 1px;text-align:center;font-size:9.5px;color:#9a8872;letter-spacing:.02em}
+.landing-bar{position:relative;z-index:2;flex:none;display:flex;justify-content:center;padding:8px 22px 20px}
+.again-land{min-width:186px;height:46px;padding:0 26px;border:0;border-radius:23px;background:var(--btn-grad,linear-gradient(180deg,#f4a94f,#e88b37));color:var(--btn-ink,#3b2207);font-family:"Noto Serif SC",serif;font-weight:700;font-size:14px;letter-spacing:.12em;cursor:pointer;box-shadow:0 8px 18px rgba(150,100,30,.28),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .12s ease}
+.again-land:active{transform:scale(.97)}
+
+
+:root{
+  --page:#06131b;
+  --glow1:rgba(80,180,235,.20);
+  --glow2:rgba(255,200,110,.11);
+  --accent:#93ddff;
+  --accent-strong:#33a9da;
+  --ink:#f4ead8;
+  --subink:rgba(240,230,212,.62);
+  --label:#d9c49a;
+  --h1a:#effbff;
+  --h1b:#57b5DD;
+  --feed-bg:linear-gradient(180deg,#14455c 0%,#0c2b3e 55%,#061824 100%);
+  --fink:#f1fbff;
+  --fink-soft:rgba(236,250,255,.66);
+  --wglow1:rgba(150,225,255,.20);
+  --wglow2:rgba(255,210,130,.08);
+  --btn-grad:linear-gradient(180deg,#bdeeff,#5bbde8);
+  --btn-ink:#08293d;
+  --avatar-bg:linear-gradient(145deg,#d8f5ff,#5bb9e0);
+  --lg-glow:rgba(150,220,250,.44);
+  --glyph:rgba(140,220,255,.05);
+}
+
+/* 倒水量水 */
+.wj-scene{position:relative;width:319px;height:244px;border-radius:17px;overflow:hidden;background:linear-gradient(180deg,#16455c 0%,#0e2f43 55%,#081d2c 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15),0 12px 24px rgba(0,0,0,.3)}
+.wj-scene::before{content:"";position:absolute;inset:0;background:radial-gradient(180px 100px at 86% 10%,rgba(160,230,255,.15),transparent 70%),radial-gradient(190px 100px at 8% 94%,rgba(90,170,230,.14),transparent 70%);pointer-events:none}
+.wj-goal{position:absolute;top:11px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;letter-spacing:.06em;color:#082a3e;background:linear-gradient(180deg,#cdf3ff,#81d4f3);padding:4px 13px;border-radius:999px;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.24);z-index:6}
+.wj-jug{position:absolute;top:60px;width:112px;height:170px;padding:0;border:0;border-radius:16px;background:transparent;font-family:inherit;cursor:pointer;z-index:3;transition:background .15s ease,box-shadow .15s ease}
+.wj-jug.j0{left:36px}.wj-jug.j1{left:171px}
+.wj-tag{position:absolute;left:50%;top:-19px;transform:translate(-50%,4px);padding:2px 9px;border-radius:999px;background:linear-gradient(180deg,#ffe8a8,#f3b85a);color:#3a2408;font-size:8.5px;font-weight:700;letter-spacing:.06em;white-space:nowrap;opacity:0;transition:opacity .15s ease,transform .15s ease;z-index:6}
+.wj-jug.sel{background:rgba(255,222,140,.09);box-shadow:inset 0 0 0 1.5px rgba(255,222,140,.72)}
+.wj-jug.sel .wj-tag{opacity:1;transform:translate(-50%,0)}
+.wj-jug.hint .wj-glassbox{animation:wjHint 1s ease-in-out infinite}
+@keyframes wjHint{0%,100%{filter:drop-shadow(0 0 4px rgba(160,236,255,.55))}50%{filter:drop-shadow(0 0 11px rgba(180,242,255,.95))}}
+.wj-glassbox{position:relative;display:block;width:84px;height:118px;margin:0 auto}
+.wj-rim{position:absolute;left:-7px;right:-7px;top:-5px;height:8px;border-radius:5px;background:linear-gradient(180deg,rgba(236,252,255,.85),rgba(150,214,240,.55));box-shadow:0 2px 4px rgba(0,0,0,.22);z-index:4}
+.wj-glass{position:absolute;inset:0;border-radius:8px 8px 24px 24px;border:3px solid rgba(214,244,255,.6);background:linear-gradient(110deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 38%,rgba(255,255,255,.1) 100%);overflow:hidden;box-shadow:inset 0 0 14px rgba(150,225,255,.18),0 7px 14px rgba(0,0,0,.28)}
+.wj-ticks{position:absolute;inset:0;z-index:2;pointer-events:none}
+.wj-ticks span{position:absolute;right:0;height:1.5px;width:11px;background:rgba(228,248,255,.46);border-radius:1px}
+.wj-water{position:absolute;left:0;right:0;bottom:0;height:0%;background:linear-gradient(180deg,#98e6ff 0%,#3fa9e2 46%,#1f78b6 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.45);transition:height .36s cubic-bezier(.3,.9,.4,1);z-index:1}
+.wj-water::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:50%;background:rgba(255,255,255,.58)}
+.wj-shine{position:absolute;left:8px;top:9px;bottom:14px;width:8px;border-radius:5px;background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.04));z-index:3;pointer-events:none}
+.wj-info{display:flex;flex-direction:column;align-items:center;gap:1px;margin-top:8px}
+.wj-info b{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:rgba(220,245,255,.76);line-height:1.2}
+.wj-info i{font-style:normal;font-family:Georgia,"Noto Serif SC",serif;font-weight:700;color:#e2f8ff;line-height:1.05}
+.wj-info i span{font-size:19px}
+.wj-info i small{font-size:10px;color:rgba(210,240,255,.7);font-weight:600}
+.wj-jug.sel .wj-info i span{color:#ffe6a6}
+.wj-toast{position:absolute;left:50%;top:37px;transform:translate(-50%,-6px);max-width:285px;padding:5px 11px;border-radius:999px;background:rgba(5,18,28,.86);color:#f1fbff;font-size:10px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .22s ease,transform .22s ease;z-index:9;pointer-events:none;border:1px solid rgba(255,255,255,.18)}
+.wj-toast.show{opacity:1;transform:translate(-50%,0)}
+.btn-action.hint-on{box-shadow:0 0 0 2px #a9ecff,0 0 13px rgba(150,232,255,.6);border-color:#c8f1ff}
+
+</style>
+</head>
+<body>
+<div class="bg-glyph" aria-hidden="true">水</div>
+<main class="stage">
+  <header class="hero">
+    <p class="eyebrow">抖音兴趣卡 · 经典益智</p>
+    <h1>倒水量水</h1>
+    <p class="sub">两只没刻度的水壶 · 装满、倒空、互倒 · 量出正好目标升数</p>
+  </header>
+
+  <section class="phones">
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>卡面 · Feed 信息流</div>
+      <div class="device" id="cardDevice">
+        <div class="screen feed-screen">
+          <div class="notch"></div>
+          <div class="statusbar"><span>9:41</span><span class="sb-right">5G <span class="bar"></span></span></div>
+          <div class="host-head">
+            <div class="host-title"><span class="avatar">水</span>倒水量水</div>
+            <div class="host-more">经典量水</div>
+          </div>
+          <div class="card-widget" id="cardWidget" data-phase="ready">
+            <div class="hud">
+              <div class="hud-l"><span class="lv-chip" id="lvChip">1/3</span><span class="hud-stat" id="hudStat">准备开始</span></div>
+              <div class="hud-r">
+                <button class="pill" id="resetBtn" type="button">重来</button>
+                <button class="pill" id="rulesBtn" type="button">玩法</button>
+              </div>
+            </div>
+            
+            <div class="play-area">
+              <div class="wj-scene" id="wjScene">
+                <div class="wj-goal" id="wjGoal">目标 · 量出 4 升</div>
+                <button class="wj-jug j0" type="button" data-j="0" id="wjJug0">
+                  <span class="wj-tag">已选中</span>
+                  <span class="wj-glassbox"><span class="wj-rim"></span><span class="wj-glass"><span class="wj-ticks" id="wjTicks0"></span><span class="wj-water" id="wjWater0"></span><span class="wj-shine"></span></span></span>
+                  <span class="wj-info"><b>3 升壶</b><i><span id="wjAmt0">0</span><small> 升</small></i></span>
+                </button>
+                <button class="wj-jug j1" type="button" data-j="1" id="wjJug1">
+                  <span class="wj-tag">已选中</span>
+                  <span class="wj-glassbox"><span class="wj-rim"></span><span class="wj-glass"><span class="wj-ticks" id="wjTicks1"></span><span class="wj-water" id="wjWater1"></span><span class="wj-shine"></span></span></span>
+                  <span class="wj-info"><b>8 升壶</b><i><span id="wjAmt1">0</span><small> 升</small></i></span>
+                </button>
+                <div class="wj-toast" id="wjToast"></div>
+              </div>
+            </div>
+            
+            <div class="ctrl-bar">
+              <button class="btn-action" id="fillBtn" type="button">装满</button>
+              <button class="btn-action" id="emptyBtn" type="button">倒空</button>
+              <button class="btn-action" id="pourBtn" type="button">互倒</button>
+              <button class="btn-action primary" id="hintBtn" type="button">提示</button>
+            </div>
+            <div class="overlay show" id="startOv">
+              <div class="ov-card ov-start">
+                <span class="ov-tag">WATER JUG · 经典量水</span>
+                <h3>用两只壶量出目标水量</h3>
+                <p class="ov-lead">水壶没有刻度，只能装满、倒空、互相倒</p>
+                <div class="lv-pick" id="lvPick"></div>
+                <ul class="ov-rules">
+                  <li><span>👆</span>点一只水壶选中它（会亮起描边）</li>
+                  <li><span>💧</span>点下方「装满 / 倒空 / 互倒」操作选中的壶</li>
+                  <li><span>🎯</span>任意一只壶里正好是目标升数就过关</li>
+                </ul>
+                <button class="btn-primary" id="startBtn" type="button">开始挑战</button>
+              </div>
+            </div>
+            <div class="overlay" id="overOv">
+              <div class="ov-card ov-over" id="ovCard">
+                <span class="ov-tag" id="ovTag">本关完成</span>
+                <div class="ov-medal" id="ovIcon">🏅</div>
+                <h3 id="ovTitle">过关！</h3>
+                <div class="ov-score"><b id="ovScore">0</b><small id="ovUnit">步</small><span class="ov-best" id="ovBest">新纪录！</span></div>
+                <p class="ov-desc" id="ovDesc"></p>
+                <div class="ov-stats" id="ovStats"></div>
+                <button class="btn-primary" id="nextBtn" type="button">下一关</button>
+                <div class="ov-ghosts"><button class="btn-ghost" id="retryBtn" type="button">重玩本关</button><button class="btn-ghost" id="ovLandingBtn" type="button">看战绩 →</button></div>
+              </div>
+            </div>
+            <div class="overlay" id="rulesOv">
+              <div class="ov-card rules-ov-card">
+                <span class="ov-tag">怎么玩</span>
+                <h3>量水的规矩</h3>
+                <ul class="ov-rules-full">
+                  <li><b>1</b><span>点一下水壶选中它（金色描边 +「已选中」），再点底部按钮：「装满」把它灌满到壶口，「倒空」把它清空。</span></li>
+                  <li><b>2</b><span>「互倒」把选中的壶往另一只壶里倒，直到选中的壶倒空或另一只壶装满为止。</span></li>
+                  <li><b>3</b><span>两只壶都没有刻度，也不会凭空消失水；每次操作都会计 1 步（操作没变化时会提示，不计步）。</span></li>
+                  <li><b>4</b><span>任意一只水壶里的水量正好等于目标升数即过关。三关目标：3&5 量 4（最少 6 步）、4&7 量 5（8 步）、5&8 量 4（10 步）。</span></li>
+                  <li><b>5</b><span>卡住时点「提示」，系统会按 BFS 最优解自动选中正确的水壶，并用高亮框告诉你该按哪个按钮。</span></li>
+                </ul>
+                <button class="btn-primary" id="rulesClose" type="button">知道了</button>
+              </div>
+            </div>
+          </div>
+          <p class="host-tip">先点水壶选中 · 再点「装满 / 倒空 / 互倒」· 任意一壶到目标即过关</p>
+          <div class="host-foot"><button class="host-btn" id="hostBtn" type="button">查看战绩与玩法</button></div>
+        </div>
+      </div>
+      <p class="phone-cap">Widget 343 × 436 · 点壶选操作，三关递进</p>
+    </div>
+
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>落地页 · 进度与玩法</div>
+      <div class="device" id="landingDevice">
+        <div class="screen landing-screen">
+          <div class="notch"></div>
+          <div class="statusbar dark"><span>9:41</span><span class="sb-right">5G <span class="bar"></span></span></div>
+          <div class="landing-head">
+            <div class="lh-brand"><i></i>倒水量水</div>
+            <span class="lh-note">经典益智 · 三关挑战</span>
+          </div>
+          <div class="land-content" id="landContent">
+            <section class="best-card">
+              <div class="bc-icon" id="lIcon">💧</div>
+              <div class="bc-main">
+                <span class="bc-label">总进度</span>
+                <div class="bc-num"><b id="lDone">0</b><i>/ 3 关</i><span class="bc-rank" id="lRank">初来乍到</span></div>
+                <div class="bc-next" id="lNext"></div>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><span class="panel-title">三关进度</span><span class="panel-sub" id="lProg">已过关 0 / 3</span></div>
+              <div class="lv-list" id="lvList"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><span class="panel-title">怎么玩</span><span class="panel-sub">一屏学会</span></div>
+              <ul class="rules-list">
+              <li>点一下水壶选中它（金色描边 +「已选中」），再点底部按钮：「装满」把它灌满到壶口，「倒空」把它清空。</li>
+              <li>「互倒」把选中的壶往另一只壶里倒，直到选中的壶倒空或另一只壶装满为止。</li>
+              <li>两只壶都没有刻度，也不会凭空消失水；每次操作都会计 1 步（操作没变化时会提示，不计步）。</li>
+              <li>任意一只水壶里的水量正好等于目标升数即过关。三关目标：3&5 量 4（最少 6 步）、4&7 量 5（8 步）、5&8 量 4（10 步）。</li>
+              <li>卡住时点「提示」，系统会按 BFS 最优解自动选中正确的水壶，并用高亮框告诉你该按哪个按钮。</li>
+              </ul>
+            </section>
+            <section class="panel tips-card">
+              <div class="panel-head"><span class="panel-title">过关小窍门</span></div>
+              <ul class="howto">
+              <li>没有 1 升的壶也没关系：先用小壶把大壶灌到接近满，再补一次就多出「差量」。</li>
+              <li>以 3 升和 5 升量 4 为例：装满 5 升 → 倒进 3 升（剩 2）→ 倒空 3 升 → 把 2 升倒进去 → 再装满 5 升 → 往 3 升壶里补 1 升，5 升壶正好剩 4 升。</li>
+              <li>每一步先把水倒到「对方满」或「自己空」才不浪费步数；最优解的每一步几乎都是这样。</li>
+              </ul>
+            </section>
+            <p class="disclaimer">单局成绩保存在本机，仅供娱乐参考。</p>
+          </div>
+          <div class="landing-bar"><button class="again-land" id="lgAgainBtn" type="button">继续挑战</button></div>
+        </div>
+      </div>
+      <p class="phone-cap">落地页 375 × 812 · 三关进度 / 量水规则 / 过关小窍门</p>
+    </div>
+  </section>
+
+  <section class="how3">
+      <div class="how-item"><span class="no">01</span><h4>点壶选中再操作</h4><p>点水壶亮起「已选中」描边，底部「装满 / 倒空 / 互倒」实时改变水位，水面平滑升降。</p></div>
+      <div class="how-item"><span class="no">02</span><h4>三关递进</h4><p>3&5 量 4（6 步）→ 4&7 量 5（8 步）→ 5&8 量 4（10 步），无刻度水壶的经典三连。</p></div>
+      <div class="how-item"><span class="no">03</span><h4>最优解提示</h4><p>「提示」按 BFS 最优解自动选中该动的水壶，并高亮对应的操作按钮；最少步数保存在本机。</p></div>
+  </section>
+  <p class="footnote">原型演示 · 经典益智玩法 · 单局成绩保存在本机，仅供娱乐参考 · 正式上线需接入抖音兴趣卡工程</p>
+</main>
+<script>
+
+(function(){
+  'use strict';
+  var META = {"slug":"water-jug","name":"倒水量水","levels":[{"id":"l1","name":"3 升与 5 升","tile":"6 步","brief":"量出 4 升 · 最少 6 步","metric":"步","min":6},{"id":"l2","name":"4 升与 7 升","tile":"8 步","brief":"量出 5 升 · 最少 8 步","metric":"步","min":8},{"id":"l3","name":"5 升与 8 升","tile":"10 步","brief":"量出 4 升 · 最少 10 步","metric":"步","min":10}],"ranks":["初来乍到","小试牛刀","渐入佳境","量水大师"],"landingIcon":"💧","winIcon":"💧","demoBest":6,"apiName":"waterJug"};
+  var params = new URLSearchParams(location.search);
+  var DEMO = params.get('demo') || '';
+  var DEMO_MODE = !!DEMO;
+  var KEY = META.slug + '.v1';
+  function blankStore(){ return {levels:{}}; }
+  function sanitize(raw){
+    var out = blankStore();
+    if(!raw || typeof raw !== 'object' || !raw.levels || typeof raw.levels !== 'object') return out;
+    for(var i=0;i<META.levels.length;i++){
+      var id = META.levels[i].id, r = raw.levels[id];
+      if(r && typeof r === 'object' && r.done === true){
+        var b = Number(r.best);
+        out.levels[id] = {done:true, best:(isFinite(b) && b > 0) ? Math.round(b*10)/10 : 0};
+      }
+    }
+    return out;
+  }
+  function loadStore(){ try{ return sanitize(JSON.parse(localStorage.getItem(KEY) || 'null')); }catch(e){ return blankStore(); } }
+  function demoStore(kind){
+    var out = blankStore();
+    if(kind && kind !== 'ready'){
+      var lv0 = META.levels[0];
+      out.levels[lv0.id] = {done:true, best: (META.demoBest != null ? META.demoBest : (lv0.min != null ? lv0.min : 1))};
+    }
+    return out;
+  }
+  var store = DEMO_MODE ? demoStore(DEMO) : loadStore();
+  function save(){ if(DEMO_MODE) return; try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fmt(v){ var n = Number(v); if(!isFinite(n)) return '—'; return Number.isInteger(n) ? String(n) : (Math.round(n*10)/10).toFixed(1); }
+  var game = null, cur = 0, phase = 'ready', rulesOpen = false, overKind = 'win';
+  var flashT1 = null, flashT2 = null;
+
+  function flashDevice(el){
+    if(!el) return;
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    clearTimeout(flashT1); flashT1 = setTimeout(function(){ el.classList.remove('flash'); }, 1100);
+  }
+  function syncTiles(){
+    var tiles = document.querySelectorAll('#lvPick .lv-tile');
+    for(var i=0;i<tiles.length;i++) tiles[i].classList.toggle('selected', i === cur);
+    var chip = $('lvChip');
+    if(chip && META.levels[cur]) chip.textContent = (cur+1) + '/' + META.levels.length + ' · ' + META.levels[cur].name;
+  }
+  function buildTiles(){
+    var box = $('lvPick'); if(!box) return;
+    box.innerHTML = META.levels.map(function(l, i){
+      return '<button class="lv-tile" type="button" data-i="'+i+'"><span class="no">'+(i+1)+'</span><span class="nm">'+esc(l.name)+'</span><span class="mt">'+esc(l.tile || l.metric || '')+'</span></button>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('.lv-tile'), function(b){
+      b.addEventListener('click', function(){
+        cur = parseInt(b.getAttribute('data-i'), 10) || 0;
+        syncTiles();
+      });
+    });
+  }
+  function hideOverlays(){ ['startOv','overOv','rulesOv'].forEach(function(id){ var e=$(id); if(e) e.classList.remove('show'); }); rulesOpen = false; }
+  function setPhase(p){ phase = p; $('cardWidget').setAttribute('data-phase', p); }
+  function updateHud(html){ var e = $('hudStat'); if(e) e.innerHTML = html; }
+  function selectLevel(i){ if(i>=0 && i<META.levels.length){ cur = i; syncTiles(); } }
+
+  function startLevel(i){
+    if(!game) return;
+    if(i>=0 && i<META.levels.length) cur = i;
+    hideOverlays(); setPhase('playing');
+    if(game.pause) game.pause(false);
+    game.start(cur);
+    syncTiles(); renderLanding();
+  }
+  function goLanding(){
+    renderLanding();
+    var d = $('landingDevice');
+    flashDevice(d);
+    if(d && d.scrollIntoView) d.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  function goCard(){ var d = $('cardDevice'); flashDevice(d); if(d && d.scrollIntoView) d.scrollIntoView({behavior:'smooth', block:'center'}); }
+  function openRules(){ rulesOpen = true; $('rulesOv').classList.add('show'); if(game && game.pause) game.pause(true); }
+  function closeRules(){ rulesOpen = false; $('rulesOv').classList.remove('show'); if(game && game.pause) game.pause(false); }
+
+  function showResult(o){
+    overKind = o.kind || 'win';
+    var lv = META.levels[cur];
+    var card = $('ovCard');
+    card.className = 'ov-card ov-over' + (overKind === 'fail' ? ' fail' : '');
+    $('ovTag').textContent = o.tag || ((cur+1) + ' / ' + META.levels.length + ' · ' + lv.name);
+    $('ovIcon').textContent = o.icon || (overKind === 'fail' ? '💧' : (META.winIcon || '🏅'));
+    $('ovTitle').textContent = o.title || (overKind === 'fail' ? '差一点' : '过关！');
+    $('ovScore').textContent = fmt(o.used);
+    $('ovUnit').textContent = o.unit || lv.metric || '';
+    var ob = $('ovBest');
+    if(overKind === 'fail'){ ob.style.display = 'none'; }
+    else {
+      ob.style.display = '';
+      ob.textContent = o.isNew ? '新纪录！' : ('最佳 ' + fmt(o.best) + ' ' + (o.unit || lv.metric || ''));
+      ob.classList.toggle('old', !o.isNew);
+    }
+    $('ovDesc').textContent = o.desc || '';
+    $('ovStats').textContent = o.stats || '';
+    $('nextBtn').textContent = overKind === 'fail' ? '再试一次' : (o.isLast ? '三关全通 · 看战绩 →' : ('下一关：' + META.levels[cur+1].name + ' →'));
+    $('retryBtn').style.display = overKind === 'fail' ? 'none' : '';
+    setPhase('over');
+    hideOverlays();
+    $('overOv').classList.add('show');
+  }
+  function win(opts){
+    if(DEMO_MODE){ demoWin(opts); return; }
+    var lv = META.levels[cur], rec = store.levels[lv.id];
+    var used = Math.round(Number(opts.used) * 10) / 10;
+    var prev = (rec && rec.done) ? rec.best : null;
+    var isNew = prev === null || used < prev;
+    var best = prev === null ? used : Math.min(prev, used);
+    store.levels[lv.id] = {done:true, best:best};
+    save();
+    showResult({kind:'win', used:used, best:best, isNew:isNew, unit:opts.unit || lv.metric, desc:opts.desc || '', stats:opts.stats || '', title:opts.title || '过关！', tag:opts.tag, icon:opts.icon, isLast: cur === META.levels.length - 1});
+    renderLanding();
+  }
+  function fail(opts){
+    showResult({kind:'fail', title:opts.title || '差一点', desc:opts.desc || '', stats:opts.stats || '', tag:opts.tag, icon:opts.icon});
+  }
+  function demoWin(opts){
+    var lv = META.levels[cur];
+    var used = Number(opts.used);
+    showResult({kind:'win', used:used, best:opts.best != null ? opts.best : used, isNew:opts.isNew !== false, unit:opts.unit || lv.metric, desc:opts.desc || '', stats:opts.stats || '', title:opts.title || '过关！', tag:opts.tag, icon:opts.icon, isLast:opts.isLast != null ? opts.isLast : (cur === META.levels.length - 1)});
+  }
+  function demoFail(opts){
+    showResult({kind:'fail', title:opts.title || '差一点', desc:opts.desc || '', stats:opts.stats || '', tag:opts.tag, icon:opts.icon});
+  }
+  function renderLanding(){
+    var done = 0, i;
+    for(i=0;i<META.levels.length;i++){ if(store.levels[META.levels[i].id]) done++; }
+    var ranks = META.ranks || ['初来乍到','小试牛刀','渐入佳境','全部通关'];
+    if($('lIcon')) $('lIcon').textContent = META.landingIcon || '🧩';
+    if($('lDone')) $('lDone').textContent = String(done);
+    if($('lRank')) $('lRank').textContent = ranks[Math.min(done, ranks.length - 1)];
+    if($('lNext')) $('lNext').textContent = done >= META.levels.length ? '三关全部通关，可继续刷新最佳记录' : ('还有 ' + (META.levels.length - done) + ' 关待挑战，继续加油');
+    if($('lProg')) $('lProg').textContent = '已过关 ' + done + ' / ' + META.levels.length;
+    var box = $('lvList');
+    if(box){
+      box.innerHTML = META.levels.map(function(l, idx){
+        var rec = store.levels[l.id], ok = !!rec;
+        var best = ok ? (fmt(rec.best) + ' ' + l.metric) : '未过关';
+        var sub = ok ? '本机最佳' : (l.min != null ? ('最少 ' + l.min + ' ' + l.metric) : '待挑战');
+        return '<button class="lv-row' + (ok ? ' done' : '') + (idx === cur ? ' cur' : '') + '" type="button" data-i="'+idx+'"><span class="lv-no">'+(idx+1)+'</span><span class="lv-info"><b>'+esc(l.name)+'</b><i>'+esc(l.brief)+'</i></span><span class="lv-best"><b>'+best+'</b><i>'+sub+'</i></span></button>';
+      }).join('');
+      Array.prototype.forEach.call(box.querySelectorAll('.lv-row'), function(b){
+        b.addEventListener('click', function(){
+          startLevel(parseInt(b.getAttribute('data-i'), 10) || 0);
+          goCard();
+        });
+      });
+    }
+    var nextIdx = 0, found = false;
+    for(i=0;i<META.levels.length;i++){ if(!store.levels[META.levels[i].id]){ nextIdx = i; found = true; break; } }
+    if(!found) nextIdx = 0;
+    var ga = $('lgAgainBtn');
+    if(ga){
+      ga.textContent = found ? ('继续挑战：' + META.levels[nextIdx].name) : '再刷一遍最佳';
+      ga.setAttribute('data-next', String(nextIdx));
+    }
+  }
+  function bind(){
+    $('startBtn').addEventListener('click', function(){ startLevel(cur); });
+    $('resetBtn').addEventListener('click', function(){ if(phase === 'playing' && game){ if(game.restart) game.restart(); else startLevel(cur); } });
+    $('rulesBtn').addEventListener('click', openRules);
+    $('rulesClose').addEventListener('click', closeRules);
+    $('hostBtn').addEventListener('click', goLanding);
+    $('ovLandingBtn').addEventListener('click', goLanding);
+    $('retryBtn').addEventListener('click', function(){ startLevel(cur); });
+    $('nextBtn').addEventListener('click', function(){
+      if(overKind === 'fail'){ startLevel(cur); return; }
+      if(cur < META.levels.length - 1) startLevel(cur + 1);
+      else goLanding();
+    });
+    $('lgAgainBtn').addEventListener('click', function(){
+      var n = parseInt(this.getAttribute('data-next') || '0', 10) || 0;
+      startLevel(n); goCard();
+    });
+  }
+  var PZ = {
+    meta: META,
+    get demoMode(){ return DEMO_MODE; },
+    get demo(){ return DEMO; },
+    get store(){ return store; },
+    get cur(){ return cur; },
+    get phase(){ return phase; },
+    startLevel: startLevel,
+    win: win, fail: fail, demoWin: demoWin, demoFail: demoFail,
+    updateHud: updateHud, setPhase: setPhase, selectLevel: selectLevel,
+    syncTiles: syncTiles, renderLanding: renderLanding,
+    goLanding: goLanding, goCard: goCard, fmt: fmt,
+    state: function(){ return {phase:phase, cur:cur, rulesOpen:rulesOpen, demoMode:DEMO_MODE, demo:DEMO, store:JSON.parse(JSON.stringify(store)), levels:META.levels.map(function(l,i){ return {id:l.id, name:l.name, done:!!store.levels[l.id], best:store.levels[l.id]?store.levels[l.id].best:null}; })}; }
+  };
+  PZ.mount = function(g){
+    game = g;
+    buildTiles(); syncTiles(); renderLanding(); bind();
+    if(g.init) g.init();
+    if(DEMO_MODE){
+      if(DEMO === 'ready'){ setPhase('ready'); $('startOv').classList.add('show'); if(g.preview) g.preview(0); }
+      else { hideOverlays(); if(g.demo) g.demo(DEMO); }
+    } else {
+      setPhase('ready'); $('startOv').classList.add('show');
+      if(g.preview) g.preview(0);
+    }
+    if(META.apiName) window[META.apiName] = g.api || {};
+    window.__pz = PZ;
+  };
+  window.PZ = PZ;
+})();
+
+</script>
+<script>
+
+(function(){
+  'use strict';
+  var LVS = [
+    { id:'l1', caps:[3,5], target:4, min:6 },
+    { id:'l2', caps:[4,7], target:5, min:8 },
+    { id:'l3', caps:[5,8], target:4, min:10 }
+  ];
+  var lvi = 0, L = LVS[0], caps = [3,5], target = 4;
+  var amt = [0,0], sel = 0, moves = 0, over = false, gen = 0;
+  var hintInfo = null, hintTimer = null, toastT = null;
+  var scene, jugEls = [], waterEls = [], amtEls = [], ticksEls = [], goalEl;
+  var fillBtn, emptyBtn, pourBtn, hintBtn, toastEl;
+  function $(id){ return document.getElementById(id); }
+  function toast(msg){
+    if(!toastEl) return;
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(function(){ toastEl.classList.remove('show'); }, 1900);
+  }
+  function updateHud(){
+    PZ.updateHud('目标 <b>' + target + ' 升</b> · 步数 <b>' + moves + '</b>');
+  }
+  function buildTicks(jugIdx){
+    var html = '';
+    for(var i=1; i<caps[jugIdx]; i++){
+      html += '<span style="bottom:' + (i / caps[jugIdx] * 100) + '%"></span>';
+    }
+    ticksEls[jugIdx].innerHTML = html;
+  }
+  function render(){
+    goalEl.textContent = '目标 · 量出 ' + target + ' 升';
+    for(var j=0;j<2;j++){
+      var el = jugEls[j];
+      el.classList.toggle('sel', sel === j && !over);
+      el.classList.toggle('hint', !!(hintInfo && hintInfo.jug === j));
+      waterEls[j].style.height = (amt[j] / caps[j] * 100) + '%';
+      amtEls[j].textContent = String(amt[j]);
+      el.querySelector('.wj-info b').textContent = caps[j] + ' 升壶';
+    }
+    fillBtn.classList.toggle('hint-on', !!(hintInfo && hintInfo.kind === 'F'));
+    emptyBtn.classList.toggle('hint-on', !!(hintInfo && hintInfo.kind === 'E'));
+    pourBtn.classList.toggle('hint-on', !!(hintInfo && hintInfo.kind === 'P'));
+  }
+  function loadLevel(i){
+    lvi = i; L = LVS[i]; caps = L.caps.slice(); target = L.target;
+    gen++;
+    amt = [0,0]; sel = 0; moves = 0; over = false;
+    hintInfo = null; clearTimeout(hintTimer); clearTimeout(toastT);
+    if(toastEl) toastEl.classList.remove('show');
+    buildTicks(0); buildTicks(1);
+    render(); updateHud();
+  }
+  function clearHint(){ hintInfo = null; clearTimeout(hintTimer); }
+  function clickJug(j){
+    if(over) return;
+    sel = j; clearHint(); render();
+  }
+  function doAction(kind){
+    if(over) return;
+    if(kind === 'F'){
+      if(amt[sel] >= caps[sel]){ toast('这只水壶已经装满了'); return; }
+      amt[sel] = caps[sel];
+    } else if(kind === 'E'){
+      if(amt[sel] <= 0){ toast('这只水壶已经是空的'); return; }
+      amt[sel] = 0;
+    } else {
+      var from = sel, to = 1 - sel;
+      if(amt[from] <= 0){ toast('选中的水壶是空的，没有水可倒'); return; }
+      var q = Math.min(amt[from], caps[to] - amt[to]);
+      if(q <= 0){ toast('另一只水壶已经满了，倒不进去'); return; }
+      amt[from] -= q; amt[to] += q;
+    }
+    moves++; clearHint(); render(); updateHud();
+    if(amt[0] === target || amt[1] === target){
+      over = true;
+      var g = gen;
+      setTimeout(function(){
+        if(g !== gen) return;
+        PZ.win({ used:moves, title:'量出来啦！', icon:'💧',
+          desc: moves <= L.min ? '正好 ' + L.min + ' 步，一滴都没浪费！' : '目标水量稳稳到手，换下一组壶继续挑战。',
+          stats:'最少 '+L.min+' 步 · 你用了 '+moves+' 步' });
+      }, 430);
+    }
+  }
+  function isGoal(a,b){ return a === target || b === target; }
+  function solveFrom(a0, b0){
+    if(isGoal(a0, b0)) return [];
+    var c0 = caps[0], c1 = caps[1];
+    var prev = {}, q = [[a0,b0]], head = 0; prev[a0+','+b0] = null;
+    while(head < q.length){
+      var st = q[head++], a = st[0], b = st[1], key = a+','+b;
+      var pab = Math.min(a, c1-b), pba = Math.min(b, c0-a);
+      var nexts = [
+        ['F0', c0, b], ['F1', a, c1], ['E0', 0, b], ['E1', a, 0],
+        ['P0', a-pab, b+pab], ['P1', a+pba, b-pba]
+      ];
+      for(var i=0;i<nexts.length;i++){
+        var code = nexts[i][0], na = nexts[i][1], nb = nexts[i][2];
+        if(na === a && nb === b) continue;
+        var nk = na+','+nb;
+        if(prev[nk] !== undefined) continue;
+        prev[nk] = { from:key, act:code };
+        if(isGoal(na, nb)){
+          var acts = [], k = nk;
+          while(prev[k]){ acts.unshift(prev[k].act); k = prev[k].from; }
+          return acts;
+        }
+        q.push([na, nb]);
+      }
+    }
+    return null;
+  }
+  function codeInfo(code){
+    var kind = code.charAt(0), j = parseInt(code.charAt(1), 10);
+    var jugName = caps[j] + ' 升壶', other = caps[1-j] + ' 升壶';
+    var jug = (kind === 'P') ? j : j;
+    var text;
+    if(kind === 'F') text = '把 ' + jugName + '装满';
+    else if(kind === 'E') text = '把 ' + jugName + '倒空';
+    else text = '把 ' + jugName + '的水倒进 ' + other;
+    return { code:code, kind:kind, jug:jug, text:text };
+  }
+  function showHint(){
+    if(over) return;
+    var path = solveFrom(amt[0], amt[1]);
+    if(!path || !path.length){ toast('已经量出目标水量啦'); return; }
+    var info = codeInfo(path[0]);
+    clearHint();
+    hintInfo = info; sel = info.jug;
+    hintTimer = setTimeout(function(){ hintInfo = null; render(); }, 4200);
+    render();
+    toast('第 ' + (moves+1) + ' 步：' + info.text);
+  }
+  function applyDry(code){
+    var kind = code.charAt(0), j = parseInt(code.charAt(1), 10);
+    if(kind === 'F') amt[j] = caps[j];
+    else if(kind === 'E') amt[j] = 0;
+    else {
+      var from = j, to = 1-j;
+      var q = Math.min(amt[from], caps[to] - amt[to]);
+      amt[from] -= q; amt[to] += q;
+    }
+    moves++;
+  }
+  function demo(kind){
+    var li = kind === 'play' ? 1 : (kind === 'l3' ? 2 : 0);
+    PZ.selectLevel(li); loadLevel(li);
+    var path = solveFrom(0, 0) || [];
+    var steps = kind === 'win' ? path.length : (kind === 'l3' ? 7 : (kind === 'hint' ? 4 : (kind === 'play' ? 4 : 4)));
+    for(var i=0;i<Math.min(steps, path.length);i++) applyDry(path[i]);
+    sel = 0; hintInfo = null; render(); updateHud();
+    if(kind === 'win'){
+      over = true;
+      PZ.demoWin({ used:moves, best:L.min, isNew:false, title:'量出来啦！', icon:'💧',
+        desc:'正好 ' + L.min + ' 步，一滴都没浪费！', stats:'最少 '+L.min+' 步 · 你用了 '+moves+' 步' });
+    } else if(kind === 'hint'){
+      var rest = solveFrom(amt[0], amt[1]);
+      if(rest && rest.length){
+        var info = codeInfo(rest[0]);
+        hintInfo = info; sel = info.jug; render();
+      }
+      PZ.setPhase('playing');
+    } else {
+      PZ.setPhase('playing');
+    }
+  }
+  function init(){
+    scene = $('wjScene'); toastEl = $('wjToast'); goalEl = $('wjGoal');
+    fillBtn = $('fillBtn'); emptyBtn = $('emptyBtn'); pourBtn = $('pourBtn'); hintBtn = $('hintBtn');
+    jugEls = [$('wjJug0'), $('wjJug1')];
+    waterEls = [$('wjWater0'), $('wjWater1')];
+    amtEls = [$('wjAmt0'), $('wjAmt1')];
+    ticksEls = [$('wjTicks0'), $('wjTicks1')];
+    scene.addEventListener('click', function(e){
+      var el = e.target.closest ? e.target.closest('.wj-jug') : null;
+      if(el) clickJug(parseInt(el.getAttribute('data-j'), 10) || 0);
+    });
+    fillBtn.addEventListener('click', function(){ doAction('F'); });
+    emptyBtn.addEventListener('click', function(){ doAction('E'); });
+    pourBtn.addEventListener('click', function(){ doAction('P'); });
+    hintBtn.addEventListener('click', showHint);
+  }
+  function apiState(){
+    return { level:lvi, caps:caps.slice(), target:target, amounts:amt.slice(), sel:sel, moves:moves, over:over, hint: hintInfo ? hintInfo.code : null };
+  }
+  var G = {
+    init: init,
+    preview: function(i){ loadLevel(i); },
+    start: function(i){ loadLevel(i); },
+    restart: function(){ loadLevel(lvi); },
+    demo: demo,
+    api: {
+      loadLevel: function(i){ loadLevel(i); },
+      clickJug: clickJug, fill: function(){ doAction('F'); }, empty: function(){ doAction('E'); }, pour: function(){ doAction('P'); },
+      hint: showHint, state: apiState,
+      solution: function(){ return solveFrom(0, 0); }
+    }
+  };
+  PZ.mount(G);
+})();
+
+</script>
+</body>
+</html>

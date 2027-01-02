@@ -1,0 +1,31 @@
+{
+  "slug": "one-stroke",
+  "name": "一笔画",
+  "category": "game",
+  "subcategory": "puzzle",
+  "tags": [
+    "一笔画",
+    "欧拉路径",
+    "一笔画完",
+    "经典益智",
+    "逻辑推理",
+    "点击游戏",
+    "三关挑战",
+    "计时挑战"
+  ],
+  "description": "经典「一笔画」的单卡版：从固定的金色「起」点出发，点当前圆点旁边有线相连的圆点就会沿未走过的线画过去，每条线只能画一次、不能跳点，把所有线画亮即过关。三关递进：五角星（5 点 5 线）、信封（5 点 8 线）、蝴蝶结（7 点 10 线）；第一次落笔才开始计时、打开玩法浮层自动暂停，「悔一步」收回上一条线，「提示 · 下一步」用欧拉路搜索高亮下一站，每关最快用时保存在本机。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2027-01-02",
+  "updatedAt": "2027-01-02",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "单局成绩保存在本机，仅供娱乐参考。",
+  "license": "MIT"
+}

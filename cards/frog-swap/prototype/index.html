@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>青蛙换位 · 抖音兴趣卡交互原型</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap"/>
+<style>
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;padding:46px 24px 42px;overflow-x:hidden;
+  background:
+    radial-gradient(960px 640px at 10% -5%, var(--glow1), transparent 62%),
+    radial-gradient(1000px 720px at 90% 2%, var(--glow2), transparent 60%),
+    var(--page,#0c1317);
+  color:var(--ink,#f4ead8);
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  -webkit-font-smoothing:antialiased;
+}
+.stage{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+.bg-glyph{position:fixed;right:-52px;top:6px;z-index:0;pointer-events:none;user-select:none;
+  font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif;font-size:540px;line-height:1;color:var(--glyph,rgba(255,210,130,.045))}
+.hero{text-align:center;margin-bottom:30px}
+.eyebrow{margin:0 0 10px;font-size:11.5px;letter-spacing:.42em;color:var(--eyebrow,#e2b26a);font-weight:700}
+.hero h1{margin:0;font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif;font-weight:400;
+  font-size:clamp(46px,6.6vw,84px);line-height:1.05;letter-spacing:.04em;
+  background:linear-gradient(180deg,var(--h1a,#fff8e6) 0%,var(--accent,#ffd98f) 50%,var(--h1b,#e0a04a) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 26px rgba(0,0,0,.3))}
+.hero h1.long{font-size:clamp(34px,4.6vw,60px);letter-spacing:.02em}
+.hero .sub{margin:12px 0 0;font-size:13px;letter-spacing:.14em;color:var(--subink,rgba(240,230,212,.62))}
+.phones{display:flex;justify-content:center;align-items:flex-start;gap:60px;flex-wrap:wrap}
+.phone-col{display:flex;flex-direction:column;align-items:center}
+.phone-label{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:12px;letter-spacing:.16em;color:var(--label,#d9c49a)}
+.phone-label .dot{width:6px;height:6px;border-radius:50%;background:var(--accent,#f0c070);box-shadow:0 0 12px var(--accent,#f0c070)}
+.device{position:relative;padding:10px;border-radius:50px;
+  background:linear-gradient(145deg,#34312c,#191613 55%,#080706);
+  box-shadow:0 40px 90px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,236,200,.13),inset 0 0 0 4px rgba(0,0,0,.55)}
+.device.flash{animation:devFlash 1.05s ease-out}
+@keyframes devFlash{0%{box-shadow:0 0 0 0 rgba(242,200,121,.75),0 40px 90px rgba(0,0,0,.62)}36%{box-shadow:0 0 0 10px rgba(242,200,121,.26),0 0 64px 20px rgba(242,200,121,.34),0 40px 90px rgba(0,0,0,.62)}100%{box-shadow:0 0 0 0 rgba(242,200,121,0),0 40px 90px rgba(0,0,0,.62)}}
+.screen{position:relative;width:375px;height:812px;border-radius:40px;overflow:hidden;background:#101418}
+.notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:24px;border-radius:14px;background:#050404;z-index:60;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.phone-cap{margin:12px 0 0;font-size:11.5px;letter-spacing:.05em;color:rgba(240,230,212,.42);text-align:center;max-width:375px}
+.statusbar{position:relative;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:16px 26px 0;font-size:12px;font-weight:600;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:rgba(255,246,228,.9)}
+.statusbar.dark{color:#3a2c1f}
+.statusbar .sb-right{display:flex;align-items:center;gap:5px}
+.statusbar .bar{display:inline-block;width:16px;height:9px;border-radius:2.5px;border:1px solid currentColor;position:relative;opacity:.85}
+.statusbar .bar::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:9px;background:currentColor;border-radius:1px}
+.how3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1060px;margin:34px auto 0}
+.how-item{padding:18px 20px 20px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
+.how-item .no{display:block;font-family:Georgia,serif;font-size:19px;color:var(--accent,#e8c479);margin-bottom:4px}
+.how-item h4{margin:0 0 6px;font-size:15px;letter-spacing:.04em;color:var(--h4,#f6eedc)}
+.how-item p{margin:0;font-size:12.5px;line-height:1.75;color:var(--subink,rgba(240,230,212,.62))}
+.footnote{text-align:center;margin-top:24px;font-size:11.5px;color:var(--subink,rgba(240,230,212,.36));letter-spacing:.04em}
+@media (max-width:1040px){.phones{gap:40px}.how3{grid-template-columns:1fr;max-width:640px}}
+@media (max-width:860px){.phones{flex-direction:column;align-items:center;gap:44px}.bg-glyph{display:none}}
+@media (max-width:430px){body{padding:30px 6px 36px}.hero h1{font-size:40px}.hero h1.long{font-size:30px}.device{zoom:.86}.phone-cap{margin-top:8px}}
+
+/* ============ Feed card 343 × 436 ============ */
+.feed-screen{background:var(--feed-bg,#1a2433)}
+.host-head{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:13px 20px 0;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.host-title{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--fink,#fff7e8);letter-spacing:.02em;white-space:nowrap}
+.host-title .avatar{width:27px;height:27px;border-radius:50%;background:var(--avatar-bg,linear-gradient(145deg,#ffe7a6,#f29a4a));display:grid;place-items:center;font-family:"Ma Shan Zheng","STKaiti",serif;font-size:14px;color:#3a2108;box-shadow:0 3px 8px rgba(0,0,0,.22);flex:none}
+.host-more{padding:5px 11px;border-radius:999px;background:rgba(8,12,22,.34);border:1px solid rgba(255,255,255,.28);color:var(--fink,#fff7e8);font-size:10.5px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+.card-widget{position:absolute;left:50%;top:190px;transform:translateX(-50%);width:343px;height:436px;border-radius:20px;overflow:hidden;
+  background:var(--feed-bg,#1a2433);
+  box-shadow:0 22px 48px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.16);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;user-select:none;-webkit-user-select:none;z-index:3}
+.card-widget::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(160px 120px at 86% 8%,var(--wglow1,rgba(255,255,255,.16)),transparent 70%),radial-gradient(220px 180px at 8% 96%,var(--wglow2,rgba(255,255,255,.10)),transparent 72%)}
+.hud{position:absolute;top:9px;left:11px;right:11px;display:flex;justify-content:space-between;align-items:center;z-index:14;pointer-events:none}
+.hud>*{pointer-events:auto}
+.hud-l{display:flex;align-items:center;gap:5px;min-width:0}
+.lv-chip{display:inline-block;max-width:112px;padding:5px 9px;border-radius:999px;background:rgba(8,12,24,.55);border:1px solid rgba(255,255,255,.24);color:#fff;font-size:10px;font-weight:700;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.hud-stat{display:inline-block;padding:5px 9px;border-radius:999px;background:rgba(8,12,24,.42);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.92);font-size:10.5px;font-weight:600;white-space:nowrap;line-height:1.1;letter-spacing:.01em}
+.hud-stat b{color:var(--accent,#ffd27a);font-family:Georgia,"Noto Serif SC",serif;font-size:13px;font-weight:700;margin:0 1px}
+.hud-r{display:flex;align-items:center;gap:5px}
+.pill{position:relative;height:22px;padding:0 9px;border-radius:999px;border:1px solid rgba(255,255,255,.26);background:rgba(8,12,24,.52);color:#fff;font-size:10px;font-weight:700;font-family:inherit;letter-spacing:.03em;cursor:pointer;line-height:1;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.pill::after{content:"";position:absolute;left:-2px;right:-2px;top:-11px;bottom:-11px}
+.pill:active{transform:scale(.95)}
+.play-area{position:absolute;left:0;right:0;top:46px;bottom:66px;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 12px}
+.ctrl-bar{position:absolute;left:14px;right:14px;bottom:12px;height:46px;display:flex;gap:8px;justify-content:center;align-items:center;z-index:10}
+.btn-action{flex:1;min-width:0;height:44px;padding:0 6px;border-radius:13px;border:1px solid rgba(255,255,255,.26);background:rgba(10,16,30,.52);color:#fff;font-family:inherit;font-weight:700;font-size:12.5px;letter-spacing:.02em;cursor:pointer;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .1s ease,opacity .15s ease,background .15s ease}
+.btn-action.primary{background:var(--btn-grad,linear-gradient(180deg,#ffd083,#e8973a));border:0;color:var(--btn-ink,#3b2207);box-shadow:0 7px 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-action:disabled{opacity:.42;cursor:default}
+.btn-action:active:not(:disabled){transform:scale(.965)}
+
+/* overlays */
+.overlay{position:absolute;inset:0;z-index:24;display:none;align-items:center;justify-content:center;padding:14px;background:linear-gradient(180deg,rgba(8,13,24,.58),rgba(8,13,24,.75));backdrop-filter:blur(3.5px);-webkit-backdrop-filter:blur(3.5px)}
+.overlay.show{display:flex}
+.ov-card{width:100%;max-width:288px;background:linear-gradient(180deg,#fffdf7,#faf1e2);border-radius:20px;padding:13px 15px 14px;text-align:center;color:#3a3128;box-shadow:0 18px 40px rgba(4,10,20,.42),inset 0 0 0 1px rgba(255,255,255,.8);animation:ovIn .28s cubic-bezier(.2,1.15,.35,1) both}
+@keyframes ovIn{0%{opacity:0;transform:translateY(9px) scale(.96)}100%{opacity:1;transform:none}}
+.ov-tag{display:inline-block;font-size:8.5px;font-weight:700;letter-spacing:.16em;color:#93601c;background:#ffedcd;padding:3px 10px 3px 12px;border-radius:999px}
+.ov-card h3{margin:6px 0 2px;font-family:"Ma Shan Zheng","STKaiti",serif;font-weight:400;font-size:26px;line-height:1.15;color:#2a2a28;letter-spacing:.03em}
+.ov-lead{margin:0;font-size:11px;line-height:1.5;color:#736656}
+.lv-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:9px 0 7px}
+.lv-tile{height:56px;padding:0 3px;border-radius:12px;border:1.5px solid #e7d8bf;background:#fbf5e9;color:#5a4a35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s,box-shadow .15s}
+.lv-tile .no{font-size:8.5px;color:#a78d66;letter-spacing:.04em;line-height:1.1}
+.lv-tile .nm{font-family:"Noto Serif SC",serif;font-weight:700;font-size:11.5px;color:#4a3b29;white-space:nowrap;line-height:1.25}
+.lv-tile .mt{font-size:8px;color:#9c886c;line-height:1.15;white-space:nowrap}
+.lv-tile.selected{border-color:var(--accent-strong,#e2a23c);background:#fff1d6;box-shadow:inset 0 0 0 1px var(--accent-strong,#e2a23c)}
+.lv-tile.selected .no,.lv-tile.selected .mt{color:#9a651c}
+.ov-rules{list-style:none;margin:0 0 10px;padding:8px 9px;border-radius:11px;background:#f7ecd7;display:flex;flex-direction:column;gap:5px;text-align:left}
+.ov-rules li{display:flex;align-items:center;gap:6px;font-size:9.8px;line-height:1.3;color:#5e5142;white-space:nowrap}
+.ov-rules li span{width:14px;flex:none;text-align:center;font-size:11px}
+.btn-primary{display:block;width:100%;height:46px;border:0;border-radius:23px;background:var(--btn-grad,linear-gradient(180deg,#ffd083,#e8973a));color:var(--btn-ink,#3b2206);font-family:"Noto Serif SC",serif;font-size:14.5px;font-weight:700;letter-spacing:.09em;cursor:pointer;box-shadow:0 8px 16px rgba(150,100,30,.26),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .12s ease}
+.btn-primary:active{transform:scale(.97)}
+.btn-ghost{display:block;width:100%;height:42px;border:1px solid #d9c4a0;border-radius:21px;background:#fff8ea;color:#7a5826;font-family:"Noto Serif SC",serif;font-size:12px;font-weight:700;letter-spacing:.04em;cursor:pointer;transition:transform .12s ease}
+.btn-ghost:active{transform:scale(.975)}
+.ov-medal{width:50px;height:50px;margin:5px auto 2px;border-radius:15px;background:linear-gradient(160deg,#ffe9b8,#f7b55f);display:grid;place-items:center;font-size:27px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 6px 12px rgba(200,140,60,.25);transform:rotate(-3deg)}
+.ov-over h3{margin:3px 0 0;font-size:29px}
+.ov-score{display:flex;align-items:baseline;justify-content:center;gap:4px;margin-top:2px}
+.ov-score b{font-family:Georgia,"Noto Serif SC",serif;font-size:34px;line-height:1.05;color:#bd7420;font-weight:700}
+.ov-score small{font-size:11px;color:#8a7862}
+.ov-best{margin-left:6px;align-self:center;font-size:9px;font-weight:700;color:#fff;background:linear-gradient(135deg,#f08a5d,#e0693b);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.ov-best.old{background:#efe2cc;color:#7a6344}
+.ov-desc{margin:4px 0 5px;font-size:11px;line-height:1.55;color:#6f6252}
+.ov-stats{font-size:9.5px;color:#9a8a75;letter-spacing:.02em;margin-bottom:9px}
+.ov-ghosts{display:flex;gap:8px;margin-top:7px}
+.ov-ghosts .btn-ghost{flex:1;height:44px;font-size:11.5px}
+.ov-over.fail .ov-medal{background:linear-gradient(160deg,#dfe8f2,#a9bccf)}
+.ov-over.fail .ov-score{display:none}
+.ov-over.fail .ov-best{display:none}
+.ov-over.fail #retryBtn{display:none}
+.ov-over.fail .ov-ghosts{margin-top:8px}
+.rules-ov-card{max-width:294px;padding:15px 17px 14px}
+.rules-ov-card h3{margin:0 0 2px;font-size:24px}
+.ov-rules-full{list-style:none;margin:9px 0 12px;padding:9px 11px;border-radius:12px;background:#f7ecd7;display:flex;flex-direction:column;gap:7px;text-align:left}
+.ov-rules-full li{display:flex;gap:7px;font-size:10px;line-height:1.45;color:#5a4d3f}
+.ov-rules-full li b{color:#a2621e;flex:none;font-family:Georgia,serif;font-size:11px}
+.host-tip{position:absolute;left:0;right:0;bottom:93px;margin:0;padding:0 20px;text-align:center;font-size:10.5px;letter-spacing:.06em;line-height:1.5;color:var(--fink-soft,rgba(255,247,232,.62));z-index:4}
+.host-foot{position:absolute;left:0;right:0;bottom:31px;display:flex;justify-content:center;z-index:4}
+.host-btn{width:210px;height:45px;border-radius:23px;border:1px solid rgba(255,255,255,.45);background:rgba(12,18,30,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--fink,#fff7ec);font-family:"Noto Serif SC",serif;font-size:13.5px;font-weight:700;letter-spacing:.12em;cursor:pointer;box-shadow:0 10px 22px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .12s ease}
+.host-btn:active{transform:scale(.97)}
+
+/* ============ Landing 375 × 812 ============ */
+.landing-screen{
+  background:
+    radial-gradient(130% 44% at 100% 0%, var(--lg-glow,rgba(255,212,146,.5)), transparent 62%),
+    radial-gradient(95% 40% at 0% 100%, rgba(160,190,210,.24), transparent 64%),
+    linear-gradient(180deg,#fff8eb 0%,#f9eedb 100%);
+  color:#3c3328;display:flex;flex-direction:column;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.landing-screen::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(160,120,70,.14) 1px,transparent 1.2px);background-size:16px 16px;mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 70%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 70%,transparent 100%)}
+.landing-head{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 20px 2px}
+.lh-brand{display:flex;align-items:center;gap:7px;min-width:0;flex:1;font-family:"Ma Shan Zheng","STKaiti",serif;font-size:21px;color:#3a332b;letter-spacing:.03em;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lh-brand i{width:7px;height:7px;flex:none;border-radius:50%;background:var(--accent-strong,#e2a23c);box-shadow:0 0 0 3px rgba(226,162,60,.18)}
+.lh-note{flex:none;font-size:9px;color:#a08b72;letter-spacing:.02em;white-space:nowrap}
+.land-content{position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;padding:4px 16px 2px;overflow-y:auto;scrollbar-width:none}
+.land-content::-webkit-scrollbar{display:none}
+.best-card{display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:16px;
+  background:linear-gradient(140deg,rgba(255,255,255,.93),rgba(255,248,233,.86));
+  border:1px solid rgba(214,164,92,.34);box-shadow:0 6px 16px rgba(150,105,45,.1);position:relative;overflow:hidden}
+.best-card::after{content:"";position:absolute;right:-22px;top:-30px;width:108px;height:108px;border-radius:50%;background:radial-gradient(circle,var(--lg-glow,rgba(255,205,130,.34)),transparent 68%);pointer-events:none}
+.bc-icon{width:54px;height:54px;border-radius:15px;background:linear-gradient(160deg,#ffe7b5,#f4b05a);display:grid;place-items:center;font-size:27px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 5px 12px rgba(200,140,60,.22);transform:rotate(-3deg)}
+.bc-main{flex:1;min-width:0}
+.bc-label{display:block;font-size:9px;letter-spacing:.14em;color:#97836a}
+.bc-num{display:flex;align-items:baseline;gap:3px;margin-top:1px}
+.bc-num b{font-family:Georgia,"Noto Serif SC",serif;font-size:30px;line-height:1.02;color:#b56f20;font-weight:700}
+.bc-num i{font-style:normal;font-size:11px;color:#8a7660}
+.bc-rank{margin-left:7px;font-family:"Ma Shan Zheng","STKaiti",serif;font-size:20px;color:#3a3832;letter-spacing:.03em;white-space:nowrap}
+.bc-next{margin-top:2px;font-size:9.5px;color:#8a7660;letter-spacing:.01em;white-space:nowrap}
+.panel{margin-top:7px;padding:8px 11px 9px;border-radius:15px;background:rgba(255,253,247,.86);border:1px solid rgba(160,120,70,.17);box-shadow:0 4px 12px rgba(140,100,50,.05)}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.panel-title{font-family:"Noto Serif SC",serif;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#3d4f58}
+.panel-sub{font-size:9.5px;color:#9a8770;letter-spacing:.02em;white-space:nowrap}
+.lv-list{display:flex;flex-direction:column;gap:4px}
+.lv-row{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:4px 8px;border-radius:11px;border:1px solid transparent;background:rgba(250,242,228,.86);text-align:left;font-family:inherit;cursor:pointer;color:#5f5142}
+.lv-row .lv-no{width:24px;height:24px;flex:none;border-radius:8px;background:#ecd9bb;color:#8b5a20;display:grid;place-items:center;font-family:Georgia,"Noto Serif SC",serif;font-weight:700;font-size:12px}
+.lv-row .lv-info{flex:1;min-width:0}
+.lv-row .lv-info b{display:block;font-family:"Noto Serif SC",serif;font-size:12px;font-weight:700;color:#453a2d;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv-row .lv-info i{display:block;font-style:normal;font-size:9px;color:#94816a;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv-row .lv-best{flex:none;text-align:right;font-size:9px;color:#94816a;line-height:1.35;white-space:nowrap}
+.lv-row .lv-best b{display:block;font-family:Georgia,"Noto Serif SC",serif;font-size:14px;color:#a8641f;line-height:1.15}
+.lv-row .lv-best i{font-style:normal;display:block;font-size:8.5px}
+.lv-row.done .lv-no{background:#3f7a63;color:#fff2d6}
+.lv-row.done .lv-best i{color:#2f7259;font-weight:700}
+.lv-row.cur{background:#fff0d6;border-color:#edbc72;box-shadow:inset 0 0 0 1px #edbc72}
+.rules-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.rules-list li{position:relative;padding-left:11px;font-size:9.8px;line-height:1.55;color:#6a5a48}
+.rules-list li::before{content:"";position:absolute;left:1px;top:5.5px;width:4px;height:4px;border-radius:50%;background:var(--accent-strong,#e2a23c)}
+.tips-card{padding-bottom:8px}
+.tips-card .panel-head{margin-bottom:3px}
+.howto{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px}
+.howto li{position:relative;padding-left:11px;font-size:9.8px;line-height:1.5;color:#6a5a48}
+.howto li::before{content:"";position:absolute;left:1px;top:5.5px;width:4px;height:4px;border-radius:50%;background:var(--accent-strong,#e2a23c)}
+.disclaimer{margin-top:auto;padding:5px 0 1px;text-align:center;font-size:9.5px;color:#9a8872;letter-spacing:.02em}
+.landing-bar{position:relative;z-index:2;flex:none;display:flex;justify-content:center;padding:8px 22px 20px}
+.again-land{min-width:186px;height:46px;padding:0 26px;border:0;border-radius:23px;background:var(--btn-grad,linear-gradient(180deg,#f4a94f,#e88b37));color:var(--btn-ink,#3b2207);font-family:"Noto Serif SC",serif;font-weight:700;font-size:14px;letter-spacing:.12em;cursor:pointer;box-shadow:0 8px 18px rgba(150,100,30,.28),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .12s ease}
+.again-land:active{transform:scale(.97)}
+
+
+:root{
+  --page:#07130f;
+  --glow1:rgba(120,214,150,.18);
+  --glow2:rgba(244,200,96,.13);
+  --accent:#a6e66c;
+  --accent-strong:#59b257;
+  --ink:#f4ead8;
+  --subink:rgba(240,230,212,.62);
+  --label:#d9c49a;
+  --h1a:#f2ffe2;
+  --h1b:#7fce6b;
+  --feed-bg:linear-gradient(180deg,#14443c 0%,#0e312d 55%,#071c1b 100%);
+  --fink:#f2fff0;
+  --fink-soft:rgba(236,255,236,.66);
+  --wglow1:rgba(170,240,150,.20);
+  --wglow2:rgba(255,214,120,.10);
+  --btn-grad:linear-gradient(180deg,#d7f68e,#90d05c);
+  --btn-ink:#16320c;
+  --avatar-bg:linear-gradient(145deg,#e6ffb0,#77c95f);
+  --lg-glow:rgba(182,236,138,.44);
+  --glyph:rgba(166,230,108,.05);
+}
+
+/* 青蛙换位 */
+.fs-scene{position:relative;width:319px;height:238px;border-radius:17px;overflow:hidden;background:linear-gradient(180deg,#1a5750 0%,#13443f 48%,#0b2f2c 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15),0 12px 24px rgba(0,0,0,.3)}
+.fs-scene::before{content:"";position:absolute;inset:0;background:radial-gradient(190px 90px at 12% 8%,rgba(190,255,210,.15),transparent 70%),radial-gradient(200px 100px at 90% 92%,rgba(255,224,140,.10),transparent 70%)}
+.fs-ripple{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.10);pointer-events:none}
+.fs-ripple.r1{left:-36px;top:132px;width:140px;height:70px}
+.fs-ripple.r2{right:-40px;top:36px;width:150px;height:78px}
+.fs-goals{position:absolute;left:14px;right:14px;top:12px;display:flex;justify-content:space-between;z-index:2}
+.fs-goal{font-size:9.5px;font-weight:700;letter-spacing:.06em;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.fs-goal.g{color:#153a12;background:linear-gradient(180deg,#d3f695,#8ed25e);box-shadow:0 2px 5px rgba(0,0,0,.2)}
+.fs-goal.b{color:#3a2008;background:linear-gradient(180deg,#ffd796,#e09a4c);box-shadow:0 2px 5px rgba(0,0,0,.2)}
+.fs-pad{position:absolute;top:126px;height:19px;border-radius:50%;background:radial-gradient(ellipse at 50% 32%,#5eb272,#2f744f 62%,#1c4c36);box-shadow:0 3px 5px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.22);transition:box-shadow .2s ease,background .2s ease;z-index:1}
+.fs-pad.empty{background:radial-gradient(ellipse at 50% 32%,rgba(200,246,212,.22),rgba(22,70,54,.55));box-shadow:inset 0 0 0 1.5px rgba(232,255,238,.4),0 2px 4px rgba(0,0,0,.18)}
+.fs-pad.empty::after{content:"空";position:absolute;left:50%;top:1px;transform:translateX(-50%);font-size:8px;font-weight:700;color:rgba(236,255,240,.85);line-height:1.3}
+.fs-pad.hint-dst{box-shadow:0 0 0 2px #ffed9a,0 0 13px rgba(255,237,154,.85),inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.fs-frogs{position:absolute;inset:0;z-index:3}
+.fs-frog{position:absolute;top:94px;width:36px;height:36px;padding:0;border:0;background:transparent;cursor:pointer;transition:left .24s cubic-bezier(.3,.9,.4,1);will-change:left}
+.fs-frog svg{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.32))}
+.fs-frog.G svg{filter:drop-shadow(0 3px 3px rgba(0,0,0,.32)) drop-shadow(0 0 1px rgba(210,255,190,.4))}
+.fs-frog.can{cursor:pointer}
+.fs-frog.can svg{animation:fsReady 1.8s ease-in-out infinite}
+.fs-frog:active{transform:scale(.94)}
+.fs-frog.hint-src svg{animation:fsHint .72s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(255,238,150,.95)) drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+@keyframes fsReady{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+@keyframes fsHint{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.07)}}
+.fs-foot{position:absolute;left:0;right:0;bottom:13px;text-align:center;font-size:9px;letter-spacing:.03em;color:rgba(232,255,236,.56);z-index:2}
+.fs-toast{position:absolute;left:50%;top:38px;transform:translate(-50%,-6px);max-width:275px;padding:5px 11px;border-radius:999px;background:rgba(6,18,14,.84);color:#f4ffe8;font-size:10px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .22s ease,transform .22s ease;z-index:9;pointer-events:none;border:1px solid rgba(255,255,255,.18)}
+.fs-toast.show{opacity:1;transform:translate(-50%,0)}
+
+</style>
+</head>
+<body>
+<div class="bg-glyph" aria-hidden="true">跳</div>
+<main class="stage">
+  <header class="hero">
+    <p class="eyebrow">抖音兴趣卡 · 经典益智</p>
+    <h1>青蛙换位</h1>
+    <p class="sub">青蛙向右 · 棕蛙向左 · 只能前进不能后退 · 走一格或跳过一只</p>
+  </header>
+
+  <section class="phones">
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>卡面 · Feed 信息流</div>
+      <div class="device" id="cardDevice">
+        <div class="screen feed-screen">
+          <div class="notch"></div>
+          <div class="statusbar"><span>9:41</span><span class="sb-right">5G <span class="bar"></span></span></div>
+          <div class="host-head">
+            <div class="host-title"><span class="avatar">跳</span>青蛙换位</div>
+            <div class="host-more">经典换位</div>
+          </div>
+          <div class="card-widget" id="cardWidget" data-phase="ready">
+            <div class="hud">
+              <div class="hud-l"><span class="lv-chip" id="lvChip">1/3</span><span class="hud-stat" id="hudStat">准备开始</span></div>
+              <div class="hud-r">
+                <button class="pill" id="resetBtn" type="button">重来</button>
+                <button class="pill" id="rulesBtn" type="button">玩法</button>
+              </div>
+            </div>
+            
+            <div class="play-area">
+              <div class="fs-scene" id="fsScene">
+                <div class="fs-ripple r1"></div><div class="fs-ripple r2"></div>
+                <div class="fs-goals"><span class="fs-goal g">青蛙向右 →</span><span class="fs-goal b">← 棕蛙向左</span></div>
+                <div class="fs-pads" id="fsPads"></div>
+                <div class="fs-frogs" id="fsFrogs"></div>
+                <div class="fs-foot">点青蛙：走一格 或 跳过一只 · 只能朝自己的方向</div>
+                <div class="fs-toast" id="fsToast"></div>
+              </div>
+            </div>
+            
+            <div class="ctrl-bar">
+              <button class="btn-action primary" id="hintBtn" type="button">提示 · 下一步</button>
+              <button class="btn-action" id="undoBtn" type="button">悔一步</button>
+            </div>
+            <div class="overlay show" id="startOv">
+              <div class="ov-card ov-start">
+                <span class="ov-tag">FROG SWAP · 经典换位</span>
+                <h3>让两队青蛙换个家</h3>
+                <p class="ov-lead">青蛙只向右、棕蛙只向左，最后各坐对岸四格</p>
+                <div class="lv-pick" id="lvPick"></div>
+                <ul class="ov-rules">
+                  <li><span>👆</span>点一只青蛙：向前走一格，或跳过一只落入空位</li>
+                  <li><span>🐸</span>青蛙只向右，棕蛙只向左，不能掉头走</li>
+                  <li><span>🏁</span>青棕全部换边过关 · 步数越少越厉害</li>
+                </ul>
+                <button class="btn-primary" id="startBtn" type="button">开始挑战</button>
+              </div>
+            </div>
+            <div class="overlay" id="overOv">
+              <div class="ov-card ov-over" id="ovCard">
+                <span class="ov-tag" id="ovTag">本关完成</span>
+                <div class="ov-medal" id="ovIcon">🏅</div>
+                <h3 id="ovTitle">过关！</h3>
+                <div class="ov-score"><b id="ovScore">0</b><small id="ovUnit">步</small><span class="ov-best" id="ovBest">新纪录！</span></div>
+                <p class="ov-desc" id="ovDesc"></p>
+                <div class="ov-stats" id="ovStats"></div>
+                <button class="btn-primary" id="nextBtn" type="button">下一关</button>
+                <div class="ov-ghosts"><button class="btn-ghost" id="retryBtn" type="button">重玩本关</button><button class="btn-ghost" id="ovLandingBtn" type="button">看战绩 →</button></div>
+              </div>
+            </div>
+            <div class="overlay" id="rulesOv">
+              <div class="ov-card rules-ov-card">
+                <span class="ov-tag">怎么玩</span>
+                <h3>换位的规矩</h3>
+                <ul class="ov-rules-full">
+                  <li><b>1</b><span>点一下青蛙，它会自动完成唯一合法的动作：向自己的方向走一格到空石，或跳过紧挨着的一只青蛙落入前面的空石。</span></li>
+                  <li><b>2</b><span>青蛙只能向右，棕蛙只能向左，不能后退；不能连跳两只，也不能跳到有青蛙的石头上。</span></li>
+                  <li><b>3</b><span>初始时青蛙全在左边、棕蛙全在右边，中间一块空石；让青棕两队完全换边且空石回到正中就过关。</span></li>
+                  <li><b>4</b><span>三关递进：三石热身（2 对 2 · 最少 8 步）→ 七石换位（3 对 3 · 15 步）→ 九石难题（4 对 4 · 24 步）。</span></li>
+                  <li><b>5</b><span>「悔一步」随时回退，「提示 · 下一步」按 BFS 最优解告诉你点哪只青蛙；每关最少步数保存在本机。</span></li>
+                </ul>
+                <button class="btn-primary" id="rulesClose" type="button">知道了</button>
+              </div>
+            </div>
+          </div>
+          <p class="host-tip">点青蛙自动走或跳 · 青蛙向右、棕蛙向左 · 中间空石是关键</p>
+          <div class="host-foot"><button class="host-btn" id="hostBtn" type="button">查看战绩与玩法</button></div>
+        </div>
+      </div>
+      <p class="phone-cap">Widget 343 × 436 · 点青蛙走位，三关递进</p>
+    </div>
+
+    <div class="phone-col">
+      <div class="phone-label"><span class="dot"></span>落地页 · 进度与玩法</div>
+      <div class="device" id="landingDevice">
+        <div class="screen landing-screen">
+          <div class="notch"></div>
+          <div class="statusbar dark"><span>9:41</span><span class="sb-right">5G <span class="bar"></span></span></div>
+          <div class="landing-head">
+            <div class="lh-brand"><i></i>青蛙换位</div>
+            <span class="lh-note">经典益智 · 三关挑战</span>
+          </div>
+          <div class="land-content" id="landContent">
+            <section class="best-card">
+              <div class="bc-icon" id="lIcon">🐸</div>
+              <div class="bc-main">
+                <span class="bc-label">总进度</span>
+                <div class="bc-num"><b id="lDone">0</b><i>/ 3 关</i><span class="bc-rank" id="lRank">初来乍到</span></div>
+                <div class="bc-next" id="lNext"></div>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><span class="panel-title">三关进度</span><span class="panel-sub" id="lProg">已过关 0 / 3</span></div>
+              <div class="lv-list" id="lvList"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><span class="panel-title">怎么玩</span><span class="panel-sub">一屏学会</span></div>
+              <ul class="rules-list">
+              <li>点一下青蛙，它会自动完成唯一合法的动作：向自己的方向走一格到空石，或跳过紧挨着的一只青蛙落入前面的空石。</li>
+              <li>青蛙只能向右，棕蛙只能向左，不能后退；不能连跳两只，也不能跳到有青蛙的石头上。</li>
+              <li>初始时青蛙全在左边、棕蛙全在右边，中间一块空石；让青棕两队完全换边且空石回到正中就过关。</li>
+              <li>三关递进：三石热身（2 对 2 · 最少 8 步）→ 七石换位（3 对 3 · 15 步）→ 九石难题（4 对 4 · 24 步）。</li>
+              <li>「悔一步」随时回退，「提示 · 下一步」按 BFS 最优解告诉你点哪只青蛙；每关最少步数保存在本机。</li>
+              </ul>
+            </section>
+            <section class="panel tips-card">
+              <div class="panel-head"><span class="panel-title">过关小窍门</span></div>
+              <ul class="howto">
+              <li>核心口诀：跳、走、走、跳——先让一只青蛙跳过对方，再让后面的青蛙跟进空位。</li>
+              <li>空石先向左走一步，再把青蛙跳过去；两队交叉的地方不要急着连续走步，先把空石送回中间。</li>
+              <li>实在卡住就点「提示 · 下一步」，照着高亮的青蛙和空位走；8 / 15 / 24 步分别是三关最优解。</li>
+              </ul>
+            </section>
+            <p class="disclaimer">单局成绩保存在本机，仅供娱乐参考。</p>
+          </div>
+          <div class="landing-bar"><button class="again-land" id="lgAgainBtn" type="button">继续挑战</button></div>
+        </div>
+      </div>
+      <p class="phone-cap">落地页 375 × 812 · 三关进度 / 换位规则 / 过关小窍门</p>
+    </div>
+  </section>
+
+  <section class="how3">
+      <div class="how-item"><span class="no">01</span><h4>纯点击走位</h4><p>每只青蛙最多只有一个合法落点，点一下就走或跳；高亮和投影提示当前可动的青蛙。</p></div>
+      <div class="how-item"><span class="no">02</span><h4>三关递进</h4><p>三石热身（8 步）→ 七石换位（15 步）→ 九石难题（24 步），越往后越需要提前给空位让路。</p></div>
+      <div class="how-item"><span class="no">03</span><h4>悔步 · 提示 · 记录</h4><p>「悔一步」随时回退，「提示 · 下一步」高亮最优解的青蛙与落点，最少步数存在本机。</p></div>
+  </section>
+  <p class="footnote">原型演示 · 经典益智玩法 · 单局成绩保存在本机，仅供娱乐参考 · 正式上线需接入抖音兴趣卡工程</p>
+</main>
+<script>
+
+(function(){
+  'use strict';
+  var META = {"slug":"frog-swap","name":"青蛙换位","levels":[{"id":"l1","name":"三石热身","tile":"8 步","brief":"青 2 对 棕 2 · 最少 8 步","metric":"步","min":8},{"id":"l2","name":"七石换位","tile":"15 步","brief":"青 3 对 棕 3 · 最少 15 步","metric":"步","min":15},{"id":"l3","name":"九石难题","tile":"24 步","brief":"青 4 对 棕 4 · 最少 24 步","metric":"步","min":24}],"ranks":["初来乍到","小试牛刀","渐入佳境","换位大师"],"landingIcon":"🐸","winIcon":"🐸","demoBest":8,"apiName":"frogSwap"};
+  var params = new URLSearchParams(location.search);
+  var DEMO = params.get('demo') || '';
+  var DEMO_MODE = !!DEMO;
+  var KEY = META.slug + '.v1';
+  function blankStore(){ return {levels:{}}; }
+  function sanitize(raw){
+    var out = blankStore();
+    if(!raw || typeof raw !== 'object' || !raw.levels || typeof raw.levels !== 'object') return out;
+    for(var i=0;i<META.levels.length;i++){
+      var id = META.levels[i].id, r = raw.levels[id];
+      if(r && typeof r === 'object' && r.done === true){
+        var b = Number(r.best);
+        out.levels[id] = {done:true, best:(isFinite(b) && b > 0) ? Math.round(b*10)/10 : 0};
+      }
+    }
+    return out;
+  }
+  function loadStore(){ try{ return sanitize(JSON.parse(localStorage.getItem(KEY) || 'null')); }catch(e){ return blankStore(); } }
+  function demoStore(kind){
+    var out = blankStore();
+    if(kind && kind !== 'ready'){
+      var lv0 = META.levels[0];
+      out.levels[lv0.id] = {done:true, best: (META.demoBest != null ? META.demoBest : (lv0.min != null ? lv0.min : 1))};
+    }
+    return out;
+  }
+  var store = DEMO_MODE ? demoStore(DEMO) : loadStore();
+  function save(){ if(DEMO_MODE) return; try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fmt(v){ var n = Number(v); if(!isFinite(n)) return '—'; return Number.isInteger(n) ? String(n) : (Math.round(n*10)/10).toFixed(1); }
+  var game = null, cur = 0, phase = 'ready', rulesOpen = false, overKind = 'win';
+  var flashT1 = null, flashT2 = null;
+
+  function flashDevice(el){
+    if(!el) return;
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    clearTimeout(flashT1); flashT1 = setTimeout(function(){ el.classList.remove('flash'); }, 1100);
+  }
+  function syncTiles(){
+    var tiles = document.querySelectorAll('#lvPick .lv-tile');
+    for(var i=0;i<tiles.length;i++) tiles[i].classList.toggle('selected', i === cur);
+    var chip = $('lvChip');
+    if(chip && META.levels[cur]) chip.textContent = (cur+1) + '/' + META.levels.length + ' · ' + META.levels[cur].name;
+  }
+  function buildTiles(){
+    var box = $('lvPick'); if(!box) return;
+    box.innerHTML = META.levels.map(function(l, i){
+      return '<button class="lv-tile" type="button" data-i="'+i+'"><span class="no">'+(i+1)+'</span><span class="nm">'+esc(l.name)+'</span><span class="mt">'+esc(l.tile || l.metric || '')+'</span></button>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('.lv-tile'), function(b){
+      b.addEventListener('click', function(){
+        cur = parseInt(b.getAttribute('data-i'), 10) || 0;
+        syncTiles();
+      });
+    });
+  }
+  function hideOverlays(){ ['startOv','overOv','rulesOv'].forEach(function(id){ var e=$(id); if(e) e.classList.remove('show'); }); rulesOpen = false; }
+  function setPhase(p){ phase = p; $('cardWidget').setAttribute('data-phase', p); }
+  function updateHud(html){ var e = $('hudStat'); if(e) e.innerHTML = html; }
+  function selectLevel(i){ if(i>=0 && i<META.levels.length){ cur = i; syncTiles(); } }
+
+  function startLevel(i){
+    if(!game) return;
+    if(i>=0 && i<META.levels.length) cur = i;
+    hideOverlays(); setPhase('playing');
+    if(game.pause) game.pause(false);
+    game.start(cur);
+    syncTiles(); renderLanding();
+  }
+  function goLanding(){
+    renderLanding();
+    var d = $('landingDevice');
+    flashDevice(d);
+    if(d && d.scrollIntoView) d.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  function goCard(){ var d = $('cardDevice'); flashDevice(d); if(d && d.scrollIntoView) d.scrollIntoView({behavior:'smooth', block:'center'}); }
+  function openRules(){ rulesOpen = true; $('rulesOv').classList.add('show'); if(game && game.pause) game.pause(true); }
+  function closeRules(){ rulesOpen = false; $('rulesOv').classList.remove('show'); if(game && game.pause) game.pause(false); }
+
+  function showResult(o){
+    overKind = o.kind || 'win';
+    var lv = META.levels[cur];
+    var card = $('ovCard');
+    card.className = 'ov-card ov-over' + (overKind === 'fail' ? ' fail' : '');
+    $('ovTag').textContent = o.tag || ((cur+1) + ' / ' + META.levels.length + ' · ' + lv.name);
+    $('ovIcon').textContent = o.icon || (overKind === 'fail' ? '💧' : (META.winIcon || '🏅'));
+    $('ovTitle').textContent = o.title || (overKind === 'fail' ? '差一点' : '过关！');
+    $('ovScore').textContent = fmt(o.used);
+    $('ovUnit').textContent = o.unit || lv.metric || '';
+    var ob = $('ovBest');
+    if(overKind === 'fail'){ ob.style.display = 'none'; }
+    else {
+      ob.style.display = '';
+      ob.textContent = o.isNew ? '新纪录！' : ('最佳 ' + fmt(o.best) + ' ' + (o.unit || lv.metric || ''));
+      ob.classList.toggle('old', !o.isNew);
+    }
+    $('ovDesc').textContent = o.desc || '';
+    $('ovStats').textContent = o.stats || '';
+    $('nextBtn').textContent = overKind === 'fail' ? '再试一次' : (o.isLast ? '三关全通 · 看战绩 →' : ('下一关：' + META.levels[cur+1].name + ' →'));
+    $('retryBtn').style.display = overKind === 'fail' ? 'none' : '';
+    setPhase('over');
+    hideOverlays();
+    $('overOv').classList.add('show');
+  }
+  function win(opts){
+    if(DEMO_MODE){ demoWin(opts); return; }
+    var lv = META.levels[cur], rec = store.levels[lv.id];
+    var used = Math.round(Number(opts.used) * 10) / 10;
+    var prev = (rec && rec.done) ? rec.best : null;
+    var isNew = prev === null || used < prev;
+    var best = prev === null ? used : Math.min(prev, used);
+    store.levels[lv.id] = {done:true, best:best};
+    save();
+    showResult({kind:'win', used:used, best:best, isNew:isNew, unit:opts.unit || lv.metric, desc:opts.desc || '', stats:opts.stats || '', title:opts.title || '过关！', tag:opts.tag, icon:opts.icon, isLast: cur === META.levels.length - 1});
+    renderLanding();
+  }
+  function fail(opts){
+    showResult({kind:'fail', title:opts.title || '差一点', desc:opts.desc || '', stats:opts.stats || '', tag:opts.tag, icon:opts.icon});
+  }
+  function demoWin(opts){
+    var lv = META.levels[cur];
+    var used = Number(opts.used);
+    showResult({kind:'win', used:used, best:opts.best != null ? opts.best : used, isNew:opts.isNew !== false, unit:opts.unit || lv.metric, desc:opts.desc || '', stats:opts.stats || '', title:opts.title || '过关！', tag:opts.tag, icon:opts.icon, isLast:opts.isLast != null ? opts.isLast : (cur === META.levels.length - 1)});
+  }
+  function demoFail(opts){
+    showResult({kind:'fail', title:opts.title || '差一点', desc:opts.desc || '', stats:opts.stats || '', tag:opts.tag, icon:opts.icon});
+  }
+  function renderLanding(){
+    var done = 0, i;
+    for(i=0;i<META.levels.length;i++){ if(store.levels[META.levels[i].id]) done++; }
+    var ranks = META.ranks || ['初来乍到','小试牛刀','渐入佳境','全部通关'];
+    if($('lIcon')) $('lIcon').textContent = META.landingIcon || '🧩';
+    if($('lDone')) $('lDone').textContent = String(done);
+    if($('lRank')) $('lRank').textContent = ranks[Math.min(done, ranks.length - 1)];
+    if($('lNext')) $('lNext').textContent = done >= META.levels.length ? '三关全部通关，可继续刷新最佳记录' : ('还有 ' + (META.levels.length - done) + ' 关待挑战，继续加油');
+    if($('lProg')) $('lProg').textContent = '已过关 ' + done + ' / ' + META.levels.length;
+    var box = $('lvList');
+    if(box){
+      box.innerHTML = META.levels.map(function(l, idx){
+        var rec = store.levels[l.id], ok = !!rec;
+        var best = ok ? (fmt(rec.best) + ' ' + l.metric) : '未过关';
+        var sub = ok ? '本机最佳' : (l.min != null ? ('最少 ' + l.min + ' ' + l.metric) : '待挑战');
+        return '<button class="lv-row' + (ok ? ' done' : '') + (idx === cur ? ' cur' : '') + '" type="button" data-i="'+idx+'"><span class="lv-no">'+(idx+1)+'</span><span class="lv-info"><b>'+esc(l.name)+'</b><i>'+esc(l.brief)+'</i></span><span class="lv-best"><b>'+best+'</b><i>'+sub+'</i></span></button>';
+      }).join('');
+      Array.prototype.forEach.call(box.querySelectorAll('.lv-row'), function(b){
+        b.addEventListener('click', function(){
+          startLevel(parseInt(b.getAttribute('data-i'), 10) || 0);
+          goCard();
+        });
+      });
+    }
+    var nextIdx = 0, found = false;
+    for(i=0;i<META.levels.length;i++){ if(!store.levels[META.levels[i].id]){ nextIdx = i; found = true; break; } }
+    if(!found) nextIdx = 0;
+    var ga = $('lgAgainBtn');
+    if(ga){
+      ga.textContent = found ? ('继续挑战：' + META.levels[nextIdx].name) : '再刷一遍最佳';
+      ga.setAttribute('data-next', String(nextIdx));
+    }
+  }
+  function bind(){
+    $('startBtn').addEventListener('click', function(){ startLevel(cur); });
+    $('resetBtn').addEventListener('click', function(){ if(phase === 'playing' && game){ if(game.restart) game.restart(); else startLevel(cur); } });
+    $('rulesBtn').addEventListener('click', openRules);
+    $('rulesClose').addEventListener('click', closeRules);
+    $('hostBtn').addEventListener('click', goLanding);
+    $('ovLandingBtn').addEventListener('click', goLanding);
+    $('retryBtn').addEventListener('click', function(){ startLevel(cur); });
+    $('nextBtn').addEventListener('click', function(){
+      if(overKind === 'fail'){ startLevel(cur); return; }
+      if(cur < META.levels.length - 1) startLevel(cur + 1);
+      else goLanding();
+    });
+    $('lgAgainBtn').addEventListener('click', function(){
+      var n = parseInt(this.getAttribute('data-next') || '0', 10) || 0;
+      startLevel(n); goCard();
+    });
+  }
+  var PZ = {
+    meta: META,
+    get demoMode(){ return DEMO_MODE; },
+    get demo(){ return DEMO; },
+    get store(){ return store; },
+    get cur(){ return cur; },
+    get phase(){ return phase; },
+    startLevel: startLevel,
+    win: win, fail: fail, demoWin: demoWin, demoFail: demoFail,
+    updateHud: updateHud, setPhase: setPhase, selectLevel: selectLevel,
+    syncTiles: syncTiles, renderLanding: renderLanding,
+    goLanding: goLanding, goCard: goCard, fmt: fmt,
+    state: function(){ return {phase:phase, cur:cur, rulesOpen:rulesOpen, demoMode:DEMO_MODE, demo:DEMO, store:JSON.parse(JSON.stringify(store)), levels:META.levels.map(function(l,i){ return {id:l.id, name:l.name, done:!!store.levels[l.id], best:store.levels[l.id]?store.levels[l.id].best:null}; })}; }
+  };
+  PZ.mount = function(g){
+    game = g;
+    buildTiles(); syncTiles(); renderLanding(); bind();
+    if(g.init) g.init();
+    if(DEMO_MODE){
+      if(DEMO === 'ready'){ setPhase('ready'); $('startOv').classList.add('show'); if(g.preview) g.preview(0); }
+      else { hideOverlays(); if(g.demo) g.demo(DEMO); }
+    } else {
+      setPhase('ready'); $('startOv').classList.add('show');
+      if(g.preview) g.preview(0);
+    }
+    if(META.apiName) window[META.apiName] = g.api || {};
+    window.__pz = PZ;
+  };
+  window.PZ = PZ;
+})();
+
+</script>
+<script>
+
+(function(){
+  'use strict';
+  var LVS = [
+    { id:'l1', n:2, min:8 },
+    { id:'l2', n:3, min:15 },
+    { id:'l3', n:4, min:24 }
+  ];
+  var lvi = 0, L = LVS[0], N = 5, gen = 0;
+  var frogs = [], moves = 0, hist = [], busy = false, over = false;
+  var hintInfo = null, hintTimer = null, toastT = null, nextId = 1;
+  var scene, padsEl, frogsEl, toastEl, undoBtn, hintBtn;
+  var frogEls = {}, padEls = [];
+  var COLORS = {
+    G: { body:'#7ee27c', dark:'#2f8b4e', belly:'#d8f9a8', leg:'#3a9c58' },
+    B: { body:'#e2a55e', dark:'#8d5327', belly:'#ffe2b3', leg:'#a4662f' }
+  };
+  function $(id){ return document.getElementById(id); }
+  function toast(msg){
+    if(!toastEl) return;
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(function(){ toastEl.classList.remove('show'); }, 1900);
+  }
+  function frogSvg(color, dir){
+    var c = COLORS[color], px = dir > 0 ? 1.3 : -1.3;
+    return '<svg viewBox="0 0 40 40" aria-hidden="true">'
+      + '<ellipse cx="8.5" cy="31" rx="5.2" ry="5.6" fill="'+c.leg+'"/>'
+      + '<ellipse cx="31.5" cy="31" rx="5.2" ry="5.6" fill="'+c.leg+'"/>'
+      + '<ellipse cx="20" cy="24" rx="14" ry="11" fill="'+c.body+'"/>'
+      + '<ellipse cx="20" cy="28" rx="8.6" ry="5.4" fill="'+c.belly+'" opacity=".75"/>'
+      + '<circle cx="11.4" cy="11.4" r="6.2" fill="'+c.body+'"/><circle cx="28.6" cy="11.4" r="6.2" fill="'+c.body+'"/>'
+      + '<circle cx="11.4" cy="11.6" r="3.6" fill="#fff"/><circle cx="28.6" cy="11.6" r="3.6" fill="#fff"/>'
+      + '<circle cx="'+(11.4+px)+'" cy="11.8" r="1.9" fill="#15251d"/><circle cx="'+(28.6+px)+'" cy="11.8" r="1.9" fill="#15251d"/>'
+      + '<path d="M14.5 25.6 Q20 29.8 25.5 25.6" stroke="'+c.dark+'" stroke-width="1.9" fill="none" stroke-linecap="round"/>'
+      + '</svg>';
+  }
+  function occMap(){
+    var m = {};
+    for(var i=0;i<frogs.length;i++) m[frogs[i].pos] = frogs[i];
+    return m;
+  }
+  function targetOf(f, m){
+    var dir = f.color === 'G' ? 1 : -1;
+    var t1 = f.pos + dir;
+    if(t1 < 0 || t1 >= N) return null;
+    if(!m[t1]) return t1;
+    var t2 = f.pos + dir*2;
+    if(t2 >= 0 && t2 < N && !m[t2]) return t2;
+    return null;
+  }
+  function frogById(id){ for(var i=0;i<frogs.length;i++) if(frogs[i].id === id) return frogs[i]; return null; }
+  function updateHud(){
+    var done = 0, n = L.n;
+    for(var i=0;i<frogs.length;i++){
+      if(frogs[i].color === 'G' && frogs[i].pos > n) done++;
+      else if(frogs[i].color === 'B' && frogs[i].pos < n) done++;
+    }
+    PZ.updateHud('已归位 <b>' + done + '/' + (n*2) + '</b> · 步数 <b>' + moves + '</b>');
+  }
+  function layout(){
+    N = 2*L.n + 1;
+    var cellW = 303 / N;
+    padsEl.innerHTML = '';
+    padEls = [];
+    for(var i=0;i<N;i++){
+      var pad = document.createElement('span');
+      pad.className = 'fs-pad';
+      pad.style.left = (8 + i*cellW + (cellW - Math.min(cellW - 4, 56))/2) + 'px';
+      pad.style.width = Math.min(cellW - 4, 56) + 'px';
+      padsEl.appendChild(pad); padEls.push(pad);
+    }
+    padsEl._cellW = cellW;
+  }
+  function frogX(pos){
+    var cellW = padsEl._cellW || (303 / N);
+    var w = 36;
+    return 8 + pos*cellW + (cellW - w)/2;
+  }
+  function renderFrogs(animate){
+    var m = occMap();
+    var seen = {};
+    for(var i=0;i<frogs.length;i++){
+      var f = frogs[i], el = frogEls[f.id];
+      if(!el){
+        el = document.createElement('button');
+        el.type = 'button'; el.className = 'fs-frog ' + f.color;
+        el.setAttribute('data-fid', f.id);
+        el.innerHTML = frogSvg(f.color, f.color === 'G' ? 1 : -1);
+        frogsEl.appendChild(el);
+        el.style.left = frogX(f.pos) + 'px';
+        frogEls[f.id] = el;
+      }
+      var can = !over && !busy && !!targetOf(f, m);
+      el.classList.toggle('can', can);
+      el.classList.toggle('hint-src', !!(hintInfo && hintInfo.from === f.pos));
+      el.style.left = frogX(f.pos) + 'px';
+      seen[f.id] = true;
+    }
+    for(var id in frogEls){
+      if(!seen[id]){ frogEls[id].remove(); delete frogEls[id]; }
+    }
+    for(var p=0;p<N;p++){
+      var pad = padEls[p]; if(!pad) continue;
+      pad.classList.toggle('empty', !m[p]);
+      pad.classList.toggle('hint-dst', !!(hintInfo && hintInfo.to === p));
+    }
+  }
+  function buildFrogsFromArr(arr){
+    var counts = { G:0, B:0 };
+    frogs = []; nextId = 1; frogEls = {};
+    frogsEl.innerHTML = '';
+    for(var p=0;p<arr.length;p++){
+      if(arr[p] === '.') continue;
+      var c = arr[p];
+      frogs.push({ id:'f'+(nextId++), color:c, pos:p });
+    }
+  }
+  function initialArr(n){ return 'G'.repeat(n) + '.' + 'B'.repeat(n); }
+  function loadLevel(i){
+    lvi = i; L = LVS[i]; N = 2*L.n + 1; gen++;
+    moves = 0; hist = []; busy = false; over = false; hintInfo = null; clearTimeout(hintTimer);
+    layout();
+    buildFrogsFromArr(initialArr(L.n).split(''));
+    renderFrogs(false); updateHud();
+  }
+  function stateStr(){
+    var a = new Array(N); for(var i=0;i<N;i++) a[i] = '.';
+    for(var j=0;j<frogs.length;j++) a[frogs[j].pos] = frogs[j].color;
+    return a.join('');
+  }
+  function solvePathFrom(str, n){
+    var goal = 'B'.repeat(n) + '.' + 'G'.repeat(n);
+    if(str === goal) return [];
+    var Nn = str.length;
+    var prev = {}, q = [str], head = 0; prev[str] = null;
+    while(head < q.length){
+      var s = q[head++], a = s.split('');
+      for(var i=0;i<Nn;i++){
+        if(a[i] === '.') continue;
+        var dir = a[i] === 'G' ? 1 : -1;
+        var t1 = i + dir;
+        if(t1 < 0 || t1 >= Nn) continue;
+        var to = -1;
+        if(a[t1] === '.') to = t1;
+        else { var t2 = i + dir*2; if(t2 >= 0 && t2 < Nn && a[t2] === '.') to = t2; }
+        if(to < 0) continue;
+        var b = a.slice(); b[to] = b[i]; b[i] = '.';
+        var ns = b.join('');
+        if(prev[ns] !== undefined) continue;
+        prev[ns] = { from:s, act:[i, to] };
+        if(ns === goal){
+          var acts = [], k = ns;
+          while(prev[k]){ acts.unshift(prev[k].act); k = prev[k].from; }
+          return acts;
+        }
+        q.push(ns);
+      }
+    }
+    return null;
+  }
+  function applyArrAction(arr, act){
+    arr[act[1]] = arr[act[0]]; arr[act[0]] = '.';
+  }
+  function clearHint(){
+    hintInfo = null; clearTimeout(hintTimer);
+  }
+  function doMove(f){
+    var m = occMap(), to = targetOf(f, m);
+    if(to === null) return;
+    var from = f.pos, isJump = Math.abs(to - from) === 2;
+    hist.push({ fid:f.id, from:from, to:to });
+    f.pos = to; moves++;
+    clearHint();
+    if(isJump){
+      var el = frogEls[f.id];
+      if(el && el.animate) el.animate([{ transform:'translateY(0) scale(1)' }, { transform:'translateY(-26px) scale(1.12)' }, { transform:'translateY(0) scale(1)' }], { duration:300, easing:'ease-out' });
+    }
+    renderFrogs(true); updateHud();
+    if(isWin()){
+      over = true; busy = true;
+      var g = gen;
+      setTimeout(function(){
+        if(g !== gen) return;
+        PZ.win({ used:moves, title:'全部换位成功！', icon:'🐸',
+          desc: moves <= L.min ? '每一步都恰到好处，这就是最优解！' : '两队青蛙整整齐齐换了家。',
+          stats:'最少 '+L.min+' 步 · 你用了 '+moves+' 步' });
+      }, 340);
+    }
+  }
+  function isWin(){
+    return stateStr() === ('B'.repeat(L.n) + '.' + 'G'.repeat(L.n));
+  }
+  function handleClick(fid){
+    if(busy || over) return;
+    var f = frogById(fid); if(!f) return;
+    var m = occMap(), to = targetOf(f, m);
+    if(to === null){
+      var el = frogEls[f.id];
+      if(el && el.animate) el.animate([{ transform:'translateX(0)' }, { transform:'translateX(-3px)' }, { transform:'translateX(3px)' }, { transform:'translateX(0)' }], { duration:200 });
+      toast(f.color === 'G' ? '这只青蛙前面走不了，右前方被挡住了' : '这只棕蛙前面走不了，左前方被挡住了');
+      return;
+    }
+    doMove(f);
+  }
+  function undo(){
+    if(busy || over) return;
+    if(!hist.length){ toast('还没有可以悔的步'); return; }
+    var rec = hist.pop(), f = frogById(rec.fid);
+    if(f){ f.pos = rec.from; moves = Math.max(0, moves - 1); }
+    clearHint(); renderFrogs(true); updateHud();
+  }
+  function showHint(){
+    if(busy || over) return;
+    var path = solvePathFrom(stateStr(), L.n);
+    if(!path || !path.length){ toast('已经全部换位啦'); return; }
+    var act = path[0], from = act[0], to = act[1];
+    var a = stateStr().split(''); var color = a[from];
+    var dirTxt = color === 'G' ? '青蛙' : '棕蛙';
+    var stepTxt = Math.abs(to - from) === 2 ? ('跳 ' + dirTxt + ' 到第 ' + (to+1) + ' 格') : '走一步到第 ' + (to+1) + ' 格';
+    hintInfo = { from:from, to:to };
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(function(){ hintInfo = null; renderFrogs(false); }, 3200);
+    renderFrogs(false);
+    toast('第 ' + (moves+1) + ' 步：点第 ' + (from+1) + ' 格的' + dirTxt + '，' + stepTxt);
+  }
+  function demo(kind){
+    var li = kind === 'l3' ? 2 : 1;
+    PZ.selectLevel(li); loadLevel(li);
+    var arr = initialArr(L.n).split('');
+    var path = solvePathFrom(arr.join(''), L.n) || [];
+    var steps = kind === 'l3' ? 8 : (kind === 'win' ? path.length : 5);
+    for(var i=0;i<Math.min(steps, path.length);i++) applyArrAction(arr, path[i]);
+    buildFrogsFromArr(arr);
+    moves = Math.min(steps, path.length);
+    renderFrogs(false); updateHud();
+    if(kind === 'hint'){
+      var rest = solvePathFrom(arr.join(''), L.n);
+      if(rest && rest.length){
+        hintInfo = { from:rest[0][0], to:rest[0][1] };
+        renderFrogs(false);
+      }
+      PZ.setPhase('playing');
+    } else if(kind === 'win'){
+      over = true;
+      PZ.demoWin({ used:moves, best:L.min, isNew:false, title:'全部换位成功！', icon:'🐸',
+        desc:'每一步都恰到好处，这就是最优解！', stats:'最少 '+L.min+' 步 · 你用了 '+moves+' 步' });
+    } else {
+      PZ.setPhase('playing');
+    }
+  }
+  function init(){
+    scene = $('fsScene'); padsEl = $('fsPads'); frogsEl = $('fsFrogs'); toastEl = $('fsToast');
+    undoBtn = $('undoBtn'); hintBtn = $('hintBtn');
+    scene.addEventListener('click', function(e){
+      var el = e.target.closest ? e.target.closest('.fs-frog') : null;
+      if(el) handleClick(el.getAttribute('data-fid'));
+    });
+    undoBtn.addEventListener('click', undo);
+    hintBtn.addEventListener('click', showHint);
+  }
+  function apiState(){
+    return { level:lvi, n:L.n, frogs:frogs.map(function(f){ return {id:f.id, color:f.color, pos:f.pos}; }), moves:moves, over:over, busy:busy, hist:hist.length };
+  }
+  var G = {
+    init: init,
+    preview: function(i){ loadLevel(i); },
+    start: function(i){ loadLevel(i); },
+    restart: function(){ loadLevel(lvi); },
+    demo: demo,
+    api: {
+      loadLevel: function(i){ loadLevel(i); },
+      clickFrog: handleClick, undo: undo, hint: showHint, state: apiState,
+      solution: function(){ return solvePathFrom(stateStr(), L.n); }
+    }
+  };
+  PZ.mount(G);
+})();
+
+</script>
+</body>
+</html>

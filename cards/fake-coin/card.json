@@ -1,0 +1,31 @@
+{
+  "slug": "fake-coin",
+  "name": "天平找次品",
+  "category": "game",
+  "subcategory": "puzzle",
+  "tags": [
+    "天平找次品",
+    "找次品",
+    "称硬币",
+    "天平称量",
+    "经典益智",
+    "逻辑推理",
+    "点击游戏",
+    "三关挑战"
+  ],
+  "description": "经典「天平找次品」的单卡版：有一枚硬币偏轻，点硬币在「左盘 → 右盘 → 放回」之间循环，左右枚数相同才能点「称一次」；偏轻一边翘起，平衡说明次品不在秤上，每次结果记在上方记录条并自动缩小可疑范围。三关递进：3 枚硬币（1 次机会）、9 枚硬币（2 次机会）、12 枚硬币（3 次机会），每局次品位置随机；可疑只剩 1 枚时点「指认次品」再点它，猜错或次数用完即失败，成绩按称量次数保存在本机。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2027-01-02",
+  "updatedAt": "2027-01-02",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "单局成绩保存在本机，仅供娱乐参考。",
+  "license": "MIT"
+}

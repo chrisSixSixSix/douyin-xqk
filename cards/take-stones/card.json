@@ -1,0 +1,32 @@
+{
+  "slug": "take-stones",
+  "name": "取石子博弈",
+  "category": "game",
+  "subcategory": "puzzle",
+  "tags": [
+    "取石子博弈",
+    "Nim",
+    "尼姆游戏",
+    "取石子",
+    "博弈",
+    "经典益智",
+    "逻辑推理",
+    "点击游戏",
+    "三关挑战"
+  ],
+  "description": "经典「取石子博弈（Nim）」的单卡版：场上摆 2~4 堆石子，玩家先手，点一堆石子选中后从底部「取 1…取 N」取走任意颗（至少 1 颗、最多取完这堆），谁拿走场上最后一颗石子谁获胜。对手是会按异或和最优策略回应的 AI：你每一步把异或和留成 0，它就会无路可走；一旦失误它会立刻反杀。三关先手局：两堆 3·5、三堆 3·5·7、四堆 2·3·5·7，右上角「提示」直接选中该动的堆并高亮要取的颗数；成绩按取石次数保存在本机。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2027-01-02",
+  "updatedAt": "2027-01-02",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "单局成绩保存在本机，仅供娱乐参考。",
+  "license": "MIT"
+}

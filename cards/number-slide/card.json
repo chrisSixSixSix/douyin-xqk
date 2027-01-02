@@ -1,0 +1,31 @@
+{
+  "slug": "number-slide",
+  "name": "数字华容道",
+  "category": "game",
+  "subcategory": "puzzle",
+  "tags": [
+    "数字华容道",
+    "华容道",
+    "数字推盘",
+    "十五数码",
+    "八数码",
+    "滑块拼图",
+    "经典益智",
+    "点击游戏"
+  ],
+  "description": "经典「数字华容道」的单卡版：3×3 / 4×4 滑块盘，只点空白格子上下左右相邻的数字块让它滑入空位，不和空位相邻的块点不动；把数字按 1、2、3… 顺序排好且空位停在右下角即过关，归位的块右上角亮起小绿点。三关递进：九宫格 3×3（最少 18 步）、十六宫格入门 4×4（24 步）、十六宫格高阶 4×4（34 步）；内置曼哈顿距离 + IDA* 最优解搜索，「提示 · 下一步」直接高亮要滑的数字块，可「悔一步」，每关最少步数保存在本机。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2027-01-02",
+  "updatedAt": "2027-01-02",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "单局成绩保存在本机，仅供娱乐参考。",
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "tower-of-hanoi",
+  "name": "汉诺塔",
+  "category": "game",
+  "subcategory": "puzzle",
+  "tags": [
+    "汉诺塔",
+    "河内塔",
+    "Tower of Hanoi",
+    "递归",
+    "经典益智",
+    "点击游戏",
+    "三关挑战",
+    "逻辑推理"
+  ],
+  "description": "经典「汉诺塔」的单卡版：三根柱子 A/B/C，A 柱叠着一座圆盘塔，点柱子拿起最上面的圆盘、再点目标柱放下，一次只能移一块，大盘永远不能压在小盘上。三关递进：三层塔（最少 7 步）、四层塔（15 步）、五层塔（31 步），最优步数正好是 2ⁿ−1；可「悔一步」，「提示 · 下一步」按最优解高亮起点柱与目标柱，每关最少步数保存在本机。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2027-01-02",
+  "updatedAt": "2027-01-02",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "单局成绩保存在本机，仅供娱乐参考。",
+  "license": "MIT"
+}
