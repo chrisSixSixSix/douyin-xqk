@@ -14,7 +14,13 @@
 [![分类](https://img.shields.io/badge/%E5%88%86%E7%B1%BB-8%20%C3%97%2039-7c3aed?style=flat-square)](categories.json)
 [![依赖](https://img.shields.io/badge/%E4%BE%9D%E8%B5%96-0-0ea5e9?style=flat-square)](package.json)
 
-⭐ *如果它帮你发出了第一张兴趣卡，点个 Star 支持一下。*
+⭐ **喜欢这个项目？点个 Star（右上角 ⭐），这是对我们最大的支持！** ⭐
+
+🎁 **基本上是开箱即用**：33 张能玩能抄的兴趣卡原型、模板、规范和发布教程都在这里，纯前端零依赖、克隆即用。
+
+🤖 **不会写代码也没关系**：把仓库交给 WorkBuddy / 豆包工作，复制一段提示词，就能让它帮你做一张自己的兴趣卡并发布 👇
+
+✨ 欢迎 **Star** 收藏、**Watch** 关注更新、**Fork** 改成你自己的卡库 🙌
 
 </div>
 
@@ -272,14 +278,41 @@
 
 ## 🚀 怎么使用
 
-仓库里的卡是本地高保真原型，**不能直接上传 HTML**。上传到抖音用官方 `interest-card-cli`：在你自己的账号下建官方工程，把卡片按规范搬进去，校验、验收、填资料后提审。不想写代码，也可以打开网页版 [AI 工坊](https://creator.douyin.com/creator-micro/ai-application/creator?_withType=true&space=%22ai_ext_personal%22) 对话生成后提审。
+仓库里的卡是本地高保真原型，**不能直接上传 HTML**。正式上线要走抖音官方 `interest-card-cli` 流程。
+
+### 🌟 最推荐：让 AI 助手帮你做卡、发卡（新手首选）
+
+不用自己敲命令，也不用先看懂代码。找一个能读写本地文件、运行命令的 AI 助手，例如 **WorkBuddy**、**豆包工作**（同类支持本地文件的 Agent 也可以），复制一段话发给它就行。
+
+1. **打开 AI 助手**：安装并打开 WorkBuddy 或豆包工作，允许它访问本地文件夹和执行命令。
+2. **复制下面这段话发给它**，把 `<...>` 里的主题换成你自己的点子（也可以直接发，让它先按你的想法展开）：
+
+```text
+请使用 GitHub 项目 https://github.com/chrisSixSixSix/douyin-xqk 帮我做一张抖音兴趣卡并发布。
+
+请先克隆仓库，完整阅读 README.md、docs/开发规范.md、docs/发布教程.md 和 categories.json，严格按里面的规范执行。我想做的兴趣卡主题是：<一句话描述你的想法，例如：一个屏幕变绿就点的反应力小游戏>。
+
+请参考仓库里的 cards/ 卡片和模板，先做一个能直接在浏览器打开玩的高保真原型（343×436 卡面 + 375×812 落地页），遵守仓库里关于标题、拇指区按钮和居中展示的设计规范；原型做好后先给我预览。等我确认后，再按 docs/发布教程.md 的「路线 B：CLI + 本仓库」帮我在我自己的抖音号下创建官方工程、迁移卡片、转存素材、推送并校验、截图验收、做封面、填资料、预检并提交审核。遇到需要我实名认证、在浏览器里授权或点「确认发布」时提醒我。
+```
+
+3. **跟着 AI 的提示走**：克隆仓库、查规范、写原型、跑校验、做发布材料这些活它都会替你做；你只需要提前把抖音号实名，并在它提醒时去浏览器点一下授权 / 确认发布。
+
+> 只想把仓库里**已有的卡**发到你自己的抖音？把提示词换成下面这段就行：
+
+```text
+请使用 GitHub 项目 https://github.com/chrisSixSixSix/douyin-xqk 帮我把仓库里的「<卡片名或 slug>」发布成我自己的抖音兴趣卡。先克隆仓库并阅读 README.md、docs/开发规范.md 和 docs/发布教程.md，按「路线 B：CLI + 本仓库」执行；需要我实名认证、浏览器授权或点「确认发布」时提醒我。
+```
+
+> 第一次用也不用担心环境：直接让 AI 按 `docs/发布教程.md` 先检查 Node.js、`interest-card-cli` 和登录态，缺什么它会一步步带你装好。完整流程和报错见 [`docs/发布教程.md`](docs/发布教程.md)。
+
+### 🛠 手动使用（想自己动手再看）
 
 需要 **Node.js ≥ 22**，仓库脚本零依赖，不需要 `npm install`。
 
-### 准备一次
+#### 准备一次
 
 - 抖音号满 18 岁并完成实名（未实名时 `create` 会报 `CARD_CREATE_NOT_ALLOWED`）。
-- 安装官方 CLI，并登录授权（约 30 天有效；首次登录前先在浏览器访问一次上面的 AI 工坊页面）：
+- 安装官方 CLI，并登录授权（约 30 天有效；首次登录前先在浏览器访问一次 [AI 工坊](https://creator.douyin.com/creator-micro/ai-application/creator?_withType=true&space=%22ai_ext_personal%22)）：
 
 ```bash
 npx -y --registry https://registry.npmjs.org/ --@open-dy:registry=https://registry.npmjs.org/ @open-dy/interest-card-cli@beta install --json
@@ -296,26 +329,9 @@ node tools/publish-doctor.mjs
 
 <a id="publish"></a>
 
-### 上传一张卡
+#### 上传一张卡（手动发布）
 
-#### 让 AI 帮你发布（推荐）
-
-把仓库链接和卡名（或 slug）发给能读写本地文件、执行命令的 AI 助手，例如 **豆包工作**、**WorkBuddy**，让它照着本仓库的说明代劳。你只需要：准备已实名的抖音号；在浏览器里点一次 CLI 登录授权；首次提交时点一次「确认发布」。
-
-可直接复制给 AI：
-
-> 请用 douyin-xqk 仓库帮我把 `<卡片名或 slug>` 发布成我抖音号下的兴趣卡。先读仓库的 `README.md`、`docs/开发规范.md` 和 `docs/发布教程.md`，按「路线 B：CLI + 本仓库」执行：检查环境 → 新建官方工程 → 迁移原型到官方工程并转存素材 → push 并 verify → 截图验收 → 做封面 → 填资料 → precheck、publish check、submit；需要我在浏览器里授权或确认发布时提醒我。仓库地址：https://github.com/chrisSixSixSix/douyin-xqk
-
-AI 大致会按这几步做：
-
-1. **检查环境**：跑 `node tools/publish-doctor.mjs`，确认 Node、`interest-card-cli` 和登录态；缺什么提醒你装或点授权。
-2. **建官方工程**：`create` → `pull` 到 `cards/<slug>/official` → `rename`。
-3. **迁移卡片**：把 `prototype/index.html` 改写成官方工程卡面与落地页，填 `feed/feed-card.json`，用 `transfer-file` 转存图片 / 音频并配好 BGM 和路由。
-4. **校验验收**：`push` → `verify --full` → 截图看卡面和落地页，按官方 7 项审美评审打分（每项 ≥ 4 分）。
-5. **做封面并提审**：生成 1080×1920 封面 → `publish config` 填名称 / 简介 / 图标 / 搜索词 → `precheck` → `publish check` → `publish submit`（首次由你在浏览器点「确认发布」）→ `review status` 看审核。
-6. **你负责的部分**：完成实名认证，在浏览器里确认授权 / 发布，以及在审核被拒时确认修改方向；其余命令交给 AI。
-
-不想让 AI 代劳的话，手动步骤：
+先打印这张卡的发布清单：
 
 ```bash
 node tools/publish-doctor.mjs <slug>   # 打印这张卡的发布前清单和每一步现成命令
