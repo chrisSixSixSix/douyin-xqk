@@ -1,0 +1,31 @@
+{
+  "slug": "missionaries-cannibals",
+  "name": "传教士与野人过河",
+  "category": "game",
+  "subcategory": "puzzle",
+  "tags": [
+    "传教士与野人过河",
+    "野人传教士",
+    "经典过河题",
+    "渡河谜题",
+    "逻辑推理",
+    "点击游戏",
+    "三关挑战",
+    "益智"
+  ],
+  "description": "经典「传教士与野人过河」的单卡版：点船所在岸边的人上船、点船上的人下船，船上至少 1 人才能开船，到岸自动下船；任何一岸只要传教士多于 0 且野人比传教士多就立即失败。三关递进：三对三（船载 2 人 · 最少 11 次）、四对四（船载 3 人 · 最少 9 次）、五对五（船载 3 人 · 最少 11 次），「提示 · 下一步」按最优解指路，每关最少渡河次数保存在本机。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2027-01-02",
+  "updatedAt": "2027-01-02",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "单局成绩保存在本机，仅供娱乐参考。",
+  "license": "MIT"
+}

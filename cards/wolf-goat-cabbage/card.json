@@ -1,0 +1,31 @@
+{
+  "slug": "wolf-goat-cabbage",
+  "name": "狼羊白菜过河",
+  "category": "game",
+  "subcategory": "puzzle",
+  "tags": [
+    "狼羊白菜过河",
+    "农夫过河",
+    "经典过河题",
+    "狼羊白菜",
+    "逻辑推理",
+    "点击摆渡",
+    "三关挑战",
+    "益智"
+  ],
+  "description": "经典过河谜题的单卡版：农夫划一条只能带一位乘客的小船，把狼、羊、白菜（第三关再加一只小狗）从北岸送到对岸。点农夫同一岸的乘客就直接带它上船过河，点「空船过河」独自返回；农夫不在的那一岸不能同时留下狼和羊、或羊和白菜，否则立刻失败。三关递进：两件小试（最少 3 次）、经典三件（最少 7 次）、带狗同行（最少 9 次），每一步都有渡船和河浪动画，「提示 · 下一步」按最优解指路，每关最少渡河次数记在本机。",
+  "status": "prototype",
+  "version": "0.1.0",
+  "createdAt": "2027-01-02",
+  "updatedAt": "2027-01-02",
+  "prototype": "prototype/index.html",
+  "officialProject": null,
+  "douyin": {
+    "projectId": null,
+    "workId": null,
+    "url": null,
+    "publishedAt": null
+  },
+  "disclaimer": "单局成绩保存在本机，仅供娱乐参考。",
+  "license": "MIT"
+}
